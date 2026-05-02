@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsString, IsUUID, Length } from 'class-validator';
+import { IsEnum, IsOptional, IsString, IsUUID, Length } from 'class-validator';
 import {
   Column,
   Entity,
@@ -67,6 +67,7 @@ export class CreateSecretRefDTO {
 export class UpdateSecretRefDTO {
   @ApiPropertyOptional({ description: 'Human-readable label', minLength: 1, maxLength: 100 })
   @IsString()
+  @IsOptional()
   @Length(1, 100)
   name?: string;
 }
