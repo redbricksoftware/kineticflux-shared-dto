@@ -29,5 +29,10 @@ describe('shared-dto smoke', () => {
     expect(mod.UpdateOrganizationDTO).toBeDefined();
     expect(mod.CreateMembershipDTO).toBeDefined();
     expect(mod.UpdateMembershipDTO).toBeDefined();
+    expect(mod.Flow).toBeDefined();
+    expect(mod.FlowRun).toBeDefined();
+    expect(mod.CreateFlowDTO).toBeDefined();
+    expect(mod.UpdateFlowDTO).toBeDefined();
+    expect(mod.CreateFlowRunDTO).toBeDefined();
   });
 });
