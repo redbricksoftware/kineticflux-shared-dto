@@ -39,6 +39,12 @@ export class User {
   @Column({ type: 'int', nullable: false, default: 0 })
   tokenVersion: number;
 
+  @Column({ type: 'text', nullable: true })
+  passwordResetCodeHash?: string;
+
+  @Column({ type: 'timestamp', nullable: true })
+  passwordResetCodeExpiresAt?: Date;
+
   @Column({ type: 'varchar', length: 5, nullable: true })
   preferredLanguage?: string;
 
