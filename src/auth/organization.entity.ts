@@ -1,4 +1,5 @@
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
+import { RunPriorityTierENUM } from '../shared/enums/flowRun.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 
 @Entity('Organizations')
@@ -15,6 +16,12 @@ export class Organization {
 
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
+
+  @Column({ type: 'int', nullable: false, default: 5 })
+  runsMaxConcurrent: number;
+
+  @Column({ type: 'enum', enum: RunPriorityTierENUM, nullable: false, default: RunPriorityTierENUM.DEFAULT })
+  runsPriorityTier: RunPriorityTierENUM;
 
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
