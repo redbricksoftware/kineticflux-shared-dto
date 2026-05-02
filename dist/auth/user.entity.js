@@ -25,6 +25,8 @@ let User = class User {
     appleUserId;
     facebookUserId;
     tokenVersion;
+    passwordResetCodeHash;
+    passwordResetCodeExpiresAt;
     preferredLanguage;
     preferredTheme;
     notificationPreferences;
@@ -79,6 +81,14 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'int', nullable: false, default: 0 }),
     __metadata("design:type", Number)
 ], User.prototype, "tokenVersion", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", String)
+], User.prototype, "passwordResetCodeHash", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'timestamp', nullable: true }),
+    __metadata("design:type", Date)
+], User.prototype, "passwordResetCodeExpiresAt", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'varchar', length: 5, nullable: true }),
     __metadata("design:type", String)

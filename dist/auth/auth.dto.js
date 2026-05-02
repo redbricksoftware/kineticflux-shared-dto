@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ProfileResponseDTO = exports.MembershipSummaryDTO = exports.UserAccessResponseDTO = exports.UserPermissionEntryDTO = exports.LoginResponseDTO = exports.UserSummaryDTO = exports.UpdateProfileDTO = exports.ChangePasswordDTO = exports.RefreshTokenRequestDTO = exports.LoginDTO = void 0;
+exports.ProfileResponseDTO = exports.MembershipSummaryDTO = exports.UserAccessResponseDTO = exports.UserPermissionEntryDTO = exports.LoginResponseDTO = exports.UserSummaryDTO = exports.UpdateProfileDTO = exports.PasswordResetConfirmDTO = exports.PasswordResetRequestDTO = exports.ChangePasswordDTO = exports.RefreshTokenRequestDTO = exports.LoginDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const permission_enum_1 = require("../shared/enums/permission.enum");
@@ -45,7 +45,7 @@ class ChangePasswordDTO {
 }
 exports.ChangePasswordDTO = ChangePasswordDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'The user’s current password.' }),
+    (0, swagger_1.ApiProperty)({ description: 'The user\'s current password.' }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MinLength)(1),
     __metadata("design:type", String)
@@ -56,6 +56,32 @@ __decorate([
     (0, class_validator_1.MinLength)(8),
     __metadata("design:type", String)
 ], ChangePasswordDTO.prototype, "newPassword", void 0);
+class PasswordResetRequestDTO {
+    emailOrUserName;
+}
+exports.PasswordResetRequestDTO = PasswordResetRequestDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Email address used as the user identifier (same shape as LoginDTO).' }),
+    (0, class_validator_1.IsEmail)(),
+    __metadata("design:type", String)
+], PasswordResetRequestDTO.prototype, "emailOrUserName", void 0);
+class PasswordResetConfirmDTO {
+    token;
+    newPassword;
+}
+exports.PasswordResetConfirmDTO = PasswordResetConfirmDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Opaque reset token from the password-reset email (format: "<userId>.<uuid>").' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MinLength)(1),
+    __metadata("design:type", String)
+], PasswordResetConfirmDTO.prototype, "token", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'The new password (>= 8 chars).' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MinLength)(8),
+    __metadata("design:type", String)
+], PasswordResetConfirmDTO.prototype, "newPassword", void 0);
 class UpdateProfileDTO {
     name;
     preferredLanguage;

@@ -10,6 +10,13 @@ export declare class ChangePasswordDTO {
     oldPassword: string;
     newPassword: string;
 }
+export declare class PasswordResetRequestDTO {
+    emailOrUserName: string;
+}
+export declare class PasswordResetConfirmDTO {
+    token: string;
+    newPassword: string;
+}
 export declare class UpdateProfileDTO {
     name?: string;
     preferredLanguage?: string;

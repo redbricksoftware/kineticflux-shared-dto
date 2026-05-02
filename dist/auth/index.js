@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateMembershipDTO = exports.CreateMembershipDTO = exports.UpdateOrganizationDTO = exports.CreateOrganizationDTO = exports.UpdateUserDTO = exports.GrantPlatformRoleDTO = exports.CreateUserDTO = exports.UserSummaryDTO = exports.UserPermissionEntryDTO = exports.UserAccessResponseDTO = exports.UpdateProfileDTO = exports.RefreshTokenRequestDTO = exports.ProfileResponseDTO = exports.MembershipSummaryDTO = exports.LoginResponseDTO = exports.LoginDTO = exports.ChangePasswordDTO = exports.RefreshTokenSession = exports.RoleMembership = exports.RolePermission = exports.Permission = exports.UpdateRoleDTO = exports.Role = exports.CreateRoleDTO = exports.BulkSetRolePermissionsDTO = exports.Organization = exports.User = void 0;
+exports.UpdateMembershipDTO = exports.CreateMembershipDTO = exports.UpdateOrganizationDTO = exports.CreateOrganizationDTO = exports.UpdateUserDTO = exports.GrantPlatformRoleDTO = exports.CreateUserDTO = exports.UserSummaryDTO = exports.UserPermissionEntryDTO = exports.UserAccessResponseDTO = exports.UpdateProfileDTO = exports.RefreshTokenRequestDTO = exports.ProfileResponseDTO = exports.PasswordResetRequestDTO = exports.PasswordResetConfirmDTO = exports.MembershipSummaryDTO = exports.LoginResponseDTO = exports.LoginDTO = exports.ChangePasswordDTO = exports.RefreshTokenSession = exports.RoleMembership = exports.RolePermission = exports.Permission = exports.UpdateRoleDTO = exports.Role = exports.CreateRoleDTO = exports.BulkSetRolePermissionsDTO = exports.Organization = exports.User = void 0;
 var user_entity_1 = require("./user.entity");
 Object.defineProperty(exports, "User", { enumerable: true, get: function () { return user_entity_1.User; } });
 var organization_entity_1 = require("./organization.entity");
@@ -23,6 +23,8 @@ Object.defineProperty(exports, "ChangePasswordDTO", { enumerable: true, get: fun
 Object.defineProperty(exports, "LoginDTO", { enumerable: true, get: function () { return auth_dto_1.LoginDTO; } });
 Object.defineProperty(exports, "LoginResponseDTO", { enumerable: true, get: function () { return auth_dto_1.LoginResponseDTO; } });
 Object.defineProperty(exports, "MembershipSummaryDTO", { enumerable: true, get: function () { return auth_dto_1.MembershipSummaryDTO; } });
+Object.defineProperty(exports, "PasswordResetConfirmDTO", { enumerable: true, get: function () { return auth_dto_1.PasswordResetConfirmDTO; } });
+Object.defineProperty(exports, "PasswordResetRequestDTO", { enumerable: true, get: function () { return auth_dto_1.PasswordResetRequestDTO; } });
 Object.defineProperty(exports, "ProfileResponseDTO", { enumerable: true, get: function () { return auth_dto_1.ProfileResponseDTO; } });
 Object.defineProperty(exports, "RefreshTokenRequestDTO", { enumerable: true, get: function () { return auth_dto_1.RefreshTokenRequestDTO; } });
 Object.defineProperty(exports, "UpdateProfileDTO", { enumerable: true, get: function () { return auth_dto_1.UpdateProfileDTO; } });
