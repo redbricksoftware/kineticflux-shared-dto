@@ -1,0 +1,9 @@
+export declare enum RoleENUM {
+    VIEWER = "VIEWER",
+    MEMBER = "MEMBER",
+    OPERATOR = "OPERATOR",
+    ADMIN = "ADMIN",
+    OWNER = "OWNER",
+    PLATFORM_ADMIN = "PLATFORM_ADMIN",
+    SUPER_ADMIN = "SUPER_ADMIN"
+}

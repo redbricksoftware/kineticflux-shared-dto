@@ -1,0 +1,18 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.PermissionENUM = void 0;
+var PermissionENUM;
+(function (PermissionENUM) {
+    // Platform-level (cross-org)
+    PermissionENUM["SUPER_ADMIN_SUPER_ADMIN"] = "SUPER_ADMIN_SUPER_ADMIN";
+    PermissionENUM["PLATFORM_ADMIN"] = "PLATFORM_ADMIN";
+    // Org-scoped
+    PermissionENUM["ORGANIZATION_READ"] = "ORGANIZATION_READ";
+    PermissionENUM["ORGANIZATION_UPDATE"] = "ORGANIZATION_UPDATE";
+    PermissionENUM["ORGANIZATION_DELETE"] = "ORGANIZATION_DELETE";
+    PermissionENUM["FLOW_READ"] = "FLOW_READ";
+    PermissionENUM["FLOW_EDIT"] = "FLOW_EDIT";
+    PermissionENUM["FLOW_EXECUTE"] = "FLOW_EXECUTE";
+    PermissionENUM["MEMBERSHIP_MANAGE"] = "MEMBERSHIP_MANAGE";
+    PermissionENUM["SECRET_MANAGE"] = "SECRET_MANAGE";
+})(PermissionENUM || (exports.PermissionENUM = PermissionENUM = {}));
