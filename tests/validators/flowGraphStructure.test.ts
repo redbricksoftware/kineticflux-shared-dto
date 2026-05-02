@@ -1,0 +1,126 @@
+import { NODE_REGISTRY } from '../../src/nodes';
+import type { FlowGraph } from '../../src/runs/flow.entity';
+import { validateFlowGraphStructure } from '../../src/validators/flowGraphStructure';
+
+const emptyGraph: FlowGraph = { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } };
+
+const validHttpNode = (id = 'n1') => ({
+  id,
+  type: 'httpRequest',
+  position: { x: 0, y: 0 },
+  data: { method: 'GET', url: 'https://example.com' },
+});
+
+describe('validateFlowGraphStructure', () => {
+  it('returns no errors for an empty graph', () => {
+    expect(validateFlowGraphStructure(emptyGraph, NODE_REGISTRY)).toEqual([]);
+  });
+
+  it('returns no errors for a single valid node', () => {
+    const graph: FlowGraph = { ...emptyGraph, nodes: [validHttpNode()] };
+    expect(validateFlowGraphStructure(graph, NODE_REGISTRY)).toEqual([]);
+  });
+
+  it('flags UNKNOWN_NODE_TYPE for unregistered type', () => {
+    const graph: FlowGraph = {
+      ...emptyGraph,
+      nodes: [{ id: 'n1', type: 'mystery', position: { x: 0, y: 0 }, data: {} }],
+    };
+    expect(validateFlowGraphStructure(graph, NODE_REGISTRY)).toEqual([
+      { code: 'UNKNOWN_NODE_TYPE', nodeId: 'n1', typeId: 'mystery' },
+    ]);
+  });
+
+  it('flags MISSING_REQUIRED_FIELD when a required field is absent', () => {
+    const graph: FlowGraph = {
+      ...emptyGraph,
+      nodes: [{ id: 'n1', type: 'httpRequest', position: { x: 0, y: 0 }, data: { method: 'GET' } }],
+    };
+    expect(validateFlowGraphStructure(graph, NODE_REGISTRY)).toContainEqual({
+      code: 'MISSING_REQUIRED_FIELD',
+      nodeId: 'n1',
+      fieldName: 'url',
+    });
+  });
+
+  it('flags UNKNOWN_FIELD on extra keys', () => {
+    const node = validHttpNode();
+    (node.data as Record<string, unknown>).somethingExtra = 1;
+    const graph: FlowGraph = { ...emptyGraph, nodes: [node] };
+    expect(validateFlowGraphStructure(graph, NODE_REGISTRY)).toContainEqual({
+      code: 'UNKNOWN_FIELD',
+      nodeId: 'n1',
+      fieldName: 'somethingExtra',
+    });
+  });
+
+  it('flags INVALID_FIELD_VALUE for wrong type', () => {
+    const graph: FlowGraph = {
+      ...emptyGraph,
+      nodes: [{
+        id: 'n1',
+        type: 'httpRequest',
+        position: { x: 0, y: 0 },
+        data: { method: 'WRONG', url: 'https://example.com' },
+      }],
+    };
+    expect(validateFlowGraphStructure(graph, NODE_REGISTRY)).toContainEqual({
+      code: 'INVALID_FIELD_VALUE',
+      nodeId: 'n1',
+      fieldName: 'method',
+      expected: 'enum:GET|POST|PUT|DELETE',
+    });
+  });
+
+  it('flags INVALID_FIELD_VALUE when secret field is not a UUID', () => {
+    const graph: FlowGraph = {
+      ...emptyGraph,
+      nodes: [{
+        id: 'n1',
+        type: 'httpRequest',
+        position: { x: 0, y: 0 },
+        data: { method: 'GET', url: 'https://example.com', apiKey: 'plaintext-key' },
+      }],
+    };
+    expect(validateFlowGraphStructure(graph, NODE_REGISTRY)).toContainEqual({
+      code: 'INVALID_FIELD_VALUE',
+      nodeId: 'n1',
+      fieldName: 'apiKey',
+      expected: 'secret:uuid',
+    });
+  });
+
+  it('flags DUPLICATE_NODE_ID', () => {
+    const graph: FlowGraph = {
+      ...emptyGraph,
+      nodes: [validHttpNode('n1'), validHttpNode('n1')],
+    };
+    expect(validateFlowGraphStructure(graph, NODE_REGISTRY)).toContainEqual({
+      code: 'DUPLICATE_NODE_ID',
+      nodeId: 'n1',
+    });
+  });
+
+  it('flags EDGE_DANGLING_SOURCE / TARGET', () => {
+    const graph: FlowGraph = {
+      ...emptyGraph,
+      nodes: [validHttpNode('n1')],
+      edges: [{ id: 'e1', source: 'ghost', target: 'n1' }, { id: 'e2', source: 'n1', target: 'ghost' }],
+    };
+    const errors = validateFlowGraphStructure(graph, NODE_REGISTRY);
+    expect(errors).toContainEqual({ code: 'EDGE_DANGLING_SOURCE', edgeId: 'e1', nodeId: 'ghost' });
+    expect(errors).toContainEqual({ code: 'EDGE_DANGLING_TARGET', edgeId: 'e2', nodeId: 'ghost' });
+  });
+
+  it('flags DUPLICATE_EDGE_ID', () => {
+    const graph: FlowGraph = {
+      ...emptyGraph,
+      nodes: [validHttpNode('n1')],
+      edges: [{ id: 'e1', source: 'n1', target: 'n1' }, { id: 'e1', source: 'n1', target: 'n1' }],
+    };
+    expect(validateFlowGraphStructure(graph, NODE_REGISTRY)).toContainEqual({
+      code: 'DUPLICATE_EDGE_ID',
+      edgeId: 'e1',
+    });
+  });
+});
