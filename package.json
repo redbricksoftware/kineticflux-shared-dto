@@ -26,6 +26,8 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
+    "@nestjs/swagger": "^11.4.2",
+    "class-validator": "^0.15.1",
     "reflect-metadata": "^0.2.2",
     "typeorm": "^0.3.28"
   }
