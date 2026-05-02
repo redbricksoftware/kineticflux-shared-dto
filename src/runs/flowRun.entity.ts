@@ -18,6 +18,7 @@ import {
   RunTriggerENUM,
 } from '../shared/enums/flowRun.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
+import type { FlowGraph } from './flow.entity';
 import { Flow } from './flow.entity';
 
 @Index(['organizationId', 'status'])
@@ -67,6 +68,9 @@ export class FlowRun {
 
   @Column({ type: 'jsonb', nullable: false, default: () => `'{}'` })
   inputs: object;
+
+  @Column({ type: 'jsonb', nullable: false })
+  flowSnapshot: FlowGraph;
 
   @Column({ type: 'jsonb', nullable: true })
   result: object | null;
