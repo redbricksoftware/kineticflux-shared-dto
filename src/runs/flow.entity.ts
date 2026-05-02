@@ -1,8 +1,22 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsObject, IsOptional, IsString, IsUUID } from 'class-validator';
-import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Relation } from 'typeorm';
+import {
+  Column,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  Relation,
+} from 'typeorm';
+import type { Edge as RFEdge, Node as RFNode, ReactFlowJsonObject } from '@xyflow/react';
 import { Organization } from '../auth/organization.entity';
 import { StandardFields } from '../shared/models/standardField.entity';
+
+export type FlowNodeData = Record<string, unknown>;
+export type FlowNode = RFNode<FlowNodeData>;
+export type FlowEdge = RFEdge;
+export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
 
 @Entity('Flows')
 export class Flow {
@@ -20,8 +34,12 @@ export class Flow {
   @Column({ nullable: false })
   name: string;
 
-  @Column({ type: 'jsonb', nullable: false, default: () => `'{"vertices":[],"edges":[]}'` })
-  data: object;
+  @Column({
+    type: 'jsonb',
+    nullable: false,
+    default: () => `'{"nodes":[],"edges":[],"viewport":{"x":0,"y":0,"zoom":1}}'`,
+  })
+  data: FlowGraph;
 
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
@@ -40,12 +58,12 @@ export class CreateFlowDTO {
   name: string;
 
   @ApiPropertyOptional({
-    description: 'Graph definition (vertices + edges). Defaults to empty graph.',
-    example: { vertices: [], edges: [] },
+    description: 'ReactFlow graph definition: { nodes, edges, viewport }. Defaults to empty graph.',
+    example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
   })
   @IsObject()
   @IsOptional()
-  data?: object;
+  data?: FlowGraph;
 }
 
 export class UpdateFlowDTO {
@@ -54,10 +72,10 @@ export class UpdateFlowDTO {
   @IsOptional()
   name?: string;
 
-  @ApiPropertyOptional({ description: 'Graph definition (vertices + edges).' })
+  @ApiPropertyOptional({ description: 'ReactFlow graph definition: { nodes, edges, viewport }.' })
   @IsObject()
   @IsOptional()
-  data?: object;
+  data?: FlowGraph;
 
   @ApiPropertyOptional({ description: 'Whether the flow is active' })
   @IsBoolean()
