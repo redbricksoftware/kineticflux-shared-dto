@@ -123,9 +123,11 @@ export function validateFlowGraphStructure(
         if (d === 0) queue.push(nxt);
       }
     }
-    if (processed !== graph.nodes.length) {
+    if (processed !== nodeIds.size) {
       const stuck = [...inDegree.entries()].filter(([, d]) => d > 0).map(([id]) => id);
-      errors.push({ code: 'CYCLE_DETECTED', nodeIds: stuck });
+      if (stuck.length > 0) {
+        errors.push({ code: 'CYCLE_DETECTED', nodeIds: stuck });
+      }
     }
   }
 

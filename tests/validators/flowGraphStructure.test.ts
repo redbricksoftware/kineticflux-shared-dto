@@ -181,4 +181,16 @@ describe('validateFlowGraphStructure — acyclicity', () => {
       expect(cycle.nodeIds.sort()).toEqual(['a', 'b', 'c']);
     }
   });
+
+  it('does not flag a spurious cycle when nodes are duplicated but graph is a DAG', () => {
+    const graph = {
+      nodes: [a, a, b],   // duplicate id 'a'
+      edges: [{ id: 'e1', source: 'a', target: 'b' }],
+      viewport: { x: 0, y: 0, zoom: 1 },
+    };
+    const errors = validateFlowGraphStructure(graph, NODE_REGISTRY);
+    // The duplicate-id error should be present, but no spurious cycle.
+    expect(errors).toContainEqual({ code: 'DUPLICATE_NODE_ID', nodeId: 'a' });
+    expect(errors.find(e => e.code === 'CYCLE_DETECTED')).toBeUndefined();
+  });
 });
