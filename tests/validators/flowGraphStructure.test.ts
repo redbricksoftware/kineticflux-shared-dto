@@ -124,3 +124,61 @@ describe('validateFlowGraphStructure', () => {
     });
   });
 });
+
+describe('validateFlowGraphStructure — acyclicity', () => {
+  const a = { id: 'a', type: 'httpRequest', position: { x: 0, y: 0 }, data: { method: 'GET', url: 'http://x' } };
+  const b = { ...a, id: 'b' };
+  const c = { ...a, id: 'c' };
+
+  it('passes a linear DAG', () => {
+    const graph = {
+      nodes: [a, b, c],
+      edges: [{ id: 'e1', source: 'a', target: 'b' }, { id: 'e2', source: 'b', target: 'c' }],
+      viewport: { x: 0, y: 0, zoom: 1 },
+    };
+    expect(validateFlowGraphStructure(graph, NODE_REGISTRY)).toEqual([]);
+  });
+
+  it('passes a diamond DAG', () => {
+    const d = { ...a, id: 'd' };
+    const graph = {
+      nodes: [a, b, c, d],
+      edges: [
+        { id: 'e1', source: 'a', target: 'b' },
+        { id: 'e2', source: 'a', target: 'c' },
+        { id: 'e3', source: 'b', target: 'd' },
+        { id: 'e4', source: 'c', target: 'd' },
+      ],
+      viewport: { x: 0, y: 0, zoom: 1 },
+    };
+    expect(validateFlowGraphStructure(graph, NODE_REGISTRY)).toEqual([]);
+  });
+
+  it('flags CYCLE_DETECTED on a self-loop', () => {
+    const graph = {
+      nodes: [a],
+      edges: [{ id: 'e1', source: 'a', target: 'a' }],
+      viewport: { x: 0, y: 0, zoom: 1 },
+    };
+    const errors = validateFlowGraphStructure(graph, NODE_REGISTRY);
+    expect(errors).toContainEqual(expect.objectContaining({ code: 'CYCLE_DETECTED' }));
+  });
+
+  it('flags CYCLE_DETECTED on a multi-node cycle and includes participating ids', () => {
+    const graph = {
+      nodes: [a, b, c],
+      edges: [
+        { id: 'e1', source: 'a', target: 'b' },
+        { id: 'e2', source: 'b', target: 'c' },
+        { id: 'e3', source: 'c', target: 'a' },
+      ],
+      viewport: { x: 0, y: 0, zoom: 1 },
+    };
+    const errors = validateFlowGraphStructure(graph, NODE_REGISTRY);
+    const cycle = errors.find(e => e.code === 'CYCLE_DETECTED');
+    expect(cycle).toBeDefined();
+    if (cycle && cycle.code === 'CYCLE_DETECTED') {
+      expect(cycle.nodeIds.sort()).toEqual(['a', 'b', 'c']);
+    }
+  });
+});
