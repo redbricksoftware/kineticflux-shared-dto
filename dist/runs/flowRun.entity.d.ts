@@ -3,6 +3,7 @@ import { Organization } from '../auth/organization.entity';
 import { User } from '../auth/user.entity';
 import { RunPriorityTierENUM, RunStatusENUM, RunTriggerENUM } from '../shared/enums/flowRun.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
+import type { FlowGraph } from './flow.entity';
 import { Flow } from './flow.entity';
 export declare class FlowRun {
     flowRunId: string;
@@ -18,6 +19,7 @@ export declare class FlowRun {
     actorUser: Relation<User> | null;
     priorityTier: RunPriorityTierENUM;
     inputs: object;
+    flowSnapshot: FlowGraph;
     result: object | null;
     error: object | null;
     attempt: number;

@@ -44,7 +44,11 @@ __decorate([
     __metadata("design:type", String)
 ], Flow.prototype, "name", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'jsonb', nullable: false, default: () => `'{"vertices":[],"edges":[]}'` }),
+    (0, typeorm_1.Column)({
+        type: 'jsonb',
+        nullable: false,
+        default: () => `'{"nodes":[],"edges":[],"viewport":{"x":0,"y":0,"zoom":1}}'`,
+    }),
     __metadata("design:type", Object)
 ], Flow.prototype, "data", void 0);
 __decorate([
@@ -76,8 +80,8 @@ __decorate([
 ], CreateFlowDTO.prototype, "name", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'Graph definition (vertices + edges). Defaults to empty graph.',
-        example: { vertices: [], edges: [] },
+        description: 'ReactFlow graph definition: { nodes, edges, viewport }. Defaults to empty graph.',
+        example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
     }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
@@ -96,7 +100,7 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateFlowDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Graph definition (vertices + edges).' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'ReactFlow graph definition: { nodes, edges, viewport }.' }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)

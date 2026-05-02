@@ -32,6 +32,7 @@ let FlowRun = class FlowRun {
     actorUser;
     priorityTier;
     inputs;
+    flowSnapshot;
     result;
     error;
     attempt;
@@ -102,6 +103,10 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: false, default: () => `'{}'` }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "inputs", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'jsonb', nullable: false }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "flowSnapshot", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)

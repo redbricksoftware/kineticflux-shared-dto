@@ -1,0 +1,7 @@
+export declare enum SecretKindENUM {
+    API_KEY = "API_KEY",
+    OAUTH_TOKEN = "OAUTH_TOKEN",
+    DB_PASSWORD = "DB_PASSWORD",
+    WEBHOOK_SECRET = "WEBHOOK_SECRET",
+    GENERIC = "GENERIC"
+}
