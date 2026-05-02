@@ -12,5 +12,8 @@ describe('shared-dto smoke', () => {
     expect(mod.PermissionENUM).toBeDefined();
     expect(mod.RoleENUM).toBeDefined();
     expect(mod.StandardFields).toBeDefined();
+    expect(mod.RunStatusENUM).toBeDefined();
+    expect(mod.RunTriggerENUM).toBeDefined();
+    expect(mod.RunPriorityTierENUM).toBeDefined();
   });
 });
