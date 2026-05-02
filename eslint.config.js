@@ -28,4 +28,22 @@ export default [
       ...tsPlugin.configs.recommended.rules,
     },
   },
+  {
+    files: ['src/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@xyflow/react',
+              message:
+                'shared-dto must use `import type` from @xyflow/react only — runtime imports leak frontend code into svc/runner. See spec §10.2.',
+              allowTypeImports: true,
+            },
+          ],
+        },
+      ],
+    },
+  },
 ];
