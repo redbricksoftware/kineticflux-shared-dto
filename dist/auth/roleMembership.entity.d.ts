@@ -5,12 +5,12 @@ import { Role } from './role.entity';
 import { User } from './user.entity';
 export declare class RoleMembership {
     roleMembershipId: string;
-    role: Relation<Role>;
     roleId: string;
-    user: Relation<User>;
+    role: Relation<Role>;
     userId: string;
-    organization?: Relation<Organization>;
+    user: Relation<User>;
     organizationId?: string;
+    organization?: Relation<Organization>;
     isActive: boolean;
     deactivatedAt?: Date;
     standardFields: StandardFields;

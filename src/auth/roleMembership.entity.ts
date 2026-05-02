@@ -1,4 +1,4 @@
-import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Relation, RelationId } from 'typeorm';
+import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Relation } from 'typeorm';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { Organization } from './organization.entity';
 import { Role } from './role.entity';
@@ -10,26 +10,26 @@ export class RoleMembership {
   @PrimaryGeneratedColumn('uuid')
   roleMembershipId: string;
 
+  @Column({ type: 'uuid', nullable: false })
+  roleId: string;
+
   @ManyToOne(() => Role, (role) => role.roleMemberships, { nullable: false })
   @JoinColumn({ name: 'roleId', referencedColumnName: 'roleId' })
   role: Relation<Role>;
 
-  @RelationId((membership: RoleMembership) => membership.role)
-  roleId: string;
+  @Column({ type: 'uuid', nullable: false })
+  userId: string;
 
   @ManyToOne(() => User, (entity) => entity.roleMemberships, { nullable: false })
   @JoinColumn({ name: 'userId', referencedColumnName: 'userId' })
   user: Relation<User>;
 
-  @RelationId((thisEntity: RoleMembership) => thisEntity.user)
-  userId: string;
+  @Column({ type: 'uuid', nullable: true })
+  organizationId?: string;
 
   @ManyToOne(() => Organization, { nullable: true })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
   organization?: Relation<Organization>;
-
-  @RelationId((thisEntity: RoleMembership) => thisEntity.organization)
-  organizationId?: string;
 
   @Column({ type: 'boolean', default: true })
   isActive: boolean;

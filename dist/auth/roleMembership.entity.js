@@ -17,12 +17,12 @@ const role_entity_1 = require("./role.entity");
 const user_entity_1 = require("./user.entity");
 let RoleMembership = class RoleMembership {
     roleMembershipId;
-    role;
     roleId;
-    user;
+    role;
     userId;
-    organization;
+    user;
     organizationId;
+    organization;
     isActive;
     deactivatedAt;
     standardFields;
@@ -33,32 +33,32 @@ __decorate([
     __metadata("design:type", String)
 ], RoleMembership.prototype, "roleMembershipId", void 0);
 __decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
+    __metadata("design:type", String)
+], RoleMembership.prototype, "roleId", void 0);
+__decorate([
     (0, typeorm_1.ManyToOne)(() => role_entity_1.Role, (role) => role.roleMemberships, { nullable: false }),
     (0, typeorm_1.JoinColumn)({ name: 'roleId', referencedColumnName: 'roleId' }),
     __metadata("design:type", Object)
 ], RoleMembership.prototype, "role", void 0);
 __decorate([
-    (0, typeorm_1.RelationId)((membership) => membership.role),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
-], RoleMembership.prototype, "roleId", void 0);
+], RoleMembership.prototype, "userId", void 0);
 __decorate([
     (0, typeorm_1.ManyToOne)(() => user_entity_1.User, (entity) => entity.roleMemberships, { nullable: false }),
     (0, typeorm_1.JoinColumn)({ name: 'userId', referencedColumnName: 'userId' }),
     __metadata("design:type", Object)
 ], RoleMembership.prototype, "user", void 0);
 __decorate([
-    (0, typeorm_1.RelationId)((thisEntity) => thisEntity.user),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", String)
-], RoleMembership.prototype, "userId", void 0);
+], RoleMembership.prototype, "organizationId", void 0);
 __decorate([
     (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { nullable: true }),
     (0, typeorm_1.JoinColumn)({ name: 'organizationId', referencedColumnName: 'organizationId' }),
     __metadata("design:type", Object)
 ], RoleMembership.prototype, "organization", void 0);
-__decorate([
-    (0, typeorm_1.RelationId)((thisEntity) => thisEntity.organization),
-    __metadata("design:type", String)
-], RoleMembership.prototype, "organizationId", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'boolean', default: true }),
     __metadata("design:type", Boolean)
