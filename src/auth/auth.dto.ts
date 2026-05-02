@@ -21,10 +21,28 @@ export class RefreshTokenRequestDTO {
 }
 
 export class ChangePasswordDTO {
-  @ApiProperty({ description: 'The user’s current password.' })
+  @ApiProperty({ description: 'The user\'s current password.' })
   @IsString()
   @MinLength(1)
   oldPassword: string;
+
+  @ApiProperty({ description: 'The new password (>= 8 chars).' })
+  @IsString()
+  @MinLength(8)
+  newPassword: string;
+}
+
+export class PasswordResetRequestDTO {
+  @ApiProperty({ description: 'Email address used as the user identifier (same shape as LoginDTO).' })
+  @IsEmail()
+  emailOrUserName: string;
+}
+
+export class PasswordResetConfirmDTO {
+  @ApiProperty({ description: 'Opaque reset token from the password-reset email (format: "<userId>.<uuid>").' })
+  @IsString()
+  @MinLength(1)
+  token: string;
 
   @ApiProperty({ description: 'The new password (>= 8 chars).' })
   @IsString()

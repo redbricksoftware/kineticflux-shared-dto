@@ -10,6 +10,8 @@ export {
   LoginDTO,
   LoginResponseDTO,
   MembershipSummaryDTO,
+  PasswordResetConfirmDTO,
+  PasswordResetRequestDTO,
   ProfileResponseDTO,
   RefreshTokenRequestDTO,
   UpdateProfileDTO,
