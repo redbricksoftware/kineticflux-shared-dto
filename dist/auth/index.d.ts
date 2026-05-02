@@ -5,3 +5,7 @@ export { Permission } from './permission.entity';
 export { RolePermission } from './rolePermission.entity';
 export { RoleMembership } from './roleMembership.entity';
 export { RefreshTokenSession } from './refreshTokenSession.entity';
+export { ChangePasswordDTO, LoginDTO, LoginResponseDTO, MembershipSummaryDTO, ProfileResponseDTO, RefreshTokenRequestDTO, UpdateProfileDTO, UserAccessResponseDTO, UserPermissionEntryDTO, UserSummaryDTO, } from './auth.dto';
+export { CreateUserDTO, GrantPlatformRoleDTO, UpdateUserDTO } from './adminUser.dto';
+export { CreateOrganizationDTO, UpdateOrganizationDTO } from './organization.dto';
+export { CreateMembershipDTO, UpdateMembershipDTO } from './membership.dto';

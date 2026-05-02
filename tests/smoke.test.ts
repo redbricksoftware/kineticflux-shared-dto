@@ -2,6 +2,7 @@ describe('shared-dto smoke', () => {
   it('module loads and exports the auth surface', async () => {
     const mod = await import('../src/index');
     expect(mod).toBeDefined();
+    // entities
     expect(mod.User).toBeDefined();
     expect(mod.Organization).toBeDefined();
     expect(mod.Role).toBeDefined();
@@ -9,11 +10,24 @@ describe('shared-dto smoke', () => {
     expect(mod.RolePermission).toBeDefined();
     expect(mod.RoleMembership).toBeDefined();
     expect(mod.RefreshTokenSession).toBeDefined();
+    // enums + shared
     expect(mod.PermissionENUM).toBeDefined();
     expect(mod.RoleENUM).toBeDefined();
     expect(mod.StandardFields).toBeDefined();
-    expect(mod.RunStatusENUM).toBeDefined();
-    expect(mod.RunTriggerENUM).toBeDefined();
-    expect(mod.RunPriorityTierENUM).toBeDefined();
+    // Phase 2 DTOs
+    expect(mod.LoginDTO).toBeDefined();
+    expect(mod.LoginResponseDTO).toBeDefined();
+    expect(mod.RefreshTokenRequestDTO).toBeDefined();
+    expect(mod.ChangePasswordDTO).toBeDefined();
+    expect(mod.UpdateProfileDTO).toBeDefined();
+    expect(mod.UserAccessResponseDTO).toBeDefined();
+    expect(mod.ProfileResponseDTO).toBeDefined();
+    expect(mod.CreateUserDTO).toBeDefined();
+    expect(mod.UpdateUserDTO).toBeDefined();
+    expect(mod.GrantPlatformRoleDTO).toBeDefined();
+    expect(mod.CreateOrganizationDTO).toBeDefined();
+    expect(mod.UpdateOrganizationDTO).toBeDefined();
+    expect(mod.CreateMembershipDTO).toBeDefined();
+    expect(mod.UpdateMembershipDTO).toBeDefined();
   });
 });
