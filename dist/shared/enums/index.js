@@ -22,3 +22,4 @@ __exportStar(require("./inputType.enum"), exports);
 __exportStar(require("./permission.enum"), exports);
 __exportStar(require("./role.enum"), exports);
 __exportStar(require("./secretKind.enum"), exports);
+__exportStar(require("./templateScope.enum"), exports);

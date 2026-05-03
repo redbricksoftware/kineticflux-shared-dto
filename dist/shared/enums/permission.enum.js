@@ -15,4 +15,10 @@ var PermissionENUM;
     PermissionENUM["FLOW_EXECUTE"] = "FLOW_EXECUTE";
     PermissionENUM["MEMBERSHIP_MANAGE"] = "MEMBERSHIP_MANAGE";
     PermissionENUM["SECRET_MANAGE"] = "SECRET_MANAGE";
+    // Templates + categories
+    PermissionENUM["TEMPLATE_CREATE_PLATFORM"] = "TEMPLATE_CREATE_PLATFORM";
+    PermissionENUM["TEMPLATE_CREATE_ORG"] = "TEMPLATE_CREATE_ORG";
+    PermissionENUM["TEMPLATE_EDIT"] = "TEMPLATE_EDIT";
+    PermissionENUM["TEMPLATE_DELETE"] = "TEMPLATE_DELETE";
+    PermissionENUM["CATEGORY_MANAGE"] = "CATEGORY_MANAGE";
 })(PermissionENUM || (exports.PermissionENUM = PermissionENUM = {}));

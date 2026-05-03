@@ -6,3 +6,4 @@ export * from './inputType.enum';
 export * from './permission.enum';
 export * from './role.enum';
 export * from './secretKind.enum';
+export * from './templateScope.enum';
