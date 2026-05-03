@@ -1,0 +1,77 @@
+import { Relation } from 'typeorm';
+import { Organization } from '../auth/organization.entity';
+import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
+import { StandardFields } from '../shared/models/standardField.entity';
+import type { FlowEdge, FlowNode } from '../runs/flow.entity';
+import { Category, CategoryRowDTO } from './category.entity';
+export declare class Template {
+    templateId: string;
+    scope: TemplateScopeENUM;
+    organizationId: string | null;
+    organization: Relation<Organization> | null;
+    name: string;
+    description: string | null;
+    icon: string | null;
+    gradient: string | null;
+    nodes: FlowNode[];
+    edges: FlowEdge[];
+    createdBy: string | null;
+    updatedBy: string | null;
+    archivedAt: Date | null;
+    deletedAt: Date | null;
+    categories: Category[];
+    standardFields: StandardFields;
+}
+export declare class BlankedFieldDTO {
+    nodeId: string;
+    fieldName: string;
+}
+export declare class CreateTemplateDTO {
+    sourceFlowId: string;
+    name: string;
+    description?: string;
+    icon?: string;
+    gradient?: string;
+    blankedFields?: BlankedFieldDTO[];
+    categoryIds?: string[];
+    scope: TemplateScopeENUM;
+    organizationId?: string;
+}
+export declare class UpdateTemplateDTO {
+    sourceFlowId: string;
+    name: string;
+    description?: string;
+    icon?: string;
+    gradient?: string;
+    blankedFields?: BlankedFieldDTO[];
+    categoryIds?: string[];
+}
+export declare class PatchTemplateDTO {
+    name?: string;
+    description?: string | null;
+    icon?: string | null;
+    gradient?: string | null;
+    categoryIds?: string[];
+}
+export declare class TemplateRowDTO {
+    templateId: string;
+    scope: TemplateScopeENUM;
+    organizationId: string | null;
+    name: string;
+    description: string | null;
+    icon: string | null;
+    gradient: string | null;
+    archivedAt: Date | null;
+    categories: CategoryRowDTO[];
+    createdBy: string | null;
+    createdAt: Date;
+    updatedBy: string | null;
+    updatedAt: Date;
+}
+export declare class TemplateDetailDTO extends TemplateRowDTO {
+    nodes: FlowNode[];
+    edges: FlowEdge[];
+}
+export declare class HardDeleteConflictDTO {
+    referencingFlowIds: string[];
+}

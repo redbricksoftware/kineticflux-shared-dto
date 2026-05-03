@@ -1,0 +1,392 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.HardDeleteConflictDTO = exports.TemplateDetailDTO = exports.TemplateRowDTO = exports.PatchTemplateDTO = exports.UpdateTemplateDTO = exports.CreateTemplateDTO = exports.BlankedFieldDTO = exports.Template = void 0;
+const swagger_1 = require("@nestjs/swagger");
+const class_transformer_1 = require("class-transformer");
+const class_validator_1 = require("class-validator");
+const typeorm_1 = require("typeorm");
+const organization_entity_1 = require("../auth/organization.entity");
+const templateScope_enum_1 = require("../shared/enums/templateScope.enum");
+const standardField_entity_1 = require("../shared/models/standardField.entity");
+const category_entity_1 = require("./category.entity");
+let Template = class Template {
+    templateId;
+    scope;
+    organizationId;
+    organization;
+    name;
+    description;
+    icon;
+    gradient;
+    nodes;
+    edges;
+    createdBy;
+    updatedBy;
+    archivedAt;
+    deletedAt;
+    categories;
+    standardFields;
+};
+exports.Template = Template;
+__decorate([
+    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    __metadata("design:type", String)
+], Template.prototype, "templateId", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'enum', enum: templateScope_enum_1.TemplateScopeENUM, nullable: false }),
+    __metadata("design:type", String)
+], Template.prototype, "scope", void 0);
+__decorate([
+    (0, typeorm_1.Index)(),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "organizationId", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { nullable: true, onDelete: 'CASCADE' }),
+    (0, typeorm_1.JoinColumn)({ name: 'organizationId', referencedColumnName: 'organizationId' }),
+    __metadata("design:type", Object)
+], Template.prototype, "organization", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'varchar', length: 255, nullable: false }),
+    __metadata("design:type", String)
+], Template.prototype, "name", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "description", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'varchar', length: 64, nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "icon", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'varchar', length: 32, nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "gradient", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'jsonb', nullable: false }),
+    __metadata("design:type", Array)
+], Template.prototype, "nodes", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'jsonb', nullable: false }),
+    __metadata("design:type", Array)
+], Template.prototype, "edges", void 0);
+__decorate([
+    (0, typeorm_1.Index)(),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "createdBy", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "updatedBy", void 0);
+__decorate([
+    (0, typeorm_1.Index)(),
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "archivedAt", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "deletedAt", void 0);
+__decorate([
+    (0, typeorm_1.ManyToMany)(() => category_entity_1.Category),
+    (0, typeorm_1.JoinTable)({
+        name: 'TemplateCategories',
+        joinColumn: { name: 'templateId', referencedColumnName: 'templateId' },
+        inverseJoinColumn: { name: 'categoryId', referencedColumnName: 'categoryId' },
+    }),
+    __metadata("design:type", Array)
+], Template.prototype, "categories", void 0);
+__decorate([
+    (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
+    __metadata("design:type", standardField_entity_1.StandardFields)
+], Template.prototype, "standardFields", void 0);
+exports.Template = Template = __decorate([
+    (0, typeorm_1.Entity)('Templates'),
+    (0, typeorm_1.Check)('ck_template_scope_org_coherence', `("scope" = 'PLATFORM' AND "organizationId" IS NULL)
+   OR ("scope" = 'ORG' AND "organizationId" IS NOT NULL)`)
+], Template);
+// ----------------------------- DTOs -----------------------------
+class BlankedFieldDTO {
+    nodeId;
+    fieldName;
+}
+exports.BlankedFieldDTO = BlankedFieldDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], BlankedFieldDTO.prototype, "nodeId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], BlankedFieldDTO.prototype, "fieldName", void 0);
+class CreateTemplateDTO {
+    sourceFlowId;
+    name;
+    description;
+    icon;
+    gradient;
+    blankedFields = [];
+    categoryIds = [];
+    scope;
+    organizationId;
+}
+exports.CreateTemplateDTO = CreateTemplateDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    (0, class_validator_1.IsUUID)(),
+    __metadata("design:type", String)
+], CreateTemplateDTO.prototype, "sourceFlowId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ maxLength: 255 }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(255),
+    __metadata("design:type", String)
+], CreateTemplateDTO.prototype, "name", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateTemplateDTO.prototype, "description", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ maxLength: 64 }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(64),
+    __metadata("design:type", String)
+], CreateTemplateDTO.prototype, "icon", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ maxLength: 32 }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(32),
+    __metadata("design:type", String)
+], CreateTemplateDTO.prototype, "gradient", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [BlankedFieldDTO] }),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ValidateNested)({ each: true }),
+    (0, class_transformer_1.Type)(() => BlankedFieldDTO),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Array)
+], CreateTemplateDTO.prototype, "blankedFields", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [String], format: 'uuid' }),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsUUID)(undefined, { each: true }),
+    (0, class_validator_1.ArrayUnique)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Array)
+], CreateTemplateDTO.prototype, "categoryIds", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: templateScope_enum_1.TemplateScopeENUM }),
+    (0, class_validator_1.IsEnum)(templateScope_enum_1.TemplateScopeENUM),
+    __metadata("design:type", String)
+], CreateTemplateDTO.prototype, "scope", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid' }),
+    (0, class_validator_1.ValidateIf)((o) => o.scope === templateScope_enum_1.TemplateScopeENUM.ORG),
+    (0, class_validator_1.IsUUID)(),
+    __metadata("design:type", String)
+], CreateTemplateDTO.prototype, "organizationId", void 0);
+class UpdateTemplateDTO {
+    sourceFlowId;
+    name;
+    description;
+    icon;
+    gradient;
+    blankedFields = [];
+    categoryIds;
+}
+exports.UpdateTemplateDTO = UpdateTemplateDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    (0, class_validator_1.IsUUID)(),
+    __metadata("design:type", String)
+], UpdateTemplateDTO.prototype, "sourceFlowId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ maxLength: 255 }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(255),
+    __metadata("design:type", String)
+], UpdateTemplateDTO.prototype, "name", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateTemplateDTO.prototype, "description", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ maxLength: 64 }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(64),
+    __metadata("design:type", String)
+], UpdateTemplateDTO.prototype, "icon", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ maxLength: 32 }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(32),
+    __metadata("design:type", String)
+], UpdateTemplateDTO.prototype, "gradient", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [BlankedFieldDTO] }),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ValidateNested)({ each: true }),
+    (0, class_transformer_1.Type)(() => BlankedFieldDTO),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Array)
+], UpdateTemplateDTO.prototype, "blankedFields", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [String], format: 'uuid' }),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsUUID)(undefined, { each: true }),
+    (0, class_validator_1.ArrayUnique)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Array)
+], UpdateTemplateDTO.prototype, "categoryIds", void 0);
+class PatchTemplateDTO {
+    name;
+    description;
+    icon;
+    gradient;
+    categoryIds;
+}
+exports.PatchTemplateDTO = PatchTemplateDTO;
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ maxLength: 255 }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(255),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], PatchTemplateDTO.prototype, "name", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], PatchTemplateDTO.prototype, "description", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ maxLength: 64 }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(64),
+    __metadata("design:type", Object)
+], PatchTemplateDTO.prototype, "icon", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ maxLength: 32 }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(32),
+    __metadata("design:type", Object)
+], PatchTemplateDTO.prototype, "gradient", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [String], format: 'uuid' }),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsUUID)(undefined, { each: true }),
+    (0, class_validator_1.ArrayUnique)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Array)
+], PatchTemplateDTO.prototype, "categoryIds", void 0);
+class TemplateRowDTO {
+    templateId;
+    scope;
+    organizationId;
+    name;
+    description;
+    icon;
+    gradient;
+    archivedAt;
+    categories;
+    createdBy;
+    createdAt;
+    updatedBy;
+    updatedAt;
+}
+exports.TemplateRowDTO = TemplateRowDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    __metadata("design:type", String)
+], TemplateRowDTO.prototype, "templateId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: templateScope_enum_1.TemplateScopeENUM }),
+    __metadata("design:type", String)
+], TemplateRowDTO.prototype, "scope", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid' }),
+    __metadata("design:type", Object)
+], TemplateRowDTO.prototype, "organizationId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], TemplateRowDTO.prototype, "name", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", Object)
+], TemplateRowDTO.prototype, "description", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", Object)
+], TemplateRowDTO.prototype, "icon", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", Object)
+], TemplateRowDTO.prototype, "gradient", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", Object)
+], TemplateRowDTO.prototype, "archivedAt", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [category_entity_1.CategoryRowDTO] }),
+    __metadata("design:type", Array)
+], TemplateRowDTO.prototype, "categories", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid' }),
+    __metadata("design:type", Object)
+], TemplateRowDTO.prototype, "createdBy", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Date)
+], TemplateRowDTO.prototype, "createdAt", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid' }),
+    __metadata("design:type", Object)
+], TemplateRowDTO.prototype, "updatedBy", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Date)
+], TemplateRowDTO.prototype, "updatedAt", void 0);
+class TemplateDetailDTO extends TemplateRowDTO {
+    nodes;
+    edges;
+}
+exports.TemplateDetailDTO = TemplateDetailDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'ReactFlow node array snapshot.' }),
+    __metadata("design:type", Array)
+], TemplateDetailDTO.prototype, "nodes", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'ReactFlow edge array snapshot.' }),
+    __metadata("design:type", Array)
+], TemplateDetailDTO.prototype, "edges", void 0);
+class HardDeleteConflictDTO {
+    referencingFlowIds;
+}
+exports.HardDeleteConflictDTO = HardDeleteConflictDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [String], format: 'uuid' }),
+    __metadata("design:type", Array)
+], HardDeleteConflictDTO.prototype, "referencingFlowIds", void 0);

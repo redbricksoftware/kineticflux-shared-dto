@@ -23,4 +23,5 @@ __exportStar(require("./runs/index"), exports);
 __exportStar(require("./component-ai-metadata"), exports);
 __exportStar(require("./components"), exports);
 __exportStar(require("./secrets"), exports);
+__exportStar(require("./templates"), exports);
 __exportStar(require("./validators"), exports);

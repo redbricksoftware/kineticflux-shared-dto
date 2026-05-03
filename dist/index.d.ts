@@ -5,4 +5,5 @@ export * from './runs/index';
 export * from './component-ai-metadata';
 export * from './components';
 export * from './secrets';
+export * from './templates';
 export * from './validators';

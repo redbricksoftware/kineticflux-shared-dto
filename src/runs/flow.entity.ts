@@ -12,6 +12,7 @@ import {
 import type { Edge as RFEdge, Node as RFNode, ReactFlowJsonObject } from '@xyflow/react';
 import { Organization } from '../auth/organization.entity';
 import { StandardFields } from '../shared/models/standardField.entity';
+import { Template } from '../templates/template.entity';
 
 export type FlowNodeData = Record<string, unknown>;
 export type FlowNode = RFNode<FlowNodeData>;
@@ -44,6 +45,14 @@ export class Flow {
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
 
+  @Index()
+  @Column({ type: 'uuid', nullable: true })
+  basedOnTemplateId: string | null;
+
+  @ManyToOne(() => Template, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'basedOnTemplateId', referencedColumnName: 'templateId' })
+  basedOnTemplate: Relation<Template> | null;
+
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
 }
@@ -64,6 +73,11 @@ export class CreateFlowDTO {
   @IsObject()
   @IsOptional()
   data?: FlowGraph;
+
+  @ApiPropertyOptional({ format: 'uuid', description: 'Source template (lineage). Set on clone-from-template; immutable thereafter.' })
+  @IsUUID()
+  @IsOptional()
+  basedOnTemplateId?: string;
 }
 
 export class UpdateFlowDTO {

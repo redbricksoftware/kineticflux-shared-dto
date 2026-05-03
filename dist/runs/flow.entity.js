@@ -15,6 +15,7 @@ const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
+const template_entity_1 = require("../templates/template.entity");
 let Flow = class Flow {
     flowId;
     organizationId;
@@ -22,6 +23,8 @@ let Flow = class Flow {
     name;
     data;
     isActive;
+    basedOnTemplateId;
+    basedOnTemplate;
     standardFields;
 };
 exports.Flow = Flow;
@@ -56,6 +59,16 @@ __decorate([
     __metadata("design:type", Boolean)
 ], Flow.prototype, "isActive", void 0);
 __decorate([
+    (0, typeorm_1.Index)(),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "basedOnTemplateId", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => template_entity_1.Template, { nullable: true, onDelete: 'SET NULL' }),
+    (0, typeorm_1.JoinColumn)({ name: 'basedOnTemplateId', referencedColumnName: 'templateId' }),
+    __metadata("design:type", Object)
+], Flow.prototype, "basedOnTemplate", void 0);
+__decorate([
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], Flow.prototype, "standardFields", void 0);
@@ -66,6 +79,7 @@ class CreateFlowDTO {
     organizationId;
     name;
     data;
+    basedOnTemplateId;
 }
 exports.CreateFlowDTO = CreateFlowDTO;
 __decorate([
@@ -87,6 +101,12 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], CreateFlowDTO.prototype, "data", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid', description: 'Source template (lineage). Set on clone-from-template; immutable thereafter.' }),
+    (0, class_validator_1.IsUUID)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateFlowDTO.prototype, "basedOnTemplateId", void 0);
 class UpdateFlowDTO {
     name;
     data;
