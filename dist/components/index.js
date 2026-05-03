@@ -17,3 +17,4 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./component.dto"), exports);
 __exportStar(require("./tool.dto"), exports);
 __exportStar(require("./component-node.dto"), exports);
+__exportStar(require("./data-mapper"), exports);

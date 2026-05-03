@@ -1,0 +1,27 @@
+import type { FieldMappingDTO } from './field-mapping.dto';
+import type { SchemaConfigDTO } from './schema-config.dto';
+/**
+ * The vertex-saved config object for a Data Mapper instance.
+ * Persisted on `node.data.config` of the saved flow graph.
+ *
+ * Spec §7. Phase 1 covers `mode === 'manual'`. Phase 2 adds `'ai'` and the
+ * `ai?: AiConfigDTO` field; Phase 2 also begins populating `dynamicFields`.
+ */
+export interface DataMapperConfigDTO {
+    /** Phase 1: only 'manual'. Phase 2 adds 'ai'. */
+    mode: 'manual';
+    source: SchemaConfigDTO;
+    target: SchemaConfigDTO;
+    /** Manual-mode mappings. Empty in Phase 1 if user has authored nothing. */
+    mappings: FieldMappingDTO[];
+    /** Phase 1: always []. Phase 2 populates. Kept on the type now so the runtime accepts the field. */
+    dynamicFields: never[];
+    /** Whether the mapper's `result` output wraps the produced object in an array. */
+    outputMode: 'single' | 'wrapInArray';
+    /** Mapping-level error mode. Per-line errors aggregate up. */
+    errorMode: 'fail' | 'emitEmpty' | 'fallback';
+    /** Used when errorMode === 'fallback'. */
+    fallbackPayload?: unknown;
+    /** When 'byHash', the runtime caches output keyed by hash(input + config). Phase 1 implements. */
+    cacheMode: 'always' | 'byHash';
+}
