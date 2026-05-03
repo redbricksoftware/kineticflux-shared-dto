@@ -38,8 +38,6 @@ export declare class FlowRowDTO {
     description: string | null;
     isActive: boolean;
     basedOnTemplateId: string | null;
-    createdBy: string | null;
-    createdAt: Date;
-    updatedBy: string | null;
-    updatedAt: Date;
+    createdAt: Date | null;
+    updatedAt: Date | null;
 }

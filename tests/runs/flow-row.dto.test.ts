@@ -9,12 +9,10 @@ describe('FlowRowDTO', () => {
       description: null,
       isActive: true,
       basedOnTemplateId: null,
-      createdBy: 'user-1',
       createdAt: new Date(),
-      updatedBy: 'user-1',
       updatedAt: new Date(),
     };
     expect(row.flowId).toBe('a');
-    expect((row as unknown as Record<string, unknown>).data).toBeUndefined();
+    expect('data' in row).toBe(false);
   });
 });

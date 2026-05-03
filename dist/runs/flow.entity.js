@@ -156,9 +156,39 @@ class FlowRowDTO {
     description;
     isActive;
     basedOnTemplateId;
-    createdBy;
     createdAt;
-    updatedBy;
     updatedAt;
 }
 exports.FlowRowDTO = FlowRowDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    __metadata("design:type", String)
+], FlowRowDTO.prototype, "flowId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    __metadata("design:type", String)
+], FlowRowDTO.prototype, "organizationId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], FlowRowDTO.prototype, "name", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    __metadata("design:type", Object)
+], FlowRowDTO.prototype, "description", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Boolean)
+], FlowRowDTO.prototype, "isActive", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRowDTO.prototype, "basedOnTemplateId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true, description: 'Standard createdDate' }),
+    __metadata("design:type", Object)
+], FlowRowDTO.prototype, "createdAt", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true, description: 'Standard updatedDate' }),
+    __metadata("design:type", Object)
+], FlowRowDTO.prototype, "updatedAt", void 0);

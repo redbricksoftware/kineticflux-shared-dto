@@ -112,14 +112,27 @@ export class UpdateFlowDTO {
 }
 
 export class FlowRowDTO {
+  @ApiProperty({ format: 'uuid' })
   flowId: string;
+
+  @ApiProperty({ format: 'uuid' })
   organizationId: string;
+
+  @ApiProperty()
   name: string;
+
+  @ApiPropertyOptional({ nullable: true })
   description: string | null;
+
+  @ApiProperty()
   isActive: boolean;
+
+  @ApiPropertyOptional({ format: 'uuid', nullable: true })
   basedOnTemplateId: string | null;
-  createdBy: string | null;
-  createdAt: Date;
-  updatedBy: string | null;
-  updatedAt: Date;
+
+  @ApiPropertyOptional({ nullable: true, description: 'Standard createdDate' })
+  createdAt: Date | null;
+
+  @ApiPropertyOptional({ nullable: true, description: 'Standard updatedDate' })
+  updatedAt: Date | null;
 }
