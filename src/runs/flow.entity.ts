@@ -110,3 +110,16 @@ export class UpdateFlowDTO {
   @IsOptional()
   isActive?: boolean;
 }
+
+export class FlowRowDTO {
+  flowId: string;
+  organizationId: string;
+  name: string;
+  description: string | null;
+  isActive: boolean;
+  basedOnTemplateId: string | null;
+  createdBy: string | null;
+  createdAt: Date;
+  updatedBy: string | null;
+  updatedAt: Date;
+}
