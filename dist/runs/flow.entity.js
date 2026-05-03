@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateFlowDTO = exports.CreateFlowDTO = exports.Flow = void 0;
+exports.FlowRowDTO = exports.UpdateFlowDTO = exports.CreateFlowDTO = exports.Flow = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
@@ -23,6 +23,7 @@ let Flow = class Flow {
     name;
     data;
     isActive;
+    description;
     basedOnTemplateId;
     basedOnTemplate;
     standardFields;
@@ -59,6 +60,10 @@ __decorate([
     __metadata("design:type", Boolean)
 ], Flow.prototype, "isActive", void 0);
 __decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "description", void 0);
+__decorate([
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
@@ -76,29 +81,25 @@ exports.Flow = Flow = __decorate([
     (0, typeorm_1.Entity)('Flows')
 ], Flow);
 class CreateFlowDTO {
-    /**
-     * Optional in the wire body. The org-scoped POST route
-     * `/organizations/:orgId/flows` derives organizationId from the path; this
-     * field exists for backwards-compat callers that send it explicitly. When
-     * present, the controller asserts it matches the path orgId (400 on mismatch).
-     */
-    organizationId;
     name;
+    description;
     data;
     basedOnTemplateId;
 }
 exports.CreateFlowDTO = CreateFlowDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Owning organization', format: 'uuid' }),
-    (0, class_validator_1.IsUUID)(),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", String)
-], CreateFlowDTO.prototype, "organizationId", void 0);
-__decorate([
     (0, swagger_1.ApiProperty)({ description: 'Human-readable flow name' }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(255),
     __metadata("design:type", String)
 ], CreateFlowDTO.prototype, "name", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Optional flow description' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(1000),
+    __metadata("design:type", String)
+], CreateFlowDTO.prototype, "description", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'ReactFlow graph definition: { nodes, edges, viewport }. Defaults to empty graph.',
@@ -116,6 +117,8 @@ __decorate([
 ], CreateFlowDTO.prototype, "basedOnTemplateId", void 0);
 class UpdateFlowDTO {
     name;
+    // Three-state field: absent = leave alone, null = clear, string = set.
+    description;
     data;
     isActive;
 }
@@ -126,6 +129,14 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateFlowDTO.prototype, "name", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Optional flow description' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.ValidateIf)((_, v) => v !== null),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(1000),
+    __metadata("design:type", Object)
+], UpdateFlowDTO.prototype, "description", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'ReactFlow graph definition: { nodes, edges, viewport }.' }),
     (0, class_validator_1.IsObject)(),
@@ -138,3 +149,16 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Boolean)
 ], UpdateFlowDTO.prototype, "isActive", void 0);
+class FlowRowDTO {
+    flowId;
+    organizationId;
+    name;
+    description;
+    isActive;
+    basedOnTemplateId;
+    createdBy;
+    createdAt;
+    updatedBy;
+    updatedAt;
+}
+exports.FlowRowDTO = FlowRowDTO;
