@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsObject, IsOptional, IsString, IsUUID } from 'class-validator';
+import { IsBoolean, IsObject, IsOptional, IsString, IsUUID, MaxLength, ValidateIf } from 'class-validator';
 import {
   Column,
   Entity,
@@ -61,20 +61,16 @@ export class Flow {
 }
 
 export class CreateFlowDTO {
-  /**
-   * Optional in the wire body. The org-scoped POST route
-   * `/organizations/:orgId/flows` derives organizationId from the path; this
-   * field exists for backwards-compat callers that send it explicitly. When
-   * present, the controller asserts it matches the path orgId (400 on mismatch).
-   */
-  @ApiPropertyOptional({ description: 'Owning organization', format: 'uuid' })
-  @IsUUID()
-  @IsOptional()
-  organizationId?: string;
-
   @ApiProperty({ description: 'Human-readable flow name' })
   @IsString()
+  @MaxLength(255)
   name: string;
+
+  @ApiPropertyOptional({ description: 'Optional flow description' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(1000)
+  description?: string;
 
   @ApiPropertyOptional({
     description: 'ReactFlow graph definition: { nodes, edges, viewport }. Defaults to empty graph.',
