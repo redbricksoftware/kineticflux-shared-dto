@@ -92,6 +92,14 @@ export class UpdateFlowDTO {
   @IsOptional()
   name?: string;
 
+  // Three-state field: absent = leave alone, null = clear, string = set.
+  @ApiPropertyOptional({ description: 'Optional flow description' })
+  @IsOptional()
+  @ValidateIf((_, v) => v !== null)
+  @IsString()
+  @MaxLength(1000)
+  description?: string | null;
+
   @ApiPropertyOptional({ description: 'ReactFlow graph definition: { nodes, edges, viewport }.' })
   @IsObject()
   @IsOptional()
