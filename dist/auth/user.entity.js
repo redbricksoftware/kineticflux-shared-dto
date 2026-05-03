@@ -83,11 +83,11 @@ __decorate([
 ], User.prototype, "tokenVersion", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
-    __metadata("design:type", String)
+    __metadata("design:type", Object)
 ], User.prototype, "passwordResetCodeHash", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'timestamp', nullable: true }),
-    __metadata("design:type", Date)
+    __metadata("design:type", Object)
 ], User.prototype, "passwordResetCodeExpiresAt", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'varchar', length: 5, nullable: true }),

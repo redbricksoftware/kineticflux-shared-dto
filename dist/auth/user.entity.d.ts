@@ -12,8 +12,8 @@ export declare class User {
     appleUserId?: string;
     facebookUserId?: string;
     tokenVersion: number;
-    passwordResetCodeHash?: string;
-    passwordResetCodeExpiresAt?: Date;
+    passwordResetCodeHash?: string | null;
+    passwordResetCodeExpiresAt?: Date | null;
     preferredLanguage?: string;
     preferredTheme?: string;
     notificationPreferences?: Record<string, unknown>;

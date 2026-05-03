@@ -40,10 +40,10 @@ export class User {
   tokenVersion: number;
 
   @Column({ type: 'text', nullable: true })
-  passwordResetCodeHash?: string;
+  passwordResetCodeHash?: string | null;
 
   @Column({ type: 'timestamp', nullable: true })
-  passwordResetCodeExpiresAt?: Date;
+  passwordResetCodeExpiresAt?: Date | null;
 
   @Column({ type: 'varchar', length: 5, nullable: true })
   preferredLanguage?: string;
