@@ -105,6 +105,8 @@ export interface HandleOutputDTO {
   displayName: string;
   /** The runtime handle-type identifier the value will carry, e.g., 'ADPConnection' or 'Tool[]'. */
   handleType: string;
+  /** When true, this output is fed by build() failures. Canonical handleType for error ports: 'Error'. */
+  errorPort?: boolean;
 }
 export interface DataOutputDTO {
   type: 'DATA';

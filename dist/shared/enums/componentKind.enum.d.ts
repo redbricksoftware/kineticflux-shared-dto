@@ -1,8 +1,11 @@
 /**
- * Whether a component runs inside a flow (ACTION) or initiates a flow run (TRIGGER).
+ * Whether a component runs inside a flow (ACTION), initiates a flow run (TRIGGER),
+ * or halts the run when reached (TERMINATOR).
  * Triggers cannot have upstream edges; the runtime invokes them from outside.
+ * Terminators run normally, then halt the run.
  */
 export declare enum ComponentKindENUM {
     ACTION = "ACTION",
-    TRIGGER = "TRIGGER"
+    TRIGGER = "TRIGGER",
+    TERMINATOR = "TERMINATOR"
 }

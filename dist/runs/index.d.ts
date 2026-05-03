@@ -1,3 +1,6 @@
 export { CreateFlowDTO, Flow, UpdateFlowDTO } from './flow.entity';
 export type { FlowEdge, FlowGraph, FlowNode, FlowNodeData } from './flow.entity';
 export { CreateFlowRunDTO, FlowRun } from './flowRun.entity';
+export { RUN_EVENT_TYPES } from './runEvent.dto';
+export type { RunEvent, RunErrorSummary, RunEventType, VertexOutputSummary } from './runEvent.dto';
+export type { VertexLogEvent } from './vertexLogEvent.dto';
