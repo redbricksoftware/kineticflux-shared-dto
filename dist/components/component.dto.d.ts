@@ -97,7 +97,7 @@ export interface ComponentManifestDTO {
     documentation?: string;
     inputs: InputDefinitionDTO[];
     outputs: OutputDefinitionDTO[];
-    /** Short AI-facing description used by the AI Integration Builder for matching and search. */
+    /** Short AI-facing description used by the Assist feature for matching and search. */
     aiSummary?: string;
     /** Free-form usage guidance ("when / why / how to use this component") for AI agents. */
     aiSystemPromptNotes?: string;
