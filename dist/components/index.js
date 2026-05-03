@@ -15,6 +15,5 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./component.dto"), exports);
-__exportStar(require("./flow-data.dto"), exports);
 __exportStar(require("./tool.dto"), exports);
 __exportStar(require("./component-node.dto"), exports);
