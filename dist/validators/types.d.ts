@@ -47,6 +47,33 @@ export type ValidationError = {
 } | {
     code: 'CYCLE_DETECTED';
     nodeIds: string[];
+} | {
+    code: 'UNKNOWN_COMPONENT_ID';
+    nodeId: string;
+    componentId: string;
+} | {
+    code: 'UNKNOWN_OUTPUT_HANDLE';
+    edgeId: string;
+    sourceNodeId: string;
+    sourceHandle: string;
+} | {
+    code: 'UNKNOWN_INPUT_HANDLE';
+    edgeId: string;
+    targetNodeId: string;
+    targetHandle: string;
+} | {
+    code: 'INPUT_NOT_HANDLE';
+    edgeId: string;
+    targetNodeId: string;
+    targetHandle: string;
+} | {
+    code: 'HANDLE_TYPE_MISMATCH';
+    edgeId: string;
+    sourceHandleType: string;
+    targetAccepts: readonly string[];
+} | {
+    code: 'MIXED_ERA_EDGE';
+    edgeId: string;
 };
 export interface SecretRefRow {
     secretRefId: string;
