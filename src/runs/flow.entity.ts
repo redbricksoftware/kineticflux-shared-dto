@@ -45,6 +45,9 @@ export class Flow {
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
 
+  @Column({ type: 'text', nullable: true })
+  description: string | null;
+
   @Index()
   @Column({ type: 'uuid', nullable: true })
   basedOnTemplateId: string | null;
