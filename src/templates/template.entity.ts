@@ -14,6 +14,7 @@ import {
 import {
   Check,
   Column,
+  CreateDateColumn,
   Entity,
   Index,
   JoinColumn,
@@ -22,10 +23,10 @@ import {
   ManyToOne,
   PrimaryGeneratedColumn,
   Relation,
+  UpdateDateColumn,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity';
 import { Category, CategoryRowDTO } from './category.entity';
 
@@ -90,8 +91,11 @@ export class Template {
   })
   categories: Category[];
 
-  @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  @CreateDateColumn({ type: 'timestamptz' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ type: 'timestamptz' })
+  updatedAt: Date;
 }
 
 // ----------------------------- DTOs -----------------------------
@@ -206,21 +210,28 @@ export class PatchTemplateDTO {
   @IsOptional()
   name?: string;
 
-  @ApiPropertyOptional()
+  /**
+   * Field-clear semantics — `@ValidateIf((_, v) => v !== null)` lets explicit `null`
+   * pass through (clears the column); `@IsOptional()` treats absence as "leave alone".
+   */
+  @ApiPropertyOptional({ nullable: true })
+  @ValidateIf((_, v) => v !== null)
   @IsString()
   @IsOptional()
   description?: string | null;
 
-  @ApiPropertyOptional({ maxLength: 64 })
+  @ApiPropertyOptional({ maxLength: 64, nullable: true })
+  @ValidateIf((_, v) => v !== null)
   @IsString()
-  @IsOptional()
   @MaxLength(64)
+  @IsOptional()
   icon?: string | null;
 
-  @ApiPropertyOptional({ maxLength: 32 })
+  @ApiPropertyOptional({ maxLength: 32, nullable: true })
+  @ValidateIf((_, v) => v !== null)
   @IsString()
-  @IsOptional()
   @MaxLength(32)
+  @IsOptional()
   gradient?: string | null;
 
   @ApiPropertyOptional({ type: [String], format: 'uuid' })
@@ -238,34 +249,34 @@ export class TemplateRowDTO {
   @ApiProperty({ enum: TemplateScopeENUM })
   scope: TemplateScopeENUM;
 
-  @ApiPropertyOptional({ format: 'uuid' })
+  @ApiPropertyOptional({ format: 'uuid', nullable: true })
   organizationId: string | null;
 
   @ApiProperty()
   name: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ nullable: true })
   description: string | null;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ nullable: true })
   icon: string | null;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ nullable: true })
   gradient: string | null;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ nullable: true })
   archivedAt: Date | null;
 
   @ApiProperty({ type: [CategoryRowDTO] })
   categories: CategoryRowDTO[];
 
-  @ApiPropertyOptional({ format: 'uuid' })
+  @ApiPropertyOptional({ format: 'uuid', nullable: true })
   createdBy: string | null;
 
   @ApiProperty()
   createdAt: Date;
 
-  @ApiPropertyOptional({ format: 'uuid' })
+  @ApiPropertyOptional({ format: 'uuid', nullable: true })
   updatedBy: string | null;
 
   @ApiProperty()

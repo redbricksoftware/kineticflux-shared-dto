@@ -1,4 +1,3 @@
-import { StandardFields } from '../shared/models/standardField.entity';
 /** Curated palette keys; must stay in sync with web/src/modals/TemplatesCatalogModal/categoryPalette.ts */
 export declare const CATEGORY_COLOR_KEYS: readonly ["SLATE", "BLUE", "INDIGO", "VIOLET", "EMERALD", "AMBER", "ROSE", "STONE"];
 export type CategoryColorKey = (typeof CATEGORY_COLOR_KEYS)[number];
@@ -9,7 +8,8 @@ export declare class Category {
     color: string;
     description: string | null;
     createdBy: string | null;
-    standardFields: StandardFields;
+    createdAt: Date;
+    updatedAt: Date;
 }
 export declare class CreateCategoryDTO {
     name: string;
@@ -29,6 +29,7 @@ export declare class CategoryRowDTO {
     icon: string;
     color: CategoryColorKey;
     description: string | null;
+    createdBy: string | null;
     createdAt: Date;
     updatedAt: Date;
 }

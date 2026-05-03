@@ -1,7 +1,6 @@
 import { Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity';
 import { Category, CategoryRowDTO } from './category.entity';
 export declare class Template {
@@ -20,7 +19,8 @@ export declare class Template {
     archivedAt: Date | null;
     deletedAt: Date | null;
     categories: Category[];
-    standardFields: StandardFields;
+    createdAt: Date;
+    updatedAt: Date;
 }
 export declare class BlankedFieldDTO {
     nodeId: string;
@@ -48,6 +48,10 @@ export declare class UpdateTemplateDTO {
 }
 export declare class PatchTemplateDTO {
     name?: string;
+    /**
+     * Field-clear semantics — `@ValidateIf((_, v) => v !== null)` lets explicit `null`
+     * pass through (clears the column); `@IsOptional()` treats absence as "leave alone".
+     */
     description?: string | null;
     icon?: string | null;
     gradient?: string | null;

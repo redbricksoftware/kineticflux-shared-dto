@@ -16,7 +16,6 @@ const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const templateScope_enum_1 = require("../shared/enums/templateScope.enum");
-const standardField_entity_1 = require("../shared/models/standardField.entity");
 const category_entity_1 = require("./category.entity");
 let Template = class Template {
     templateId;
@@ -34,7 +33,8 @@ let Template = class Template {
     archivedAt;
     deletedAt;
     categories;
-    standardFields;
+    createdAt;
+    updatedAt;
 };
 exports.Template = Template;
 __decorate([
@@ -107,9 +107,13 @@ __decorate([
     __metadata("design:type", Array)
 ], Template.prototype, "categories", void 0);
 __decorate([
-    (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
-    __metadata("design:type", standardField_entity_1.StandardFields)
-], Template.prototype, "standardFields", void 0);
+    (0, typeorm_1.CreateDateColumn)({ type: 'timestamptz' }),
+    __metadata("design:type", Date)
+], Template.prototype, "createdAt", void 0);
+__decorate([
+    (0, typeorm_1.UpdateDateColumn)({ type: 'timestamptz' }),
+    __metadata("design:type", Date)
+], Template.prototype, "updatedAt", void 0);
 exports.Template = Template = __decorate([
     (0, typeorm_1.Entity)('Templates'),
     (0, typeorm_1.Check)('ck_template_scope_org_coherence', `("scope" = 'PLATFORM' AND "organizationId" IS NULL)
@@ -260,6 +264,10 @@ __decorate([
 ], UpdateTemplateDTO.prototype, "categoryIds", void 0);
 class PatchTemplateDTO {
     name;
+    /**
+     * Field-clear semantics — `@ValidateIf((_, v) => v !== null)` lets explicit `null`
+     * pass through (clears the column); `@IsOptional()` treats absence as "leave alone".
+     */
     description;
     icon;
     gradient;
@@ -274,23 +282,26 @@ __decorate([
     __metadata("design:type", String)
 ], PatchTemplateDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, class_validator_1.ValidateIf)((_, v) => v !== null),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], PatchTemplateDTO.prototype, "description", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ maxLength: 64 }),
+    (0, swagger_1.ApiPropertyOptional)({ maxLength: 64, nullable: true }),
+    (0, class_validator_1.ValidateIf)((_, v) => v !== null),
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.MaxLength)(64),
+    (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], PatchTemplateDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ maxLength: 32 }),
+    (0, swagger_1.ApiPropertyOptional)({ maxLength: 32, nullable: true }),
+    (0, class_validator_1.ValidateIf)((_, v) => v !== null),
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.MaxLength)(32),
+    (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], PatchTemplateDTO.prototype, "gradient", void 0);
 __decorate([
@@ -326,7 +337,7 @@ __decorate([
     __metadata("design:type", String)
 ], TemplateRowDTO.prototype, "scope", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid' }),
+    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], TemplateRowDTO.prototype, "organizationId", void 0);
 __decorate([
@@ -334,19 +345,19 @@ __decorate([
     __metadata("design:type", String)
 ], TemplateRowDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
     __metadata("design:type", Object)
 ], TemplateRowDTO.prototype, "description", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
     __metadata("design:type", Object)
 ], TemplateRowDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
     __metadata("design:type", Object)
 ], TemplateRowDTO.prototype, "gradient", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
     __metadata("design:type", Object)
 ], TemplateRowDTO.prototype, "archivedAt", void 0);
 __decorate([
@@ -354,7 +365,7 @@ __decorate([
     __metadata("design:type", Array)
 ], TemplateRowDTO.prototype, "categories", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid' }),
+    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], TemplateRowDTO.prototype, "createdBy", void 0);
 __decorate([
@@ -362,7 +373,7 @@ __decorate([
     __metadata("design:type", Date)
 ], TemplateRowDTO.prototype, "createdAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid' }),
+    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], TemplateRowDTO.prototype, "updatedBy", void 0);
 __decorate([

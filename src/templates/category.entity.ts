@@ -9,11 +9,12 @@ import {
 } from 'class-validator';
 import {
   Column,
+  CreateDateColumn,
   Entity,
   Index,
   PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from 'typeorm';
-import { StandardFields } from '../shared/models/standardField.entity';
 
 /** Curated palette keys; must stay in sync with web/src/modals/TemplatesCatalogModal/categoryPalette.ts */
 export const CATEGORY_COLOR_KEYS = [
@@ -49,8 +50,11 @@ export class Category {
   @Column({ type: 'uuid', nullable: true })
   createdBy: string | null;
 
-  @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  @CreateDateColumn({ type: 'timestamptz' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ type: 'timestamptz' })
+  updatedAt: Date;
 }
 
 export class CreateCategoryDTO {
@@ -111,8 +115,11 @@ export class CategoryRowDTO {
   @ApiProperty({ enum: CATEGORY_COLOR_KEYS })
   color: CategoryColorKey;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ nullable: true })
   description: string | null;
+
+  @ApiPropertyOptional({ format: 'uuid', nullable: true })
+  createdBy: string | null;
 
   @ApiProperty()
   createdAt: Date;

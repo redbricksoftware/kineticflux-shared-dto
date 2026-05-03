@@ -13,7 +13,6 @@ exports.AssignCategoriesDTO = exports.CategoryRowDTO = exports.UpdateCategoryDTO
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
-const standardField_entity_1 = require("../shared/models/standardField.entity");
 /** Curated palette keys; must stay in sync with web/src/modals/TemplatesCatalogModal/categoryPalette.ts */
 exports.CATEGORY_COLOR_KEYS = [
     'SLATE',
@@ -32,7 +31,8 @@ let Category = class Category {
     color;
     description;
     createdBy;
-    standardFields;
+    createdAt;
+    updatedAt;
 };
 exports.Category = Category;
 __decorate([
@@ -61,9 +61,13 @@ __decorate([
     __metadata("design:type", Object)
 ], Category.prototype, "createdBy", void 0);
 __decorate([
-    (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
-    __metadata("design:type", standardField_entity_1.StandardFields)
-], Category.prototype, "standardFields", void 0);
+    (0, typeorm_1.CreateDateColumn)({ type: 'timestamptz' }),
+    __metadata("design:type", Date)
+], Category.prototype, "createdAt", void 0);
+__decorate([
+    (0, typeorm_1.UpdateDateColumn)({ type: 'timestamptz' }),
+    __metadata("design:type", Date)
+], Category.prototype, "updatedAt", void 0);
 exports.Category = Category = __decorate([
     (0, typeorm_1.Entity)('Categories')
 ], Category);
@@ -136,6 +140,7 @@ class CategoryRowDTO {
     icon;
     color;
     description;
+    createdBy;
     createdAt;
     updatedAt;
 }
@@ -157,9 +162,13 @@ __decorate([
     __metadata("design:type", String)
 ], CategoryRowDTO.prototype, "color", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
     __metadata("design:type", Object)
 ], CategoryRowDTO.prototype, "description", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], CategoryRowDTO.prototype, "createdBy", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)(),
     __metadata("design:type", Date)
