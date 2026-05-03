@@ -76,6 +76,12 @@ exports.Flow = Flow = __decorate([
     (0, typeorm_1.Entity)('Flows')
 ], Flow);
 class CreateFlowDTO {
+    /**
+     * Optional in the wire body. The org-scoped POST route
+     * `/organizations/:orgId/flows` derives organizationId from the path; this
+     * field exists for backwards-compat callers that send it explicitly. When
+     * present, the controller asserts it matches the path orgId (400 on mismatch).
+     */
     organizationId;
     name;
     data;
@@ -83,8 +89,9 @@ class CreateFlowDTO {
 }
 exports.CreateFlowDTO = CreateFlowDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Owning organization', format: 'uuid' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Owning organization', format: 'uuid' }),
     (0, class_validator_1.IsUUID)(),
+    (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], CreateFlowDTO.prototype, "organizationId", void 0);
 __decorate([

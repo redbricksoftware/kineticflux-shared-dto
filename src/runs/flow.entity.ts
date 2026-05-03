@@ -58,9 +58,16 @@ export class Flow {
 }
 
 export class CreateFlowDTO {
-  @ApiProperty({ description: 'Owning organization', format: 'uuid' })
+  /**
+   * Optional in the wire body. The org-scoped POST route
+   * `/organizations/:orgId/flows` derives organizationId from the path; this
+   * field exists for backwards-compat callers that send it explicitly. When
+   * present, the controller asserts it matches the path orgId (400 on mismatch).
+   */
+  @ApiPropertyOptional({ description: 'Owning organization', format: 'uuid' })
   @IsUUID()
-  organizationId: string;
+  @IsOptional()
+  organizationId?: string;
 
   @ApiProperty({ description: 'Human-readable flow name' })
   @IsString()

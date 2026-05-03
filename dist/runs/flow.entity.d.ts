@@ -19,7 +19,13 @@ export declare class Flow {
     standardFields: StandardFields;
 }
 export declare class CreateFlowDTO {
-    organizationId: string;
+    /**
+     * Optional in the wire body. The org-scoped POST route
+     * `/organizations/:orgId/flows` derives organizationId from the path; this
+     * field exists for backwards-compat callers that send it explicitly. When
+     * present, the controller asserts it matches the path orgId (400 on mismatch).
+     */
+    organizationId?: string;
     name: string;
     data?: FlowGraph;
     basedOnTemplateId?: string;
