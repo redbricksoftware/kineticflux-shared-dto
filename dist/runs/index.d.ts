@@ -1,4 +1,4 @@
-export { CreateFlowDTO, Flow, UpdateFlowDTO } from './flow.entity';
+export { CreateFlowDTO, Flow, FlowRowDTO, UpdateFlowDTO } from './flow.entity';
 export type { FlowEdge, FlowGraph, FlowNode, FlowNodeData } from './flow.entity';
 export { CreateFlowRunDTO, FlowRun } from './flowRun.entity';
 export { RUN_EVENT_TYPES } from './runEvent.dto';

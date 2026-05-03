@@ -1,9 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.RUN_EVENT_TYPES = exports.FlowRun = exports.CreateFlowRunDTO = exports.UpdateFlowDTO = exports.Flow = exports.CreateFlowDTO = void 0;
+exports.RUN_EVENT_TYPES = exports.FlowRun = exports.CreateFlowRunDTO = exports.UpdateFlowDTO = exports.FlowRowDTO = exports.Flow = exports.CreateFlowDTO = void 0;
 var flow_entity_1 = require("./flow.entity");
 Object.defineProperty(exports, "CreateFlowDTO", { enumerable: true, get: function () { return flow_entity_1.CreateFlowDTO; } });
 Object.defineProperty(exports, "Flow", { enumerable: true, get: function () { return flow_entity_1.Flow; } });
+Object.defineProperty(exports, "FlowRowDTO", { enumerable: true, get: function () { return flow_entity_1.FlowRowDTO; } });
 Object.defineProperty(exports, "UpdateFlowDTO", { enumerable: true, get: function () { return flow_entity_1.UpdateFlowDTO; } });
 var flowRun_entity_1 = require("./flowRun.entity");
 Object.defineProperty(exports, "CreateFlowRunDTO", { enumerable: true, get: function () { return flowRun_entity_1.CreateFlowRunDTO; } });
