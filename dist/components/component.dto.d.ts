@@ -1,0 +1,98 @@
+import { ComponentCategoryENUM } from '../shared/enums/componentCategory.enum';
+import { ComponentKindENUM } from '../shared/enums/componentKind.enum';
+import { InputTypeENUM } from '../shared/enums/inputType.enum';
+interface CommonInputFields {
+    name: string;
+    displayName: string;
+    info?: string;
+    required?: boolean;
+    advanced?: boolean;
+}
+export interface SecretInputDTO extends CommonInputFields {
+    type: InputTypeENUM.SECRET;
+}
+export interface SecretFileInputDTO extends CommonInputFields {
+    type: InputTypeENUM.SECRET_FILE;
+    fileTypes: string[];
+}
+export interface StringInputDTO extends CommonInputFields {
+    type: InputTypeENUM.STRING;
+    value?: string;
+}
+export interface MultilineStringInputDTO extends CommonInputFields {
+    type: InputTypeENUM.MULTILINE_STRING;
+    value?: string;
+}
+export interface DropdownInputDTO extends CommonInputFields {
+    type: InputTypeENUM.DROPDOWN;
+    options: string[];
+    value?: string;
+    realTimeRefresh?: boolean;
+}
+export interface MultiselectInputDTO extends CommonInputFields {
+    type: InputTypeENUM.MULTISELECT;
+    options: string[];
+    value?: string[];
+}
+export interface BooleanInputDTO extends CommonInputFields {
+    type: InputTypeENUM.BOOLEAN;
+    value?: boolean;
+}
+export interface IntegerInputDTO extends CommonInputFields {
+    type: InputTypeENUM.INTEGER;
+    value?: number;
+}
+export interface TableColumnDTO {
+    name: string;
+    displayName?: string;
+    /** Cell type for the palette renderer. 'any' means free-form. */
+    type: 'string' | 'number' | 'any';
+}
+export interface TableInputDTO extends CommonInputFields {
+    type: InputTypeENUM.TABLE;
+    tableSchema: TableColumnDTO[];
+    value?: Record<string, unknown>[];
+}
+export interface DataInputDTO extends CommonInputFields {
+    type: InputTypeENUM.DATA;
+}
+export interface HandleInputDTO extends CommonInputFields {
+    type: InputTypeENUM.HANDLE;
+    /** One or more accepted handle type names; the producer's output handleType must match one of these. */
+    accepts: string | string[];
+}
+export interface TabInputDTO extends CommonInputFields {
+    type: InputTypeENUM.TAB;
+    options: string[];
+    value?: string;
+}
+export type InputDefinitionDTO = SecretInputDTO | SecretFileInputDTO | StringInputDTO | MultilineStringInputDTO | DropdownInputDTO | MultiselectInputDTO | BooleanInputDTO | IntegerInputDTO | TableInputDTO | DataInputDTO | HandleInputDTO | TabInputDTO;
+export interface HandleOutputDTO {
+    type: 'HANDLE';
+    name: string;
+    displayName: string;
+    /** The runtime handle-type identifier the value will carry, e.g., 'ADPConnection' or 'Tool[]'. */
+    handleType: string;
+}
+export interface DataOutputDTO {
+    type: 'DATA';
+    name: string;
+    displayName: string;
+}
+export type OutputDefinitionDTO = HandleOutputDTO | DataOutputDTO;
+export interface ComponentManifestDTO {
+    /** `${vendor}.${name}` — flow-JSON-stable. Renaming requires migration. */
+    componentId: string;
+    vendor: string;
+    name: string;
+    displayName: string;
+    description: string;
+    icon: string;
+    category: ComponentCategoryENUM;
+    kind: ComponentKindENUM;
+    version: number;
+    documentation?: string;
+    inputs: InputDefinitionDTO[];
+    outputs: OutputDefinitionDTO[];
+}
+export {};
