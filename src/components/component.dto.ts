@@ -1,9 +1,10 @@
 import { ComponentCategoryENUM } from '../shared/enums/componentCategory.enum';
 import { ComponentKindENUM } from '../shared/enums/componentKind.enum';
 import { InputTypeENUM } from '../shared/enums/inputType.enum';
+import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-definition.dto';
 
 // ─── Common fields shared by every input variant ─────────────────────────────
-interface CommonInputFields {
+export interface CommonInputFields {
   name: string;             // unique within a component, used as the keyed property on the instance
   displayName: string;      // human-readable label
   info?: string;            // tooltip / help text
@@ -96,7 +97,8 @@ export type InputDefinitionDTO =
   | TableInputDTO
   | DataInputDTO
   | HandleInputDTO
-  | TabInputDTO;
+  | TabInputDTO
+  | DataMapperConfigInputDTO;
 
 // ─── Output variants ─────────────────────────────────────────────────────────
 export interface HandleOutputDTO {

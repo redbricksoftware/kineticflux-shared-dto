@@ -20,3 +20,4 @@ __exportStar(require("./schema-config.dto"), exports);
 __exportStar(require("./transform-step.dto"), exports);
 __exportStar(require("./field-mapping.dto"), exports);
 __exportStar(require("./data-mapper-config.dto"), exports);
+__exportStar(require("./data-mapper-input-definition.dto"), exports);

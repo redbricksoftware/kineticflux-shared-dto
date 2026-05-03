@@ -1,7 +1,8 @@
 import { ComponentCategoryENUM } from '../shared/enums/componentCategory.enum';
 import { ComponentKindENUM } from '../shared/enums/componentKind.enum';
 import { InputTypeENUM } from '../shared/enums/inputType.enum';
-interface CommonInputFields {
+import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-definition.dto';
+export interface CommonInputFields {
     name: string;
     displayName: string;
     info?: string;
@@ -66,7 +67,7 @@ export interface TabInputDTO extends CommonInputFields {
     options: string[];
     value?: string;
 }
-export type InputDefinitionDTO = SecretInputDTO | SecretFileInputDTO | StringInputDTO | MultilineStringInputDTO | DropdownInputDTO | MultiselectInputDTO | BooleanInputDTO | IntegerInputDTO | TableInputDTO | DataInputDTO | HandleInputDTO | TabInputDTO;
+export type InputDefinitionDTO = SecretInputDTO | SecretFileInputDTO | StringInputDTO | MultilineStringInputDTO | DropdownInputDTO | MultiselectInputDTO | BooleanInputDTO | IntegerInputDTO | TableInputDTO | DataInputDTO | HandleInputDTO | TabInputDTO | DataMapperConfigInputDTO;
 export interface HandleOutputDTO {
     type: 'HANDLE';
     name: string;
@@ -101,4 +102,3 @@ export interface ComponentManifestDTO {
     /** Free-form usage guidance ("when / why / how to use this component") for AI agents. */
     aiSystemPromptNotes?: string;
 }
-export {};
