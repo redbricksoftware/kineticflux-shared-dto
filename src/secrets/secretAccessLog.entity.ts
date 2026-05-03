@@ -1,0 +1,75 @@
+import {
+  Column,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  Relation,
+} from 'typeorm';
+import { Organization } from '../auth/organization.entity';
+import { SecretRef } from './secretRef.entity';
+
+export enum SecretAccessActorTypeENUM {
+  USER = 'USER',
+  WORKER = 'WORKER',
+  SYSTEM = 'SYSTEM',
+}
+
+export enum SecretAccessActionENUM {
+  READ = 'READ',
+  WRITE = 'WRITE',
+  DELETE = 'DELETE',
+  AUTH_FAILED = 'AUTH_FAILED',
+}
+
+export enum SecretAccessSourceENUM {
+  SVC = 'SVC',
+  RUNNER = 'RUNNER',
+}
+
+@Entity('SecretAccessLogs')
+@Index(['organizationId', 'createdAt'])
+@Index(['secretRefId', 'createdAt'])
+export class SecretAccessLog {
+  @PrimaryGeneratedColumn('uuid')
+  accessLogId: string;
+
+  @Column({ type: 'uuid', nullable: false })
+  organizationId: string;
+
+  @ManyToOne(() => Organization, { nullable: false })
+  @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
+  organization: Relation<Organization>;
+
+  @Column({ type: 'uuid', nullable: true })
+  secretRefId?: string;
+
+  @ManyToOne(() => SecretRef, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'secretRefId', referencedColumnName: 'secretRefId' })
+  secretRef?: Relation<SecretRef>;
+
+  @Column({ type: 'enum', enum: SecretAccessActorTypeENUM, nullable: false })
+  actorType: SecretAccessActorTypeENUM;
+
+  @Column({ type: 'text', nullable: false })
+  actorId: string;
+
+  @Column({ type: 'enum', enum: SecretAccessActionENUM, nullable: false })
+  action: SecretAccessActionENUM;
+
+  @Column({ type: 'enum', enum: SecretAccessSourceENUM, nullable: false })
+  source: SecretAccessSourceENUM;
+
+  @Column({ type: 'inet', nullable: true })
+  ipAddress?: string;
+
+  @Column({ type: 'boolean', nullable: false })
+  succeeded: boolean;
+
+  @Column({ type: 'text', nullable: true })
+  errorReason?: string;
+
+  @Column({ type: 'timestamptz', nullable: false, default: () => 'NOW()' })
+  createdAt: Date;
+}

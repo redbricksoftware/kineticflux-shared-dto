@@ -16,3 +16,4 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./secretRef.entity"), exports);
 __exportStar(require("./flowSecretBinding.entity"), exports);
+__exportStar(require("./secretAccessLog.entity"), exports);
