@@ -2,17 +2,11 @@ import type { NodeTypeDef } from '../nodes/types';
 import type { FlowGraph } from '../runs/flow.entity';
 import type { SecretRefRow, ValidationError } from './types';
 
-interface CollectedRef {
-  nodeId: string;
-  fieldName: string;
-  secretRefId: string;
-}
-
 function collectSecretRefs(
   graph: FlowGraph,
   registry: Readonly<Record<string, NodeTypeDef>>,
-): CollectedRef[] {
-  const refs: CollectedRef[] = [];
+): { nodeId: string; fieldName: string; secretRefId: string }[] {
+  const refs: { nodeId: string; fieldName: string; secretRefId: string }[] = [];
   for (const node of graph.nodes) {
     const def = node.type ? registry[node.type] : undefined;
     if (!def) continue;
