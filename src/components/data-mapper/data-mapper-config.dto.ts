@@ -1,7 +1,7 @@
 // shared-dto/src/components/data-mapper/data-mapper-config.dto.ts
 
 import { Type } from 'class-transformer';
-import { IsArray, IsIn, IsObject, IsOptional, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsIn, IsObject, IsOptional, ValidateNested } from 'class-validator';
 import { FieldMappingDTO } from './field-mapping.dto';
 import type { SchemaConfigDTO } from './schema-config.dto';
 
@@ -41,8 +41,13 @@ export class DataMapperConfigDTO {
   @Type(() => FieldMappingDTO)
   mappings!: FieldMappingDTO[];
 
-  /** Phase 1: always []. Phase 2 populates. Kept on the type now so the runtime accepts the field. */
+  /**
+   * Phase 1: always []. Phase 2 populates. The TS type is `never[]`, so the
+   * matching runtime constraint is "must be an empty array" — drop
+   * @ArrayMaxSize(0) when Phase 2's contract relaxes.
+   */
   @IsArray()
+  @ArrayMaxSize(0)
   dynamicFields!: never[];
 
   /** Whether the mapper's `result` output wraps the produced object in an array. */

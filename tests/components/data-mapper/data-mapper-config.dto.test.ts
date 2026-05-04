@@ -1,4 +1,3 @@
-import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { DataMapperConfigDTO } from '../../../src/components/data-mapper/data-mapper-config.dto';
@@ -73,5 +72,11 @@ describe('DataMapperConfigDTO nested mapping validation', () => {
   it('rejects an unknown errorMode', () => {
     const errs = validateSync(asDto({ errorMode: 'silent' as 'fail' }));
     expect(errs.length).toBeGreaterThan(0);
+  });
+
+  it('rejects a non-empty dynamicFields in Phase 1 (matches the never[] type)', () => {
+    const errs = validateSync(asDto({ dynamicFields: ['rogue'] as never[] }));
+    expect(errs.length).toBeGreaterThan(0);
+    expect(JSON.stringify(errs)).toMatch(/dynamicFields/);
   });
 });

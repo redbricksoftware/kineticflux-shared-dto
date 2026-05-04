@@ -40,7 +40,11 @@ class DataMapperConfigDTO {
     target;
     /** Manual-mode mappings. Empty in Phase 1 if user has authored nothing. */
     mappings;
-    /** Phase 1: always []. Phase 2 populates. Kept on the type now so the runtime accepts the field. */
+    /**
+     * Phase 1: always []. Phase 2 populates. The TS type is `never[]`, so the
+     * matching runtime constraint is "must be an empty array" — drop
+     * @ArrayMaxSize(0) when Phase 2's contract relaxes.
+     */
     dynamicFields;
     /** Whether the mapper's `result` output wraps the produced object in an array. */
     outputMode;
@@ -72,6 +76,7 @@ __decorate([
 ], DataMapperConfigDTO.prototype, "mappings", void 0);
 __decorate([
     (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ArrayMaxSize)(0),
     __metadata("design:type", Array)
 ], DataMapperConfigDTO.prototype, "dynamicFields", void 0);
 __decorate([
