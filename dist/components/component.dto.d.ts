@@ -112,4 +112,6 @@ export interface ComponentManifestDTO {
     aiSummary?: string;
     /** Free-form usage guidance ("when / why / how to use this component") for AI agents. */
     aiSystemPromptNotes?: string;
+    /** When false, the per-component Assist popover is hidden for vertices of this component. Default true. */
+    assistEnabled?: boolean;
 }
