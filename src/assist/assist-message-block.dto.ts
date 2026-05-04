@@ -1,0 +1,36 @@
+import { AssistToolNameENUM } from './assist-tool-name.enum';
+
+export type AssistFormFieldKind = 'text' | 'secret' | 'select';
+
+export interface AssistFormSelectOption {
+  value: string;
+  label: string;
+}
+
+export type AssistFormField =
+  | { name: string; label: string; description?: string; kind: 'text'; required?: boolean }
+  | { name: string; label: string; description?: string; kind: 'secret'; required?: boolean }
+  | { name: string; label: string; description?: string; kind: 'select'; required?: boolean; options: AssistFormSelectOption[] };
+
+export interface AssistFormDescriptor {
+  title?: string;
+  description?: string;
+  submitLabel?: string;
+  fields: AssistFormField[];
+}
+
+export type AssistFormSubmissionValue =
+  | string
+  | number
+  | boolean
+  | { variableName: string };
+
+export type AssistFormSubmissionValues = Record<string, AssistFormSubmissionValue>;
+
+export type AssistMessageBlock =
+  | { kind: 'text'; text: string }
+  | { kind: 'tool-call'; callId: string; toolName: AssistToolNameENUM; args: unknown }
+  | { kind: 'tool-result'; callId: string; result: unknown }
+  | { kind: 'form-prompt'; callId: string; form: AssistFormDescriptor }
+  | { kind: 'form-submission'; callId: string; values: AssistFormSubmissionValues }
+  | { kind: 'error'; code: string; message: string };
