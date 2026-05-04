@@ -1,15 +1,8 @@
 import type { TransformStepDTO } from './transform-step.dto';
-/**
- * One drag-line mapping: source path → target path with an optional ordered
- * chain of transforms. Phase 1 only uses scope === '$' (root). Phase 2's
- * nested-array drill-in introduces scope values like '$.lineItems[]'.
- *
- * Spec §7
- */
-export interface FieldMappingDTO {
+export declare class FieldMappingDTO {
     /** Stable client-generated id used by the canvas to anchor the line. */
     id: string;
-    /** JSONPath relative to scope. Phase 1 only supports plain dotted paths and bracketed indices: $.foo, $.foo.bar, $.lineItems[0].sku */
+    /** JSONPath relative to which sourcePath/targetPath are resolved. Phase 1: '$'. */
     scope: string;
     sourcePath: string;
     targetPath: string;
