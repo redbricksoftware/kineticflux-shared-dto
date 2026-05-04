@@ -59,5 +59,5 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], Organization.prototype, "standardFields", void 0);
 exports.Organization = Organization = __decorate([
-    (0, typeorm_1.Entity)('Organizations')
+    (0, typeorm_1.Entity)('organizations')
 ], Organization);

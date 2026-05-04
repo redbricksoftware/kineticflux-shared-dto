@@ -78,7 +78,7 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], Flow.prototype, "standardFields", void 0);
 exports.Flow = Flow = __decorate([
-    (0, typeorm_1.Entity)('Flows')
+    (0, typeorm_1.Entity)('flows')
 ], Flow);
 class CreateFlowDTO {
     name;

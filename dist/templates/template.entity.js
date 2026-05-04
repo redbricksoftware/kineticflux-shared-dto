@@ -100,7 +100,7 @@ __decorate([
 __decorate([
     (0, typeorm_1.ManyToMany)(() => category_entity_1.Category),
     (0, typeorm_1.JoinTable)({
-        name: 'TemplateCategories',
+        name: 'template_categories',
         joinColumn: { name: 'templateId', referencedColumnName: 'templateId' },
         inverseJoinColumn: { name: 'categoryId', referencedColumnName: 'categoryId' },
     }),
@@ -115,7 +115,7 @@ __decorate([
     __metadata("design:type", Date)
 ], Template.prototype, "updatedAt", void 0);
 exports.Template = Template = __decorate([
-    (0, typeorm_1.Entity)('Templates'),
+    (0, typeorm_1.Entity)('templates'),
     (0, typeorm_1.Check)('ck_template_scope_org_coherence', `("scope" = 'PLATFORM' AND "organizationId" IS NULL)
    OR ("scope" = 'ORG' AND "organizationId" IS NOT NULL)`)
 ], Template);

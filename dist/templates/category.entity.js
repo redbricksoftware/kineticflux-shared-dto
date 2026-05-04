@@ -14,16 +14,7 @@ const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
 /** Curated palette keys; must stay in sync with web/src/modals/TemplatesCatalogModal/categoryPalette.ts */
-exports.CATEGORY_COLOR_KEYS = [
-    'SLATE',
-    'BLUE',
-    'INDIGO',
-    'VIOLET',
-    'EMERALD',
-    'AMBER',
-    'ROSE',
-    'STONE',
-];
+exports.CATEGORY_COLOR_KEYS = ['SLATE', 'BLUE', 'INDIGO', 'VIOLET', 'EMERALD', 'AMBER', 'ROSE', 'STONE'];
 let Category = class Category {
     categoryId;
     name;
@@ -69,7 +60,7 @@ __decorate([
     __metadata("design:type", Date)
 ], Category.prototype, "updatedAt", void 0);
 exports.Category = Category = __decorate([
-    (0, typeorm_1.Entity)('Categories')
+    (0, typeorm_1.Entity)('categories')
 ], Category);
 class CreateCategoryDTO {
     name;

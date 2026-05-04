@@ -28,19 +28,21 @@ export enum SecretAccessSourceENUM {
   RUNNER = 'RUNNER',
 }
 
-@Entity('SecretAccessLogs')
+@Entity('secret_access_logs')
 @Index(['organizationId', 'createdAt'])
 @Index(['secretRefId', 'createdAt'])
 export class SecretAccessLog {
   @PrimaryGeneratedColumn('uuid')
   accessLogId: string;
 
-  @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  // Nullable so platform-level operations (no owning org, e.g. Assist platform
+  // API-key writes) can still be audited.
+  @Column({ type: 'uuid', nullable: true })
+  organizationId: string | null;
 
-  @ManyToOne(() => Organization, { nullable: false })
+  @ManyToOne(() => Organization, { nullable: true })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization?: Relation<Organization>;
 
   @Column({ type: 'uuid', nullable: true })
   secretRefId?: string;

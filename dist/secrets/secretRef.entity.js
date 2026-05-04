@@ -62,8 +62,8 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], SecretRef.prototype, "standardFields", void 0);
 exports.SecretRef = SecretRef = __decorate([
-    (0, typeorm_1.Unique)('UQ_SecretRefs_org_name', ['organizationId', 'name']),
-    (0, typeorm_1.Entity)('SecretRefs')
+    (0, typeorm_1.Unique)('UQ_secret_refs_org_name', ['organizationId', 'name']),
+    (0, typeorm_1.Entity)('secret_refs')
 ], SecretRef);
 class CreateSecretRefDTO {
     organizationId;

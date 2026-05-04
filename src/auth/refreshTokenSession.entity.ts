@@ -2,7 +2,7 @@ import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Relation
 import { StandardFields } from '../shared/models/standardField.entity';
 import { User } from './user.entity';
 
-@Entity('RefreshTokenSessions')
+@Entity('refresh_token_sessions')
 export class RefreshTokenSession {
   @PrimaryGeneratedColumn('uuid')
   refreshTokenSessionId: string;

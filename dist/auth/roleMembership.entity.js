@@ -72,6 +72,6 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], RoleMembership.prototype, "standardFields", void 0);
 exports.RoleMembership = RoleMembership = __decorate([
-    (0, typeorm_1.Entity)('RoleMemberships'),
+    (0, typeorm_1.Entity)('role_memberships'),
     (0, typeorm_1.Index)(['userId', 'organizationId'])
 ], RoleMembership);

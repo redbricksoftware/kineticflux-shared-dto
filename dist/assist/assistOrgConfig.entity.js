@@ -57,7 +57,7 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], AssistOrgConfig.prototype, "standardFields", void 0);
 exports.AssistOrgConfig = AssistOrgConfig = __decorate([
-    (0, typeorm_1.Entity)('AssistOrgConfig')
+    (0, typeorm_1.Entity)('assist_org_configs')
 ], AssistOrgConfig);
 class UpdateAssistOrgConfigDTO {
     mode;

@@ -1,36 +1,13 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import {
-  ArrayUnique,
-  IsArray,
-  IsEnum,
-  IsOptional,
-  IsString,
-  IsUUID,
-  MaxLength,
-  ValidateIf,
-  ValidateNested,
-} from 'class-validator';
-import {
-  Check,
-  Column,
-  CreateDateColumn,
-  Entity,
-  Index,
-  JoinColumn,
-  JoinTable,
-  ManyToMany,
-  ManyToOne,
-  PrimaryGeneratedColumn,
-  Relation,
-  UpdateDateColumn,
-} from 'typeorm';
+import { ArrayUnique, IsArray, IsEnum, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, ValidateNested } from 'class-validator';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn, Relation, UpdateDateColumn } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
-import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity';
+import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
 import { Category, CategoryRowDTO } from './category.entity';
 
-@Entity('Templates')
+@Entity('templates')
 @Check(
   'ck_template_scope_org_coherence',
   `("scope" = 'PLATFORM' AND "organizationId" IS NULL)
@@ -85,7 +62,7 @@ export class Template {
 
   @ManyToMany(() => Category)
   @JoinTable({
-    name: 'TemplateCategories',
+    name: 'template_categories',
     joinColumn: { name: 'templateId', referencedColumnName: 'templateId' },
     inverseJoinColumn: { name: 'categoryId', referencedColumnName: 'categoryId' },
   })

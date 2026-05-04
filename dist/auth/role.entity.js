@@ -56,7 +56,7 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], Role.prototype, "standardFields", void 0);
 exports.Role = Role = __decorate([
-    (0, typeorm_1.Entity)('Roles')
+    (0, typeorm_1.Entity)('roles')
 ], Role);
 class CreateRoleDTO {
     name;

@@ -49,7 +49,7 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], AssistPlatformConfig.prototype, "standardFields", void 0);
 exports.AssistPlatformConfig = AssistPlatformConfig = __decorate([
-    (0, typeorm_1.Entity)('AssistPlatformConfig')
+    (0, typeorm_1.Entity)('assist_platform_configs')
 ], AssistPlatformConfig);
 class UpdateAssistPlatformConfigDTO {
     provider;

@@ -14,8 +14,8 @@ import { Organization } from '../auth/organization.entity';
 import { SecretKindENUM } from '../shared/enums/secretKind.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 
-@Unique('UQ_SecretRefs_org_name', ['organizationId', 'name'])
-@Entity('SecretRefs')
+@Unique('UQ_secret_refs_org_name', ['organizationId', 'name'])
+@Entity('secret_refs')
 export class SecretRef {
   @PrimaryGeneratedColumn('uuid')
   secretRefId: string;

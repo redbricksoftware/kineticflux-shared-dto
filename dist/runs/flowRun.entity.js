@@ -180,7 +180,7 @@ exports.FlowRun = FlowRun = __decorate([
     (0, typeorm_1.Index)(['organizationId', 'status']),
     (0, typeorm_1.Index)(['status', 'heartbeatAt']),
     (0, typeorm_1.Index)(['parentFlowRunId']),
-    (0, typeorm_1.Entity)('FlowRuns')
+    (0, typeorm_1.Entity)('flow_runs')
 ], FlowRun);
 class CreateFlowRunDTO {
     organizationId;

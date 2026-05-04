@@ -18,8 +18,8 @@ export declare enum SecretAccessSourceENUM {
 }
 export declare class SecretAccessLog {
     accessLogId: string;
-    organizationId: string;
-    organization: Relation<Organization>;
+    organizationId: string | null;
+    organization?: Relation<Organization>;
     secretRefId?: string;
     secretRef?: Relation<SecretRef>;
     actorType: SecretAccessActorTypeENUM;

@@ -17,8 +17,8 @@ const standardField_entity_1 = require("../shared/models/standardField.entity");
 const secretRef_entity_1 = require("./secretRef.entity");
 let FlowSecretBinding = class FlowSecretBinding {
     flowSecretBindingId;
-    // Denormalized from Flows.organizationId. Populated on insert and kept in
-    // sync via the rebuildBindings flow path; Flows are not reassigned across
+    // Denormalized from flows.organizationId. Populated on insert and kept in
+    // sync via the rebuildBindings flow path; flows are not reassigned across
     // orgs, so no UPDATE trigger is needed. Required so the row carries its own
     // tenant scope (matches the project-wide rule: every tenant entity has
     // organizationId) and so the MissingOrgFilter guard can verify reads/writes.
@@ -80,7 +80,7 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], FlowSecretBinding.prototype, "standardFields", void 0);
 exports.FlowSecretBinding = FlowSecretBinding = __decorate([
-    (0, typeorm_1.Index)('IX_FlowSecretBindings_secretRef_flow', ['secretRefId', 'flowId']),
-    (0, typeorm_1.Unique)('UQ_FlowSecretBindings_flow_node_field', ['flowId', 'nodeId', 'fieldPath']),
-    (0, typeorm_1.Entity)('FlowSecretBindings')
+    (0, typeorm_1.Index)('IX_flow_secret_bindings_secretRef_flow', ['secretRefId', 'flowId']),
+    (0, typeorm_1.Unique)('UQ_flow_secret_bindings_flow_node_field', ['flowId', 'nodeId', 'fieldPath']),
+    (0, typeorm_1.Entity)('flow_secret_bindings')
 ], FlowSecretBinding);

@@ -27,7 +27,7 @@ import { Flow } from './flow.entity';
 @Index(['organizationId', 'status'])
 @Index(['status', 'heartbeatAt'])
 @Index(['parentFlowRunId'])
-@Entity('FlowRuns')
+@Entity('flow_runs')
 export class FlowRun {
   @PrimaryGeneratedColumn('uuid')
   flowRunId: string;

@@ -1,35 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import {
-  ArrayUnique,
-  IsArray,
-  IsIn,
-  IsOptional,
-  IsString,
-  MaxLength,
-} from 'class-validator';
-import {
-  Column,
-  CreateDateColumn,
-  Entity,
-  Index,
-  PrimaryGeneratedColumn,
-  UpdateDateColumn,
-} from 'typeorm';
+import { ArrayUnique, IsArray, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
+import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 
 /** Curated palette keys; must stay in sync with web/src/modals/TemplatesCatalogModal/categoryPalette.ts */
-export const CATEGORY_COLOR_KEYS = [
-  'SLATE',
-  'BLUE',
-  'INDIGO',
-  'VIOLET',
-  'EMERALD',
-  'AMBER',
-  'ROSE',
-  'STONE',
-] as const;
+export const CATEGORY_COLOR_KEYS = ['SLATE', 'BLUE', 'INDIGO', 'VIOLET', 'EMERALD', 'AMBER', 'ROSE', 'STONE'] as const;
 export type CategoryColorKey = (typeof CATEGORY_COLOR_KEYS)[number];
 
-@Entity('Categories')
+@Entity('categories')
 export class Category {
   @PrimaryGeneratedColumn('uuid')
   categoryId: string;

@@ -3,7 +3,7 @@ import { RunPriorityTierENUM } from '../shared/enums/flowRun.enum';
 import { AssistModeENUM } from '../shared/enums/assistMode.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 
-@Entity('Organizations')
+@Entity('organizations')
 export class Organization {
   @PrimaryGeneratedColumn('uuid')
   organizationId: string;

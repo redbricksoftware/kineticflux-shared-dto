@@ -6,7 +6,7 @@ import { AssistModeENUM } from '../shared/enums/assistMode.enum';
 import { AssistProviderENUM } from '../shared/enums/assistProvider.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 
-@Entity('AssistOrgConfig')
+@Entity('assist_org_configs')
 export class AssistOrgConfig {
   @PrimaryColumn({ type: 'uuid' })
   organizationId: string;

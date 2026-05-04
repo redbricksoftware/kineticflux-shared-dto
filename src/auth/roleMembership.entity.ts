@@ -4,7 +4,7 @@ import { Organization } from './organization.entity';
 import { Role } from './role.entity';
 import { User } from './user.entity';
 
-@Entity('RoleMemberships')
+@Entity('role_memberships')
 @Index(['userId', 'organizationId'])
 export class RoleMembership {
   @PrimaryGeneratedColumn('uuid')

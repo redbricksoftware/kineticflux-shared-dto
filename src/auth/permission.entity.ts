@@ -3,7 +3,7 @@ import { PermissionENUM } from '../shared/enums/permission.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { RolePermission } from './rolePermission.entity';
 
-@Entity('Permissions')
+@Entity('permissions')
 export class Permission {
   @PrimaryGeneratedColumn('uuid')
   permissionId: string;

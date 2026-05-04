@@ -114,5 +114,5 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], User.prototype, "standardFields", void 0);
 exports.User = User = __decorate([
-    (0, typeorm_1.Entity)('Users')
+    (0, typeorm_1.Entity)('users')
 ], User);

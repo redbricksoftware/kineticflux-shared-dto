@@ -63,5 +63,5 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], RefreshTokenSession.prototype, "standardFields", void 0);
 exports.RefreshTokenSession = RefreshTokenSession = __decorate([
-    (0, typeorm_1.Entity)('RefreshTokenSessions')
+    (0, typeorm_1.Entity)('refresh_token_sessions')
 ], RefreshTokenSession);

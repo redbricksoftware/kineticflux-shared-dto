@@ -6,7 +6,7 @@ import { StandardFields } from '../shared/models/standardField.entity';
 import { RoleMembership } from './roleMembership.entity';
 import { RolePermission } from './rolePermission.entity';
 
-@Entity('Roles')
+@Entity('roles')
 export class Role {
   @PrimaryGeneratedColumn('uuid')
   roleId: string;

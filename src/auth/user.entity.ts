@@ -2,7 +2,7 @@ import { Column, Entity, Generated, Index, OneToMany, PrimaryGeneratedColumn } f
 import { RoleMembership } from './roleMembership.entity';
 import { StandardFields } from '../shared/models/standardField.entity';
 
-@Entity('Users')
+@Entity('users')
 export class User {
   @PrimaryGeneratedColumn('uuid')
   userId: string;

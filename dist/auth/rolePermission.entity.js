@@ -50,5 +50,5 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], RolePermission.prototype, "standardFields", void 0);
 exports.RolePermission = RolePermission = __decorate([
-    (0, typeorm_1.Entity)('RolePermissions')
+    (0, typeorm_1.Entity)('role_permissions')
 ], RolePermission);

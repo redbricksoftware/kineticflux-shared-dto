@@ -1,7 +1,7 @@
 import { Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
-import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity';
+import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
 import { Category, CategoryRowDTO } from './category.entity';
 export declare class Template {
     templateId: string;

@@ -4,7 +4,7 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { AssistProviderENUM } from '../shared/enums/assistProvider.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 
-@Entity('AssistPlatformConfig')
+@Entity('assist_platform_configs')
 export class AssistPlatformConfig {
   @PrimaryGeneratedColumn('uuid')
   assistPlatformConfigId: string;

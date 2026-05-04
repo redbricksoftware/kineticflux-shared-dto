@@ -19,7 +19,7 @@ export type FlowNode = RFNode<FlowNodeData>;
 export type FlowEdge = RFEdge;
 export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
 
-@Entity('Flows')
+@Entity('flows')
 export class Flow {
   @PrimaryGeneratedColumn('uuid')
   flowId: string;

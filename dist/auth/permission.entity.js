@@ -49,5 +49,5 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], Permission.prototype, "standardFields", void 0);
 exports.Permission = Permission = __decorate([
-    (0, typeorm_1.Entity)('Permissions')
+    (0, typeorm_1.Entity)('permissions')
 ], Permission);

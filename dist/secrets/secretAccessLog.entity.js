@@ -33,6 +33,8 @@ var SecretAccessSourceENUM;
 })(SecretAccessSourceENUM || (exports.SecretAccessSourceENUM = SecretAccessSourceENUM = {}));
 let SecretAccessLog = class SecretAccessLog {
     accessLogId;
+    // Nullable so platform-level operations (no owning org, e.g. Assist platform
+    // API-key writes) can still be audited.
     organizationId;
     organization;
     secretRefId;
@@ -54,11 +56,11 @@ __decorate([
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "accessLogId", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
-    __metadata("design:type", String)
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
 ], SecretAccessLog.prototype, "organizationId", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { nullable: false }),
+    (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { nullable: true }),
     (0, typeorm_1.JoinColumn)({ name: 'organizationId', referencedColumnName: 'organizationId' }),
     __metadata("design:type", Object)
 ], SecretAccessLog.prototype, "organization", void 0);
@@ -108,7 +110,7 @@ __decorate([
     __metadata("design:type", Date)
 ], SecretAccessLog.prototype, "createdAt", void 0);
 exports.SecretAccessLog = SecretAccessLog = __decorate([
-    (0, typeorm_1.Entity)('SecretAccessLogs'),
+    (0, typeorm_1.Entity)('secret_access_logs'),
     (0, typeorm_1.Index)(['organizationId', 'createdAt']),
     (0, typeorm_1.Index)(['secretRefId', 'createdAt'])
 ], SecretAccessLog);
