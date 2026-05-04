@@ -1,5 +1,14 @@
 import { AssistFormDescriptor, AssistFormSubmissionValues } from './assist-message-block.dto';
 import { AssistToolNameENUM } from './assist-tool-name.enum';
+/**
+ * Union of all server-sent events emitted by the Assist SSE endpoints.
+ *
+ * Convention: `messageId` may be `''` (empty string) on catch-all controller
+ * errors that fire before any assistant message has been allocated (e.g., a
+ * dispatch_error or stream_error thrown outside the normal tool loop). Client-
+ * side handlers that key by messageId must tolerate this empty-string case and
+ * not assume a corresponding message row exists in the conversation.
+ */
 export type AssistStreamEvent = {
     type: 'text-delta';
     messageId: string;
