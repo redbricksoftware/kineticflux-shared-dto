@@ -7,6 +7,6 @@ export type AssistStreamEvent =
   | { type: 'tool-result'; messageId: string; callId: string; result: unknown }
   | { type: 'form-prompt'; messageId: string; callId: string; form: AssistFormDescriptor }
   | { type: 'form-submission'; messageId: string; callId: string; values: AssistFormSubmissionValues }
-  | { type: 'usage'; messageId: string; inputTokens: number; outputTokens: number; costUsd: string; modelId: string }
+  | { type: 'usage'; messageId: string; inputTokens: number; outputTokens: number; costUsd: string | null; modelId: string }
   | { type: 'error'; messageId: string; code: string; message: string }
   | { type: 'done'; messageId: string };
