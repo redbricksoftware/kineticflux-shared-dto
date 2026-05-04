@@ -21,4 +21,6 @@ var PermissionENUM;
     PermissionENUM["TEMPLATE_EDIT"] = "TEMPLATE_EDIT";
     PermissionENUM["TEMPLATE_DELETE"] = "TEMPLATE_DELETE";
     PermissionENUM["CATEGORY_MANAGE"] = "CATEGORY_MANAGE";
+    PermissionENUM["ASSIST_PLATFORM_CONFIGURE"] = "ASSIST_PLATFORM_CONFIGURE";
+    PermissionENUM["ASSIST_ORG_CONFIGURE"] = "ASSIST_ORG_CONFIGURE";
 })(PermissionENUM || (exports.PermissionENUM = PermissionENUM = {}));

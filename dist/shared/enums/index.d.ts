@@ -9,3 +9,5 @@ export * from './secretKind.enum';
 export * from './templateScope.enum';
 export * from '../../assist/assist-message-role.enum';
 export * from '../../assist/assist-tool-name.enum';
+export * from './assistMode.enum';
+export * from './assistProvider.enum';

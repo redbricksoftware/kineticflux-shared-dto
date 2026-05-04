@@ -25,3 +25,5 @@ __exportStar(require("./secretKind.enum"), exports);
 __exportStar(require("./templateScope.enum"), exports);
 __exportStar(require("../../assist/assist-message-role.enum"), exports);
 __exportStar(require("../../assist/assist-tool-name.enum"), exports);
+__exportStar(require("./assistMode.enum"), exports);
+__exportStar(require("./assistProvider.enum"), exports);

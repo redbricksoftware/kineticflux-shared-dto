@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Organization = void 0;
 const typeorm_1 = require("typeorm");
 const flowRun_enum_1 = require("../shared/enums/flowRun.enum");
+const assistMode_enum_1 = require("../shared/enums/assistMode.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 let Organization = class Organization {
     organizationId;
@@ -20,6 +21,7 @@ let Organization = class Organization {
     isActive;
     runsMaxConcurrent;
     runsPriorityTier;
+    assistMode;
     standardFields;
 };
 exports.Organization = Organization;
@@ -48,6 +50,10 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'enum', enum: flowRun_enum_1.RunPriorityTierENUM, nullable: false, default: flowRun_enum_1.RunPriorityTierENUM.DEFAULT }),
     __metadata("design:type", String)
 ], Organization.prototype, "runsPriorityTier", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'enum', enum: assistMode_enum_1.AssistModeENUM, nullable: false, default: assistMode_enum_1.AssistModeENUM.PLATFORM_KEY }),
+    __metadata("design:type", String)
+], Organization.prototype, "assistMode", void 0);
 __decorate([
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
     __metadata("design:type", standardField_entity_1.StandardFields)
