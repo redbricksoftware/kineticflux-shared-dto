@@ -31,6 +31,8 @@ let FlowRun = class FlowRun {
     actorUserId;
     actorUser;
     priorityTier;
+    kind;
+    targetVertexId;
     inputs;
     flowSnapshot;
     result;
@@ -100,6 +102,14 @@ __decorate([
     __metadata("design:type", String)
 ], FlowRun.prototype, "priorityTier", void 0);
 __decorate([
+    (0, typeorm_1.Column)({ type: 'enum', enum: flowRun_enum_1.FlowRunKindENUM, nullable: false, default: flowRun_enum_1.FlowRunKindENUM.FULL }),
+    __metadata("design:type", String)
+], FlowRun.prototype, "kind", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "targetVertexId", void 0);
+__decorate([
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: false, default: () => `'{}'` }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "inputs", void 0);
@@ -156,6 +166,7 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], FlowRun.prototype, "standardFields", void 0);
 exports.FlowRun = FlowRun = __decorate([
+    (0, typeorm_1.Check)(`("kind" = 'FULL' AND "targetVertexId" IS NULL) OR ("kind" = 'PARTIAL' AND "targetVertexId" IS NOT NULL)`),
     (0, typeorm_1.Index)(['organizationId', 'status']),
     (0, typeorm_1.Index)(['status', 'heartbeatAt']),
     (0, typeorm_1.Index)(['parentFlowRunId']),

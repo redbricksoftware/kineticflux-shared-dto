@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.RunPriorityTierENUM = exports.RunTriggerENUM = exports.RunStatusENUM = void 0;
+exports.FlowRunKindENUM = exports.RunPriorityTierENUM = exports.RunTriggerENUM = exports.RunStatusENUM = void 0;
 var RunStatusENUM;
 (function (RunStatusENUM) {
     RunStatusENUM["QUEUED"] = "QUEUED";
@@ -25,3 +25,8 @@ var RunPriorityTierENUM;
     RunPriorityTierENUM["DEFAULT"] = "DEFAULT";
     RunPriorityTierENUM["LOW"] = "LOW";
 })(RunPriorityTierENUM || (exports.RunPriorityTierENUM = RunPriorityTierENUM = {}));
+var FlowRunKindENUM;
+(function (FlowRunKindENUM) {
+    FlowRunKindENUM["FULL"] = "FULL";
+    FlowRunKindENUM["PARTIAL"] = "PARTIAL";
+})(FlowRunKindENUM || (exports.FlowRunKindENUM = FlowRunKindENUM = {}));
