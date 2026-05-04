@@ -85,6 +85,12 @@ export class FlowRun {
   result: object | null;
 
   @Column({ type: 'jsonb', nullable: true })
+  vertexConfigHashes: Record<string, string> | null;
+
+  @Column({ type: 'jsonb', nullable: true })
+  seedOutputs: Record<string, unknown> | null;
+
+  @Column({ type: 'jsonb', nullable: true })
   error: object | null;
 
   @Column({ type: 'int', nullable: false, default: 1 })
