@@ -76,6 +76,17 @@ export interface HandleOutputDTO {
     handleType: string;
     /** When true, this output is fed by build() failures. Canonical handleType for error ports: 'Error'. */
     errorPort?: boolean;
+    /**
+     * If true, this handle output carries secrets (auth tokens, API keys,
+     * mTLS private keys, etc.) and MUST be stripped from FlowRun.result
+     * persistence. Default false — most handles are typed wiring (e.g.,
+     * `'json'` for Data Mapper, `'Tool[]'` for LangChain) and are
+     * user-facing data that should appear in the run inspector.
+     *
+     * Set true on Connection-shaped outputs from connector auth components
+     * (ADPConnection, SlackConnection, etc.).
+     */
+    secret?: boolean;
 }
 export interface DataOutputDTO {
     type: 'DATA';
