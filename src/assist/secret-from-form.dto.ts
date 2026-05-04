@@ -8,6 +8,7 @@ export class SecretFromFormDTO {
   messageId!: string;
 
   @IsString()
+  @IsUUID()
   @ApiProperty({ description: 'callId from the form-prompt' })
   callId!: string;
 
