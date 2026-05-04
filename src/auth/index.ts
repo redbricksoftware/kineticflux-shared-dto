@@ -20,6 +20,8 @@ export {
   UserSummaryDTO,
 } from './auth.dto';
 export {
+  AdminUserDetailDTO,
+  AdminUserMembershipDTO,
   AdminUserSummaryDTO,
   CreateUserDTO,
   GrantPlatformRoleDTO,

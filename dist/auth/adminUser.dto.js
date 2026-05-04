@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ListUsersResponseDTO = exports.AdminUserSummaryDTO = exports.ListUsersQueryDTO = exports.GrantPlatformRoleDTO = exports.UpdateUserDTO = exports.CreateUserDTO = void 0;
+exports.AdminUserDetailDTO = exports.AdminUserMembershipDTO = exports.ListUsersResponseDTO = exports.AdminUserSummaryDTO = exports.ListUsersQueryDTO = exports.GrantPlatformRoleDTO = exports.UpdateUserDTO = exports.CreateUserDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
@@ -172,3 +172,39 @@ __decorate([
     (0, swagger_1.ApiProperty)(),
     __metadata("design:type", Number)
 ], ListUsersResponseDTO.prototype, "pageSize", void 0);
+class AdminUserMembershipDTO {
+    roleMembershipId;
+    roleENUM;
+    organizationId;
+    isActive;
+    createdAt;
+}
+exports.AdminUserMembershipDTO = AdminUserMembershipDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], AdminUserMembershipDTO.prototype, "roleMembershipId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: role_enum_1.RoleENUM }),
+    __metadata("design:type", String)
+], AdminUserMembershipDTO.prototype, "roleENUM", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true, description: 'Null = platform-level grant.' }),
+    __metadata("design:type", Object)
+], AdminUserMembershipDTO.prototype, "organizationId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Boolean)
+], AdminUserMembershipDTO.prototype, "isActive", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'ISO timestamp from standardFields.createdDate.' }),
+    __metadata("design:type", String)
+], AdminUserMembershipDTO.prototype, "createdAt", void 0);
+class AdminUserDetailDTO extends AdminUserSummaryDTO {
+    memberships;
+}
+exports.AdminUserDetailDTO = AdminUserDetailDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: () => AdminUserMembershipDTO, isArray: true }),
+    __metadata("design:type", Array)
+], AdminUserDetailDTO.prototype, "memberships", void 0);

@@ -36,3 +36,13 @@ export declare class ListUsersResponseDTO {
     page: number;
     pageSize: number;
 }
+export declare class AdminUserMembershipDTO {
+    roleMembershipId: string;
+    roleENUM: RoleENUM;
+    organizationId: string | null;
+    isActive: boolean;
+    createdAt: string;
+}
+export declare class AdminUserDetailDTO extends AdminUserSummaryDTO {
+    memberships: AdminUserMembershipDTO[];
+}

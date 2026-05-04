@@ -92,3 +92,18 @@ export class ListUsersResponseDTO {
   @ApiProperty() page: number;
   @ApiProperty() pageSize: number;
 }
+
+export class AdminUserMembershipDTO {
+  @ApiProperty() roleMembershipId: string;
+  @ApiProperty({ enum: RoleENUM }) roleENUM: RoleENUM;
+  @ApiPropertyOptional({ nullable: true, description: 'Null = platform-level grant.' })
+  organizationId: string | null;
+  @ApiProperty() isActive: boolean;
+  @ApiProperty({ description: 'ISO timestamp from standardFields.createdDate.' })
+  createdAt: string;
+}
+
+export class AdminUserDetailDTO extends AdminUserSummaryDTO {
+  @ApiProperty({ type: () => AdminUserMembershipDTO, isArray: true })
+  memberships: AdminUserMembershipDTO[];
+}
