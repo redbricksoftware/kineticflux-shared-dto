@@ -19,6 +19,21 @@ export {
   UserPermissionEntryDTO,
   UserSummaryDTO,
 } from './auth.dto';
-export { CreateUserDTO, GrantPlatformRoleDTO, UpdateUserDTO } from './adminUser.dto';
-export { CreateOrganizationDTO, UpdateOrganizationDTO } from './organization.dto';
+export {
+  AdminUserSummaryDTO,
+  CreateUserDTO,
+  GrantPlatformRoleDTO,
+  ListUsersQueryDTO,
+  ListUsersResponseDTO,
+  PlatformRoleFilter,
+  UpdateUserDTO,
+  UserStatusFilter,
+} from './adminUser.dto';
+export {
+  CreateOrganizationDTO,
+  ListOrgsQueryDTO,
+  ListOrgsResponseDTO,
+  OrganizationSummaryDTO,
+  UpdateOrganizationDTO,
+} from './organization.dto';
 export { CreateMembershipDTO, UpdateMembershipDTO } from './membership.dto';

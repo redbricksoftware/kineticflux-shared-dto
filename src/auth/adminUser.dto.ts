@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsEmail, IsEnum, IsOptional, IsString, MinLength } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsBoolean, IsEmail, IsEnum, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
 import { RoleENUM } from '../shared/enums/role.enum';
 
 export class CreateUserDTO {
@@ -34,4 +35,60 @@ export class GrantPlatformRoleDTO {
   @ApiProperty({ enum: RoleENUM, description: 'PLATFORM_ADMIN or SUPER_ADMIN only — service rejects org-scoped roles.' })
   @IsEnum(RoleENUM)
   roleENUM: RoleENUM;
+}
+
+export type UserStatusFilter = 'active' | 'inactive';
+export type PlatformRoleFilter = 'PLATFORM_ADMIN' | 'SUPER_ADMIN' | 'NONE';
+
+export class ListUsersQueryDTO {
+  @ApiPropertyOptional({ description: 'Substring match against name and emailOrUserName (case-insensitive).' })
+  @IsString()
+  @IsOptional()
+  search?: string;
+
+  @ApiPropertyOptional({ enum: ['active', 'inactive'] })
+  @IsIn(['active', 'inactive'])
+  @IsOptional()
+  status?: UserStatusFilter;
+
+  @ApiPropertyOptional({ enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN', 'NONE'], description: 'NONE = users with no platform-level role.' })
+  @IsIn(['PLATFORM_ADMIN', 'SUPER_ADMIN', 'NONE'])
+  @IsOptional()
+  platformRole?: PlatformRoleFilter;
+
+  @ApiPropertyOptional({ minimum: 1, default: 1 })
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @IsOptional()
+  page?: number;
+
+  @ApiPropertyOptional({ minimum: 1, maximum: 200, default: 20 })
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(200)
+  @IsOptional()
+  pageSize?: number;
+}
+
+export class AdminUserSummaryDTO {
+  @ApiProperty() userId: string;
+  @ApiProperty() emailOrUserName: string;
+  @ApiProperty() name: string;
+  @ApiProperty() isAccountActive: boolean;
+  @ApiPropertyOptional() preferredLanguage?: string;
+  @ApiPropertyOptional() preferredTheme?: string;
+  @ApiProperty({ description: 'ISO timestamp from standardFields.createdDate.' })
+  createdAt: string;
+  @ApiPropertyOptional({ enum: RoleENUM, nullable: true, description: 'PLATFORM_ADMIN | SUPER_ADMIN | null.' })
+  platformRole: RoleENUM | null;
+}
+
+export class ListUsersResponseDTO {
+  @ApiProperty({ type: () => AdminUserSummaryDTO, isArray: true })
+  items: AdminUserSummaryDTO[];
+  @ApiProperty() total: number;
+  @ApiProperty() page: number;
+  @ApiProperty() pageSize: number;
 }
