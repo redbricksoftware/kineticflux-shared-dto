@@ -36,6 +36,8 @@ let FlowRun = class FlowRun {
     inputs;
     flowSnapshot;
     result;
+    vertexConfigHashes;
+    seedOutputs;
     error;
     attempt;
     maxRetries;
@@ -121,6 +123,14 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "result", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "vertexConfigHashes", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "seedOutputs", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)

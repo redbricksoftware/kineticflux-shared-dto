@@ -23,6 +23,8 @@ export declare class FlowRun {
     inputs: object;
     flowSnapshot: FlowGraph;
     result: object | null;
+    vertexConfigHashes: Record<string, string> | null;
+    seedOutputs: Record<string, unknown> | null;
     error: object | null;
     attempt: number;
     maxRetries: number;

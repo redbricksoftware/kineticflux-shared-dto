@@ -45,7 +45,8 @@ export type RunEvent = {
     runId: string;
     vertexId: string;
     ts: string;
-    reason: 'upstream-failed' | 'upstream-cancelled';
+    reason: 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run';
+    reusedFromRunId?: string;
 } | {
     type: 'run-finished';
     runId: string;
