@@ -21,3 +21,8 @@ export enum RunPriorityTierENUM {
   DEFAULT = 'DEFAULT',
   LOW = 'LOW',
 }
+
+export enum FlowRunKindENUM {
+  FULL = 'FULL',
+  PARTIAL = 'PARTIAL',
+}
