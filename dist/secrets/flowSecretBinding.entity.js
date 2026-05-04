@@ -11,11 +11,19 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FlowSecretBinding = void 0;
 const typeorm_1 = require("typeorm");
+const organization_entity_1 = require("../auth/organization.entity");
 const flow_entity_1 = require("../runs/flow.entity");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const secretRef_entity_1 = require("./secretRef.entity");
 let FlowSecretBinding = class FlowSecretBinding {
     flowSecretBindingId;
+    // Denormalized from Flows.organizationId. Populated on insert and kept in
+    // sync via the rebuildBindings flow path; Flows are not reassigned across
+    // orgs, so no UPDATE trigger is needed. Required so the row carries its own
+    // tenant scope (matches the project-wide rule: every tenant entity has
+    // organizationId) and so the MissingOrgFilter guard can verify reads/writes.
+    organizationId;
+    organization;
     flowId;
     flow;
     nodeId;
@@ -29,6 +37,16 @@ __decorate([
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], FlowSecretBinding.prototype, "flowSecretBindingId", void 0);
+__decorate([
+    (0, typeorm_1.Index)(),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
+    __metadata("design:type", String)
+], FlowSecretBinding.prototype, "organizationId", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { nullable: false }),
+    (0, typeorm_1.JoinColumn)({ name: 'organizationId', referencedColumnName: 'organizationId' }),
+    __metadata("design:type", Object)
+], FlowSecretBinding.prototype, "organization", void 0);
 __decorate([
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),

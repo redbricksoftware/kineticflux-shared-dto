@@ -8,6 +8,7 @@ import {
   Relation,
   Unique,
 } from 'typeorm';
+import { Organization } from '../auth/organization.entity';
 import { Flow } from '../runs/flow.entity';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { SecretRef } from './secretRef.entity';
@@ -18,6 +19,19 @@ import { SecretRef } from './secretRef.entity';
 export class FlowSecretBinding {
   @PrimaryGeneratedColumn('uuid')
   flowSecretBindingId: string;
+
+  // Denormalized from Flows.organizationId. Populated on insert and kept in
+  // sync via the rebuildBindings flow path; Flows are not reassigned across
+  // orgs, so no UPDATE trigger is needed. Required so the row carries its own
+  // tenant scope (matches the project-wide rule: every tenant entity has
+  // organizationId) and so the MissingOrgFilter guard can verify reads/writes.
+  @Index()
+  @Column({ type: 'uuid', nullable: false })
+  organizationId: string;
+
+  @ManyToOne(() => Organization, { nullable: false })
+  @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
+  organization: Relation<Organization>;
 
   @Index()
   @Column({ type: 'uuid', nullable: false })
