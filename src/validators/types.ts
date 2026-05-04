@@ -16,6 +16,7 @@ export type ValidationError =
   | { code: 'UNKNOWN_INPUT'; nodeId: string; inputName: string }
   | { code: 'INVALID_ENUM_VALUE'; nodeId: string; inputName: string; value: string; allowed: readonly string[] }
   | { code: 'INVALID_TYPE'; nodeId: string; inputName: string; expected: string }
+  | { code: 'INVALID_COMPONENT_CONFIG'; nodeId: string; componentId: string; field: string; message: string }
   // Secret-ref binding (KEPT — fieldName renamed to inputName)
   | { code: 'SECRET_REF_NOT_FOUND'; nodeId: string; inputName: string; secretRefId: string }
   | { code: 'SECRET_REF_WRONG_ORG'; nodeId: string; inputName: string; secretRefId: string }

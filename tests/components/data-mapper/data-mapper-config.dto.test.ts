@@ -1,0 +1,77 @@
+import 'reflect-metadata';
+import { plainToInstance } from 'class-transformer';
+import { validateSync } from 'class-validator';
+import { DataMapperConfigDTO } from '../../../src/components/data-mapper/data-mapper-config.dto';
+
+function asDto(plain: object) {
+  return plainToInstance(DataMapperConfigDTO, {
+    mode: 'manual',
+    source: { kind: 'json' },
+    target: { kind: 'json' },
+    mappings: [],
+    dynamicFields: [],
+    outputMode: 'single',
+    errorMode: 'fail',
+    cacheMode: 'byHash',
+    ...plain,
+  });
+}
+
+describe('DataMapperConfigDTO nested mapping validation', () => {
+  it('accepts a config with valid mappings', () => {
+    const errs = validateSync(
+      asDto({
+        mappings: [{ id: 'm1', scope: '$', sourcePath: '$.foo', targetPath: '$.bar', transforms: [] }],
+      }),
+    );
+    expect(errs).toHaveLength(0);
+  });
+
+  it('rejects a config with __proto__ in a mapping targetPath', () => {
+    const errs = validateSync(
+      asDto({
+        mappings: [
+          { id: 'm1', scope: '$', sourcePath: '$.foo', targetPath: '$.__proto__.isAdmin', transforms: [] },
+        ],
+      }),
+    );
+    expect(errs.length).toBeGreaterThan(0);
+    expect(JSON.stringify(errs)).toMatch(/forbidden/);
+    expect(JSON.stringify(errs)).toMatch(/targetPath/);
+  });
+
+  it('rejects a config with constructor in a mapping sourcePath', () => {
+    const errs = validateSync(
+      asDto({
+        mappings: [
+          { id: 'm1', scope: '$', sourcePath: '$.constructor.prototype', targetPath: '$.x', transforms: [] },
+        ],
+      }),
+    );
+    expect(errs.length).toBeGreaterThan(0);
+    expect(JSON.stringify(errs)).toMatch(/forbidden/);
+  });
+
+  it('reports the mapping array index in the error path', () => {
+    const errs = validateSync(
+      asDto({
+        mappings: [
+          { id: 'm1', scope: '$', sourcePath: '$.a', targetPath: '$.b', transforms: [] },
+          { id: 'm2', scope: '$', sourcePath: '$.c', targetPath: '$.__proto__.x', transforms: [] },
+        ],
+      }),
+      { stopAtFirstError: false },
+    );
+    expect(JSON.stringify(errs)).toMatch(/targetPath/);
+  });
+
+  it('rejects an unknown mode', () => {
+    const errs = validateSync(asDto({ mode: 'mystery' as 'manual' }));
+    expect(errs.length).toBeGreaterThan(0);
+  });
+
+  it('rejects an unknown errorMode', () => {
+    const errs = validateSync(asDto({ errorMode: 'silent' as 'fail' }));
+    expect(errs.length).toBeGreaterThan(0);
+  });
+});

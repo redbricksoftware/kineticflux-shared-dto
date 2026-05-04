@@ -59,6 +59,12 @@ export type ValidationError = {
     inputName: string;
     expected: string;
 } | {
+    code: 'INVALID_COMPONENT_CONFIG';
+    nodeId: string;
+    componentId: string;
+    field: string;
+    message: string;
+} | {
     code: 'SECRET_REF_NOT_FOUND';
     nodeId: string;
     inputName: string;

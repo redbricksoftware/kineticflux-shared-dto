@@ -1,4 +1,4 @@
-import type { FieldMappingDTO } from './field-mapping.dto';
+import { FieldMappingDTO } from './field-mapping.dto';
 import type { SchemaConfigDTO } from './schema-config.dto';
 /**
  * The vertex-saved config object for a Data Mapper instance.
@@ -6,10 +6,22 @@ import type { SchemaConfigDTO } from './schema-config.dto';
  *
  * Spec §7. Phase 1 covers `mode === 'manual'`. Phase 2 adds `'ai'` and the
  * `ai?: AiConfigDTO` field; Phase 2 also begins populating `dynamicFields`.
+ *
+ * Class form (not interface) so svc's FlowGraphValidator can run
+ * `validateSync(plainToInstance(DataMapperConfigDTO, node.data.config))`
+ * to enforce per-mapping path constraints at the API boundary. Without
+ * this, the @Matches decorators on FieldMappingDTO never fire because
+ * UpdateFlowDTO.data is @IsObject() and class-validator does not recurse
+ * into the FlowGraph.
  */
-export interface DataMapperConfigDTO {
+export declare class DataMapperConfigDTO {
     /** Phase 1: only 'manual'. Phase 2 adds 'ai'. */
     mode: 'manual';
+    /**
+     * SchemaConfigDTO is still an interface (no validators yet) — left as
+     * @IsObject() pending its own class conversion. Path errors in mappings
+     * are the security-critical surface; schema shape is operator-tooling.
+     */
     source: SchemaConfigDTO;
     target: SchemaConfigDTO;
     /** Manual-mode mappings. Empty in Phase 1 if user has authored nothing. */
