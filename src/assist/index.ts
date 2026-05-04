@@ -8,3 +8,5 @@ export * from './start-assist-message.dto';
 export * from './submit-assist-form.dto';
 export * from './secret-from-form.dto';
 export * from './propose-config-update.dto';
+export * from './assistPlatformConfig.entity';
+export * from './assistOrgConfig.entity';

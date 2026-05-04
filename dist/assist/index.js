@@ -24,3 +24,5 @@ __exportStar(require("./start-assist-message.dto"), exports);
 __exportStar(require("./submit-assist-form.dto"), exports);
 __exportStar(require("./secret-from-form.dto"), exports);
 __exportStar(require("./propose-config-update.dto"), exports);
+__exportStar(require("./assistPlatformConfig.entity"), exports);
+__exportStar(require("./assistOrgConfig.entity"), exports);
