@@ -36,6 +36,8 @@ let SecretAccessLog = class SecretAccessLog {
     organizationId;
     organization;
     secretRefId;
+    // Loose reference: audit logs record events for refs that may not exist yet
+    // (mid-create rollback), have been deleted, or never existed (AUTH_FAILED).
     secretRef;
     actorType;
     actorId;
@@ -65,7 +67,11 @@ __decorate([
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "secretRefId", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => secretRef_entity_1.SecretRef, { nullable: true, onDelete: 'SET NULL' }),
+    (0, typeorm_1.ManyToOne)(() => secretRef_entity_1.SecretRef, {
+        nullable: true,
+        onDelete: 'SET NULL',
+        createForeignKeyConstraints: false,
+    }),
     (0, typeorm_1.JoinColumn)({ name: 'secretRefId', referencedColumnName: 'secretRefId' }),
     __metadata("design:type", Object)
 ], SecretAccessLog.prototype, "secretRef", void 0);

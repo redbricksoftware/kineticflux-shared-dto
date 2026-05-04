@@ -45,7 +45,13 @@ export class SecretAccessLog {
   @Column({ type: 'uuid', nullable: true })
   secretRefId?: string;
 
-  @ManyToOne(() => SecretRef, { nullable: true, onDelete: 'SET NULL' })
+  // Loose reference: audit logs record events for refs that may not exist yet
+  // (mid-create rollback), have been deleted, or never existed (AUTH_FAILED).
+  @ManyToOne(() => SecretRef, {
+    nullable: true,
+    onDelete: 'SET NULL',
+    createForeignKeyConstraints: false,
+  })
   @JoinColumn({ name: 'secretRefId', referencedColumnName: 'secretRefId' })
   secretRef?: Relation<SecretRef>;
 
