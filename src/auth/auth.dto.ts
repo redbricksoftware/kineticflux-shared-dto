@@ -83,7 +83,6 @@ export class UserSummaryDTO {
 
 export class LoginResponseDTO {
   @ApiProperty() accessToken: string;
-  @ApiProperty() refreshToken: string;
   @ApiProperty({ type: () => UserSummaryDTO }) user: UserSummaryDTO;
 }
 

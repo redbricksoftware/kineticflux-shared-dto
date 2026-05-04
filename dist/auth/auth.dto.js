@@ -148,7 +148,6 @@ __decorate([
 ], UserSummaryDTO.prototype, "isAccountActive", void 0);
 class LoginResponseDTO {
     accessToken;
-    refreshToken;
     user;
 }
 exports.LoginResponseDTO = LoginResponseDTO;
@@ -156,10 +155,6 @@ __decorate([
     (0, swagger_1.ApiProperty)(),
     __metadata("design:type", String)
 ], LoginResponseDTO.prototype, "accessToken", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)(),
-    __metadata("design:type", String)
-], LoginResponseDTO.prototype, "refreshToken", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ type: () => UserSummaryDTO }),
     __metadata("design:type", UserSummaryDTO)

@@ -33,7 +33,6 @@ export declare class UserSummaryDTO {
 }
 export declare class LoginResponseDTO {
     accessToken: string;
-    refreshToken: string;
     user: UserSummaryDTO;
 }
 export declare class UserPermissionEntryDTO {
