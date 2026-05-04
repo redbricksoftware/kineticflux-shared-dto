@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsObject, IsOptional, IsUUID, Min } from 'class-validator';
 import {
+  Check,
   Column,
   CreateDateColumn,
   Entity,
@@ -13,6 +14,7 @@ import {
 import { Organization } from '../auth/organization.entity';
 import { User } from '../auth/user.entity';
 import {
+  FlowRunKindENUM,
   RunPriorityTierENUM,
   RunStatusENUM,
   RunTriggerENUM,
@@ -21,6 +23,7 @@ import { StandardFields } from '../shared/models/standardField.entity';
 import type { FlowGraph } from './flow.entity';
 import { Flow } from './flow.entity';
 
+@Check(`("kind" = 'FULL' AND "targetVertexId" IS NULL) OR ("kind" = 'PARTIAL' AND "targetVertexId" IS NOT NULL)`)
 @Index(['organizationId', 'status'])
 @Index(['status', 'heartbeatAt'])
 @Index(['parentFlowRunId'])
@@ -65,6 +68,12 @@ export class FlowRun {
 
   @Column({ type: 'enum', enum: RunPriorityTierENUM, nullable: false })
   priorityTier: RunPriorityTierENUM;
+
+  @Column({ type: 'enum', enum: FlowRunKindENUM, nullable: false, default: FlowRunKindENUM.FULL })
+  kind: FlowRunKindENUM;
+
+  @Column({ type: 'text', nullable: true })
+  targetVertexId: string | null;
 
   @Column({ type: 'jsonb', nullable: false, default: () => `'{}'` })
   inputs: object;
