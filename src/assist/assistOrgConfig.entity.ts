@@ -24,6 +24,9 @@ export class AssistOrgConfig {
   @Column({ type: 'uuid', nullable: true })
   apiKeySecretRefId: string | null;
 
+  @Column({ type: 'text', nullable: true })
+  baseUrl: string | null;
+
   @Column({ type: 'uuid', nullable: true })
   updatedByUserId: string | null;
 
@@ -53,6 +56,12 @@ export class UpdateAssistOrgConfigDTO {
   @IsString()
   @Length(1, 1024)
   apiKey?: string;
+
+  @ApiPropertyOptional({ description: 'Base URL for Ollama. Defaults to http://localhost:11434 at resolve time.', maxLength: 500 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  baseUrl?: string;
 }
 
 export interface AssistOrgConfigViewDTO {
@@ -61,4 +70,5 @@ export interface AssistOrgConfigViewDTO {
   modelId: string | null;
   hasApiKey: boolean;
   updatedAt: string | null;
+  baseUrl: string | null;
 }

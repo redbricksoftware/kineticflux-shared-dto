@@ -20,6 +20,7 @@ let AssistPlatformConfig = class AssistPlatformConfig {
     provider;
     modelId;
     apiKeyVaultPath;
+    baseUrl;
     updatedByUserId;
     standardFields;
 };
@@ -41,6 +42,10 @@ __decorate([
     __metadata("design:type", Object)
 ], AssistPlatformConfig.prototype, "apiKeyVaultPath", void 0);
 __decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], AssistPlatformConfig.prototype, "baseUrl", void 0);
+__decorate([
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], AssistPlatformConfig.prototype, "updatedByUserId", void 0);
@@ -55,6 +60,7 @@ class UpdateAssistPlatformConfigDTO {
     provider;
     modelId;
     apiKey;
+    baseUrl;
 }
 exports.UpdateAssistPlatformConfigDTO = UpdateAssistPlatformConfigDTO;
 __decorate([
@@ -77,3 +83,10 @@ __decorate([
     (0, class_validator_1.Length)(1, 1024),
     __metadata("design:type", String)
 ], UpdateAssistPlatformConfigDTO.prototype, "apiKey", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Base URL for Ollama. Defaults to http://localhost:11434 at resolve time.', maxLength: 500 }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(500),
+    __metadata("design:type", String)
+], UpdateAssistPlatformConfigDTO.prototype, "baseUrl", void 0);

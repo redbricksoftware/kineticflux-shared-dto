@@ -1,3 +1,4 @@
 export declare enum AssistProviderENUM {
-    ANTHROPIC = "ANTHROPIC"
+    ANTHROPIC = "ANTHROPIC",
+    OLLAMA = "OLLAMA"
 }

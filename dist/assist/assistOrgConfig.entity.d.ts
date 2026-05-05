@@ -9,6 +9,7 @@ export declare class AssistOrgConfig {
     provider: AssistProviderENUM;
     modelId: string;
     apiKeySecretRefId: string | null;
+    baseUrl: string | null;
     updatedByUserId: string | null;
     standardFields: StandardFields;
 }
@@ -17,6 +18,7 @@ export declare class UpdateAssistOrgConfigDTO {
     provider?: AssistProviderENUM;
     modelId?: string;
     apiKey?: string;
+    baseUrl?: string;
 }
 export interface AssistOrgConfigViewDTO {
     mode: AssistModeENUM;
@@ -24,4 +26,5 @@ export interface AssistOrgConfigViewDTO {
     modelId: string | null;
     hasApiKey: boolean;
     updatedAt: string | null;
+    baseUrl: string | null;
 }
