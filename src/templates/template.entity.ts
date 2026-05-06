@@ -60,6 +60,12 @@ export class Template {
   @Column({ type: 'timestamptz', nullable: true })
   deletedAt: Date | null;
 
+  @Column({ type: 'text', nullable: true })
+  aiSummary: string | null;
+
+  @Column({ type: 'text', nullable: true })
+  aiUsageNotes: string | null;
+
   @ManyToMany(() => Category)
   @JoinTable({
     name: 'template_categories',
@@ -165,6 +171,16 @@ export class UpdateTemplateDTO {
   @MaxLength(32)
   gradient?: string;
 
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  aiSummary?: string;
+
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  aiUsageNotes?: string;
+
   @ApiPropertyOptional({ type: [BlankedFieldDTO] })
   @IsArray()
   @ValidateNested({ each: true })
@@ -211,6 +227,18 @@ export class PatchTemplateDTO {
   @IsOptional()
   gradient?: string | null;
 
+  @ApiPropertyOptional({ nullable: true })
+  @ValidateIf((_, v) => v !== null)
+  @IsString()
+  @IsOptional()
+  aiSummary?: string | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  @ValidateIf((_, v) => v !== null)
+  @IsString()
+  @IsOptional()
+  aiUsageNotes?: string | null;
+
   @ApiPropertyOptional({ type: [String], format: 'uuid' })
   @IsArray()
   @IsUUID(undefined, { each: true })
@@ -240,6 +268,12 @@ export class TemplateRowDTO {
 
   @ApiPropertyOptional({ nullable: true })
   gradient: string | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  aiSummary: string | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  aiUsageNotes: string | null;
 
   @ApiPropertyOptional({ nullable: true })
   archivedAt: Date | null;
