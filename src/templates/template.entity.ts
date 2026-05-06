@@ -120,6 +120,16 @@ export class CreateTemplateDTO {
   @MaxLength(32)
   gradient?: string;
 
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  aiSummary?: string;
+
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  aiUsageNotes?: string;
+
   @ApiPropertyOptional({ type: [BlankedFieldDTO] })
   @IsArray()
   @ValidateNested({ each: true })
