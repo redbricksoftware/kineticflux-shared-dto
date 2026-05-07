@@ -79,6 +79,11 @@ export type ValidationError = {
     nodeId: string;
     inputName: string;
     secretRefId: string;
+} | {
+    code: 'SECRET_VAULT_MISSING';
+    nodeId: string;
+    inputName: string;
+    secretRefId: string;
 };
 export interface SecretRefRow {
     secretRefId: string;

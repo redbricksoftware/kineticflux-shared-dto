@@ -20,7 +20,10 @@ export type ValidationError =
   // Secret-ref binding (KEPT — fieldName renamed to inputName)
   | { code: 'SECRET_REF_NOT_FOUND'; nodeId: string; inputName: string; secretRefId: string }
   | { code: 'SECRET_REF_WRONG_ORG'; nodeId: string; inputName: string; secretRefId: string }
-  | { code: 'SECRET_REF_INACTIVE'; nodeId: string; inputName: string; secretRefId: string };
+  | { code: 'SECRET_REF_INACTIVE'; nodeId: string; inputName: string; secretRefId: string }
+  // SecretRef row exists, but Vault has no data at its vaultPath — drift between
+  // Postgres and Vault. Permanent (no retry) until the user re-puts the secret.
+  | { code: 'SECRET_VAULT_MISSING'; nodeId: string; inputName: string; secretRefId: string };
 
 export interface SecretRefRow {
   secretRefId: string;
