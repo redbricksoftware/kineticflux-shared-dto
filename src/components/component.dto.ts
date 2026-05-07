@@ -10,6 +10,11 @@ export interface CommonInputFields {
   info?: string;            // tooltip / help text
   required?: boolean;
   advanced?: boolean;       // hide behind an "Advanced" disclosure in the palette UI
+  /** Optional disambiguation note for AI agents. Use when the display name or
+   *  common user phrasing differs from the snake_case `name` key, e.g. when a
+   *  field has an acronym or alias ("Also called 'AOID' or 'worker ID'").
+   *  Propagates through the manifest and is included in AI context automatically. */
+  aiHint?: string;
 }
 
 // ─── Input variants ──────────────────────────────────────────────────────────

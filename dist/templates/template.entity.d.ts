@@ -18,6 +18,8 @@ export declare class Template {
     updatedBy: string | null;
     archivedAt: Date | null;
     deletedAt: Date | null;
+    aiSummary: string | null;
+    aiUsageNotes: string | null;
     categories: Category[];
     createdAt: Date;
     updatedAt: Date;
@@ -32,6 +34,8 @@ export declare class CreateTemplateDTO {
     description?: string;
     icon?: string;
     gradient?: string;
+    aiSummary?: string;
+    aiUsageNotes?: string;
     blankedFields?: BlankedFieldDTO[];
     categoryIds?: string[];
     scope: TemplateScopeENUM;
@@ -43,6 +47,8 @@ export declare class UpdateTemplateDTO {
     description?: string;
     icon?: string;
     gradient?: string;
+    aiSummary?: string;
+    aiUsageNotes?: string;
     blankedFields?: BlankedFieldDTO[];
     categoryIds?: string[];
 }
@@ -55,6 +61,8 @@ export declare class PatchTemplateDTO {
     description?: string | null;
     icon?: string | null;
     gradient?: string | null;
+    aiSummary?: string | null;
+    aiUsageNotes?: string | null;
     categoryIds?: string[];
 }
 export declare class TemplateRowDTO {
@@ -65,6 +73,8 @@ export declare class TemplateRowDTO {
     description: string | null;
     icon: string | null;
     gradient: string | null;
+    aiSummary: string | null;
+    aiUsageNotes: string | null;
     archivedAt: Date | null;
     categories: CategoryRowDTO[];
     createdBy: string | null;

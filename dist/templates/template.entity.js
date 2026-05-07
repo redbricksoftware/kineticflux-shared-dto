@@ -32,6 +32,8 @@ let Template = class Template {
     updatedBy;
     archivedAt;
     deletedAt;
+    aiSummary;
+    aiUsageNotes;
     categories;
     createdAt;
     updatedAt;
@@ -98,6 +100,14 @@ __decorate([
     __metadata("design:type", Object)
 ], Template.prototype, "deletedAt", void 0);
 __decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "aiSummary", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "aiUsageNotes", void 0);
+__decorate([
     (0, typeorm_1.ManyToMany)(() => category_entity_1.Category),
     (0, typeorm_1.JoinTable)({
         name: 'template_categories',
@@ -141,6 +151,8 @@ class CreateTemplateDTO {
     description;
     icon;
     gradient;
+    aiSummary;
+    aiUsageNotes;
     blankedFields = [];
     categoryIds = [];
     scope;
@@ -179,6 +191,18 @@ __decorate([
     __metadata("design:type", String)
 ], CreateTemplateDTO.prototype, "gradient", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateTemplateDTO.prototype, "aiSummary", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateTemplateDTO.prototype, "aiUsageNotes", void 0);
+__decorate([
     (0, swagger_1.ApiPropertyOptional)({ type: [BlankedFieldDTO] }),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.ValidateNested)({ each: true }),
@@ -211,6 +235,8 @@ class UpdateTemplateDTO {
     description;
     icon;
     gradient;
+    aiSummary;
+    aiUsageNotes;
     blankedFields = [];
     categoryIds;
 }
@@ -247,6 +273,18 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateTemplateDTO.prototype, "gradient", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateTemplateDTO.prototype, "aiSummary", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateTemplateDTO.prototype, "aiUsageNotes", void 0);
+__decorate([
     (0, swagger_1.ApiPropertyOptional)({ type: [BlankedFieldDTO] }),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.ValidateNested)({ each: true }),
@@ -271,6 +309,8 @@ class PatchTemplateDTO {
     description;
     icon;
     gradient;
+    aiSummary;
+    aiUsageNotes;
     categoryIds;
 }
 exports.PatchTemplateDTO = PatchTemplateDTO;
@@ -305,6 +345,20 @@ __decorate([
     __metadata("design:type", Object)
 ], PatchTemplateDTO.prototype, "gradient", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, class_validator_1.ValidateIf)((_, v) => v !== null),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], PatchTemplateDTO.prototype, "aiSummary", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, class_validator_1.ValidateIf)((_, v) => v !== null),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], PatchTemplateDTO.prototype, "aiUsageNotes", void 0);
+__decorate([
     (0, swagger_1.ApiPropertyOptional)({ type: [String], format: 'uuid' }),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.IsUUID)(undefined, { each: true }),
@@ -320,6 +374,8 @@ class TemplateRowDTO {
     description;
     icon;
     gradient;
+    aiSummary;
+    aiUsageNotes;
     archivedAt;
     categories;
     createdBy;
@@ -356,6 +412,14 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
     __metadata("design:type", Object)
 ], TemplateRowDTO.prototype, "gradient", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    __metadata("design:type", Object)
+], TemplateRowDTO.prototype, "aiSummary", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    __metadata("design:type", Object)
+], TemplateRowDTO.prototype, "aiUsageNotes", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
     __metadata("design:type", Object)

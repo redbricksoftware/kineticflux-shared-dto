@@ -8,6 +8,11 @@ export interface CommonInputFields {
     info?: string;
     required?: boolean;
     advanced?: boolean;
+    /** Optional disambiguation note for AI agents. Use when the display name or
+     *  common user phrasing differs from the snake_case `name` key, e.g. when a
+     *  field has an acronym or alias ("Also called 'AOID' or 'worker ID'").
+     *  Propagates through the manifest and is included in AI context automatically. */
+    aiHint?: string;
 }
 export interface SecretInputDTO extends CommonInputFields {
     type: InputTypeENUM.SECRET;
