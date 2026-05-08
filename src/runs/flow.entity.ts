@@ -48,6 +48,12 @@ export class Flow {
   @Column({ type: 'text', nullable: true })
   description: string | null;
 
+  @Column({ type: 'text', nullable: true })
+  icon: string | null;
+
+  @Column({ type: 'text', nullable: true })
+  gradient: string | null;
+
   @Index()
   @Column({ type: 'uuid', nullable: true })
   basedOnTemplateId: string | null;
@@ -71,6 +77,18 @@ export class CreateFlowDTO {
   @IsOptional()
   @MaxLength(1000)
   description?: string;
+
+  @ApiPropertyOptional({ description: 'Lucide icon name (e.g. "Workflow", "Mail")' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(64)
+  icon?: string;
+
+  @ApiPropertyOptional({ description: 'Gradient index string from gradients.ts (e.g. "0", "5")' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(64)
+  gradient?: string;
 
   @ApiPropertyOptional({
     description: 'ReactFlow graph definition: { nodes, edges, viewport }. Defaults to empty graph.',
@@ -100,6 +118,18 @@ export class UpdateFlowDTO {
   @MaxLength(1000)
   description?: string | null;
 
+  @ApiPropertyOptional({ description: 'Lucide icon name' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(64)
+  icon?: string;
+
+  @ApiPropertyOptional({ description: 'Gradient index string' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(64)
+  gradient?: string;
+
   @ApiPropertyOptional({ description: 'ReactFlow graph definition: { nodes, edges, viewport }.' })
   @IsObject()
   @IsOptional()
@@ -123,6 +153,12 @@ export class FlowRowDTO {
 
   @ApiPropertyOptional({ nullable: true })
   description: string | null;
+
+  @ApiPropertyOptional({ nullable: true, description: 'Lucide icon name' })
+  icon: string | null;
+
+  @ApiPropertyOptional({ nullable: true, description: 'Gradient index string' })
+  gradient: string | null;
 
   @ApiProperty()
   isActive: boolean;

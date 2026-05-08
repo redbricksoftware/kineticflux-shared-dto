@@ -15,6 +15,8 @@ export declare class Flow {
     data: FlowGraph;
     isActive: boolean;
     description: string | null;
+    icon: string | null;
+    gradient: string | null;
     basedOnTemplateId: string | null;
     basedOnTemplate: Relation<Template> | null;
     standardFields: StandardFields;
@@ -22,12 +24,16 @@ export declare class Flow {
 export declare class CreateFlowDTO {
     name: string;
     description?: string;
+    icon?: string;
+    gradient?: string;
     data?: FlowGraph;
     basedOnTemplateId?: string;
 }
 export declare class UpdateFlowDTO {
     name?: string;
     description?: string | null;
+    icon?: string;
+    gradient?: string;
     data?: FlowGraph;
     isActive?: boolean;
 }
@@ -36,6 +42,8 @@ export declare class FlowRowDTO {
     organizationId: string;
     name: string;
     description: string | null;
+    icon: string | null;
+    gradient: string | null;
     isActive: boolean;
     basedOnTemplateId: string | null;
     createdAt: Date | null;

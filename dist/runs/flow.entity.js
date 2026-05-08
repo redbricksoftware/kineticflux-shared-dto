@@ -24,6 +24,8 @@ let Flow = class Flow {
     data;
     isActive;
     description;
+    icon;
+    gradient;
     basedOnTemplateId;
     basedOnTemplate;
     standardFields;
@@ -64,6 +66,14 @@ __decorate([
     __metadata("design:type", Object)
 ], Flow.prototype, "description", void 0);
 __decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "icon", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "gradient", void 0);
+__decorate([
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
@@ -83,6 +93,8 @@ exports.Flow = Flow = __decorate([
 class CreateFlowDTO {
     name;
     description;
+    icon;
+    gradient;
     data;
     basedOnTemplateId;
 }
@@ -100,6 +112,20 @@ __decorate([
     (0, class_validator_1.MaxLength)(1000),
     __metadata("design:type", String)
 ], CreateFlowDTO.prototype, "description", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Lucide icon name (e.g. "Workflow", "Mail")' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(64),
+    __metadata("design:type", String)
+], CreateFlowDTO.prototype, "icon", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Gradient index string from gradients.ts (e.g. "0", "5")' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(64),
+    __metadata("design:type", String)
+], CreateFlowDTO.prototype, "gradient", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'ReactFlow graph definition: { nodes, edges, viewport }. Defaults to empty graph.',
@@ -119,6 +145,8 @@ class UpdateFlowDTO {
     name;
     // Three-state field: absent = leave alone, null = clear, string = set.
     description;
+    icon;
+    gradient;
     data;
     isActive;
 }
@@ -138,6 +166,20 @@ __decorate([
     __metadata("design:type", Object)
 ], UpdateFlowDTO.prototype, "description", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Lucide icon name' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(64),
+    __metadata("design:type", String)
+], UpdateFlowDTO.prototype, "icon", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Gradient index string' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(64),
+    __metadata("design:type", String)
+], UpdateFlowDTO.prototype, "gradient", void 0);
+__decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'ReactFlow graph definition: { nodes, edges, viewport }.' }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
@@ -154,6 +196,8 @@ class FlowRowDTO {
     organizationId;
     name;
     description;
+    icon;
+    gradient;
     isActive;
     basedOnTemplateId;
     createdAt;
@@ -176,6 +220,14 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
     __metadata("design:type", Object)
 ], FlowRowDTO.prototype, "description", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true, description: 'Lucide icon name' }),
+    __metadata("design:type", Object)
+], FlowRowDTO.prototype, "icon", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true, description: 'Gradient index string' }),
+    __metadata("design:type", Object)
+], FlowRowDTO.prototype, "gradient", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)(),
     __metadata("design:type", Boolean)
