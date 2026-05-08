@@ -202,6 +202,7 @@ class FlowRowDTO {
     basedOnTemplateId;
     createdAt;
     updatedAt;
+    componentIds;
 }
 exports.FlowRowDTO = FlowRowDTO;
 __decorate([
@@ -244,3 +245,10 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ nullable: true, description: 'Standard updatedDate' }),
     __metadata("design:type", Object)
 ], FlowRowDTO.prototype, "updatedAt", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        type: [String],
+        description: 'Unique componentId values of every component vertex in the flow graph.',
+    }),
+    __metadata("design:type", Array)
+], FlowRowDTO.prototype, "componentIds", void 0);

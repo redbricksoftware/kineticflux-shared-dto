@@ -48,4 +48,5 @@ export declare class FlowRowDTO {
     basedOnTemplateId: string | null;
     createdAt: Date | null;
     updatedAt: Date | null;
+    componentIds: string[];
 }

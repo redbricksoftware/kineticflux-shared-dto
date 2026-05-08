@@ -171,4 +171,10 @@ export class FlowRowDTO {
 
   @ApiPropertyOptional({ nullable: true, description: 'Standard updatedDate' })
   updatedAt: Date | null;
+
+  @ApiProperty({
+    type: [String],
+    description: 'Unique componentId values of every component vertex in the flow graph.',
+  })
+  componentIds: string[];
 }
