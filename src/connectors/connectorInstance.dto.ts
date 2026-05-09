@@ -3,89 +3,199 @@ import { IsBoolean, IsObject, IsOptional, IsString, IsUUID, Length } from 'class
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum';
 
 export class CreateConnectorInstanceDTO {
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Catalog connector this instance binds to.',
+    example: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
+    type: String,
+    format: 'uuid',
+  })
   @IsUUID()
   connectorId: string;
 
-  @ApiProperty({ minLength: 1, maxLength: 100 })
+  @ApiProperty({
+    description: 'User-facing instance name. Unique per (organizationId, name).',
+    example: 'Production Slack',
+    type: String,
+    minLength: 1,
+    maxLength: 100,
+  })
   @IsString()
   @Length(1, 100)
   name: string;
 
-  @ApiPropertyOptional({ format: 'uuid', description: 'Required when connector authType !== NONE' })
+  @ApiPropertyOptional({
+    description: 'Owning org SecretRef holding the credential. Required when connector authType !== NONE.',
+    example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
+    type: String,
+    format: 'uuid',
+  })
   @IsUUID()
   @IsOptional()
   secretRefId?: string;
 
-  @ApiPropertyOptional({ description: 'Free-form per-vendor metadata' })
+  @ApiPropertyOptional({
+    description: 'Free-form per-vendor metadata (workspace ids, region, etc.). Stored verbatim as JSON.',
+    type: 'object',
+    additionalProperties: true,
+    example: { workspaceId: 'T01ABCDEF', region: 'us-east-1' },
+  })
   @IsObject()
   @IsOptional()
   metadata?: Record<string, unknown>;
 }
 
 export class UpdateConnectorInstanceDTO {
-  @ApiPropertyOptional({ minLength: 1, maxLength: 100 })
+  @ApiPropertyOptional({
+    description: 'New user-facing instance name. Unique per (organizationId, name).',
+    example: 'Production Slack (renamed)',
+    type: String,
+    minLength: 1,
+    maxLength: 100,
+  })
   @IsString()
   @IsOptional()
   @Length(1, 100)
   name?: string;
 
-  @ApiPropertyOptional({ format: 'uuid' })
+  @ApiPropertyOptional({
+    description: 'Replacement SecretRef id. Required when connector authType !== NONE.',
+    example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
+    type: String,
+    format: 'uuid',
+  })
   @IsUUID()
   @IsOptional()
   secretRefId?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Soft-disable flag. Disabled instances cause runs that reference them to fail at start.',
+    example: true,
+    type: Boolean,
+  })
   @IsBoolean()
   @IsOptional()
   enabled?: boolean;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Free-form per-vendor metadata. Replaces the existing object on PATCH.',
+    type: 'object',
+    additionalProperties: true,
+    example: { workspaceId: 'T01ABCDEF', region: 'us-east-1' },
+  })
   @IsObject()
   @IsOptional()
   metadata?: Record<string, unknown>;
 }
 
 export class ConnectorInstanceRowDTO {
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Connector instance primary key.',
+    example: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
+    type: String,
+    format: 'uuid',
+  })
   connectorInstanceId: string;
 
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Owning organization id.',
+    example: '11111111-2222-3333-4444-555555555555',
+    type: String,
+    format: 'uuid',
+  })
   organizationId: string;
 
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Catalog connector this instance binds to.',
+    example: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
+    type: String,
+    format: 'uuid',
+  })
   connectorId: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Vendor slug copied from the catalog Connector for display convenience.',
+    example: 'slack',
+    type: String,
+  })
   connectorVendor: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Display name copied from the catalog Connector for display convenience.',
+    example: 'Slack',
+    type: String,
+  })
   connectorDisplayName: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Icon copied from the catalog Connector; null if catalog has no icon.',
+    example: 'slack',
+    type: String,
+    nullable: true,
+  })
   connectorIcon: string | null;
 
-  @ApiProperty({ enum: ConnectorStatusENUM })
+  @ApiProperty({
+    description: 'Lifecycle status copied from the catalog Connector.',
+    enum: ConnectorStatusENUM,
+    enumName: 'ConnectorStatusENUM',
+    example: ConnectorStatusENUM.GA,
+  })
   connectorStatus: ConnectorStatusENUM;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'User-facing instance name.',
+    example: 'Production Slack',
+    type: String,
+  })
   name: string;
 
-  @ApiPropertyOptional({ format: 'uuid' })
+  @ApiPropertyOptional({
+    description: 'Linked SecretRef id; null only when connector authType = NONE.',
+    example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   secretRefId: string | null;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Soft-disable flag. Disabled instances cause runs to fail at start.',
+    example: true,
+    type: Boolean,
+  })
   enabled: boolean;
 
-  @ApiPropertyOptional({ description: 'ISO datetime' })
+  @ApiPropertyOptional({
+    description: 'ISO datetime of the most recent vertex execution that referenced this instance; null if never used.',
+    example: '2026-05-08T13:24:00.000Z',
+    type: String,
+    format: 'date-time',
+    nullable: true,
+  })
   lastUsedAt: string | null;
 
-  @ApiProperty({ description: 'ISO datetime' })
+  @ApiProperty({
+    description: 'ISO datetime when the instance was created.',
+    example: '2026-05-01T09:12:00.000Z',
+    type: String,
+    format: 'date-time',
+  })
   createdAt: string;
 
-  @ApiProperty({ description: 'ISO datetime' })
+  @ApiProperty({
+    description: 'ISO datetime of the most recent update.',
+    example: '2026-05-07T15:42:00.000Z',
+    type: String,
+    format: 'date-time',
+  })
   updatedAt: string;
 
-  @ApiPropertyOptional({ format: 'uuid' })
+  @ApiPropertyOptional({
+    description: 'User id of the creator; null if created by the system.',
+    example: 'aa11bb22-cc33-dd44-ee55-ff6677889900',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   createdBy: string | null;
 }

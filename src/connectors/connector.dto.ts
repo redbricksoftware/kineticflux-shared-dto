@@ -5,94 +5,195 @@ import { ConnectorCategoryENUM } from '../shared/enums/connectorCategory.enum';
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum';
 
 export class CatalogConnectorDTO {
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Catalog connector primary key (UUID v4).',
+    example: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
+    type: String,
+    format: 'uuid',
+  })
   connectorId: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: "Vendor slug. Lowercase, kebab/snake; matches ComponentManifestDTO.vendor (e.g. 'adp', 'slack').",
+    example: 'slack',
+    type: String,
+  })
   vendor: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'User-facing display name shown in the catalog UI.',
+    example: 'Slack',
+    type: String,
+  })
   displayName: string;
 
-  @ApiProperty({ enum: ConnectorCategoryENUM })
+  @ApiProperty({
+    description: 'Catalog grouping for the connector picker.',
+    enum: ConnectorCategoryENUM,
+    enumName: 'ConnectorCategoryENUM',
+    example: ConnectorCategoryENUM.COMMUNICATIONS,
+  })
   category: ConnectorCategoryENUM;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Lucide icon name or vendor logo identifier; null if no icon is set.',
+    example: 'slack',
+    type: String,
+    nullable: true,
+  })
   icon: string | null;
 
-  @ApiProperty({ enum: ConnectorAuthTypeENUM })
+  @ApiProperty({
+    description: 'Authentication scheme expected when an instance is created for this connector.',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    example: ConnectorAuthTypeENUM.OAUTH2,
+  })
   authType: ConnectorAuthTypeENUM;
 
-  @ApiProperty({ enum: ConnectorStatusENUM })
+  @ApiProperty({
+    description: 'Lifecycle / readiness status of the connector in the catalog.',
+    enum: ConnectorStatusENUM,
+    enumName: 'ConnectorStatusENUM',
+    example: ConnectorStatusENUM.GA,
+  })
   status: ConnectorStatusENUM;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Public docs landing page URL; null if no docs are linked.',
+    example: 'https://api.slack.com/',
+    type: String,
+    nullable: true,
+  })
   docsUrl: string | null;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'User-facing message shown when status = DEPRECATED; null otherwise.',
+    example: 'Use the Slack v2 connector instead.',
+    type: String,
+    nullable: true,
+  })
   deprecationNote: string | null;
 }
 
 export class CreateCatalogConnectorDTO {
-  @ApiProperty({ description: "Vendor slug, e.g. 'adp'" })
+  @ApiProperty({
+    description: "Vendor slug, e.g. 'adp', 'slack'. Lowercase, must match ComponentManifestDTO.vendor.",
+    example: 'adp',
+    type: String,
+  })
   @IsString()
   vendor: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'User-facing display name shown in the catalog UI.',
+    example: 'ADP Workforce Now',
+    type: String,
+  })
   @IsString()
   displayName: string;
 
-  @ApiProperty({ enum: ConnectorCategoryENUM })
+  @ApiProperty({
+    description: 'Catalog grouping for the connector picker.',
+    enum: ConnectorCategoryENUM,
+    enumName: 'ConnectorCategoryENUM',
+    example: ConnectorCategoryENUM.HR_PAYROLL,
+  })
   @IsEnum(ConnectorCategoryENUM)
   category: ConnectorCategoryENUM;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Lucide icon name or vendor logo identifier.',
+    example: 'building-2',
+    type: String,
+  })
   @IsOptional()
   @IsString()
   icon?: string;
 
-  @ApiProperty({ enum: ConnectorAuthTypeENUM })
+  @ApiProperty({
+    description: 'Authentication scheme expected when an instance is created for this connector.',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    example: ConnectorAuthTypeENUM.OAUTH2,
+  })
   @IsEnum(ConnectorAuthTypeENUM)
   authType: ConnectorAuthTypeENUM;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Public docs landing page URL.',
+    example: 'https://developers.adp.com/',
+    type: String,
+    format: 'uri',
+  })
   @IsOptional()
   @IsUrl()
   docsUrl?: string;
 
-  @ApiPropertyOptional({ enum: ConnectorStatusENUM })
+  @ApiPropertyOptional({
+    description: 'Lifecycle / readiness status. Defaults to GA when omitted.',
+    enum: ConnectorStatusENUM,
+    enumName: 'ConnectorStatusENUM',
+    example: ConnectorStatusENUM.BETA,
+  })
   @IsOptional()
   @IsEnum(ConnectorStatusENUM)
   status?: ConnectorStatusENUM;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'User-facing message shown when status = DEPRECATED.',
+    example: 'Use the ADP v2 connector instead.',
+    type: String,
+  })
   @IsOptional()
   @IsString()
   deprecationNote?: string;
 }
 
 export class UpdateCatalogConnectorDTO {
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'New display name shown in the catalog UI.',
+    example: 'ADP Workforce Now (Production)',
+    type: String,
+  })
   @IsOptional()
   @IsString()
   displayName?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Lucide icon name or vendor logo identifier.',
+    example: 'building-2',
+    type: String,
+  })
   @IsOptional()
   @IsString()
   icon?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Public docs landing page URL.',
+    example: 'https://developers.adp.com/',
+    type: String,
+    format: 'uri',
+  })
   @IsOptional()
   @IsUrl()
   docsUrl?: string;
 
-  @ApiPropertyOptional({ enum: ConnectorStatusENUM })
+  @ApiPropertyOptional({
+    description: 'Lifecycle / readiness status of the connector.',
+    enum: ConnectorStatusENUM,
+    enumName: 'ConnectorStatusENUM',
+    example: ConnectorStatusENUM.DEPRECATED,
+  })
   @IsOptional()
   @IsEnum(ConnectorStatusENUM)
   status?: ConnectorStatusENUM;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'User-facing message shown when status = DEPRECATED.',
+    example: 'Use the ADP v2 connector instead.',
+    type: String,
+  })
   @IsOptional()
   @IsString()
   deprecationNote?: string;

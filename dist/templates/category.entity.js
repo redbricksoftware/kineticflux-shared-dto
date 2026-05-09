@@ -27,35 +27,81 @@ let Category = class Category {
 };
 exports.Category = Category;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Primary key for the Category row.',
+        example: '7e2c4a30-7b9c-4f8a-9c1e-1234567890ab',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], Category.prototype, "categoryId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Display label.',
+        example: 'Communication',
+        type: String,
+        maxLength: 64,
+    }),
     (0, typeorm_1.Column)({ type: 'varchar', length: 64, nullable: false }),
     __metadata("design:type", String)
 ], Category.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Lucide icon name.',
+        example: 'message-square',
+        type: String,
+        maxLength: 64,
+    }),
     (0, typeorm_1.Column)({ type: 'varchar', length: 64, nullable: false }),
     __metadata("design:type", String)
 ], Category.prototype, "icon", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Curated palette color key (see CATEGORY_COLOR_KEYS).',
+        example: 'BLUE',
+        enum: exports.CATEGORY_COLOR_KEYS,
+    }),
     (0, typeorm_1.Column)({ type: 'varchar', length: 16, nullable: false }),
     __metadata("design:type", String)
 ], Category.prototype, "color", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional description text.',
+        example: 'Slack, Teams, email components.',
+        type: String,
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], Category.prototype, "description", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'User id of the creator. Null for seed/platform categories.',
+        example: '11111111-1111-1111-1111-111111111111',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], Category.prototype, "createdBy", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Row creation timestamp.',
+        type: String,
+        format: 'date-time',
+    }),
     (0, typeorm_1.CreateDateColumn)({ type: 'timestamptz' }),
     __metadata("design:type", Date)
 ], Category.prototype, "createdAt", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Row last-updated timestamp.',
+        type: String,
+        format: 'date-time',
+    }),
     (0, typeorm_1.UpdateDateColumn)({ type: 'timestamptz' }),
     __metadata("design:type", Date)
 ], Category.prototype, "updatedAt", void 0);
@@ -70,24 +116,41 @@ class CreateCategoryDTO {
 }
 exports.CreateCategoryDTO = CreateCategoryDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ maxLength: 64 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Display label.',
+        example: 'Communication',
+        type: String,
+        maxLength: 64,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], CreateCategoryDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ maxLength: 64, description: 'Lucide icon name' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Lucide icon name.',
+        example: 'message-square',
+        type: String,
+        maxLength: 64,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], CreateCategoryDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: exports.CATEGORY_COLOR_KEYS }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Curated palette color key.',
+        enum: exports.CATEGORY_COLOR_KEYS,
+    }),
     (0, class_validator_1.IsIn)(exports.CATEGORY_COLOR_KEYS),
     __metadata("design:type", String)
 ], CreateCategoryDTO.prototype, "color", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional description text.',
+        example: 'Slack, Teams, email components.',
+        type: String,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
@@ -100,27 +163,45 @@ class UpdateCategoryDTO {
 }
 exports.UpdateCategoryDTO = UpdateCategoryDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ maxLength: 64 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'New display label.',
+        example: 'Communication',
+        type: String,
+        maxLength: 64,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MaxLength)(64),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateCategoryDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ maxLength: 64 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'New Lucide icon name.',
+        example: 'message-square',
+        type: String,
+        maxLength: 64,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MaxLength)(64),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateCategoryDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ enum: exports.CATEGORY_COLOR_KEYS }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'New palette color key.',
+        enum: exports.CATEGORY_COLOR_KEYS,
+    }),
     (0, class_validator_1.IsIn)(exports.CATEGORY_COLOR_KEYS),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateCategoryDTO.prototype, "color", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'New description text. `null` clears the column.',
+        example: 'Slack, Teams, email components.',
+        type: String,
+        nullable: true,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
@@ -137,35 +218,70 @@ class CategoryRowDTO {
 }
 exports.CategoryRowDTO = CategoryRowDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Category primary key.',
+        example: '7e2c4a30-7b9c-4f8a-9c1e-1234567890ab',
+        type: String,
+        format: 'uuid',
+    }),
     __metadata("design:type", String)
 ], CategoryRowDTO.prototype, "categoryId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Display label.',
+        example: 'Communication',
+        type: String,
+    }),
     __metadata("design:type", String)
 ], CategoryRowDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Lucide icon name.',
+        example: 'message-square',
+        type: String,
+    }),
     __metadata("design:type", String)
 ], CategoryRowDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: exports.CATEGORY_COLOR_KEYS }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Curated palette color key.',
+        enum: exports.CATEGORY_COLOR_KEYS,
+    }),
     __metadata("design:type", String)
 ], CategoryRowDTO.prototype, "color", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional description text.',
+        example: 'Slack, Teams, email components.',
+        type: String,
+        nullable: true,
+    }),
     __metadata("design:type", Object)
 ], CategoryRowDTO.prototype, "description", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid', nullable: true }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'User id of the creator. Null for seed/platform categories.',
+        example: '11111111-1111-1111-1111-111111111111',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     __metadata("design:type", Object)
 ], CategoryRowDTO.prototype, "createdBy", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Row creation timestamp.',
+        type: String,
+        format: 'date-time',
+    }),
     __metadata("design:type", Date)
 ], CategoryRowDTO.prototype, "createdAt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Row last-updated timestamp.',
+        type: String,
+        format: 'date-time',
+    }),
     __metadata("design:type", Date)
 ], CategoryRowDTO.prototype, "updatedAt", void 0);
 /** Body shape for assigning categories — used by template controllers. */
@@ -174,7 +290,12 @@ class AssignCategoriesDTO {
 }
 exports.AssignCategoriesDTO = AssignCategoriesDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [String], format: 'uuid' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Set of Category ids to assign to the target template (replaces previous assignments).',
+        type: [String],
+        format: 'uuid',
+        example: ['7e2c4a30-7b9c-4f8a-9c1e-1234567890ab'],
+    }),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.ArrayUnique)(),
     __metadata("design:type", Array)

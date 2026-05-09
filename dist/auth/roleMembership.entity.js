@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RoleMembership = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const organization_entity_1 = require("./organization.entity");
@@ -29,10 +30,22 @@ let RoleMembership = class RoleMembership {
 };
 exports.RoleMembership = RoleMembership;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Stable UUID for this role membership.',
+        example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], RoleMembership.prototype, "roleMembershipId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'UUID of the granted role.',
+        example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], RoleMembership.prototype, "roleId", void 0);
@@ -42,6 +55,12 @@ __decorate([
     __metadata("design:type", Object)
 ], RoleMembership.prototype, "role", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'UUID of the user who holds this role.',
+        example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], RoleMembership.prototype, "userId", void 0);
@@ -51,6 +70,13 @@ __decorate([
     __metadata("design:type", Object)
 ], RoleMembership.prototype, "user", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Organization scope for this grant. Null = platform-level grant.',
+        example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", String)
 ], RoleMembership.prototype, "organizationId", void 0);
@@ -60,10 +86,22 @@ __decorate([
     __metadata("design:type", Object)
 ], RoleMembership.prototype, "organization", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Whether the membership is currently active.',
+        example: true,
+        type: Boolean,
+    }),
     (0, typeorm_1.Column)({ type: 'boolean', default: true }),
     __metadata("design:type", Boolean)
 ], RoleMembership.prototype, "isActive", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'When the membership was deactivated, if any.',
+        example: '2026-05-09T12:34:56.789Z',
+        type: String,
+        format: 'date-time',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'timestamp', nullable: true }),
     __metadata("design:type", Date)
 ], RoleMembership.prototype, "deactivatedAt", void 0);

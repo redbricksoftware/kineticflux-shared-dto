@@ -10,11 +10,13 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RefreshTokenSession = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const user_entity_1 = require("./user.entity");
 let RefreshTokenSession = class RefreshTokenSession {
     refreshTokenSessionId;
+    // Sensitive — never serialized in responses.
     refreshTokenHash;
     platform;
     deviceInfo;
@@ -26,26 +28,55 @@ let RefreshTokenSession = class RefreshTokenSession {
 };
 exports.RefreshTokenSession = RefreshTokenSession;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Stable UUID for this refresh-token session.',
+        example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], RefreshTokenSession.prototype, "refreshTokenSessionId", void 0);
 __decorate([
+    (0, swagger_1.ApiHideProperty)(),
     (0, typeorm_1.Column)({ nullable: false }),
     __metadata("design:type", String)
 ], RefreshTokenSession.prototype, "refreshTokenHash", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Client platform identifier ("web", "ios", "android", etc.).',
+        example: 'web',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ type: 'varchar', length: 16, nullable: false, default: 'web' }),
     __metadata("design:type", String)
 ], RefreshTokenSession.prototype, "platform", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Free-form device/user-agent description, capped at 512 chars.',
+        example: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/124',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ type: 'varchar', length: 512, nullable: true }),
     __metadata("design:type", String)
 ], RefreshTokenSession.prototype, "deviceInfo", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Last time this session was used to refresh an access token.',
+        example: '2026-05-09T12:34:56.789Z',
+        type: String,
+        format: 'date-time',
+    }),
     (0, typeorm_1.Column)({ type: 'timestamp', nullable: false, default: () => 'CURRENT_TIMESTAMP' }),
     __metadata("design:type", Date)
 ], RefreshTokenSession.prototype, "lastUsed", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'When this session expires and must re-authenticate.',
+        example: '2026-06-09T12:34:56.789Z',
+        type: String,
+        format: 'date-time',
+    }),
     (0, typeorm_1.Column)({ type: 'timestamp', nullable: false }),
     __metadata("design:type", Date)
 ], RefreshTokenSession.prototype, "expiresAt", void 0);
@@ -55,6 +86,12 @@ __decorate([
     __metadata("design:type", Object)
 ], RefreshTokenSession.prototype, "user", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'UUID of the user who owns this session.',
+        example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.RelationId)((thisEntity) => thisEntity.user),
     __metadata("design:type", String)
 ], RefreshTokenSession.prototype, "userId", void 0);

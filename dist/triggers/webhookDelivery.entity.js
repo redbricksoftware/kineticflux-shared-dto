@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WebhookDelivery = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const flow_entity_1 = require("../runs/flow.entity");
@@ -64,10 +65,23 @@ let WebhookDelivery = class WebhookDelivery {
 };
 exports.WebhookDelivery = WebhookDelivery;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Primary key — one row per webhook ingress hit (accept or reject).',
+        example: '7e2c4a30-7b9c-4f8a-9c1e-1234567890ab',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], WebhookDelivery.prototype, "webhookDeliveryId", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Owning organization id. Null on NOT_FOUND reject-paths where the URL params resolve to no trigger row.',
+        example: '11111111-1111-1111-1111-111111111111',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
@@ -78,6 +92,13 @@ __decorate([
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "organization", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Resolved Trigger id. Null on NOT_FOUND reject-paths where no row matches the URL params.',
+        example: '22222222-2222-2222-2222-222222222222',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "triggerId", void 0);
@@ -87,6 +108,13 @@ __decorate([
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "trigger", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Resolved Flow id; nulls when the trigger lookup fails.',
+        example: '33333333-3333-3333-3333-333333333333',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "flowId", void 0);
@@ -96,6 +124,13 @@ __decorate([
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "flow", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Set on ACCEPTED rows; null on every reject path.',
+        example: '44444444-4444-4444-4444-444444444444',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "flowRunId", void 0);
@@ -105,38 +140,87 @@ __decorate([
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "flowRun", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Outcome of the ingress attempt.',
+        enum: trigger_enum_1.WebhookDeliveryResultENUM,
+        enumName: 'WebhookDeliveryResultENUM',
+    }),
     (0, typeorm_1.Column)({ type: 'enum', enum: trigger_enum_1.WebhookDeliveryResultENUM, nullable: false }),
     __metadata("design:type", String)
 ], WebhookDelivery.prototype, "result", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'When the ingress request was received (server-side timestamp).',
+        type: String,
+        format: 'date-time',
+    }),
     (0, typeorm_1.CreateDateColumn)({ type: 'timestamptz', name: 'receivedAt' }),
     __metadata("design:type", Date)
 ], WebhookDelivery.prototype, "receivedAt", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Caller source IP, as observed by the service.',
+        example: '203.0.113.42',
+        type: String,
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "sourceIp", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Caller User-Agent header.',
+        example: 'Stripe/1.0 (+https://stripe.com/docs/webhooks)',
+        type: String,
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "userAgent", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'SHA-256 hex of the raw request body — for forensic dedupe, not the body itself.',
+        example: '0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+        type: String,
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "bodyHash", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Signature header value as received. Kept for forensic comparison; redacted in logs. Never the secret.',
+        type: String,
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "sigHeader", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'HTTP status code returned to the caller.',
+        example: 202,
+        type: Number,
+    }),
     (0, typeorm_1.Column)({ type: 'int', nullable: false }),
     __metadata("design:type", Number)
 ], WebhookDelivery.prototype, "status", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Server-side processing latency in milliseconds.',
+        example: 17,
+        type: Number,
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'int', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "latencyMs", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Reject-path error message; capped to 500 chars by the service before insert.',
+        type: String,
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "errorMessage", void 0);

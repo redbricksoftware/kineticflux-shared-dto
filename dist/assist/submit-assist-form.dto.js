@@ -20,11 +20,20 @@ exports.SubmitAssistFormDTO = SubmitAssistFormDTO;
 __decorate([
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsUUID)(),
-    (0, swagger_1.ApiProperty)({ description: 'callId from the form-prompt block being resumed' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'callId from the form-prompt block being resumed.',
+        example: '6c2f1a8e-4b21-4d2a-9f33-1a2b3c4d5e6f',
+        type: String,
+        format: 'uuid',
+    }),
     __metadata("design:type", String)
 ], SubmitAssistFormDTO.prototype, "callId", void 0);
 __decorate([
     (0, class_validator_1.IsObject)(),
-    (0, swagger_1.ApiProperty)({ description: 'fieldName -> value (secrets replaced with { variableName })', type: 'object', additionalProperties: true }),
+    (0, swagger_1.ApiProperty)({
+        description: 'fieldName -> value map. Secret fields are replaced with { variableName } references created via the secrets-from-form endpoint; never send raw secrets here.',
+        type: 'object',
+        additionalProperties: true,
+    }),
     __metadata("design:type", Object)
 ], SubmitAssistFormDTO.prototype, "values", void 0);

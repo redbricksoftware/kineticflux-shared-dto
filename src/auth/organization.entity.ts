@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 import { RunPriorityTierENUM } from '../shared/enums/flowRun.enum';
 import { AssistModeENUM } from '../shared/enums/assistMode.enum';
@@ -5,25 +6,61 @@ import { StandardFields } from '../shared/models/standardField.entity';
 
 @Entity('organizations')
 export class Organization {
+  @ApiProperty({
+    description: 'Stable UUID for this organization (tenant boundary).',
+    example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+    type: String,
+    format: 'uuid',
+  })
   @PrimaryGeneratedColumn('uuid')
   organizationId: string;
 
+  @ApiProperty({
+    description: 'Display name shown in the UI.',
+    example: 'Acme Inc.',
+    type: String,
+  })
   @Column({ nullable: false })
   name: string;
 
+  @ApiProperty({
+    description: 'URL-safe slug, unique across all organizations. Lowercase letters, digits, hyphens.',
+    example: 'acme-inc',
+    type: String,
+  })
   @Index({ unique: true })
   @Column({ nullable: false })
   slug: string;
 
+  @ApiProperty({
+    description: 'Whether the organization is active. Inactive orgs are read-only.',
+    example: true,
+    type: Boolean,
+  })
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
 
+  @ApiProperty({
+    description: 'Maximum concurrent flow runs allowed for this organization.',
+    example: 5,
+    type: Number,
+  })
   @Column({ type: 'int', nullable: false, default: 5 })
   runsMaxConcurrent: number;
 
+  @ApiProperty({
+    enum: RunPriorityTierENUM,
+    enumName: 'RunPriorityTierENUM',
+    description: 'Priority tier used by the runner queue scheduler.',
+  })
   @Column({ type: 'enum', enum: RunPriorityTierENUM, nullable: false, default: RunPriorityTierENUM.DEFAULT })
   runsPriorityTier: RunPriorityTierENUM;
 
+  @ApiProperty({
+    enum: AssistModeENUM,
+    enumName: 'AssistModeENUM',
+    description: 'Which Assist credentials this org uses (PLATFORM_KEY = shared platform key, BYOK = customer-supplied).',
+  })
   @Column({ type: 'enum', enum: AssistModeENUM, nullable: false, default: AssistModeENUM.PLATFORM_KEY })
   assistMode: AssistModeENUM;
 

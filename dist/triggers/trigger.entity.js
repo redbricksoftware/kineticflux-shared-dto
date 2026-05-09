@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Trigger = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const flow_entity_1 = require("../runs/flow.entity");
@@ -65,10 +66,22 @@ let Trigger = class Trigger {
 };
 exports.Trigger = Trigger;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Primary key — UUID for this Trigger row.',
+        example: '7e2c4a30-7b9c-4f8a-9c1e-1234567890ab',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], Trigger.prototype, "triggerId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Owning organization id (tenant scope).',
+        example: '11111111-1111-1111-1111-111111111111',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
@@ -79,6 +92,12 @@ __decorate([
     __metadata("design:type", Object)
 ], Trigger.prototype, "organization", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Owning flow id; deletes cascade.',
+        example: '22222222-2222-2222-2222-222222222222',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], Trigger.prototype, "flowId", void 0);
@@ -88,26 +107,59 @@ __decorate([
     __metadata("design:type", Object)
 ], Trigger.prototype, "flow", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'The in-flow vertex this trigger materializes (matches `node.id` in `Flow.data`).',
+        example: 'node-webhook-1',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], Trigger.prototype, "vertexId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Discriminator for trigger kind; only WEBHOOK is persisted in Phase 1.',
+        enum: trigger_enum_1.TriggerKindENUM,
+        enumName: 'TriggerKindENUM',
+    }),
     (0, typeorm_1.Column)({ type: 'enum', enum: trigger_enum_1.TriggerKindENUM, nullable: false }),
     __metadata("design:type", String)
 ], Trigger.prototype, "kind", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Human-friendly label for the trigger; optional, free-form.',
+        example: 'Stripe charge.succeeded',
+        type: String,
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], Trigger.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Whether the trigger is currently active. Disabled triggers reject ingress with 410.',
+        example: true,
+        type: Boolean,
+    }),
     (0, typeorm_1.Column)({ type: 'boolean', nullable: false, default: true }),
     __metadata("design:type", Boolean)
 ], Trigger.prototype, "enabled", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Kind-specific configuration. For `kind === WEBHOOK`, see `WebhookTriggerConfig`. The shape is not constrained at the DB layer.',
+        type: 'object',
+        additionalProperties: true,
+    }),
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: false, default: () => `'{}'` }),
     __metadata("design:type", Object)
 ], Trigger.prototype, "config", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Reference to the SecretRef that holds the signing secret plaintext. Null when strategy is NONE. Plaintext never lands in Postgres.',
+        example: '33333333-3333-3333-3333-333333333333',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], Trigger.prototype, "signingSecretRefId", void 0);
@@ -117,6 +169,12 @@ __decorate([
     __metadata("design:type", Object)
 ], Trigger.prototype, "signingSecretRef", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Last time a request hit this trigger and was accepted. Used by the editor to display "last triggered ... ago".',
+        type: String,
+        format: 'date-time',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], Trigger.prototype, "lastTriggeredAt", void 0);

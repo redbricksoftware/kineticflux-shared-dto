@@ -14,12 +14,30 @@ import { Category, CategoryRowDTO } from './category.entity';
    OR ("scope" = 'ORG' AND "organizationId" IS NOT NULL)`,
 )
 export class Template {
+  @ApiProperty({
+    description: 'Template primary key.',
+    example: '7e2c4a30-7b9c-4f8a-9c1e-1234567890ab',
+    type: String,
+    format: 'uuid',
+  })
   @PrimaryGeneratedColumn('uuid')
   templateId: string;
 
+  @ApiProperty({
+    description: 'Visibility scope. PLATFORM templates are visible to every org; ORG templates only to their owning org.',
+    enum: TemplateScopeENUM,
+    enumName: 'TemplateScopeENUM',
+  })
   @Column({ type: 'enum', enum: TemplateScopeENUM, nullable: false })
   scope: TemplateScopeENUM;
 
+  @ApiPropertyOptional({
+    description: 'Owning organization id; null for PLATFORM-scoped templates.',
+    example: '11111111-1111-1111-1111-111111111111',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   @Index()
   @Column({ type: 'uuid', nullable: true })
   organizationId: string | null;
@@ -28,44 +46,120 @@ export class Template {
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
   organization: Relation<Organization> | null;
 
+  @ApiProperty({
+    description: 'Display name shown in the templates catalog.',
+    example: 'Stripe → Slack: payment alerts',
+    type: String,
+    maxLength: 255,
+  })
   @Column({ type: 'varchar', length: 255, nullable: false })
   name: string;
 
+  @ApiPropertyOptional({
+    description: 'Long-form description.',
+    example: 'Posts a Slack message every time Stripe records a successful charge.',
+    type: String,
+    nullable: true,
+  })
   @Column({ type: 'text', nullable: true })
   description: string | null;
 
+  @ApiPropertyOptional({
+    description: 'Lucide icon name shown on the template card.',
+    example: 'credit-card',
+    type: String,
+    maxLength: 64,
+    nullable: true,
+  })
   @Column({ type: 'varchar', length: 64, nullable: true })
   icon: string | null;
 
+  @ApiPropertyOptional({
+    description: 'Tailwind gradient key shown on the template card.',
+    example: 'sunset',
+    type: String,
+    maxLength: 32,
+    nullable: true,
+  })
   @Column({ type: 'varchar', length: 32, nullable: true })
   gradient: string | null;
 
+  @ApiProperty({
+    description: 'ReactFlow node array snapshot at template-publish time.',
+    type: 'array',
+    items: { type: 'object', additionalProperties: true },
+  })
   @Column({ type: 'jsonb', nullable: false })
   nodes: FlowNode[];
 
+  @ApiProperty({
+    description: 'ReactFlow edge array snapshot at template-publish time.',
+    type: 'array',
+    items: { type: 'object', additionalProperties: true },
+  })
   @Column({ type: 'jsonb', nullable: false })
   edges: FlowEdge[];
 
+  @ApiPropertyOptional({
+    description: 'User id of the creator.',
+    example: '22222222-2222-2222-2222-222222222222',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   @Index()
   @Column({ type: 'uuid', nullable: true })
   createdBy: string | null;
 
+  @ApiPropertyOptional({
+    description: 'User id of the most recent editor.',
+    example: '22222222-2222-2222-2222-222222222222',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   @Column({ type: 'uuid', nullable: true })
   updatedBy: string | null;
 
+  @ApiPropertyOptional({
+    description: 'When the template was archived; null when active.',
+    type: String,
+    format: 'date-time',
+    nullable: true,
+  })
   @Index()
   @Column({ type: 'timestamptz', nullable: true })
   archivedAt: Date | null;
 
+  @ApiPropertyOptional({
+    description: 'Soft-delete timestamp; null when not deleted.',
+    type: String,
+    format: 'date-time',
+    nullable: true,
+  })
   @Column({ type: 'timestamptz', nullable: true })
   deletedAt: Date | null;
 
+  @ApiPropertyOptional({
+    description: 'Short summary surfaced to the AI Integration Builder.',
+    type: String,
+    nullable: true,
+  })
   @Column({ type: 'text', nullable: true })
   aiSummary: string | null;
 
+  @ApiPropertyOptional({
+    description: 'Longer notes surfaced to the AI Integration Builder.',
+    type: String,
+    nullable: true,
+  })
   @Column({ type: 'text', nullable: true })
   aiUsageNotes: string | null;
 
+  @ApiProperty({
+    description: 'Categories assigned to this template (via template_categories join table).',
+    type: () => [Category],
+  })
   @ManyToMany(() => Category)
   @JoinTable({
     name: 'template_categories',
@@ -74,9 +168,19 @@ export class Template {
   })
   categories: Category[];
 
+  @ApiProperty({
+    description: 'Row creation timestamp.',
+    type: String,
+    format: 'date-time',
+  })
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 
+  @ApiProperty({
+    description: 'Row last-updated timestamp.',
+    type: String,
+    format: 'date-time',
+  })
   @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt: Date;
 }
@@ -84,121 +188,214 @@ export class Template {
 // ----------------------------- DTOs -----------------------------
 
 export class BlankedFieldDTO {
-  @ApiProperty()
+  @ApiProperty({
+    description: 'In-flow node id whose field will be blanked when the template is instantiated.',
+    example: 'node-slack-1',
+    type: String,
+  })
   @IsString()
   nodeId: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Name of the input field on that node to blank.',
+    example: 'apiKey',
+    type: String,
+  })
   @IsString()
   fieldName: string;
 }
 
 export class CreateTemplateDTO {
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Flow id whose nodes/edges snapshot will be copied as the template body.',
+    example: '22222222-2222-2222-2222-222222222222',
+    type: String,
+    format: 'uuid',
+  })
   @IsUUID()
   sourceFlowId: string;
 
-  @ApiProperty({ maxLength: 255 })
+  @ApiProperty({
+    description: 'Display name shown in the templates catalog.',
+    example: 'Stripe → Slack: payment alerts',
+    type: String,
+    maxLength: 255,
+  })
   @IsString()
   @MaxLength(255)
   name: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Long-form description.',
+    example: 'Posts a Slack message every time Stripe records a successful charge.',
+    type: String,
+  })
   @IsString()
   @IsOptional()
   description?: string;
 
-  @ApiPropertyOptional({ maxLength: 64 })
+  @ApiPropertyOptional({
+    description: 'Lucide icon name shown on the template card.',
+    example: 'credit-card',
+    type: String,
+    maxLength: 64,
+  })
   @IsString()
   @IsOptional()
   @MaxLength(64)
   icon?: string;
 
-  @ApiPropertyOptional({ maxLength: 32 })
+  @ApiPropertyOptional({
+    description: 'Tailwind gradient key shown on the template card.',
+    example: 'sunset',
+    type: String,
+    maxLength: 32,
+  })
   @IsString()
   @IsOptional()
   @MaxLength(32)
   gradient?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Short summary surfaced to the AI Integration Builder.',
+    type: String,
+  })
   @IsString()
   @IsOptional()
   aiSummary?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Longer notes surfaced to the AI Integration Builder.',
+    type: String,
+  })
   @IsString()
   @IsOptional()
   aiUsageNotes?: string;
 
-  @ApiPropertyOptional({ type: [BlankedFieldDTO] })
+  @ApiPropertyOptional({
+    description: 'Per-node fields to blank when the template is instantiated.',
+    type: [BlankedFieldDTO],
+  })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => BlankedFieldDTO)
   @IsOptional()
   blankedFields?: BlankedFieldDTO[] = [];
 
-  @ApiPropertyOptional({ type: [String], format: 'uuid' })
+  @ApiPropertyOptional({
+    description: 'Category ids to assign to the template.',
+    type: [String],
+    format: 'uuid',
+    example: ['7e2c4a30-7b9c-4f8a-9c1e-1234567890ab'],
+  })
   @IsArray()
   @IsUUID(undefined, { each: true })
   @ArrayUnique()
   @IsOptional()
   categoryIds?: string[] = [];
 
-  @ApiProperty({ enum: TemplateScopeENUM })
+  @ApiProperty({
+    description: 'Visibility scope. Must match the route used (PLATFORM for /templates, ORG for /organizations/:orgId/templates).',
+    enum: TemplateScopeENUM,
+    enumName: 'TemplateScopeENUM',
+  })
   @IsEnum(TemplateScopeENUM)
   scope: TemplateScopeENUM;
 
-  @ApiPropertyOptional({ format: 'uuid' })
+  @ApiPropertyOptional({
+    description: 'Owning organization id; required when scope === ORG and must match `:orgId`.',
+    example: '11111111-1111-1111-1111-111111111111',
+    type: String,
+    format: 'uuid',
+  })
   @ValidateIf((o) => o.scope === TemplateScopeENUM.ORG)
   @IsUUID()
   organizationId?: string;
 }
 
 export class UpdateTemplateDTO {
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Flow id to re-snapshot for the template body.',
+    example: '22222222-2222-2222-2222-222222222222',
+    type: String,
+    format: 'uuid',
+  })
   @IsUUID()
   sourceFlowId: string;
 
-  @ApiProperty({ maxLength: 255 })
+  @ApiProperty({
+    description: 'Display name shown in the templates catalog.',
+    example: 'Stripe → Slack: payment alerts',
+    type: String,
+    maxLength: 255,
+  })
   @IsString()
   @MaxLength(255)
   name: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Long-form description.',
+    example: 'Posts a Slack message every time Stripe records a successful charge.',
+    type: String,
+  })
   @IsString()
   @IsOptional()
   description?: string;
 
-  @ApiPropertyOptional({ maxLength: 64 })
+  @ApiPropertyOptional({
+    description: 'Lucide icon name shown on the template card.',
+    example: 'credit-card',
+    type: String,
+    maxLength: 64,
+  })
   @IsString()
   @IsOptional()
   @MaxLength(64)
   icon?: string;
 
-  @ApiPropertyOptional({ maxLength: 32 })
+  @ApiPropertyOptional({
+    description: 'Tailwind gradient key shown on the template card.',
+    example: 'sunset',
+    type: String,
+    maxLength: 32,
+  })
   @IsString()
   @IsOptional()
   @MaxLength(32)
   gradient?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Short summary surfaced to the AI Integration Builder.',
+    type: String,
+  })
   @IsString()
   @IsOptional()
   aiSummary?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Longer notes surfaced to the AI Integration Builder.',
+    type: String,
+  })
   @IsString()
   @IsOptional()
   aiUsageNotes?: string;
 
-  @ApiPropertyOptional({ type: [BlankedFieldDTO] })
+  @ApiPropertyOptional({
+    description: 'Per-node fields to blank when the template is instantiated.',
+    type: [BlankedFieldDTO],
+  })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => BlankedFieldDTO)
   @IsOptional()
   blankedFields?: BlankedFieldDTO[] = [];
 
-  @ApiPropertyOptional({ type: [String], format: 'uuid' })
+  @ApiPropertyOptional({
+    description: 'Replacement set of category ids.',
+    type: [String],
+    format: 'uuid',
+    example: ['7e2c4a30-7b9c-4f8a-9c1e-1234567890ab'],
+  })
   @IsArray()
   @IsUUID(undefined, { each: true })
   @ArrayUnique()
@@ -207,7 +404,12 @@ export class UpdateTemplateDTO {
 }
 
 export class PatchTemplateDTO {
-  @ApiPropertyOptional({ maxLength: 255 })
+  @ApiPropertyOptional({
+    description: 'New display name.',
+    example: 'Stripe → Slack: payment alerts',
+    type: String,
+    maxLength: 255,
+  })
   @IsString()
   @MaxLength(255)
   @IsOptional()
@@ -217,39 +419,69 @@ export class PatchTemplateDTO {
    * Field-clear semantics — `@ValidateIf((_, v) => v !== null)` lets explicit `null`
    * pass through (clears the column); `@IsOptional()` treats absence as "leave alone".
    */
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({
+    description: 'New description text. `null` clears the column; absence leaves it alone.',
+    example: 'Posts a Slack message on every successful charge.',
+    type: String,
+    nullable: true,
+  })
   @ValidateIf((_, v) => v !== null)
   @IsString()
   @IsOptional()
   description?: string | null;
 
-  @ApiPropertyOptional({ maxLength: 64, nullable: true })
+  @ApiPropertyOptional({
+    description: 'New Lucide icon name. `null` clears the column.',
+    example: 'credit-card',
+    type: String,
+    maxLength: 64,
+    nullable: true,
+  })
   @ValidateIf((_, v) => v !== null)
   @IsString()
   @MaxLength(64)
   @IsOptional()
   icon?: string | null;
 
-  @ApiPropertyOptional({ maxLength: 32, nullable: true })
+  @ApiPropertyOptional({
+    description: 'New gradient key. `null` clears the column.',
+    example: 'sunset',
+    type: String,
+    maxLength: 32,
+    nullable: true,
+  })
   @ValidateIf((_, v) => v !== null)
   @IsString()
   @MaxLength(32)
   @IsOptional()
   gradient?: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({
+    description: 'New AI summary text. `null` clears the column.',
+    type: String,
+    nullable: true,
+  })
   @ValidateIf((_, v) => v !== null)
   @IsString()
   @IsOptional()
   aiSummary?: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({
+    description: 'New AI usage-notes text. `null` clears the column.',
+    type: String,
+    nullable: true,
+  })
   @ValidateIf((_, v) => v !== null)
   @IsString()
   @IsOptional()
   aiUsageNotes?: string | null;
 
-  @ApiPropertyOptional({ type: [String], format: 'uuid' })
+  @ApiPropertyOptional({
+    description: 'Replacement set of category ids.',
+    type: [String],
+    format: 'uuid',
+    example: ['7e2c4a30-7b9c-4f8a-9c1e-1234567890ab'],
+  })
   @IsArray()
   @IsUUID(undefined, { each: true })
   @ArrayUnique()
@@ -258,61 +490,143 @@ export class PatchTemplateDTO {
 }
 
 export class TemplateRowDTO {
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Template primary key.',
+    example: '7e2c4a30-7b9c-4f8a-9c1e-1234567890ab',
+    type: String,
+    format: 'uuid',
+  })
   templateId: string;
 
-  @ApiProperty({ enum: TemplateScopeENUM })
+  @ApiProperty({
+    description: 'Visibility scope.',
+    enum: TemplateScopeENUM,
+    enumName: 'TemplateScopeENUM',
+  })
   scope: TemplateScopeENUM;
 
-  @ApiPropertyOptional({ format: 'uuid', nullable: true })
+  @ApiPropertyOptional({
+    description: 'Owning organization id; null for PLATFORM-scoped templates.',
+    example: '11111111-1111-1111-1111-111111111111',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   organizationId: string | null;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Display name.',
+    example: 'Stripe → Slack: payment alerts',
+    type: String,
+  })
   name: string;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({
+    description: 'Long-form description.',
+    type: String,
+    nullable: true,
+  })
   description: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({
+    description: 'Lucide icon name.',
+    example: 'credit-card',
+    type: String,
+    nullable: true,
+  })
   icon: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({
+    description: 'Gradient key.',
+    example: 'sunset',
+    type: String,
+    nullable: true,
+  })
   gradient: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({
+    description: 'AI summary text.',
+    type: String,
+    nullable: true,
+  })
   aiSummary: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({
+    description: 'AI usage-notes text.',
+    type: String,
+    nullable: true,
+  })
   aiUsageNotes: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({
+    description: 'When the template was archived; null when active.',
+    type: String,
+    format: 'date-time',
+    nullable: true,
+  })
   archivedAt: Date | null;
 
-  @ApiProperty({ type: [CategoryRowDTO] })
+  @ApiProperty({
+    description: 'Categories assigned to this template.',
+    type: [CategoryRowDTO],
+  })
   categories: CategoryRowDTO[];
 
-  @ApiPropertyOptional({ format: 'uuid', nullable: true })
+  @ApiPropertyOptional({
+    description: 'User id of the creator.',
+    example: '22222222-2222-2222-2222-222222222222',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   createdBy: string | null;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Row creation timestamp.',
+    type: String,
+    format: 'date-time',
+  })
   createdAt: Date;
 
-  @ApiPropertyOptional({ format: 'uuid', nullable: true })
+  @ApiPropertyOptional({
+    description: 'User id of the most recent editor.',
+    example: '22222222-2222-2222-2222-222222222222',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   updatedBy: string | null;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Row last-updated timestamp.',
+    type: String,
+    format: 'date-time',
+  })
   updatedAt: Date;
 }
 
 export class TemplateDetailDTO extends TemplateRowDTO {
-  @ApiProperty({ description: 'ReactFlow node array snapshot.' })
+  @ApiProperty({
+    description: 'ReactFlow node array snapshot.',
+    type: 'array',
+    items: { type: 'object', additionalProperties: true },
+  })
   nodes: FlowNode[];
 
-  @ApiProperty({ description: 'ReactFlow edge array snapshot.' })
+  @ApiProperty({
+    description: 'ReactFlow edge array snapshot.',
+    type: 'array',
+    items: { type: 'object', additionalProperties: true },
+  })
   edges: FlowEdge[];
 }
 
 export class HardDeleteConflictDTO {
-  @ApiProperty({ type: [String], format: 'uuid' })
+  @ApiProperty({
+    description: 'Flow ids that still reference the template; surfaced when a hard-delete is rejected with 409.',
+    type: [String],
+    format: 'uuid',
+    example: ['33333333-3333-3333-3333-333333333333'],
+  })
   referencingFlowIds: string[];
 }

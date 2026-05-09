@@ -46,50 +46,61 @@ let Flow = class Flow {
 };
 exports.Flow = Flow;
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Unique flow identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], Flow.prototype, "flowId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], Flow.prototype, "organizationId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Owning organization (relation)', type: () => organization_entity_1.Organization }),
     (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { nullable: false }),
     (0, typeorm_1.JoinColumn)({ name: 'organizationId', referencedColumnName: 'organizationId' }),
     __metadata("design:type", Object)
 ], Flow.prototype, "organization", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String }),
     (0, typeorm_1.Column)({ nullable: false }),
     __metadata("design:type", String)
 ], Flow.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Whether the flow may be triggered', example: true, type: Boolean }),
     (0, typeorm_1.Column)({ type: 'boolean', default: true }),
     __metadata("design:type", Boolean)
 ], Flow.prototype, "isActive", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String, nullable: true }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], Flow.prototype, "description", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Lucide icon name (e.g. "Workflow", "Mail")', example: 'Workflow', type: String, nullable: true }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], Flow.prototype, "icon", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Gradient index string from gradients.ts', example: '5', type: String, nullable: true }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], Flow.prototype, "gradient", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Source template id this flow was cloned from (lineage); null if authored from scratch', example: null, type: String, format: 'uuid', nullable: true }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], Flow.prototype, "basedOnTemplateId", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Source template (relation); null if authored from scratch', type: () => template_entity_1.Template, nullable: true }),
     (0, typeorm_1.ManyToOne)(() => template_entity_1.Template, { nullable: true, onDelete: 'SET NULL' }),
     (0, typeorm_1.JoinColumn)({ name: 'basedOnTemplateId', referencedColumnName: 'templateId' }),
     __metadata("design:type", Object)
 ], Flow.prototype, "basedOnTemplate", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Currently published FlowVersion id; null until first publish', example: null, type: String, format: 'uuid', nullable: true }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], Flow.prototype, "publishedVersionId", void 0);
@@ -99,6 +110,7 @@ __decorate([
     __metadata("design:type", Object)
 ], Flow.prototype, "publishedVersion", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Working draft FlowVersion id; null when no edits since last publish', example: null, type: String, format: 'uuid', nullable: true }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], Flow.prototype, "draftVersionId", void 0);
@@ -108,23 +120,28 @@ __decorate([
     __metadata("design:type", Object)
 ], Flow.prototype, "draftVersion", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Whether the flow is currently locked for editing by another user', example: false, type: Boolean }),
     (0, typeorm_1.Column)({ type: 'boolean', default: false }),
     __metadata("design:type", Boolean)
 ], Flow.prototype, "isLocked", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'User id holding the editor lock; null when unlocked', example: null, type: String, format: 'uuid', nullable: true }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], Flow.prototype, "lockedByUserId", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'User holding the editor lock (relation)', type: () => user_entity_1.User, nullable: true }),
     (0, typeorm_1.ManyToOne)(() => user_entity_1.User, { nullable: true, onDelete: 'SET NULL' }),
     (0, typeorm_1.JoinColumn)({ name: 'lockedByUserId', referencedColumnName: 'userId' }),
     __metadata("design:type", Object)
 ], Flow.prototype, "lockedByUser", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'When the editor lock was acquired', example: null, type: String, format: 'date-time', nullable: true }),
     (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], Flow.prototype, "lockedAt", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => standardField_entity_1.StandardFields }),
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], Flow.prototype, "standardFields", void 0);
@@ -141,27 +158,27 @@ class CreateFlowDTO {
 }
 exports.CreateFlowDTO = CreateFlowDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Human-readable flow name' }),
+    (0, swagger_1.ApiProperty)({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MaxLength)(255),
     __metadata("design:type", String)
 ], CreateFlowDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Optional flow description' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.MaxLength)(1000),
     __metadata("design:type", String)
 ], CreateFlowDTO.prototype, "description", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Lucide icon name (e.g. "Workflow", "Mail")' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Lucide icon name (e.g. "Workflow", "Mail")', example: 'Workflow', type: String }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], CreateFlowDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Gradient index string from gradients.ts (e.g. "0", "5")' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Gradient index string from gradients.ts (e.g. "0", "5")', example: '5', type: String }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.MaxLength)(64),
@@ -171,13 +188,15 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'ReactFlow graph definition: { nodes, edges, viewport }. Defaults to empty graph.',
         example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
+        type: 'object',
+        additionalProperties: true,
     }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], CreateFlowDTO.prototype, "data", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid', description: 'Source template (lineage). Set on clone-from-template; immutable thereafter.' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Source template (lineage). Set on clone-from-template; immutable thereafter.', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' }),
     (0, class_validator_1.IsUUID)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
@@ -193,13 +212,13 @@ class UpdateFlowDTO {
 }
 exports.UpdateFlowDTO = UpdateFlowDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Human-readable flow name' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateFlowDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Optional flow description' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Optional flow description; pass null to clear, omit to leave unchanged', example: 'Updated description', type: String, nullable: true }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.ValidateIf)((_, v) => v !== null),
     (0, class_validator_1.IsString)(),
@@ -207,27 +226,32 @@ __decorate([
     __metadata("design:type", Object)
 ], UpdateFlowDTO.prototype, "description", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Lucide icon name' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Lucide icon name', example: 'Mail', type: String }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], UpdateFlowDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Gradient index string' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Gradient index string', example: '3', type: String }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], UpdateFlowDTO.prototype, "gradient", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'ReactFlow graph definition: { nodes, edges, viewport }.' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'ReactFlow graph definition: { nodes, edges, viewport }.',
+        example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
+        type: 'object',
+        additionalProperties: true,
+    }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], UpdateFlowDTO.prototype, "data", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Whether the flow is active' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Whether the flow is active', example: true, type: Boolean }),
     (0, class_validator_1.IsBoolean)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Boolean)
@@ -247,49 +271,50 @@ class FlowRowDTO {
 }
 exports.FlowRowDTO = FlowRowDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    (0, swagger_1.ApiProperty)({ description: 'Unique flow identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' }),
     __metadata("design:type", String)
 ], FlowRowDTO.prototype, "flowId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    (0, swagger_1.ApiProperty)({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' }),
     __metadata("design:type", String)
 ], FlowRowDTO.prototype, "organizationId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String }),
     __metadata("design:type", String)
 ], FlowRowDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String, nullable: true }),
     __metadata("design:type", Object)
 ], FlowRowDTO.prototype, "description", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true, description: 'Lucide icon name' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Lucide icon name', example: 'Workflow', type: String, nullable: true }),
     __metadata("design:type", Object)
 ], FlowRowDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true, description: 'Gradient index string' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Gradient index string', example: '5', type: String, nullable: true }),
     __metadata("design:type", Object)
 ], FlowRowDTO.prototype, "gradient", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({ description: 'Whether the flow may be triggered', example: true, type: Boolean }),
     __metadata("design:type", Boolean)
 ], FlowRowDTO.prototype, "isActive", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid', nullable: true }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Source template id this flow was cloned from', example: null, type: String, format: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRowDTO.prototype, "basedOnTemplateId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true, description: 'Standard createdDate' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Standard createdDate; ISO 8601', type: String, format: 'date-time', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRowDTO.prototype, "createdAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true, description: 'Standard updatedDate' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Standard updatedDate; ISO 8601', type: String, format: 'date-time', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRowDTO.prototype, "updatedAt", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
         type: [String],
-        description: 'Unique componentId values of every component vertex in the flow graph.',
+        description: 'Unique componentId values of every component vertex in the flow graph',
+        example: ['http.request', 'slack.postMessage'],
     }),
     __metadata("design:type", Array)
 ], FlowRowDTO.prototype, "componentIds", void 0);

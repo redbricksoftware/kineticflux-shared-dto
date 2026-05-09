@@ -17,7 +17,11 @@ class PartialRunPreviewRequestDTO {
 }
 exports.PartialRunPreviewRequestDTO = PartialRunPreviewRequestDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Vertex id to preview the partial-run reuse plan for',
+        example: 'http-request-1',
+        type: String,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
@@ -29,14 +33,27 @@ class PartialRunPreviewResponseDTO {
 }
 exports.PartialRunPreviewResponseDTO = PartialRunPreviewResponseDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [String], description: 'Vertex IDs whose outputs can be reused from prior runs' }),
+    (0, swagger_1.ApiProperty)({
+        type: [String],
+        description: 'Vertex IDs whose outputs can be reused from prior runs (config-hash match)',
+        example: ['fetch-user-1', 'transform-1'],
+    }),
     __metadata("design:type", Array)
 ], PartialRunPreviewResponseDTO.prototype, "reusable", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [String], description: 'Vertex IDs that must re-execute' }),
+    (0, swagger_1.ApiProperty)({
+        type: [String],
+        description: 'Vertex IDs that must re-execute because their config changed or no prior run exists',
+        example: ['http-request-1'],
+    }),
     __metadata("design:type", Array)
 ], PartialRunPreviewResponseDTO.prototype, "mustReExecute", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ type: String, format: 'date-time', description: 'enqueuedAt of the most recent run that contributed cached outputs' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        type: String,
+        format: 'date-time',
+        description: 'enqueuedAt of the most recent run that contributed cached outputs; absent if no prior run is reusable',
+        example: '2026-05-09T12:00:00.000Z',
+    }),
     __metadata("design:type", String)
 ], PartialRunPreviewResponseDTO.prototype, "lastRunAt", void 0);

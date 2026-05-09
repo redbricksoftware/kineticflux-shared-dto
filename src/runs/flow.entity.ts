@@ -22,42 +22,53 @@ export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
 
 @Entity('flows')
 export class Flow {
+  @ApiProperty({ description: 'Unique flow identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   @PrimaryGeneratedColumn('uuid')
   flowId: string;
 
+  @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @Index()
   @Column({ type: 'uuid', nullable: false })
   organizationId: string;
 
+  @ApiProperty({ description: 'Owning organization (relation)', type: () => Organization })
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
   organization: Relation<Organization>;
 
+  @ApiProperty({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String })
   @Column({ nullable: false })
   name: string;
 
+  @ApiProperty({ description: 'Whether the flow may be triggered', example: true, type: Boolean })
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
 
+  @ApiProperty({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
   description: string | null;
 
+  @ApiProperty({ description: 'Lucide icon name (e.g. "Workflow", "Mail")', example: 'Workflow', type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
   icon: string | null;
 
+  @ApiProperty({ description: 'Gradient index string from gradients.ts', example: '5', type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
   gradient: string | null;
 
+  @ApiProperty({ description: 'Source template id this flow was cloned from (lineage); null if authored from scratch', example: null, type: String, format: 'uuid', nullable: true })
   @Index()
   @Column({ type: 'uuid', nullable: true })
   basedOnTemplateId: string | null;
 
+  @ApiPropertyOptional({ description: 'Source template (relation); null if authored from scratch', type: () => Template, nullable: true })
   @ManyToOne(() => Template, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'basedOnTemplateId', referencedColumnName: 'templateId' })
   basedOnTemplate: Relation<Template> | null;
 
   // ─── Version pointers ────────────────────────────────────────────────────
 
+  @ApiProperty({ description: 'Currently published FlowVersion id; null until first publish', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
   publishedVersionId: string | null;
 
@@ -67,6 +78,7 @@ export class Flow {
   @JoinColumn({ name: 'publishedVersionId', referencedColumnName: 'flowVersionId' })
   publishedVersion: Relation<unknown> | null;
 
+  @ApiProperty({ description: 'Working draft FlowVersion id; null when no edits since last publish', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
   draftVersionId: string | null;
 
@@ -77,44 +89,49 @@ export class Flow {
 
   // ─── Lock fields ─────────────────────────────────────────────────────────
 
+  @ApiProperty({ description: 'Whether the flow is currently locked for editing by another user', example: false, type: Boolean })
   @Column({ type: 'boolean', default: false })
   isLocked: boolean;
 
+  @ApiProperty({ description: 'User id holding the editor lock; null when unlocked', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
   lockedByUserId: string | null;
 
+  @ApiPropertyOptional({ description: 'User holding the editor lock (relation)', type: () => User, nullable: true })
   @ManyToOne(() => User, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'lockedByUserId', referencedColumnName: 'userId' })
   lockedByUser: Relation<User> | null;
 
+  @ApiProperty({ description: 'When the editor lock was acquired', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
   lockedAt: Date | null;
 
   // ─── Standard audit fields ───────────────────────────────────────────────
 
+  @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
 }
 
 export class CreateFlowDTO {
-  @ApiProperty({ description: 'Human-readable flow name' })
+  @ApiProperty({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String })
   @IsString()
   @MaxLength(255)
   name: string;
 
-  @ApiPropertyOptional({ description: 'Optional flow description' })
+  @ApiPropertyOptional({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String })
   @IsString()
   @IsOptional()
   @MaxLength(1000)
   description?: string;
 
-  @ApiPropertyOptional({ description: 'Lucide icon name (e.g. "Workflow", "Mail")' })
+  @ApiPropertyOptional({ description: 'Lucide icon name (e.g. "Workflow", "Mail")', example: 'Workflow', type: String })
   @IsString()
   @IsOptional()
   @MaxLength(64)
   icon?: string;
 
-  @ApiPropertyOptional({ description: 'Gradient index string from gradients.ts (e.g. "0", "5")' })
+  @ApiPropertyOptional({ description: 'Gradient index string from gradients.ts (e.g. "0", "5")', example: '5', type: String })
   @IsString()
   @IsOptional()
   @MaxLength(64)
@@ -123,88 +140,96 @@ export class CreateFlowDTO {
   @ApiPropertyOptional({
     description: 'ReactFlow graph definition: { nodes, edges, viewport }. Defaults to empty graph.',
     example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
+    type: 'object',
+    additionalProperties: true,
   })
   @IsObject()
   @IsOptional()
   data?: FlowGraph;
 
-  @ApiPropertyOptional({ format: 'uuid', description: 'Source template (lineage). Set on clone-from-template; immutable thereafter.' })
+  @ApiPropertyOptional({ description: 'Source template (lineage). Set on clone-from-template; immutable thereafter.', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @IsUUID()
   @IsOptional()
   basedOnTemplateId?: string;
 }
 
 export class UpdateFlowDTO {
-  @ApiPropertyOptional({ description: 'Human-readable flow name' })
+  @ApiPropertyOptional({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String })
   @IsString()
   @IsOptional()
   name?: string;
 
   // Three-state field: absent = leave alone, null = clear, string = set.
-  @ApiPropertyOptional({ description: 'Optional flow description' })
+  @ApiPropertyOptional({ description: 'Optional flow description; pass null to clear, omit to leave unchanged', example: 'Updated description', type: String, nullable: true })
   @IsOptional()
   @ValidateIf((_, v) => v !== null)
   @IsString()
   @MaxLength(1000)
   description?: string | null;
 
-  @ApiPropertyOptional({ description: 'Lucide icon name' })
+  @ApiPropertyOptional({ description: 'Lucide icon name', example: 'Mail', type: String })
   @IsString()
   @IsOptional()
   @MaxLength(64)
   icon?: string;
 
-  @ApiPropertyOptional({ description: 'Gradient index string' })
+  @ApiPropertyOptional({ description: 'Gradient index string', example: '3', type: String })
   @IsString()
   @IsOptional()
   @MaxLength(64)
   gradient?: string;
 
-  @ApiPropertyOptional({ description: 'ReactFlow graph definition: { nodes, edges, viewport }.' })
+  @ApiPropertyOptional({
+    description: 'ReactFlow graph definition: { nodes, edges, viewport }.',
+    example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
+    type: 'object',
+    additionalProperties: true,
+  })
   @IsObject()
   @IsOptional()
   data?: FlowGraph;
 
-  @ApiPropertyOptional({ description: 'Whether the flow is active' })
+  @ApiPropertyOptional({ description: 'Whether the flow is active', example: true, type: Boolean })
   @IsBoolean()
   @IsOptional()
   isActive?: boolean;
 }
 
 export class FlowRowDTO {
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({ description: 'Unique flow identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   flowId: string;
 
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   organizationId: string;
 
-  @ApiProperty()
+  @ApiProperty({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String })
   name: string;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String, nullable: true })
   description: string | null;
 
-  @ApiPropertyOptional({ nullable: true, description: 'Lucide icon name' })
+  @ApiPropertyOptional({ description: 'Lucide icon name', example: 'Workflow', type: String, nullable: true })
   icon: string | null;
 
-  @ApiPropertyOptional({ nullable: true, description: 'Gradient index string' })
+  @ApiPropertyOptional({ description: 'Gradient index string', example: '5', type: String, nullable: true })
   gradient: string | null;
 
-  @ApiProperty()
+  @ApiProperty({ description: 'Whether the flow may be triggered', example: true, type: Boolean })
   isActive: boolean;
 
-  @ApiPropertyOptional({ format: 'uuid', nullable: true })
+  @ApiPropertyOptional({ description: 'Source template id this flow was cloned from', example: null, type: String, format: 'uuid', nullable: true })
   basedOnTemplateId: string | null;
 
-  @ApiPropertyOptional({ nullable: true, description: 'Standard createdDate' })
+  @ApiPropertyOptional({ description: 'Standard createdDate; ISO 8601', type: String, format: 'date-time', nullable: true })
   createdAt: Date | null;
 
-  @ApiPropertyOptional({ nullable: true, description: 'Standard updatedDate' })
+  @ApiPropertyOptional({ description: 'Standard updatedDate; ISO 8601', type: String, format: 'date-time', nullable: true })
   updatedAt: Date | null;
 
   @ApiProperty({
     type: [String],
-    description: 'Unique componentId values of every component vertex in the flow graph.',
+    description: 'Unique componentId values of every component vertex in the flow graph',
+    example: ['http.request', 'slack.postMessage'],
   })
   componentIds: string[];
 }

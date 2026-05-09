@@ -1,3 +1,4 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   Column,
   CreateDateColumn,
@@ -26,6 +27,12 @@ import { Trigger } from './trigger.entity';
 @Index('IX_webhook_deliveries_received', ['receivedAt'])
 @Entity('webhook_deliveries')
 export class WebhookDelivery {
+  @ApiProperty({
+    description: 'Primary key — one row per webhook ingress hit (accept or reject).',
+    example: '7e2c4a30-7b9c-4f8a-9c1e-1234567890ab',
+    type: String,
+    format: 'uuid',
+  })
   @PrimaryGeneratedColumn('uuid')
   webhookDeliveryId: string;
 
@@ -34,6 +41,14 @@ export class WebhookDelivery {
    * resolve to no trigger row, the org isn't known and we'd otherwise have to
    * invent a phantom UUID that would fail the FK to `organizations`.
    */
+  @ApiPropertyOptional({
+    description:
+      'Owning organization id. Null on NOT_FOUND reject-paths where the URL params resolve to no trigger row.',
+    example: '11111111-1111-1111-1111-111111111111',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   @Index()
   @Column({ type: 'uuid', nullable: true })
   organizationId: string | null;
@@ -47,6 +62,14 @@ export class WebhookDelivery {
    * resolve to no row, we still want a delivery record but cannot reference
    * a non-existent trigger.
    */
+  @ApiPropertyOptional({
+    description:
+      'Resolved Trigger id. Null on NOT_FOUND reject-paths where no row matches the URL params.',
+    example: '22222222-2222-2222-2222-222222222222',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   @Column({ type: 'uuid', nullable: true })
   triggerId: string | null;
 
@@ -54,6 +77,13 @@ export class WebhookDelivery {
   @JoinColumn({ name: 'triggerId', referencedColumnName: 'triggerId' })
   trigger: Relation<Trigger> | null;
 
+  @ApiPropertyOptional({
+    description: 'Resolved Flow id; nulls when the trigger lookup fails.',
+    example: '33333333-3333-3333-3333-333333333333',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   @Column({ type: 'uuid', nullable: true })
   flowId: string | null;
 
@@ -62,6 +92,13 @@ export class WebhookDelivery {
   flow: Relation<Flow> | null;
 
   /** Set on ACCEPTED rows; null on every reject path. */
+  @ApiPropertyOptional({
+    description: 'Set on ACCEPTED rows; null on every reject path.',
+    example: '44444444-4444-4444-4444-444444444444',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   @Column({ type: 'uuid', nullable: true })
   flowRunId: string | null;
 
@@ -69,19 +106,47 @@ export class WebhookDelivery {
   @JoinColumn({ name: 'flowRunId', referencedColumnName: 'flowRunId' })
   flowRun: Relation<FlowRun> | null;
 
+  @ApiProperty({
+    description: 'Outcome of the ingress attempt.',
+    enum: WebhookDeliveryResultENUM,
+    enumName: 'WebhookDeliveryResultENUM',
+  })
   @Column({ type: 'enum', enum: WebhookDeliveryResultENUM, nullable: false })
   result: WebhookDeliveryResultENUM;
 
+  @ApiProperty({
+    description: 'When the ingress request was received (server-side timestamp).',
+    type: String,
+    format: 'date-time',
+  })
   @CreateDateColumn({ type: 'timestamptz', name: 'receivedAt' })
   receivedAt: Date;
 
+  @ApiPropertyOptional({
+    description: 'Caller source IP, as observed by the service.',
+    example: '203.0.113.42',
+    type: String,
+    nullable: true,
+  })
   @Column({ type: 'text', nullable: true })
   sourceIp: string | null;
 
+  @ApiPropertyOptional({
+    description: 'Caller User-Agent header.',
+    example: 'Stripe/1.0 (+https://stripe.com/docs/webhooks)',
+    type: String,
+    nullable: true,
+  })
   @Column({ type: 'text', nullable: true })
   userAgent: string | null;
 
   /** SHA-256 hex of the raw request body — for forensic dedupe, not the body itself. */
+  @ApiPropertyOptional({
+    description: 'SHA-256 hex of the raw request body — for forensic dedupe, not the body itself.',
+    example: '0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    type: String,
+    nullable: true,
+  })
   @Column({ type: 'text', nullable: true })
   bodyHash: string | null;
 
@@ -89,17 +154,39 @@ export class WebhookDelivery {
    * Signature header value as received. Keep it for forensic comparison; the
    * service-layer logger redacts it before logging. Never the secret.
    */
+  @ApiPropertyOptional({
+    description:
+      'Signature header value as received. Kept for forensic comparison; redacted in logs. Never the secret.',
+    type: String,
+    nullable: true,
+  })
   @Column({ type: 'text', nullable: true })
   sigHeader: string | null;
 
   /** HTTP status code returned to the caller. */
+  @ApiProperty({
+    description: 'HTTP status code returned to the caller.',
+    example: 202,
+    type: Number,
+  })
   @Column({ type: 'int', nullable: false })
   status: number;
 
+  @ApiPropertyOptional({
+    description: 'Server-side processing latency in milliseconds.',
+    example: 17,
+    type: Number,
+    nullable: true,
+  })
   @Column({ type: 'int', nullable: true })
   latencyMs: number | null;
 
   /** Capped to 500 chars by the service before insert. */
+  @ApiPropertyOptional({
+    description: 'Reject-path error message; capped to 500 chars by the service before insert.',
+    type: String,
+    nullable: true,
+  })
   @Column({ type: 'text', nullable: true })
   errorMessage: string | null;
 }

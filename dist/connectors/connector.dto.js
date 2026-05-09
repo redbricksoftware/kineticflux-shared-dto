@@ -28,39 +28,82 @@ class CatalogConnectorDTO {
 }
 exports.CatalogConnectorDTO = CatalogConnectorDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Catalog connector primary key (UUID v4).',
+        example: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
+        type: String,
+        format: 'uuid',
+    }),
     __metadata("design:type", String)
 ], CatalogConnectorDTO.prototype, "connectorId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: "Vendor slug. Lowercase, kebab/snake; matches ComponentManifestDTO.vendor (e.g. 'adp', 'slack').",
+        example: 'slack',
+        type: String,
+    }),
     __metadata("design:type", String)
 ], CatalogConnectorDTO.prototype, "vendor", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'User-facing display name shown in the catalog UI.',
+        example: 'Slack',
+        type: String,
+    }),
     __metadata("design:type", String)
 ], CatalogConnectorDTO.prototype, "displayName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: connectorCategory_enum_1.ConnectorCategoryENUM }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Catalog grouping for the connector picker.',
+        enum: connectorCategory_enum_1.ConnectorCategoryENUM,
+        enumName: 'ConnectorCategoryENUM',
+        example: connectorCategory_enum_1.ConnectorCategoryENUM.COMMUNICATIONS,
+    }),
     __metadata("design:type", String)
 ], CatalogConnectorDTO.prototype, "category", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Lucide icon name or vendor logo identifier; null if no icon is set.',
+        example: 'slack',
+        type: String,
+        nullable: true,
+    }),
     __metadata("design:type", Object)
 ], CatalogConnectorDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Authentication scheme expected when an instance is created for this connector.',
+        enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        example: connectorAuthType_enum_1.ConnectorAuthTypeENUM.OAUTH2,
+    }),
     __metadata("design:type", String)
 ], CatalogConnectorDTO.prototype, "authType", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: connectorStatus_enum_1.ConnectorStatusENUM }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Lifecycle / readiness status of the connector in the catalog.',
+        enum: connectorStatus_enum_1.ConnectorStatusENUM,
+        enumName: 'ConnectorStatusENUM',
+        example: connectorStatus_enum_1.ConnectorStatusENUM.GA,
+    }),
     __metadata("design:type", String)
 ], CatalogConnectorDTO.prototype, "status", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Public docs landing page URL; null if no docs are linked.',
+        example: 'https://api.slack.com/',
+        type: String,
+        nullable: true,
+    }),
     __metadata("design:type", Object)
 ], CatalogConnectorDTO.prototype, "docsUrl", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'User-facing message shown when status = DEPRECATED; null otherwise.',
+        example: 'Use the Slack v2 connector instead.',
+        type: String,
+        nullable: true,
+    }),
     __metadata("design:type", Object)
 ], CatalogConnectorDTO.prototype, "deprecationNote", void 0);
 class CreateCatalogConnectorDTO {
@@ -75,45 +118,81 @@ class CreateCatalogConnectorDTO {
 }
 exports.CreateCatalogConnectorDTO = CreateCatalogConnectorDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: "Vendor slug, e.g. 'adp'" }),
+    (0, swagger_1.ApiProperty)({
+        description: "Vendor slug, e.g. 'adp', 'slack'. Lowercase, must match ComponentManifestDTO.vendor.",
+        example: 'adp',
+        type: String,
+    }),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "vendor", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'User-facing display name shown in the catalog UI.',
+        example: 'ADP Workforce Now',
+        type: String,
+    }),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "displayName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: connectorCategory_enum_1.ConnectorCategoryENUM }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Catalog grouping for the connector picker.',
+        enum: connectorCategory_enum_1.ConnectorCategoryENUM,
+        enumName: 'ConnectorCategoryENUM',
+        example: connectorCategory_enum_1.ConnectorCategoryENUM.HR_PAYROLL,
+    }),
     (0, class_validator_1.IsEnum)(connectorCategory_enum_1.ConnectorCategoryENUM),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "category", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Lucide icon name or vendor logo identifier.',
+        example: 'building-2',
+        type: String,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Authentication scheme expected when an instance is created for this connector.',
+        enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        example: connectorAuthType_enum_1.ConnectorAuthTypeENUM.OAUTH2,
+    }),
     (0, class_validator_1.IsEnum)(connectorAuthType_enum_1.ConnectorAuthTypeENUM),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "authType", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Public docs landing page URL.',
+        example: 'https://developers.adp.com/',
+        type: String,
+        format: 'uri',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsUrl)(),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "docsUrl", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ enum: connectorStatus_enum_1.ConnectorStatusENUM }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Lifecycle / readiness status. Defaults to GA when omitted.',
+        enum: connectorStatus_enum_1.ConnectorStatusENUM,
+        enumName: 'ConnectorStatusENUM',
+        example: connectorStatus_enum_1.ConnectorStatusENUM.BETA,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsEnum)(connectorStatus_enum_1.ConnectorStatusENUM),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "status", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'User-facing message shown when status = DEPRECATED.',
+        example: 'Use the ADP v2 connector instead.',
+        type: String,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
@@ -127,31 +206,53 @@ class UpdateCatalogConnectorDTO {
 }
 exports.UpdateCatalogConnectorDTO = UpdateCatalogConnectorDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'New display name shown in the catalog UI.',
+        example: 'ADP Workforce Now (Production)',
+        type: String,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], UpdateCatalogConnectorDTO.prototype, "displayName", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Lucide icon name or vendor logo identifier.',
+        example: 'building-2',
+        type: String,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], UpdateCatalogConnectorDTO.prototype, "icon", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Public docs landing page URL.',
+        example: 'https://developers.adp.com/',
+        type: String,
+        format: 'uri',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsUrl)(),
     __metadata("design:type", String)
 ], UpdateCatalogConnectorDTO.prototype, "docsUrl", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ enum: connectorStatus_enum_1.ConnectorStatusENUM }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Lifecycle / readiness status of the connector.',
+        enum: connectorStatus_enum_1.ConnectorStatusENUM,
+        enumName: 'ConnectorStatusENUM',
+        example: connectorStatus_enum_1.ConnectorStatusENUM.DEPRECATED,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsEnum)(connectorStatus_enum_1.ConnectorStatusENUM),
     __metadata("design:type", String)
 ], UpdateCatalogConnectorDTO.prototype, "status", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'User-facing message shown when status = DEPRECATED.',
+        example: 'Use the ADP v2 connector instead.',
+        type: String,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)

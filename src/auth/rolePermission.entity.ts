@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Relation, RelationId } from 'typeorm';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { Permission } from './permission.entity';
@@ -5,6 +6,12 @@ import { Role } from './role.entity';
 
 @Entity('role_permissions')
 export class RolePermission {
+  @ApiProperty({
+    description: 'Stable UUID for this role-permission link row.',
+    example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+    type: String,
+    format: 'uuid',
+  })
   @PrimaryGeneratedColumn('uuid')
   rolePermissionId: string;
 
@@ -12,6 +19,12 @@ export class RolePermission {
   @JoinColumn({ name: 'roleId', referencedColumnName: 'roleId' })
   role: Relation<Role>;
 
+  @ApiProperty({
+    description: 'UUID of the role this row links.',
+    example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+    type: String,
+    format: 'uuid',
+  })
   @RelationId((thisEntity: RolePermission) => thisEntity.role)
   roleId: string;
 
@@ -19,6 +32,12 @@ export class RolePermission {
   @JoinColumn({ name: 'permissionId', referencedColumnName: 'permissionId' })
   permission: Relation<Permission>;
 
+  @ApiProperty({
+    description: 'UUID of the permission this row links.',
+    example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+    type: String,
+    format: 'uuid',
+  })
   @RelationId((thisEntity: RolePermission) => thisEntity.permission)
   permissionId: string;
 

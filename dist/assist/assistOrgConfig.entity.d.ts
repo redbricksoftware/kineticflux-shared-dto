@@ -20,7 +20,7 @@ export declare class UpdateAssistOrgConfigDTO {
     apiKey?: string;
     baseUrl?: string;
 }
-export interface AssistOrgConfigViewDTO {
+export declare class AssistOrgConfigViewDTO {
     mode: AssistModeENUM;
     provider: AssistProviderENUM | null;
     modelId: string | null;

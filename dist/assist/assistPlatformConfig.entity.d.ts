@@ -15,7 +15,7 @@ export declare class UpdateAssistPlatformConfigDTO {
     apiKey?: string;
     baseUrl?: string;
 }
-export interface AssistPlatformConfigViewDTO {
+export declare class AssistPlatformConfigViewDTO {
     provider: AssistProviderENUM | null;
     modelId: string | null;
     hasApiKey: boolean;

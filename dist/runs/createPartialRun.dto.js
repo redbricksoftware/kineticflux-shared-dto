@@ -19,7 +19,11 @@ class CreatePartialRunDTO {
 }
 exports.CreatePartialRunDTO = CreatePartialRunDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Vertex to run; transitive upstream dependencies run too' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Vertex to run; transitive upstream dependencies run too',
+        example: 'http-request-1',
+        type: String,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
@@ -27,7 +31,9 @@ __decorate([
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         enum: exports.REUSE_STRATEGY_VALUES,
-        description: 'Whether to reuse cached outputs from prior runs (default: RERUN_ALL)',
+        enumName: 'ReuseStrategy',
+        description: "Whether to reuse cached outputs from prior runs. 'REUSE' = honor cached outputs where vertex config hashes match; 'RERUN_ALL' (default) = re-execute every upstream",
+        example: 'RERUN_ALL',
     }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsIn)(exports.REUSE_STRATEGY_VALUES),

@@ -31,13 +31,21 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MaxLength)(8000),
-    (0, swagger_1.ApiProperty)({ required: false, description: 'Plain user text' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Plain user text (mutually exclusive with formSubmission, max 8000 chars).',
+        example: 'Add a Slack notifier after the Filter component.',
+        type: String,
+        maxLength: 8000,
+    }),
     __metadata("design:type", String)
 ], StartAssistMessageDTO.prototype, "text", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.ValidateNested)(),
     (0, class_transformer_1.Type)(() => submit_assist_form_dto_1.SubmitAssistFormDTO),
-    (0, swagger_1.ApiProperty)({ required: false, type: () => submit_assist_form_dto_1.SubmitAssistFormDTO }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Form submission resuming a prior form-prompt block (mutually exclusive with text).',
+        type: () => submit_assist_form_dto_1.SubmitAssistFormDTO,
+    }),
     __metadata("design:type", submit_assist_form_dto_1.SubmitAssistFormDTO)
 ], StartAssistMessageDTO.prototype, "formSubmission", void 0);

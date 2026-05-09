@@ -1,5 +1,5 @@
 import { AssistMessageDTO } from './assist-message.dto';
-export interface AssistConversationDTO {
+export declare class AssistConversationDTO {
     id: string;
     organizationId: string;
     flowId: string;

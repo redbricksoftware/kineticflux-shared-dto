@@ -32,12 +32,22 @@ let ConnectorInstance = class ConnectorInstance {
 };
 exports.ConnectorInstance = ConnectorInstance;
 __decorate([
-    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Connector instance primary key (UUID v4).',
+        example: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], ConnectorInstance.prototype, "connectorInstanceId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Owning organization id.',
+        example: '11111111-2222-3333-4444-555555555555',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
@@ -48,7 +58,12 @@ __decorate([
     __metadata("design:type", Object)
 ], ConnectorInstance.prototype, "organization", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Catalog connector this instance binds to.',
+        example: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
@@ -59,12 +74,22 @@ __decorate([
     __metadata("design:type", Object)
 ], ConnectorInstance.prototype, "connector", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: "User-facing instance name, e.g. 'Production Slack'" }),
+    (0, swagger_1.ApiProperty)({
+        description: "User-facing instance name, e.g. 'Production Slack'. Unique per (organizationId, name).",
+        example: 'Production Slack',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], ConnectorInstance.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ format: 'uuid', description: 'Null only when connector authType = NONE' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Linked SecretRef id. Null only when connector authType = NONE.',
+        example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], ConnectorInstance.prototype, "secretRefId", void 0);
@@ -74,17 +99,34 @@ __decorate([
     __metadata("design:type", Object)
 ], ConnectorInstance.prototype, "secretRef", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Soft-disable: runs referencing a disabled instance fail at start' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Soft-disable flag. Runs that reference a disabled instance fail at start.',
+        example: true,
+        type: Boolean,
+        default: true,
+    }),
     (0, typeorm_1.Column)({ type: 'boolean', default: true }),
     __metadata("design:type", Boolean)
 ], ConnectorInstance.prototype, "enabled", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Updated by engine on first vertex referencing this instance per run' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Updated by the engine when a vertex referencing this instance starts a run; null if never used.',
+        example: '2026-05-08T13:24:00.000Z',
+        type: String,
+        format: 'date-time',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], ConnectorInstance.prototype, "lastUsedAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Free-form per-vendor metadata (workspace ids, region, etc.)' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Free-form per-vendor metadata (workspace ids, region, etc.). Stored as JSONB.',
+        type: 'object',
+        additionalProperties: true,
+        example: { workspaceId: 'T01ABCDEF', region: 'us-east-1' },
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], ConnectorInstance.prototype, "metadata", void 0);

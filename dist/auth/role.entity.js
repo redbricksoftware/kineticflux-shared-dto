@@ -28,18 +28,40 @@ let Role = class Role {
 };
 exports.Role = Role;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Stable UUID for this role.',
+        example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], Role.prototype, "roleId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Human-readable role name shown in the UI.',
+        example: 'Org Admin',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ nullable: false }),
     __metadata("design:type", String)
 ], Role.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional human-readable description of the role.',
+        example: 'Full administrative access within an organization.',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ nullable: true }),
     __metadata("design:type", String)
 ], Role.prototype, "description", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        enum: role_enum_1.RoleENUM,
+        enumName: 'RoleENUM',
+        nullable: true,
+        description: 'Stable enum identifier for built-in roles. Null for custom roles.',
+    }),
     (0, typeorm_1.Column)({ type: 'enum', enum: role_enum_1.RoleENUM, nullable: true }),
     __metadata("design:type", Object)
 ], Role.prototype, "roleENUM", void 0);
@@ -64,12 +86,21 @@ class CreateRoleDTO {
 }
 exports.CreateRoleDTO = CreateRoleDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Role name', minLength: 1 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Role name (required).',
+        example: 'Flow Editor',
+        type: String,
+        minLength: 1,
+    }),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateRoleDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Role description' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional role description.',
+        example: 'Can edit and run flows but not manage members.',
+        type: String,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
@@ -80,13 +111,22 @@ class UpdateRoleDTO {
 }
 exports.UpdateRoleDTO = UpdateRoleDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Role name', minLength: 1 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Role name.',
+        example: 'Flow Editor',
+        type: String,
+        minLength: 1,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateRoleDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Role description' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Role description.',
+        example: 'Can edit and run flows but not manage members.',
+        type: String,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
@@ -96,7 +136,11 @@ class BulkSetRolePermissionsDTO {
 }
 exports.BulkSetRolePermissionsDTO = BulkSetRolePermissionsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Array of permission IDs to assign to the role', type: [String] }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Array of permission IDs to assign to the role. Replaces the entire permission set.',
+        type: [String],
+        example: ['4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e', '5e4c2g3b-0c2d-5g4f-9e7f-2d3b4c5d6e7f'],
+    }),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.IsUUID)('all', { each: true }),
     __metadata("design:type", Array)

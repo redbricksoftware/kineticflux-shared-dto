@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FlowSecretBinding = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const flow_entity_1 = require("../runs/flow.entity");
@@ -34,10 +35,22 @@ let FlowSecretBinding = class FlowSecretBinding {
 };
 exports.FlowSecretBinding = FlowSecretBinding;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Flow secret binding primary key (UUID v4).',
+        example: 'aa11bb22-cc33-dd44-ee55-ff6677889900',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], FlowSecretBinding.prototype, "flowSecretBindingId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Owning organization id (denormalized from Flow.organizationId for tenant scoping).',
+        example: '11111111-2222-3333-4444-555555555555',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
@@ -48,6 +61,12 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowSecretBinding.prototype, "organization", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Flow that contains the binding.',
+        example: '22222222-3333-4444-5555-666666666666',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
@@ -58,10 +77,21 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowSecretBinding.prototype, "flow", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'xyflow node id within Flow.data that holds the secret reference.',
+        example: 'node-1234',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], FlowSecretBinding.prototype, "nodeId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'SecretRef referenced by this node/field pair.',
+        example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
@@ -72,6 +102,11 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowSecretBinding.prototype, "secretRef", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Dotted field path inside the node component inputs that holds the secret ref.',
+        example: 'inputs.apiKey',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], FlowSecretBinding.prototype, "fieldPath", void 0);

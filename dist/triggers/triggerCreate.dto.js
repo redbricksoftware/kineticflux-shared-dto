@@ -30,27 +30,48 @@ class WebhookTriggerConfigDTO {
 }
 exports.WebhookTriggerConfigDTO = WebhookTriggerConfigDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ enum: trigger_enum_1.SignatureStrategyENUM, default: trigger_enum_1.SignatureStrategyENUM.HMAC_SHA256 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Signature verification strategy applied to ingress requests.',
+        enum: trigger_enum_1.SignatureStrategyENUM,
+        enumName: 'SignatureStrategyENUM',
+        default: trigger_enum_1.SignatureStrategyENUM.HMAC_SHA256,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsEnum)(trigger_enum_1.SignatureStrategyENUM),
     __metadata("design:type", String)
 ], WebhookTriggerConfigDTO.prototype, "signatureStrategy", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'HTTP header carrying the signature value', default: 'X-Kf-Signature' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'HTTP header carrying the signature value.',
+        example: 'X-Kf-Signature',
+        type: String,
+        default: 'X-Kf-Signature',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Length)(1, 64),
     __metadata("design:type", String)
 ], WebhookTriggerConfigDTO.prototype, "signatureHeader", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'HTTP header carrying the request timestamp; null disables replay check', default: 'X-Kf-Timestamp', nullable: true }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'HTTP header carrying the request timestamp; null disables replay check.',
+        example: 'X-Kf-Timestamp',
+        type: String,
+        default: 'X-Kf-Timestamp',
+        nullable: true,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Length)(1, 64),
     __metadata("design:type", Object)
 ], WebhookTriggerConfigDTO.prototype, "timestampHeader", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Replay window in seconds', default: 300 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Replay window in seconds.',
+        example: 300,
+        type: Number,
+        default: 300,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsInt)(),
     (0, class_validator_1.Min)(1),
@@ -58,7 +79,12 @@ __decorate([
     __metadata("design:type", Number)
 ], WebhookTriggerConfigDTO.prototype, "replayWindowSeconds", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Maximum body size in bytes', default: 1_048_576 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Maximum body size in bytes.',
+        example: 1048576,
+        type: Number,
+        default: 1_048_576,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsInt)(),
     (0, class_validator_1.Min)(1),
@@ -66,14 +92,24 @@ __decorate([
     __metadata("design:type", Number)
 ], WebhookTriggerConfigDTO.prototype, "maxBodyBytes", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Vendor tag (generic | adp | ...)', default: 'generic' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Vendor tag (generic | adp | ...).',
+        example: 'generic',
+        type: String,
+        default: 'generic',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Length)(1, 32),
     __metadata("design:type", String)
 ], WebhookTriggerConfigDTO.prototype, "vendor", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Capture parsed body into the audit row (Phase 3 feature flag)', default: false }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Capture parsed body into the audit row (Phase 3 feature flag).',
+        example: false,
+        type: Boolean,
+        default: false,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
@@ -87,31 +123,50 @@ class CreateTriggerDTO {
 }
 exports.CreateTriggerDTO = CreateTriggerDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'In-flow vertex id (matches node.id in Flow.data)' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'In-flow vertex id (matches node.id in Flow.data).',
+        example: 'node-webhook-1',
+        type: String,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Length)(1, 128),
     __metadata("design:type", String)
 ], CreateTriggerDTO.prototype, "vertexId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Human-friendly label' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Human-friendly label.',
+        example: 'Stripe charge.succeeded',
+        type: String,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Length)(1, 255),
     __metadata("design:type", String)
 ], CreateTriggerDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: trigger_enum_1.TriggerKindENUM }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Trigger kind discriminator.',
+        enum: trigger_enum_1.TriggerKindENUM,
+        enumName: 'TriggerKindENUM',
+    }),
     (0, class_validator_1.IsEnum)(trigger_enum_1.TriggerKindENUM),
     __metadata("design:type", String)
 ], CreateTriggerDTO.prototype, "kind", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Whether the trigger is active (defaults true)' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Whether the trigger is active (defaults true).',
+        example: true,
+        type: Boolean,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
 ], CreateTriggerDTO.prototype, "enabled", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Webhook-trigger config (only when kind === WEBHOOK)', type: WebhookTriggerConfigDTO }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Webhook-trigger config (only when kind === WEBHOOK).',
+        type: WebhookTriggerConfigDTO,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.ValidateNested)(),
@@ -126,20 +181,31 @@ class UpdateTriggerDTO {
 }
 exports.UpdateTriggerDTO = UpdateTriggerDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Human-friendly label.',
+        example: 'Stripe charge.succeeded',
+        type: String,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Length)(1, 255),
     __metadata("design:type", String)
 ], UpdateTriggerDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Whether the trigger is active.',
+        example: true,
+        type: Boolean,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
 ], UpdateTriggerDTO.prototype, "enabled", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ type: WebhookTriggerConfigDTO }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Webhook-trigger config patch (only when kind === WEBHOOK).',
+        type: WebhookTriggerConfigDTO,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.ValidateNested)(),
@@ -147,7 +213,11 @@ __decorate([
     __metadata("design:type", WebhookTriggerConfigDTO)
 ], UpdateTriggerDTO.prototype, "config", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'When true, generate a new signing secret and rotate the SecretRef' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'When true, generate a new signing secret and rotate the SecretRef.',
+        example: false,
+        type: Boolean,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
@@ -171,45 +241,89 @@ class TriggerWithSecretDTO {
 }
 exports.TriggerWithSecretDTO = TriggerWithSecretDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Trigger primary key.',
+        example: '7e2c4a30-7b9c-4f8a-9c1e-1234567890ab',
+        type: String,
+        format: 'uuid',
+    }),
     __metadata("design:type", String)
 ], TriggerWithSecretDTO.prototype, "triggerId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Owning organization id.',
+        example: '11111111-1111-1111-1111-111111111111',
+        type: String,
+        format: 'uuid',
+    }),
     __metadata("design:type", String)
 ], TriggerWithSecretDTO.prototype, "organizationId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Owning flow id.',
+        example: '22222222-2222-2222-2222-222222222222',
+        type: String,
+        format: 'uuid',
+    }),
     __metadata("design:type", String)
 ], TriggerWithSecretDTO.prototype, "flowId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'In-flow vertex id this trigger materializes.',
+        example: 'node-webhook-1',
+        type: String,
+    }),
     __metadata("design:type", String)
 ], TriggerWithSecretDTO.prototype, "vertexId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: trigger_enum_1.TriggerKindENUM }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Trigger kind discriminator.',
+        enum: trigger_enum_1.TriggerKindENUM,
+        enumName: 'TriggerKindENUM',
+    }),
     __metadata("design:type", String)
 ], TriggerWithSecretDTO.prototype, "kind", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Human-friendly label, or null when unset.',
+        example: 'Stripe charge.succeeded',
+        type: String,
+        nullable: true,
+    }),
     __metadata("design:type", Object)
 ], TriggerWithSecretDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Whether the trigger is active.',
+        example: true,
+        type: Boolean,
+    }),
     __metadata("design:type", Boolean)
 ], TriggerWithSecretDTO.prototype, "enabled", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Stored config JSON' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Stored config JSON (kind-specific).',
+        type: 'object',
+        additionalProperties: true,
+    }),
     __metadata("design:type", Object)
 ], TriggerWithSecretDTO.prototype, "config", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({
+        description: 'SecretRef id holding the signing secret; null when strategy is NONE.',
+        example: '33333333-3333-3333-3333-333333333333',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     __metadata("design:type", Object)
 ], TriggerWithSecretDTO.prototype, "signingSecretRefId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
-        nullable: true,
         description: 'Plaintext signing secret. Returned ONCE on create or rotation; never on subsequent reads.',
+        example: 'whsec_4f1a3b2c1d0e9f8a7b6c5d4e3f2a1b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6',
+        type: String,
+        nullable: true,
     }),
     __metadata("design:type", Object)
 ], TriggerWithSecretDTO.prototype, "signingSecret", void 0);

@@ -9,11 +9,21 @@ import { Connector } from './connector.entity';
 @Index('IX_connector_instances_org_connector', ['organizationId', 'connectorId'])
 @Entity('connector_instances')
 export class ConnectorInstance {
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Connector instance primary key (UUID v4).',
+    example: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
+    type: String,
+    format: 'uuid',
+  })
   @PrimaryGeneratedColumn('uuid')
   connectorInstanceId: string;
 
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Owning organization id.',
+    example: '11111111-2222-3333-4444-555555555555',
+    type: String,
+    format: 'uuid',
+  })
   @Index()
   @Column({ type: 'uuid', nullable: false })
   organizationId: string;
@@ -22,7 +32,12 @@ export class ConnectorInstance {
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
   organization: Relation<Organization>;
 
-  @ApiProperty({ format: 'uuid' })
+  @ApiProperty({
+    description: 'Catalog connector this instance binds to.',
+    example: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
+    type: String,
+    format: 'uuid',
+  })
   @Index()
   @Column({ type: 'uuid', nullable: false })
   connectorId: string;
@@ -31,11 +46,21 @@ export class ConnectorInstance {
   @JoinColumn({ name: 'connectorId', referencedColumnName: 'connectorId' })
   connector: Relation<Connector>;
 
-  @ApiProperty({ description: "User-facing instance name, e.g. 'Production Slack'" })
+  @ApiProperty({
+    description: "User-facing instance name, e.g. 'Production Slack'. Unique per (organizationId, name).",
+    example: 'Production Slack',
+    type: String,
+  })
   @Column({ type: 'text', nullable: false })
   name: string;
 
-  @ApiPropertyOptional({ format: 'uuid', description: 'Null only when connector authType = NONE' })
+  @ApiPropertyOptional({
+    description: 'Linked SecretRef id. Null only when connector authType = NONE.',
+    example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   @Column({ type: 'uuid', nullable: true })
   secretRefId: string | null;
 
@@ -43,15 +68,32 @@ export class ConnectorInstance {
   @JoinColumn({ name: 'secretRefId', referencedColumnName: 'secretRefId' })
   secretRef: Relation<SecretRef> | null;
 
-  @ApiProperty({ description: 'Soft-disable: runs referencing a disabled instance fail at start' })
+  @ApiProperty({
+    description: 'Soft-disable flag. Runs that reference a disabled instance fail at start.',
+    example: true,
+    type: Boolean,
+    default: true,
+  })
   @Column({ type: 'boolean', default: true })
   enabled: boolean;
 
-  @ApiPropertyOptional({ description: 'Updated by engine on first vertex referencing this instance per run' })
+  @ApiPropertyOptional({
+    description: 'Updated by the engine when a vertex referencing this instance starts a run; null if never used.',
+    example: '2026-05-08T13:24:00.000Z',
+    type: String,
+    format: 'date-time',
+    nullable: true,
+  })
   @Column({ type: 'timestamptz', nullable: true })
   lastUsedAt: Date | null;
 
-  @ApiPropertyOptional({ description: 'Free-form per-vendor metadata (workspace ids, region, etc.)' })
+  @ApiPropertyOptional({
+    description: 'Free-form per-vendor metadata (workspace ids, region, etc.). Stored as JSONB.',
+    type: 'object',
+    additionalProperties: true,
+    example: { workspaceId: 'T01ABCDEF', region: 'us-east-1' },
+    nullable: true,
+  })
   @Column({ type: 'jsonb', nullable: true })
   metadata: Record<string, unknown> | null;
 

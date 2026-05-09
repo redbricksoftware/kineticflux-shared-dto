@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SecretAccessLog = exports.SecretAccessSourceENUM = exports.SecretAccessActionENUM = exports.SecretAccessActorTypeENUM = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const secretRef_entity_1 = require("./secretRef.entity");
@@ -52,10 +53,23 @@ let SecretAccessLog = class SecretAccessLog {
 };
 exports.SecretAccessLog = SecretAccessLog;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Access log entry primary key (UUID v4).',
+        example: 'cc11dd22-ee33-ff44-aa55-bb6677889900',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "accessLogId", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Owning organization id. Null for platform-level operations (e.g. Assist platform API-key writes) that have no owning org.',
+        example: '11111111-2222-3333-4444-555555555555',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], SecretAccessLog.prototype, "organizationId", void 0);
@@ -65,6 +79,13 @@ __decorate([
     __metadata("design:type", Object)
 ], SecretAccessLog.prototype, "organization", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'SecretRef the action targeted. Loose reference: may be null for AUTH_FAILED events or for refs deleted/mid-create rolled back after the event.',
+        example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "secretRefId", void 0);
@@ -78,34 +99,80 @@ __decorate([
     __metadata("design:type", Object)
 ], SecretAccessLog.prototype, "secretRef", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Actor category for the access event.',
+        enum: SecretAccessActorTypeENUM,
+        enumName: 'SecretAccessActorTypeENUM',
+        example: SecretAccessActorTypeENUM.USER,
+    }),
     (0, typeorm_1.Column)({ type: 'enum', enum: SecretAccessActorTypeENUM, nullable: false }),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "actorType", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Free-form actor identifier. For USER it is the user id; for WORKER/SYSTEM it is a process or job identifier.',
+        example: 'aa11bb22-cc33-dd44-ee55-ff6677889900',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "actorId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Action performed against the secret store.',
+        enum: SecretAccessActionENUM,
+        enumName: 'SecretAccessActionENUM',
+        example: SecretAccessActionENUM.READ,
+    }),
     (0, typeorm_1.Column)({ type: 'enum', enum: SecretAccessActionENUM, nullable: false }),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "action", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Process that recorded the event.',
+        enum: SecretAccessSourceENUM,
+        enumName: 'SecretAccessSourceENUM',
+        example: SecretAccessSourceENUM.SVC,
+    }),
     (0, typeorm_1.Column)({ type: 'enum', enum: SecretAccessSourceENUM, nullable: false }),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "source", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Source IP address of the request, when available.',
+        example: '203.0.113.42',
+        type: String,
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'inet', nullable: true }),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "ipAddress", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Whether the action completed successfully.',
+        example: true,
+        type: Boolean,
+    }),
     (0, typeorm_1.Column)({ type: 'boolean', nullable: false }),
     __metadata("design:type", Boolean)
 ], SecretAccessLog.prototype, "succeeded", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Free-form failure reason; populated when succeeded = false.',
+        example: 'vault token expired',
+        type: String,
+        nullable: true,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "errorReason", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'ISO datetime when the event was recorded.',
+        example: '2026-05-08T13:24:00.000Z',
+        type: String,
+        format: 'date-time',
+    }),
     (0, typeorm_1.Column)({ type: 'timestamptz', nullable: false, default: () => 'NOW()' }),
     __metadata("design:type", Date)
 ], SecretAccessLog.prototype, "createdAt", void 0);

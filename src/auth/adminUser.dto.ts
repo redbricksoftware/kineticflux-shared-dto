@@ -4,35 +4,61 @@ import { IsBoolean, IsEmail, IsEnum, IsIn, IsInt, IsOptional, IsString, Max, Min
 import { RoleENUM } from '../shared/enums/role.enum';
 
 export class CreateUserDTO {
-  @ApiProperty({ description: 'Email address (used as the user identifier).' })
+  @ApiProperty({
+    description: 'Email address (used as the user identifier).',
+    example: 'jane@acme.com',
+    type: String,
+    format: 'email',
+  })
   @IsEmail()
   emailOrUserName: string;
 
-  @ApiProperty({ description: 'Display name.' })
+  @ApiProperty({
+    description: 'Display name.',
+    example: 'Jane Doe',
+    type: String,
+  })
   @IsString()
   @MinLength(1)
   name: string;
 
-  @ApiProperty({ description: 'Temporary password — admin distributes out-of-band. Must be >= 8 chars.' })
+  @ApiProperty({
+    description: 'Temporary password — admin distributes out-of-band. Must be >= 8 chars.',
+    example: 'temp-password-123',
+    type: String,
+    minLength: 8,
+  })
   @IsString()
   @MinLength(8)
   temporaryPassword: string;
 }
 
 export class UpdateUserDTO {
-  @ApiPropertyOptional({ description: 'Display name.' })
+  @ApiPropertyOptional({
+    description: 'Display name.',
+    example: 'Jane Doe',
+    type: String,
+  })
   @IsString()
   @IsOptional()
   name?: string;
 
-  @ApiPropertyOptional({ description: 'Whether the account can log in.' })
+  @ApiPropertyOptional({
+    description: 'Whether the account can log in.',
+    example: true,
+    type: Boolean,
+  })
   @IsBoolean()
   @IsOptional()
   isAccountActive?: boolean;
 }
 
 export class GrantPlatformRoleDTO {
-  @ApiProperty({ enum: RoleENUM, description: 'PLATFORM_ADMIN or SUPER_ADMIN only — service rejects org-scoped roles.' })
+  @ApiProperty({
+    enum: RoleENUM,
+    enumName: 'RoleENUM',
+    description: 'PLATFORM_ADMIN or SUPER_ADMIN only — service rejects org-scoped roles.',
+  })
   @IsEnum(RoleENUM)
   roleENUM: RoleENUM;
 }
@@ -41,29 +67,54 @@ export type UserStatusFilter = 'active' | 'inactive';
 export type PlatformRoleFilter = 'PLATFORM_ADMIN' | 'SUPER_ADMIN' | 'NONE';
 
 export class ListUsersQueryDTO {
-  @ApiPropertyOptional({ description: 'Substring match against name and emailOrUserName (case-insensitive).' })
+  @ApiPropertyOptional({
+    description: 'Substring match against name and emailOrUserName (case-insensitive).',
+    example: 'jane',
+    type: String,
+  })
   @IsString()
   @IsOptional()
   search?: string;
 
-  @ApiPropertyOptional({ enum: ['active', 'inactive'] })
+  @ApiPropertyOptional({
+    description: 'Filter by account status.',
+    enum: ['active', 'inactive'],
+    example: 'active',
+  })
   @IsIn(['active', 'inactive'])
   @IsOptional()
   status?: UserStatusFilter;
 
-  @ApiPropertyOptional({ enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN', 'NONE'], description: 'NONE = users with no platform-level role.' })
+  @ApiPropertyOptional({
+    description: 'Filter by platform-level role. NONE = users with no platform-level role.',
+    enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN', 'NONE'],
+    example: 'NONE',
+  })
   @IsIn(['PLATFORM_ADMIN', 'SUPER_ADMIN', 'NONE'])
   @IsOptional()
   platformRole?: PlatformRoleFilter;
 
-  @ApiPropertyOptional({ minimum: 1, default: 1 })
+  @ApiPropertyOptional({
+    description: '1-based page number.',
+    example: 1,
+    type: Number,
+    minimum: 1,
+    default: 1,
+  })
   @Type(() => Number)
   @IsInt()
   @Min(1)
   @IsOptional()
   page?: number;
 
-  @ApiPropertyOptional({ minimum: 1, maximum: 200, default: 20 })
+  @ApiPropertyOptional({
+    description: 'Items per page (1..200).',
+    example: 20,
+    type: Number,
+    minimum: 1,
+    maximum: 200,
+    default: 20,
+  })
   @Type(() => Number)
   @IsInt()
   @Min(1)
@@ -73,37 +124,143 @@ export class ListUsersQueryDTO {
 }
 
 export class AdminUserSummaryDTO {
-  @ApiProperty() userId: string;
-  @ApiProperty() emailOrUserName: string;
-  @ApiProperty() name: string;
-  @ApiProperty() isAccountActive: boolean;
-  @ApiPropertyOptional() preferredLanguage?: string;
-  @ApiPropertyOptional() preferredTheme?: string;
-  @ApiProperty({ description: 'ISO timestamp from standardFields.createdDate.' })
+  @ApiProperty({
+    description: 'Stable UUID for this user.',
+    example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+    type: String,
+    format: 'uuid',
+  })
+  userId: string;
+
+  @ApiProperty({
+    description: 'Email address used as the login identifier.',
+    example: 'jane@acme.com',
+    type: String,
+    format: 'email',
+  })
+  emailOrUserName: string;
+
+  @ApiProperty({
+    description: 'Display name.',
+    example: 'Jane Doe',
+    type: String,
+  })
+  name: string;
+
+  @ApiProperty({
+    description: 'Whether the account can log in.',
+    example: true,
+    type: Boolean,
+  })
+  isAccountActive: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Preferred language code.',
+    example: 'en',
+    type: String,
+  })
+  preferredLanguage?: string;
+
+  @ApiPropertyOptional({
+    description: 'Preferred theme.',
+    example: 'light',
+    type: String,
+  })
+  preferredTheme?: string;
+
+  @ApiProperty({
+    description: 'ISO timestamp from standardFields.createdDate.',
+    example: '2026-05-09T12:34:56.789Z',
+    type: String,
+    format: 'date-time',
+  })
   createdAt: string;
-  @ApiPropertyOptional({ enum: RoleENUM, nullable: true, description: 'PLATFORM_ADMIN | SUPER_ADMIN | null.' })
+
+  @ApiPropertyOptional({
+    enum: RoleENUM,
+    enumName: 'RoleENUM',
+    nullable: true,
+    description: 'Platform-level role on this user, or null. PLATFORM_ADMIN | SUPER_ADMIN | null.',
+  })
   platformRole: RoleENUM | null;
 }
 
 export class ListUsersResponseDTO {
-  @ApiProperty({ type: () => AdminUserSummaryDTO, isArray: true })
+  @ApiProperty({
+    type: () => AdminUserSummaryDTO,
+    isArray: true,
+    description: 'Page of users matching the query.',
+  })
   items: AdminUserSummaryDTO[];
-  @ApiProperty() total: number;
-  @ApiProperty() page: number;
-  @ApiProperty() pageSize: number;
+
+  @ApiProperty({
+    description: 'Total user count across all pages.',
+    example: 137,
+    type: Number,
+  })
+  total: number;
+
+  @ApiProperty({
+    description: 'Current page number (echoed from query).',
+    example: 1,
+    type: Number,
+  })
+  page: number;
+
+  @ApiProperty({
+    description: 'Page size used for this response.',
+    example: 20,
+    type: Number,
+  })
+  pageSize: number;
 }
 
 export class AdminUserMembershipDTO {
-  @ApiProperty() roleMembershipId: string;
-  @ApiProperty({ enum: RoleENUM }) roleENUM: RoleENUM;
-  @ApiPropertyOptional({ nullable: true, description: 'Null = platform-level grant.' })
+  @ApiProperty({
+    description: 'Stable UUID for this role membership.',
+    example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+    type: String,
+    format: 'uuid',
+  })
+  roleMembershipId: string;
+
+  @ApiProperty({
+    enum: RoleENUM,
+    enumName: 'RoleENUM',
+    description: 'Role granted by this membership.',
+  })
+  roleENUM: RoleENUM;
+
+  @ApiPropertyOptional({
+    description: 'Organization scope. Null = platform-level grant.',
+    example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   organizationId: string | null;
-  @ApiProperty() isActive: boolean;
-  @ApiProperty({ description: 'ISO timestamp from standardFields.createdDate.' })
+
+  @ApiProperty({
+    description: 'Whether the membership is currently active.',
+    example: true,
+    type: Boolean,
+  })
+  isActive: boolean;
+
+  @ApiProperty({
+    description: 'ISO timestamp from standardFields.createdDate.',
+    example: '2026-05-09T12:34:56.789Z',
+    type: String,
+    format: 'date-time',
+  })
   createdAt: string;
 }
 
 export class AdminUserDetailDTO extends AdminUserSummaryDTO {
-  @ApiProperty({ type: () => AdminUserMembershipDTO, isArray: true })
+  @ApiProperty({
+    type: () => AdminUserMembershipDTO,
+    isArray: true,
+    description: 'All role memberships for the user (platform + per-organization).',
+  })
   memberships: AdminUserMembershipDTO[];
 }

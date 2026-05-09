@@ -9,71 +9,126 @@ import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.
  * the response — same contract as langflow's per-flow API key reveal.
  */
 export class WebhookTriggerConfigDTO {
-  @ApiPropertyOptional({ enum: SignatureStrategyENUM, default: SignatureStrategyENUM.HMAC_SHA256 })
+  @ApiPropertyOptional({
+    description: 'Signature verification strategy applied to ingress requests.',
+    enum: SignatureStrategyENUM,
+    enumName: 'SignatureStrategyENUM',
+    default: SignatureStrategyENUM.HMAC_SHA256,
+  })
   @IsOptional()
   @IsEnum(SignatureStrategyENUM)
   signatureStrategy?: SignatureStrategyENUM;
 
-  @ApiPropertyOptional({ description: 'HTTP header carrying the signature value', default: 'X-Kf-Signature' })
+  @ApiPropertyOptional({
+    description: 'HTTP header carrying the signature value.',
+    example: 'X-Kf-Signature',
+    type: String,
+    default: 'X-Kf-Signature',
+  })
   @IsOptional()
   @IsString()
   @Length(1, 64)
   signatureHeader?: string;
 
-  @ApiPropertyOptional({ description: 'HTTP header carrying the request timestamp; null disables replay check', default: 'X-Kf-Timestamp', nullable: true })
+  @ApiPropertyOptional({
+    description: 'HTTP header carrying the request timestamp; null disables replay check.',
+    example: 'X-Kf-Timestamp',
+    type: String,
+    default: 'X-Kf-Timestamp',
+    nullable: true,
+  })
   @IsOptional()
   @IsString()
   @Length(1, 64)
   timestampHeader?: string | null;
 
-  @ApiPropertyOptional({ description: 'Replay window in seconds', default: 300 })
+  @ApiPropertyOptional({
+    description: 'Replay window in seconds.',
+    example: 300,
+    type: Number,
+    default: 300,
+  })
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(86400)
   replayWindowSeconds?: number;
 
-  @ApiPropertyOptional({ description: 'Maximum body size in bytes', default: 1_048_576 })
+  @ApiPropertyOptional({
+    description: 'Maximum body size in bytes.',
+    example: 1048576,
+    type: Number,
+    default: 1_048_576,
+  })
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(10 * 1_048_576)
   maxBodyBytes?: number;
 
-  @ApiPropertyOptional({ description: 'Vendor tag (generic | adp | ...)', default: 'generic' })
+  @ApiPropertyOptional({
+    description: 'Vendor tag (generic | adp | ...).',
+    example: 'generic',
+    type: String,
+    default: 'generic',
+  })
   @IsOptional()
   @IsString()
   @Length(1, 32)
   vendor?: string;
 
-  @ApiPropertyOptional({ description: 'Capture parsed body into the audit row (Phase 3 feature flag)', default: false })
+  @ApiPropertyOptional({
+    description: 'Capture parsed body into the audit row (Phase 3 feature flag).',
+    example: false,
+    type: Boolean,
+    default: false,
+  })
   @IsOptional()
   @IsBoolean()
   captureBody?: boolean;
 }
 
 export class CreateTriggerDTO {
-  @ApiProperty({ description: 'In-flow vertex id (matches node.id in Flow.data)' })
+  @ApiProperty({
+    description: 'In-flow vertex id (matches node.id in Flow.data).',
+    example: 'node-webhook-1',
+    type: String,
+  })
   @IsString()
   @Length(1, 128)
   vertexId: string;
 
-  @ApiPropertyOptional({ description: 'Human-friendly label' })
+  @ApiPropertyOptional({
+    description: 'Human-friendly label.',
+    example: 'Stripe charge.succeeded',
+    type: String,
+  })
   @IsOptional()
   @IsString()
   @Length(1, 255)
   name?: string;
 
-  @ApiProperty({ enum: TriggerKindENUM })
+  @ApiProperty({
+    description: 'Trigger kind discriminator.',
+    enum: TriggerKindENUM,
+    enumName: 'TriggerKindENUM',
+  })
   @IsEnum(TriggerKindENUM)
   kind: TriggerKindENUM;
 
-  @ApiPropertyOptional({ description: 'Whether the trigger is active (defaults true)' })
+  @ApiPropertyOptional({
+    description: 'Whether the trigger is active (defaults true).',
+    example: true,
+    type: Boolean,
+  })
   @IsOptional()
   @IsBoolean()
   enabled?: boolean;
 
-  @ApiPropertyOptional({ description: 'Webhook-trigger config (only when kind === WEBHOOK)', type: WebhookTriggerConfigDTO })
+  @ApiPropertyOptional({
+    description: 'Webhook-trigger config (only when kind === WEBHOOK).',
+    type: WebhookTriggerConfigDTO,
+  })
   @IsOptional()
   @IsObject()
   @ValidateNested()
@@ -82,25 +137,40 @@ export class CreateTriggerDTO {
 }
 
 export class UpdateTriggerDTO {
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Human-friendly label.',
+    example: 'Stripe charge.succeeded',
+    type: String,
+  })
   @IsOptional()
   @IsString()
   @Length(1, 255)
   name?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Whether the trigger is active.',
+    example: true,
+    type: Boolean,
+  })
   @IsOptional()
   @IsBoolean()
   enabled?: boolean;
 
-  @ApiPropertyOptional({ type: WebhookTriggerConfigDTO })
+  @ApiPropertyOptional({
+    description: 'Webhook-trigger config patch (only when kind === WEBHOOK).',
+    type: WebhookTriggerConfigDTO,
+  })
   @IsOptional()
   @IsObject()
   @ValidateNested()
   @Type(() => WebhookTriggerConfigDTO)
   config?: WebhookTriggerConfigDTO;
 
-  @ApiPropertyOptional({ description: 'When true, generate a new signing secret and rotate the SecretRef' })
+  @ApiPropertyOptional({
+    description: 'When true, generate a new signing secret and rotate the SecretRef.',
+    example: false,
+    type: Boolean,
+  })
   @IsOptional()
   @IsBoolean()
   rotateSecret?: boolean;
@@ -112,36 +182,81 @@ export class UpdateTriggerDTO {
  * **only** time we return plaintext — clients must capture it immediately.
  */
 export class TriggerWithSecretDTO {
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Trigger primary key.',
+    example: '7e2c4a30-7b9c-4f8a-9c1e-1234567890ab',
+    type: String,
+    format: 'uuid',
+  })
   triggerId: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Owning organization id.',
+    example: '11111111-1111-1111-1111-111111111111',
+    type: String,
+    format: 'uuid',
+  })
   organizationId: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Owning flow id.',
+    example: '22222222-2222-2222-2222-222222222222',
+    type: String,
+    format: 'uuid',
+  })
   flowId: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'In-flow vertex id this trigger materializes.',
+    example: 'node-webhook-1',
+    type: String,
+  })
   vertexId: string;
 
-  @ApiProperty({ enum: TriggerKindENUM })
+  @ApiProperty({
+    description: 'Trigger kind discriminator.',
+    enum: TriggerKindENUM,
+    enumName: 'TriggerKindENUM',
+  })
   kind: TriggerKindENUM;
 
-  @ApiProperty({ nullable: true })
+  @ApiProperty({
+    description: 'Human-friendly label, or null when unset.',
+    example: 'Stripe charge.succeeded',
+    type: String,
+    nullable: true,
+  })
   name: string | null;
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Whether the trigger is active.',
+    example: true,
+    type: Boolean,
+  })
   enabled: boolean;
 
-  @ApiProperty({ description: 'Stored config JSON' })
+  @ApiProperty({
+    description: 'Stored config JSON (kind-specific).',
+    type: 'object',
+    additionalProperties: true,
+  })
   config: Record<string, unknown>;
 
-  @ApiProperty({ nullable: true })
+  @ApiProperty({
+    description: 'SecretRef id holding the signing secret; null when strategy is NONE.',
+    example: '33333333-3333-3333-3333-333333333333',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   signingSecretRefId: string | null;
 
   @ApiProperty({
+    description:
+      'Plaintext signing secret. Returned ONCE on create or rotation; never on subsequent reads.',
+    example: 'whsec_4f1a3b2c1d0e9f8a7b6c5d4e3f2a1b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6',
+    type: String,
     nullable: true,
-    description: 'Plaintext signing secret. Returned ONCE on create or rotation; never on subsequent reads.',
   })
   signingSecret: string | null;
 }

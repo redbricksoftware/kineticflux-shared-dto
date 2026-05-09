@@ -28,10 +28,22 @@ let SecretRef = class SecretRef {
 };
 exports.SecretRef = SecretRef;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Secret reference primary key (UUID v4).',
+        example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], SecretRef.prototype, "secretRefId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Owning organization id.',
+        example: '11111111-2222-3333-4444-555555555555',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.Index)(),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
@@ -42,18 +54,40 @@ __decorate([
     __metadata("design:type", Object)
 ], SecretRef.prototype, "organization", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'User-facing label for the secret. Unique per (organizationId, name).',
+        example: 'Slack OAuth — Production',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], SecretRef.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Secret category. Used by pickers to filter to compatible kinds.',
+        enum: secretKind_enum_1.SecretKindENUM,
+        enumName: 'SecretKindENUM',
+        example: secretKind_enum_1.SecretKindENUM.OAUTH_TOKEN,
+    }),
     (0, typeorm_1.Column)({ type: 'enum', enum: secretKind_enum_1.SecretKindENUM, nullable: false }),
     __metadata("design:type", String)
 ], SecretRef.prototype, "kind", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Vault path where the encrypted value is stored. The plaintext is never returned by the API.',
+        example: 'kf/org/11111111-2222-3333-4444-555555555555/secret/7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], SecretRef.prototype, "vaultPath", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Soft-disable flag. Inactive refs cannot be resolved by the runner; defaults to true on create.',
+        example: true,
+        type: Boolean,
+        default: true,
+    }),
     (0, typeorm_1.Column)({ type: 'boolean', default: true }),
     __metadata("design:type", Boolean)
 ], SecretRef.prototype, "isActive", void 0);
@@ -73,23 +107,45 @@ class CreateSecretRefDTO {
 }
 exports.CreateSecretRefDTO = CreateSecretRefDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Owning organization', format: 'uuid' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Owning organization id. Must match the URL :orgId for org-scoped routes.',
+        example: '11111111-2222-3333-4444-555555555555',
+        type: String,
+        format: 'uuid',
+    }),
     (0, class_validator_1.IsUUID)(),
     __metadata("design:type", String)
 ], CreateSecretRefDTO.prototype, "organizationId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'User-facing label, unique within the org', minLength: 1, maxLength: 100 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'User-facing label for the secret. Unique per (organizationId, name).',
+        example: 'Slack OAuth — Production',
+        type: String,
+        minLength: 1,
+        maxLength: 100,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Length)(1, 100),
     __metadata("design:type", String)
 ], CreateSecretRefDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: secretKind_enum_1.SecretKindENUM, description: 'Secret category for picker filtering' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Secret category. Used by pickers to filter to compatible kinds.',
+        enum: secretKind_enum_1.SecretKindENUM,
+        enumName: 'SecretKindENUM',
+        example: secretKind_enum_1.SecretKindENUM.API_KEY,
+    }),
     (0, class_validator_1.IsEnum)(secretKind_enum_1.SecretKindENUM),
     __metadata("design:type", String)
 ], CreateSecretRefDTO.prototype, "kind", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Plaintext UTF-8 value, max 64KB. Written to Vault and never returned.' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Plaintext UTF-8 value, max 64KB. Written to Vault server-side and never returned by any read endpoint.',
+        example: '********',
+        type: String,
+        minLength: 1,
+        maxLength: 65536,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Length)(1, 65536),
     __metadata("design:type", String)
@@ -99,7 +155,13 @@ class UpdateSecretRefDTO {
 }
 exports.UpdateSecretRefDTO = UpdateSecretRefDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Human-readable label', minLength: 1, maxLength: 100 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'New human-readable label. Must remain unique per (organizationId, name).',
+        example: 'Slack OAuth — Production (renamed)',
+        type: String,
+        minLength: 1,
+        maxLength: 100,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.Length)(1, 100),

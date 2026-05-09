@@ -20,7 +20,12 @@ class CreateOrganizationDTO {
 }
 exports.CreateOrganizationDTO = CreateOrganizationDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Display name.' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Display name shown in the UI.',
+        example: 'Acme Inc.',
+        type: String,
+        minLength: 1,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MinLength)(1),
     __metadata("design:type", String)
@@ -28,6 +33,8 @@ __decorate([
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'URL-safe slug. Lowercase letters, digits, hyphens. Auto-derived from name if omitted.',
+        example: 'acme-inc',
+        type: String,
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
@@ -41,21 +48,34 @@ class UpdateOrganizationDTO {
 }
 exports.UpdateOrganizationDTO = UpdateOrganizationDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Display name shown in the UI.',
+        example: 'Acme Inc.',
+        type: String,
+        minLength: 1,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.MinLength)(1),
     __metadata("design:type", String)
 ], UpdateOrganizationDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'URL-safe slug. Lowercase letters, digits, hyphens.',
+        example: 'acme-inc',
+        type: String,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.Matches)(SLUG_REGEX, { message: 'slug must match /^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$/' }),
     __metadata("design:type", String)
 ], UpdateOrganizationDTO.prototype, "slug", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Whether the organization is active. Inactive orgs are read-only.',
+        example: true,
+        type: Boolean,
+    }),
     (0, class_validator_1.IsBoolean)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Boolean)
@@ -68,20 +88,34 @@ class ListOrgsQueryDTO {
 }
 exports.ListOrgsQueryDTO = ListOrgsQueryDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Substring match against name and slug (case-insensitive).' }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Substring match against name and slug (case-insensitive).',
+        example: 'acme',
+        type: String,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], ListOrgsQueryDTO.prototype, "search", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ enum: ['true', 'false'], description: "String 'true' / 'false' from URL query params." }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: "Filter by active state. String 'true' / 'false' from URL query params.",
+        enum: ['true', 'false'],
+        example: 'true',
+    }),
     (0, class_validator_1.IsIn)(['true', 'false']),
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Transform)(({ value }) => (value === undefined ? value : String(value))),
     __metadata("design:type", String)
 ], ListOrgsQueryDTO.prototype, "isActive", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ minimum: 1, default: 1 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: '1-based page number.',
+        example: 1,
+        type: Number,
+        minimum: 1,
+        default: 1,
+    }),
     (0, class_transformer_1.Type)(() => Number),
     (0, class_validator_1.IsInt)(),
     (0, class_validator_1.Min)(1),
@@ -89,7 +123,14 @@ __decorate([
     __metadata("design:type", Number)
 ], ListOrgsQueryDTO.prototype, "page", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ minimum: 1, maximum: 200, default: 20 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Items per page (1..200).',
+        example: 20,
+        type: Number,
+        minimum: 1,
+        maximum: 200,
+        default: 20,
+    }),
     (0, class_transformer_1.Type)(() => Number),
     (0, class_validator_1.IsInt)(),
     (0, class_validator_1.Min)(1),
@@ -107,27 +148,53 @@ class OrganizationSummaryDTO {
 }
 exports.OrganizationSummaryDTO = OrganizationSummaryDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Stable UUID for this organization.',
+        example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+        type: String,
+        format: 'uuid',
+    }),
     __metadata("design:type", String)
 ], OrganizationSummaryDTO.prototype, "organizationId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Display name.',
+        example: 'Acme Inc.',
+        type: String,
+    }),
     __metadata("design:type", String)
 ], OrganizationSummaryDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'URL-safe slug, unique across all organizations.',
+        example: 'acme-inc',
+        type: String,
+    }),
     __metadata("design:type", String)
 ], OrganizationSummaryDTO.prototype, "slug", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Whether the organization is active.',
+        example: true,
+        type: Boolean,
+    }),
     __metadata("design:type", Boolean)
 ], OrganizationSummaryDTO.prototype, "isActive", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Count of active memberships.' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Count of active memberships.',
+        example: 12,
+        type: Number,
+    }),
     __metadata("design:type", Number)
 ], OrganizationSummaryDTO.prototype, "memberCount", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'ISO timestamp from standardFields.createdDate.' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'ISO timestamp from standardFields.createdDate.',
+        example: '2026-05-09T12:34:56.789Z',
+        type: String,
+        format: 'date-time',
+    }),
     __metadata("design:type", String)
 ], OrganizationSummaryDTO.prototype, "createdAt", void 0);
 class ListOrgsResponseDTO {
@@ -138,18 +205,34 @@ class ListOrgsResponseDTO {
 }
 exports.ListOrgsResponseDTO = ListOrgsResponseDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: () => OrganizationSummaryDTO, isArray: true }),
+    (0, swagger_1.ApiProperty)({
+        type: () => OrganizationSummaryDTO,
+        isArray: true,
+        description: 'Page of organizations matching the query.',
+    }),
     __metadata("design:type", Array)
 ], ListOrgsResponseDTO.prototype, "items", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Total org count across all pages.',
+        example: 42,
+        type: Number,
+    }),
     __metadata("design:type", Number)
 ], ListOrgsResponseDTO.prototype, "total", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Current page number (echoed from query).',
+        example: 1,
+        type: Number,
+    }),
     __metadata("design:type", Number)
 ], ListOrgsResponseDTO.prototype, "page", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({
+        description: 'Page size used for this response.',
+        example: 20,
+        type: Number,
+    }),
     __metadata("design:type", Number)
 ], ListOrgsResponseDTO.prototype, "pageSize", void 0);

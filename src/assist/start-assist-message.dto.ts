@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { SubmitAssistFormDTO } from './submit-assist-form.dto';
@@ -15,12 +15,20 @@ export class StartAssistMessageDTO {
   @IsOptional()
   @IsString()
   @MaxLength(8000)
-  @ApiProperty({ required: false, description: 'Plain user text' })
+  @ApiPropertyOptional({
+    description: 'Plain user text (mutually exclusive with formSubmission, max 8000 chars).',
+    example: 'Add a Slack notifier after the Filter component.',
+    type: String,
+    maxLength: 8000,
+  })
   text?: string;
 
   @IsOptional()
   @ValidateNested()
   @Type(() => SubmitAssistFormDTO)
-  @ApiProperty({ required: false, type: () => SubmitAssistFormDTO })
+  @ApiPropertyOptional({
+    description: 'Form submission resuming a prior form-prompt block (mutually exclusive with text).',
+    type: () => SubmitAssistFormDTO,
+  })
   formSubmission?: SubmitAssistFormDTO;
 }

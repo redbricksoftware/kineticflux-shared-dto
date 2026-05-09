@@ -1,3 +1,4 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   Column,
   Entity,
@@ -33,9 +34,21 @@ import { StandardFields } from '../shared/models/standardField.entity';
 @Index('IX_triggers_org_kind', ['organizationId', 'kind'])
 @Entity('triggers')
 export class Trigger {
+  @ApiProperty({
+    description: 'Primary key — UUID for this Trigger row.',
+    example: '7e2c4a30-7b9c-4f8a-9c1e-1234567890ab',
+    type: String,
+    format: 'uuid',
+  })
   @PrimaryGeneratedColumn('uuid')
   triggerId: string;
 
+  @ApiProperty({
+    description: 'Owning organization id (tenant scope).',
+    example: '11111111-1111-1111-1111-111111111111',
+    type: String,
+    format: 'uuid',
+  })
   @Index()
   @Column({ type: 'uuid', nullable: false })
   organizationId: string;
@@ -44,6 +57,12 @@ export class Trigger {
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
   organization: Relation<Organization>;
 
+  @ApiProperty({
+    description: 'Owning flow id; deletes cascade.',
+    example: '22222222-2222-2222-2222-222222222222',
+    type: String,
+    format: 'uuid',
+  })
   @Column({ type: 'uuid', nullable: false })
   flowId: string;
 
@@ -52,16 +71,37 @@ export class Trigger {
   flow: Relation<Flow>;
 
   /** The in-flow vertex this trigger materializes (matches `node.id` in `Flow.data`). */
+  @ApiProperty({
+    description: 'The in-flow vertex this trigger materializes (matches `node.id` in `Flow.data`).',
+    example: 'node-webhook-1',
+    type: String,
+  })
   @Column({ type: 'text', nullable: false })
   vertexId: string;
 
+  @ApiProperty({
+    description: 'Discriminator for trigger kind; only WEBHOOK is persisted in Phase 1.',
+    enum: TriggerKindENUM,
+    enumName: 'TriggerKindENUM',
+  })
   @Column({ type: 'enum', enum: TriggerKindENUM, nullable: false })
   kind: TriggerKindENUM;
 
   /** Human-friendly label for the trigger; optional, free-form. */
+  @ApiPropertyOptional({
+    description: 'Human-friendly label for the trigger; optional, free-form.',
+    example: 'Stripe charge.succeeded',
+    type: String,
+    nullable: true,
+  })
   @Column({ type: 'text', nullable: true })
   name: string | null;
 
+  @ApiProperty({
+    description: 'Whether the trigger is currently active. Disabled triggers reject ingress with 410.',
+    example: true,
+    type: Boolean,
+  })
   @Column({ type: 'boolean', nullable: false, default: true })
   enabled: boolean;
 
@@ -70,6 +110,12 @@ export class Trigger {
    * `WebhookTriggerConfig`. The shape is intentionally not constrained at the
    * DB layer; class-validator on the create/update DTO handles input shaping.
    */
+  @ApiProperty({
+    description:
+      'Kind-specific configuration. For `kind === WEBHOOK`, see `WebhookTriggerConfig`. The shape is not constrained at the DB layer.',
+    type: 'object',
+    additionalProperties: true,
+  })
   @Column({ type: 'jsonb', nullable: false, default: () => `'{}'` })
   config: Record<string, unknown>;
 
@@ -78,6 +124,14 @@ export class Trigger {
    * Vault. Null when the strategy is `NONE`. The plaintext never lands in
    * Postgres — only the SecretRef pointer.
    */
+  @ApiPropertyOptional({
+    description:
+      'Reference to the SecretRef that holds the signing secret plaintext. Null when strategy is NONE. Plaintext never lands in Postgres.',
+    example: '33333333-3333-3333-3333-333333333333',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
   @Column({ type: 'uuid', nullable: true })
   signingSecretRefId: string | null;
 
@@ -90,6 +144,13 @@ export class Trigger {
    * editor to display "last triggered <relative-time> ago"; not load-bearing
    * for any execution decision.
    */
+  @ApiPropertyOptional({
+    description:
+      'Last time a request hit this trigger and was accepted. Used by the editor to display "last triggered ... ago".',
+    type: String,
+    format: 'date-time',
+    nullable: true,
+  })
   @Column({ type: 'timestamptz', nullable: true })
   lastTriggeredAt: Date | null;
 

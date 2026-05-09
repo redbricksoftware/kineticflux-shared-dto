@@ -29,142 +29,177 @@ import { Flow } from './flow.entity';
 @Index(['parentFlowRunId'])
 @Entity('flow_runs')
 export class FlowRun {
+  @ApiProperty({ description: 'Unique flow-run identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   @PrimaryGeneratedColumn('uuid')
   flowRunId: string;
 
+  @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @Column({ type: 'uuid', nullable: false })
   organizationId: string;
 
+  @ApiProperty({ description: 'Owning organization (relation)', type: () => Organization })
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
   organization: Relation<Organization>;
 
+  @ApiProperty({ description: 'Flow being executed', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   @Column({ type: 'uuid', nullable: false })
   flowId: string;
 
+  @ApiProperty({ description: 'Flow being executed (relation)', type: () => Flow })
   @ManyToOne(() => Flow, { nullable: false })
   @JoinColumn({ name: 'flowId', referencedColumnName: 'flowId' })
   flow: Relation<Flow>;
 
+  @ApiProperty({ description: 'Original flow-run id this run is a manual rerun of; null when the run is the original', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
   parentFlowRunId: string | null;
 
+  @ApiPropertyOptional({ description: 'Original FlowRun (relation); null when not a rerun', type: () => FlowRun, nullable: true })
   @ManyToOne(() => FlowRun, { nullable: true })
   @JoinColumn({ name: 'parentFlowRunId', referencedColumnName: 'flowRunId' })
   parentFlowRun: Relation<FlowRun> | null;
 
+  @ApiProperty({ enum: RunStatusENUM, enumName: 'RunStatusENUM', description: 'Current run lifecycle status', example: RunStatusENUM.QUEUED })
   @Column({ type: 'enum', enum: RunStatusENUM, nullable: false })
   status: RunStatusENUM;
 
+  @ApiProperty({ enum: RunTriggerENUM, enumName: 'RunTriggerENUM', description: 'How this run was initiated', example: RunTriggerENUM.API })
   @Column({ type: 'enum', enum: RunTriggerENUM, nullable: false })
   triggeredBy: RunTriggerENUM;
 
+  @ApiProperty({ description: 'User id that initiated this run; null for system-triggered runs', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
   actorUserId: string | null;
 
+  @ApiPropertyOptional({ description: 'User that initiated this run (relation); null for system-triggered runs', type: () => User, nullable: true })
   @ManyToOne(() => User, { nullable: true })
   @JoinColumn({ name: 'actorUserId', referencedColumnName: 'userId' })
   actorUser: Relation<User> | null;
 
+  @ApiProperty({ enum: RunPriorityTierENUM, enumName: 'RunPriorityTierENUM', description: 'Priority queue tier for this run', example: RunPriorityTierENUM.DEFAULT })
   @Column({ type: 'enum', enum: RunPriorityTierENUM, nullable: false })
   priorityTier: RunPriorityTierENUM;
 
+  @ApiProperty({ enum: FlowRunKindENUM, enumName: 'FlowRunKindENUM', description: 'FULL = whole graph; PARTIAL = a subgraph rooted at targetVertexId', example: FlowRunKindENUM.FULL })
   @Column({ type: 'enum', enum: FlowRunKindENUM, nullable: false, default: FlowRunKindENUM.FULL })
   kind: FlowRunKindENUM;
 
+  @ApiProperty({ description: 'Vertex id that is the target of a PARTIAL run; null for FULL runs', example: null, type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
   targetVertexId: string | null;
 
+  @ApiProperty({ description: 'Input payload for the run', example: {}, type: 'object', additionalProperties: true })
   @Column({ type: 'jsonb', nullable: false, default: () => `'{}'` })
   inputs: object;
 
+  @ApiProperty({
+    description: 'Snapshot of the flow graph at enqueue time so the run is immutable to subsequent edits',
+    type: 'object',
+    additionalProperties: true,
+    example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
+  })
   @Column({ type: 'jsonb', nullable: false })
   flowSnapshot: FlowGraph;
 
+  @ApiProperty({ description: 'Final result envelope from the engine; null until the run terminates', example: null, type: 'object', additionalProperties: true, nullable: true })
   @Column({ type: 'jsonb', nullable: true })
   result: object | null;
 
+  @ApiProperty({ description: 'Per-vertex configuration hashes used for partial-run reuse', example: null, type: 'object', additionalProperties: { type: 'string' }, nullable: true })
   @Column({ type: 'jsonb', nullable: true })
   vertexConfigHashes: Record<string, string> | null;
 
+  @ApiProperty({ description: 'Per-vertex outputs reused from prior runs (PARTIAL with REUSE strategy)', example: null, type: 'object', additionalProperties: true, nullable: true })
   @Column({ type: 'jsonb', nullable: true })
   seedOutputs: Record<string, unknown> | null;
 
+  @ApiProperty({ description: 'Terminal error JSON when status is FAILED/TIMED_OUT; null otherwise', example: null, type: 'object', additionalProperties: true, nullable: true })
   @Column({ type: 'jsonb', nullable: true })
   error: object | null;
 
+  @ApiProperty({ description: 'Current attempt number (1-based, including the first try)', example: 1, type: Number })
   @Column({ type: 'int', nullable: false, default: 1 })
   attempt: number;
 
+  @ApiProperty({ description: 'Maximum retry attempts (including the first try)', example: 3, type: Number })
   @Column({ type: 'int', nullable: false, default: 3 })
   maxRetries: number;
 
+  @ApiProperty({ description: 'Whether the engine should auto-retry on transient failures', example: true, type: Boolean })
   @Column({ type: 'boolean', nullable: false, default: true })
   autoRetry: boolean;
 
+  @ApiProperty({ description: 'Per-run timeout in seconds; null = use default', example: null, type: Number, nullable: true })
   @Column({ type: 'int', nullable: true })
   timeoutSeconds: number | null;
 
+  @ApiProperty({ description: 'Worker id that picked up this run; null until claimed', example: null, type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
   workerId: string | null;
 
+  @ApiProperty({ description: 'When the worker began executing this run', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
   startedAt: Date | null;
 
+  @ApiProperty({ description: 'When the run reached a terminal state', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
   finishedAt: Date | null;
 
+  @ApiProperty({ description: 'Last heartbeat from the worker; used for stuck-run detection', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
   heartbeatAt: Date | null;
 
+  @ApiProperty({ description: 'When the run was enqueued', example: '2026-05-09T12:00:00.000Z', type: String, format: 'date-time' })
   @CreateDateColumn({ type: 'timestamptz', name: 'enqueuedAt' })
   enqueuedAt: Date;
 
+  @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
 }
 
 export class CreateFlowRunDTO {
-  @ApiProperty({ description: 'Owning organization', format: 'uuid' })
+  @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @IsUUID()
   organizationId: string;
 
-  @ApiProperty({ description: 'Flow to execute', format: 'uuid' })
+  @ApiProperty({ description: 'Flow to execute', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   @IsUUID()
   flowId: string;
 
-  @ApiProperty({ enum: RunTriggerENUM, description: 'How this run was initiated' })
+  @ApiProperty({ enum: RunTriggerENUM, enumName: 'RunTriggerENUM', description: 'How this run was initiated', example: RunTriggerENUM.API })
   @IsEnum(RunTriggerENUM)
   triggeredBy: RunTriggerENUM;
 
-  @ApiPropertyOptional({ description: 'User who initiated this run', format: 'uuid' })
+  @ApiPropertyOptional({ description: 'User who initiated this run', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @IsUUID()
   @IsOptional()
   actorUserId?: string;
 
-  @ApiPropertyOptional({ enum: RunPriorityTierENUM, description: 'Priority queue tier override; defaults to org tier' })
+  @ApiPropertyOptional({ enum: RunPriorityTierENUM, enumName: 'RunPriorityTierENUM', description: 'Priority queue tier override; defaults to org tier' })
   @IsEnum(RunPriorityTierENUM)
   @IsOptional()
   priorityTier?: RunPriorityTierENUM;
 
-  @ApiPropertyOptional({ description: 'Input payload for the run', example: {} })
+  @ApiPropertyOptional({ description: 'Input payload for the run', example: {}, type: 'object', additionalProperties: true })
   @IsObject()
   @IsOptional()
   inputs?: object;
 
-  @ApiPropertyOptional({ description: 'Per-run timeout in seconds; clamped to global ceiling' })
+  @ApiPropertyOptional({ description: 'Per-run timeout in seconds; clamped to global ceiling', example: 600, type: Number })
   @IsInt()
   @Min(1)
   @IsOptional()
   timeoutSeconds?: number;
 
-  @ApiPropertyOptional({ description: 'Maximum retry attempts (including the first)', example: 3 })
+  @ApiPropertyOptional({ description: 'Maximum retry attempts (including the first)', example: 3, type: Number })
   @IsInt()
   @Min(1)
   @IsOptional()
   maxRetries?: number;
 
-  @ApiPropertyOptional({ description: 'Original FlowRun this is a manual rerun of', format: 'uuid' })
+  @ApiPropertyOptional({ description: 'Original FlowRun this is a manual rerun of', example: null, type: String, format: 'uuid' })
   @IsUUID()
   @IsOptional()
   parentFlowRunId?: string;

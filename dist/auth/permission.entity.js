@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Permission = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const permission_enum_1 = require("../shared/enums/permission.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
@@ -24,18 +25,39 @@ let Permission = class Permission {
 };
 exports.Permission = Permission;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Stable UUID for this permission.',
+        example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
+        type: String,
+        format: 'uuid',
+    }),
     (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
     __metadata("design:type", String)
 ], Permission.prototype, "permissionId", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Human-readable permission name shown in the UI.',
+        example: 'Read flows',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ nullable: false }),
     __metadata("design:type", String)
 ], Permission.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional human-readable description of what the permission allows.',
+        example: 'View flow definitions and run history.',
+        type: String,
+    }),
     (0, typeorm_1.Column)({ nullable: true }),
     __metadata("design:type", String)
 ], Permission.prototype, "description", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        enum: permission_enum_1.PermissionENUM,
+        enumName: 'PermissionENUM',
+        description: 'Stable enum identifier for the permission. Unique across all permissions.',
+    }),
     (0, typeorm_1.Index)({ unique: true }),
     (0, typeorm_1.Column)({ type: 'enum', enum: permission_enum_1.PermissionENUM, nullable: false }),
     __metadata("design:type", String)

@@ -18,7 +18,13 @@ class UpsertComponentAIMetadataDTO {
 }
 exports.UpsertComponentAIMetadataDTO = UpsertComponentAIMetadataDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false, nullable: true, maxLength: 2000 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Short DB-stored summary describing the component for AI features. Pass `null` to clear; absence leaves the value unchanged.',
+        example: 'Send a message to a Slack channel as a bot user.',
+        type: String,
+        maxLength: 2000,
+        nullable: true,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.ValidateIf)((_, v) => v !== null),
     (0, class_validator_1.IsString)(),
@@ -26,7 +32,13 @@ __decorate([
     __metadata("design:type", Object)
 ], UpsertComponentAIMetadataDTO.prototype, "aiSummary", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false, nullable: true, maxLength: 8000 }),
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Longer DB-stored notes appended to the system prompt when the AI Integration Builder selects this component. Pass `null` to clear.',
+        example: 'Prefer channel IDs over names. Format messages with mrkdwn.',
+        type: String,
+        maxLength: 8000,
+        nullable: true,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.ValidateIf)((_, v) => v !== null),
     (0, class_validator_1.IsString)(),
