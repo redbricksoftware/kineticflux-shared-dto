@@ -29,13 +29,18 @@ export class WebhookDelivery {
   @PrimaryGeneratedColumn('uuid')
   webhookDeliveryId: string;
 
+  /**
+   * Nullable to support the `NOT_FOUND` reject-path: when the URL params
+   * resolve to no trigger row, the org isn't known and we'd otherwise have to
+   * invent a phantom UUID that would fail the FK to `organizations`.
+   */
   @Index()
-  @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  @Column({ type: 'uuid', nullable: true })
+  organizationId: string | null;
 
-  @ManyToOne(() => Organization, { nullable: false })
+  @ManyToOne(() => Organization, { nullable: true })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization: Relation<Organization> | null;
 
   /**
    * Nullable to support the `NOT_FOUND` reject-path: when the URL params

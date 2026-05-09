@@ -14,8 +14,13 @@ import { Trigger } from './trigger.entity';
  */
 export declare class WebhookDelivery {
     webhookDeliveryId: string;
-    organizationId: string;
-    organization: Relation<Organization>;
+    /**
+     * Nullable to support the `NOT_FOUND` reject-path: when the URL params
+     * resolve to no trigger row, the org isn't known and we'd otherwise have to
+     * invent a phantom UUID that would fail the FK to `organizations`.
+     */
+    organizationId: string | null;
+    organization: Relation<Organization> | null;
     /**
      * Nullable to support the `NOT_FOUND` reject-path: when the URL params
      * resolve to no row, we still want a delivery record but cannot reference

@@ -26,6 +26,11 @@ const trigger_entity_1 = require("./trigger.entity");
  */
 let WebhookDelivery = class WebhookDelivery {
     webhookDeliveryId;
+    /**
+     * Nullable to support the `NOT_FOUND` reject-path: when the URL params
+     * resolve to no trigger row, the org isn't known and we'd otherwise have to
+     * invent a phantom UUID that would fail the FK to `organizations`.
+     */
     organizationId;
     organization;
     /**
@@ -64,11 +69,11 @@ __decorate([
 ], WebhookDelivery.prototype, "webhookDeliveryId", void 0);
 __decorate([
     (0, typeorm_1.Index)(),
-    (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
-    __metadata("design:type", String)
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "organizationId", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { nullable: false }),
+    (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { nullable: true }),
     (0, typeorm_1.JoinColumn)({ name: 'organizationId', referencedColumnName: 'organizationId' }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "organization", void 0);
