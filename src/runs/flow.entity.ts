@@ -87,6 +87,13 @@ export class Flow {
   @JoinColumn({ name: 'draftVersionId', referencedColumnName: 'flowVersionId' })
   draftVersion: Relation<unknown> | null;
 
+  // ─── Ephemeral test-run flag ─────────────────────────────────────────────
+
+  @ApiProperty({ description: 'True when this flow was scaffolded as a temporary test-run target for a template edit session; purged by a scheduled cleanup job.', example: false, type: Boolean })
+  @Index('idx_flow_ephemeral_created', ['isEphemeralTestRun', 'createdAt'])
+  @Column({ type: 'boolean', nullable: false, default: false })
+  isEphemeralTestRun: boolean;
+
   // ─── Lock fields ─────────────────────────────────────────────────────────
 
   @ApiProperty({ description: 'Whether the flow is currently locked for editing by another user', example: false, type: Boolean })
