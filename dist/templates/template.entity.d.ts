@@ -3,6 +3,7 @@ import { Organization } from '../auth/organization.entity';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
 import { Category, CategoryRowDTO } from './category.entity';
+import { GraphPayloadDTO } from './graphPayload.dto';
 export declare class Template {
     templateId: string;
     scope: TemplateScopeENUM;
@@ -43,7 +44,9 @@ export declare class CreateTemplateDTO {
     organizationId?: string;
 }
 export declare class UpdateTemplateDTO {
-    sourceFlowId: string;
+    sourceFlowId?: string;
+    graph?: GraphPayloadDTO;
+    lockVersion: number;
     name: string;
     description?: string;
     icon?: string;

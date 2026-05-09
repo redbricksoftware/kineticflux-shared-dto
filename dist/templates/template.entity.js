@@ -17,6 +17,7 @@ const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const templateScope_enum_1 = require("../shared/enums/templateScope.enum");
 const category_entity_1 = require("./category.entity");
+const graphPayload_dto_1 = require("./graphPayload.dto");
 let Template = class Template {
     templateId;
     scope;
@@ -399,6 +400,8 @@ __decorate([
 ], CreateTemplateDTO.prototype, "organizationId", void 0);
 class UpdateTemplateDTO {
     sourceFlowId;
+    graph;
+    lockVersion;
     name;
     description;
     icon;
@@ -411,14 +414,32 @@ class UpdateTemplateDTO {
 exports.UpdateTemplateDTO = UpdateTemplateDTO;
 __decorate([
     (0, swagger_1.ApiProperty)({
-        description: 'Flow id to re-snapshot for the template body.',
+        description: 'Source flow to re-snapshot nodes/edges from. Mutually exclusive with `graph`.',
         example: '22222222-2222-2222-2222-222222222222',
         type: String,
         format: 'uuid',
+        required: false,
     }),
     (0, class_validator_1.IsUUID)(),
+    (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateTemplateDTO.prototype, "sourceFlowId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        type: () => graphPayload_dto_1.GraphPayloadDTO,
+        description: 'Inline graph for direct edits. Mutually exclusive with `sourceFlowId`.',
+        required: false,
+    }),
+    (0, class_validator_1.ValidateNested)(),
+    (0, class_transformer_1.Type)(() => graphPayload_dto_1.GraphPayloadDTO),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", graphPayload_dto_1.GraphPayloadDTO)
+], UpdateTemplateDTO.prototype, "graph", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Optimistic-lock version loaded with the template. Server returns 409 on mismatch.' }),
+    (0, class_validator_1.IsInt)(),
+    __metadata("design:type", Number)
+], UpdateTemplateDTO.prototype, "lockVersion", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
         description: 'Display name shown in the templates catalog.',

@@ -1,11 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { ArrayUnique, IsArray, IsEnum, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, ValidateNested } from 'class-validator';
+import { ArrayUnique, IsArray, IsEnum, IsInt, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, ValidateNested } from 'class-validator';
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn, Relation, UpdateDateColumn, VersionColumn } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
 import { Category, CategoryRowDTO } from './category.entity';
+import { GraphPayloadDTO } from './graphPayload.dto';
 
 @Entity('templates')
 @Check(
@@ -322,13 +323,29 @@ export class CreateTemplateDTO {
 
 export class UpdateTemplateDTO {
   @ApiProperty({
-    description: 'Flow id to re-snapshot for the template body.',
+    description: 'Source flow to re-snapshot nodes/edges from. Mutually exclusive with `graph`.',
     example: '22222222-2222-2222-2222-222222222222',
     type: String,
     format: 'uuid',
+    required: false,
   })
   @IsUUID()
-  sourceFlowId: string;
+  @IsOptional()
+  sourceFlowId?: string;
+
+  @ApiProperty({
+    type: () => GraphPayloadDTO,
+    description: 'Inline graph for direct edits. Mutually exclusive with `sourceFlowId`.',
+    required: false,
+  })
+  @ValidateNested()
+  @Type(() => GraphPayloadDTO)
+  @IsOptional()
+  graph?: GraphPayloadDTO;
+
+  @ApiProperty({ description: 'Optimistic-lock version loaded with the template. Server returns 409 on mismatch.' })
+  @IsInt()
+  lockVersion: number;
 
   @ApiProperty({
     description: 'Display name shown in the templates catalog.',
