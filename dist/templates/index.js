@@ -17,3 +17,5 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./category.entity"), exports);
 __exportStar(require("./graphPayload.dto"), exports);
 __exportStar(require("./template.entity"), exports);
+__exportStar(require("./templateError.dto"), exports);
+__exportStar(require("./templateTestRun.dto"), exports);
