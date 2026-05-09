@@ -1,3 +1,4 @@
+export * from '../../alerts/alert.enum';
 export * from './componentCategory.enum';
 export * from './componentKind.enum';
 export * from '../../component-ai-metadata/component-ai-metadata-source.enum';
