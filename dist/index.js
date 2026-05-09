@@ -23,6 +23,7 @@ __exportStar(require("./alerts"), exports);
 __exportStar(require("./assist"), exports);
 __exportStar(require("./auth/index"), exports);
 __exportStar(require("./connectors"), exports);
+__exportStar(require("./cost"), exports);
 __exportStar(require("./dashboard"), exports);
 __exportStar(require("./runs/index"), exports);
 __exportStar(require("./component-ai-metadata"), exports);

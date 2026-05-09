@@ -1,0 +1,88 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { IsArray, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
+import type { FlowGraph } from '../runs/flow.entity';
+
+export class CostEstimateRequestDTO {
+  @ApiProperty({ description: 'Inline flow graph being estimated. Same shape as Flow.data.', type: 'object', additionalProperties: true })
+  @IsObject()
+  flowData: FlowGraph;
+
+  @ApiProperty({ description: 'Resolved char-size sample per vertex id.', type: 'object', additionalProperties: { type: 'number' } })
+  @IsObject()
+  sampleSizesByVertexId: Record<string, number>;
+}
+
+export class CostEstimateVertexDTO {
+  @ApiProperty()
+  @IsString()
+  vertexId: string;
+
+  @ApiProperty()
+  @IsString()
+  componentName: string;
+
+  @ApiProperty({ description: 'numeric(12,6)-stringified low USD' })
+  @IsString()
+  lowUsd: string;
+
+  @ApiProperty({ description: 'numeric(12,6)-stringified expected USD' })
+  @IsString()
+  expectedUsd: string;
+
+  @ApiProperty({ description: 'numeric(12,6)-stringified high USD' })
+  @IsString()
+  highUsd: string;
+
+  @ApiProperty({ nullable: true })
+  @IsOptional()
+  @IsString()
+  resolvedModelId: string | null;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  notes?: string;
+}
+
+export class CostEstimateTotalsDTO {
+  @ApiProperty()
+  @IsString()
+  lowUsd: string;
+
+  @ApiProperty()
+  @IsString()
+  expectedUsd: string;
+
+  @ApiProperty()
+  @IsString()
+  highUsd: string;
+}
+
+export class CostEstimateResponseDTO {
+  @ApiProperty({ type: [CostEstimateVertexDTO] })
+  @ValidateNested({ each: true })
+  @Type(() => CostEstimateVertexDTO)
+  perVertex: CostEstimateVertexDTO[];
+
+  @ApiProperty({ type: CostEstimateTotalsDTO })
+  @ValidateNested()
+  @Type(() => CostEstimateTotalsDTO)
+  total: CostEstimateTotalsDTO;
+
+  @ApiProperty({ type: [String] })
+  @IsArray()
+  @IsString({ each: true })
+  warnings: string[];
+}
+
+export class CostEstimateSampleSizesDTO {
+  @ApiProperty({ type: 'object', additionalProperties: { type: 'number' } })
+  @IsObject()
+  sampleSizesByVertexId: Record<string, number>;
+
+  @ApiProperty({ nullable: true })
+  @IsOptional()
+  @IsString()
+  sourcedFromRunId: string | null;
+}

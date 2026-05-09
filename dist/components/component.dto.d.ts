@@ -2,6 +2,7 @@ import { ComponentCategoryENUM } from '../shared/enums/componentCategory.enum';
 import { ComponentKindENUM } from '../shared/enums/componentKind.enum';
 import { InputTypeENUM } from '../shared/enums/inputType.enum';
 import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-definition.dto';
+import type { ComponentCostContractDTO } from '../cost/component-cost-contract.dto';
 export interface CommonInputFields {
     name: string;
     displayName: string;
@@ -181,4 +182,6 @@ export interface ComponentManifestDTO {
     aiSystemPromptNotes?: string;
     /** When false, the per-component Assist popover is hidden for vertices of this component. Default true. */
     assistEnabled?: boolean;
+    /** Optional declarative cost metadata. Components without a costContract contribute $0. */
+    costContract?: ComponentCostContractDTO;
 }

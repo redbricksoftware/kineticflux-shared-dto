@@ -1,0 +1,31 @@
+export type SizeHintDTO = {
+    kind: 'fixed';
+    chars: number;
+} | {
+    kind: 'echoInput';
+} | {
+    kind: 'unknown';
+};
+export type ComponentCostContractDTO = {
+    kind: 'agent';
+    modelFrom: {
+        handleInput: string;
+    };
+    promptInputs: readonly string[];
+    iterationsFrom: string;
+    expectedIterations: number;
+    toolGrowthFactor: number;
+} | {
+    kind: 'llmHandle';
+    modelFrom: string;
+} | {
+    kind: 'tool';
+    outputSize: SizeHintDTO;
+} | {
+    kind: 'passthrough';
+    outputSize: SizeHintDTO;
+} | {
+    kind: 'apiCall';
+    pricePerCallUsd: number;
+    outputSize: SizeHintDTO;
+};
