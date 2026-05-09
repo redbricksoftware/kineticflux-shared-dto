@@ -18,4 +18,4 @@ export * from './connectorAuthType.enum';
 export * from './connectorCategory.enum';
 export * from './connectorStatus.enum';
 export * from './timeRange.enum';
-export { ConnectorHealthStatusENUM } from '../../dashboard/connectorHealth.dto';
+export * from './connectorHealthStatus.enum';

@@ -9,23 +9,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ConnectorHealthDTO = exports.ConnectorHealthStatusENUM = void 0;
+exports.ConnectorHealthDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
-/**
- * Health-band classification for a single connector vendor.
- *
- *   HEALTHY  — error rate < 1% over the window AND total > 0.
- *   DEGRADED — 1% <= error rate < 10%.
- *   ERROR    — error rate >= 10%, or most-recent terminal run is FAILED.
- *   PAUSED   — total = 0 over the window AND no active flow references the vendor.
- */
-var ConnectorHealthStatusENUM;
-(function (ConnectorHealthStatusENUM) {
-    ConnectorHealthStatusENUM["HEALTHY"] = "HEALTHY";
-    ConnectorHealthStatusENUM["DEGRADED"] = "DEGRADED";
-    ConnectorHealthStatusENUM["ERROR"] = "ERROR";
-    ConnectorHealthStatusENUM["PAUSED"] = "PAUSED";
-})(ConnectorHealthStatusENUM || (exports.ConnectorHealthStatusENUM = ConnectorHealthStatusENUM = {}));
 /**
  * Connector-health donut payload — one count per health band plus a total.
  */

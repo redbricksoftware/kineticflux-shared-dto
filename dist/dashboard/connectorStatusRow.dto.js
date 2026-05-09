@@ -11,7 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ConnectorStatusRowDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
-const connectorHealth_dto_1 = require("./connectorHealth.dto");
+const connectorHealthStatus_enum_1 = require("../shared/enums/connectorHealthStatus.enum");
 /**
  * Per-vendor row for the connector-status table.
  */
@@ -33,7 +33,7 @@ __decorate([
     __metadata("design:type", String)
 ], ConnectorStatusRowDTO.prototype, "displayName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Health band over the window.', enum: connectorHealth_dto_1.ConnectorHealthStatusENUM, enumName: 'ConnectorHealthStatusENUM', example: connectorHealth_dto_1.ConnectorHealthStatusENUM.HEALTHY }),
+    (0, swagger_1.ApiProperty)({ description: 'Health band over the window.', enum: connectorHealthStatus_enum_1.ConnectorHealthStatusENUM, enumName: 'ConnectorHealthStatusENUM', example: connectorHealthStatus_enum_1.ConnectorHealthStatusENUM.HEALTHY }),
     __metadata("design:type", String)
 ], ConnectorStatusRowDTO.prototype, "status", void 0);
 __decorate([

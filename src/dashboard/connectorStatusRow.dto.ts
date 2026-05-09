@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { ConnectorHealthStatusENUM } from './connectorHealth.dto';
+import { ConnectorHealthStatusENUM } from '../shared/enums/connectorHealthStatus.enum';
 
 /**
  * Per-vendor row for the connector-status table.
