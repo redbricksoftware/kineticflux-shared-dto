@@ -28,3 +28,6 @@ __exportStar(require("../../assist/assist-message-role.enum"), exports);
 __exportStar(require("../../assist/assist-tool-name.enum"), exports);
 __exportStar(require("./assistMode.enum"), exports);
 __exportStar(require("./assistProvider.enum"), exports);
+__exportStar(require("./connectorAuthType.enum"), exports);
+__exportStar(require("./connectorCategory.enum"), exports);
+__exportStar(require("./connectorStatus.enum"), exports);

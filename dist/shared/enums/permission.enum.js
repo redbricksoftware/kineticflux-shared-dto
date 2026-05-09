@@ -24,4 +24,5 @@ var PermissionENUM;
     PermissionENUM["CATEGORY_MANAGE"] = "CATEGORY_MANAGE";
     PermissionENUM["ASSIST_PLATFORM_CONFIGURE"] = "ASSIST_PLATFORM_CONFIGURE";
     PermissionENUM["ASSIST_ORG_CONFIGURE"] = "ASSIST_ORG_CONFIGURE";
+    PermissionENUM["CONNECTOR_MANAGE"] = "CONNECTOR_MANAGE";
 })(PermissionENUM || (exports.PermissionENUM = PermissionENUM = {}));

@@ -2,6 +2,7 @@ export * from './shared/enums/index';
 export { StandardFields } from './shared/models/standardField.entity';
 export * from './assist';
 export * from './auth/index';
+export * from './connectors';
 export * from './runs/index';
 export * from './component-ai-metadata';
 export * from './components';

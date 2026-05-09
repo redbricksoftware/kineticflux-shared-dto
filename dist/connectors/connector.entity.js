@@ -1,0 +1,84 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Connector = void 0;
+const typeorm_1 = require("typeorm");
+const swagger_1 = require("@nestjs/swagger");
+const standardField_entity_1 = require("../shared/models/standardField.entity");
+const connectorAuthType_enum_1 = require("../shared/enums/connectorAuthType.enum");
+const connectorCategory_enum_1 = require("../shared/enums/connectorCategory.enum");
+const connectorStatus_enum_1 = require("../shared/enums/connectorStatus.enum");
+let Connector = class Connector {
+    connectorId;
+    vendor;
+    displayName;
+    category;
+    icon;
+    authType;
+    docsUrl;
+    status;
+    deprecationNote;
+    standardFields;
+};
+exports.Connector = Connector;
+__decorate([
+    (0, swagger_1.ApiProperty)({ format: 'uuid' }),
+    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    __metadata("design:type", String)
+], Connector.prototype, "connectorId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "Vendor slug, e.g. 'adp', 'slack'. Matches ComponentManifestDTO.vendor." }),
+    (0, typeorm_1.Column)({ type: 'text', nullable: false }),
+    __metadata("design:type", String)
+], Connector.prototype, "vendor", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'User-facing display name, e.g. ADP Workforce Now' }),
+    (0, typeorm_1.Column)({ type: 'text', nullable: false }),
+    __metadata("design:type", String)
+], Connector.prototype, "displayName", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: connectorCategory_enum_1.ConnectorCategoryENUM }),
+    (0, typeorm_1.Column)({ type: 'enum', enum: connectorCategory_enum_1.ConnectorCategoryENUM, enumName: 'connectors_category_enum', nullable: false }),
+    __metadata("design:type", String)
+], Connector.prototype, "category", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Lucide icon name or vendor logo identifier' }),
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Connector.prototype, "icon", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM }),
+    (0, typeorm_1.Column)({ type: 'enum', enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM, enumName: 'connectors_authtype_enum', nullable: false }),
+    __metadata("design:type", String)
+], Connector.prototype, "authType", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Public docs landing page URL' }),
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Connector.prototype, "docsUrl", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: connectorStatus_enum_1.ConnectorStatusENUM, default: connectorStatus_enum_1.ConnectorStatusENUM.GA }),
+    (0, typeorm_1.Column)({ type: 'enum', enum: connectorStatus_enum_1.ConnectorStatusENUM, enumName: 'connectors_status_enum', nullable: false, default: connectorStatus_enum_1.ConnectorStatusENUM.GA }),
+    __metadata("design:type", String)
+], Connector.prototype, "status", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Shown in UI when status = DEPRECATED' }),
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Connector.prototype, "deprecationNote", void 0);
+__decorate([
+    (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
+    __metadata("design:type", standardField_entity_1.StandardFields)
+], Connector.prototype, "standardFields", void 0);
+exports.Connector = Connector = __decorate([
+    (0, typeorm_1.Unique)('UQ_connectors_vendor', ['vendor']),
+    (0, typeorm_1.Entity)('connectors')
+], Connector);

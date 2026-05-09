@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ConnectorAuthTypeENUM = void 0;
+var ConnectorAuthTypeENUM;
+(function (ConnectorAuthTypeENUM) {
+    ConnectorAuthTypeENUM["OAUTH2"] = "OAUTH2";
+    ConnectorAuthTypeENUM["API_KEY"] = "API_KEY";
+    ConnectorAuthTypeENUM["BASIC"] = "BASIC";
+    ConnectorAuthTypeENUM["MTLS_OAUTH2"] = "MTLS_OAUTH2";
+    ConnectorAuthTypeENUM["NONE"] = "NONE";
+})(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));

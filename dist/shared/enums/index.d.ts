@@ -12,3 +12,6 @@ export * from '../../assist/assist-message-role.enum';
 export * from '../../assist/assist-tool-name.enum';
 export * from './assistMode.enum';
 export * from './assistProvider.enum';
+export * from './connectorAuthType.enum';
+export * from './connectorCategory.enum';
+export * from './connectorStatus.enum';
