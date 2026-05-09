@@ -9,6 +9,8 @@ export const RUN_EVENT_TYPES = [
   'vertex-failed-handled',
   'vertex-cancelled',
   'vertex-skipped',
+  'loop-iteration-started',
+  'loop-iteration-finished',
   'run-finished',
 ] as const;
 export type RunEventType = typeof RUN_EVENT_TYPES[number];
@@ -23,18 +25,36 @@ export interface VertexOutputSummary {
   size: number;            // serialized byte length, capped to a sentinel value
 }
 
+/**
+ * Optional fields populated on per-vertex events when the vertex executes
+ * inside a Loop body. The presence of `loopVertexId` is the run viewer's
+ * signal that this vertex's event belongs to a collapsed loop group.
+ *
+ * See: meta/docs/superpowers/specs/2026-05-08-loop-component-design.md §3.5
+ */
+export interface LoopIterationFields {
+  loopVertexId?: string;
+  iterationIndex?: number;
+  iterationTotal?: number;
+}
+
 export type RunEvent =
   | { type: 'run-started';            runId: string; ts: string }
-  | { type: 'vertex-started';         runId: string; vertexId: string; ts: string }
-  | { type: 'vertex-built';           runId: string; vertexId: string; ts: string;
-                                      outputSummary?: VertexOutputSummary }
-  | { type: 'vertex-failed';          runId: string; vertexId: string; ts: string;
-                                      error: RunErrorSummary }
-  | { type: 'vertex-failed-handled';  runId: string; vertexId: string; ts: string;
-                                      error: RunErrorSummary }
-  | { type: 'vertex-cancelled';       runId: string; vertexId: string; ts: string }
-  | { type: 'vertex-skipped';         runId: string; vertexId: string; ts: string;
+  | ({ type: 'vertex-started';         runId: string; vertexId: string; ts: string } & LoopIterationFields)
+  | ({ type: 'vertex-built';           runId: string; vertexId: string; ts: string;
+                                      outputSummary?: VertexOutputSummary } & LoopIterationFields)
+  | ({ type: 'vertex-failed';          runId: string; vertexId: string; ts: string;
+                                      error: RunErrorSummary } & LoopIterationFields)
+  | ({ type: 'vertex-failed-handled';  runId: string; vertexId: string; ts: string;
+                                      error: RunErrorSummary } & LoopIterationFields)
+  | ({ type: 'vertex-cancelled';       runId: string; vertexId: string; ts: string } & LoopIterationFields)
+  | ({ type: 'vertex-skipped';         runId: string; vertexId: string; ts: string;
                                       reason: 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run' | 'conditional-branch-not-taken';
-                                      reusedFromRunId?: string }
+                                      reusedFromRunId?: string } & LoopIterationFields)
+  | { type: 'loop-iteration-started';  runId: string; loopVertexId: string;
+                                      iterationIndex: number; iterationTotal: number; ts: string }
+  | { type: 'loop-iteration-finished'; runId: string; loopVertexId: string;
+                                      iterationIndex: number; iterationTotal: number;
+                                      status: 'BUILT' | 'FAILED' | 'CANCELLED'; ts: string }
   | { type: 'run-finished';           runId: string; ts: string;
                                       status: 'SUCCEEDED' | 'FAILED' | 'TIMED_OUT' | 'CANCELLED' };

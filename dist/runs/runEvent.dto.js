@@ -11,5 +11,7 @@ exports.RUN_EVENT_TYPES = [
     'vertex-failed-handled',
     'vertex-cancelled',
     'vertex-skipped',
+    'loop-iteration-started',
+    'loop-iteration-finished',
     'run-finished',
 ];

@@ -7,7 +7,7 @@ export { FlowRunVertexResult } from './flowRunVertexResult.entity';
 export type { VertexErrorPayload, VertexIOSummary, VertexSkipReason, } from './flowRunVertexResult.entity';
 export { FlowRunVertexResultDTO } from './flowRunVertexResult.dto';
 export { RUN_EVENT_TYPES } from './runEvent.dto';
-export type { RunEvent, RunErrorSummary, RunEventType, VertexOutputSummary } from './runEvent.dto';
+export type { RunEvent, RunErrorSummary, RunEventType, VertexOutputSummary, LoopIterationFields } from './runEvent.dto';
 export type { VertexLogEvent } from './vertexLogEvent.dto';
 export { computeVertexConfigHash } from './computeVertexConfigHash';
 export { PartialRunPreviewRequestDTO, PartialRunPreviewResponseDTO } from './partialRunPreview.dto';
