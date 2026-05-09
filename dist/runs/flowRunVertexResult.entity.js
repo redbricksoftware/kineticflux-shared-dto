@@ -1,0 +1,162 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.FlowRunVertexResult = void 0;
+const typeorm_1 = require("typeorm");
+const organization_entity_1 = require("../auth/organization.entity");
+const flowRunVertexResult_enum_1 = require("../shared/enums/flowRunVertexResult.enum");
+const standardField_entity_1 = require("../shared/models/standardField.entity");
+const flowRun_entity_1 = require("./flowRun.entity");
+/**
+ * Durable per-vertex execution metadata for a single FlowRun. Populated by
+ * the svc-side XREADGROUP consumer (`RunEventsConsumerService`) reading the
+ * shared `kf:run-events` Redis stream. One row per (flowRunId, vertexId).
+ *
+ * Source of truth for status / timing / error / skip context — the existing
+ * `FlowRun.result.outputs` jsonb remains canonical for full output payloads
+ * (see spec §8.4 Option C).
+ */
+let FlowRunVertexResult = class FlowRunVertexResult {
+    flowRunVertexResultId;
+    organizationId;
+    organization;
+    flowRunId;
+    flowRun;
+    // Graph vertex id from flow.data — NOT a uuid. Vertex ids are author-assigned
+    // strings in the flow's JSON DAG. Stored as text to match the source.
+    vertexId;
+    // Manifest componentId at run time, e.g. 'slack.postMessage'. Captured here
+    // (not joined live) because the manifest may evolve after the run completes.
+    componentId;
+    // Optional vendor extracted from componentId for cheap dashboard aggregation.
+    // 'slack' for 'slack.postMessage'. The consumer splits at the first '.'.
+    vendor;
+    status;
+    startedAt;
+    finishedAt;
+    durationMs;
+    // Compact summary of the resolved input. NULL until the runner emits
+    // inputSummary on vertex-started (see spec §10.2). Schema is here so the
+    // consumer can persist it the moment the runner ships the field.
+    inputSummary;
+    // Compact summary of the output. Comes from the `vertex-built` event's
+    // outputSummary. Full output payload remains on FlowRun.result.outputs.
+    outputSummary;
+    // null when status is BUILT, CACHED, or SKIPPED (without error). Populated
+    // for FAILED, FAILED_HANDLED, TIMED_OUT, and CANCELLED-with-error.
+    error;
+    // Skip context — only populated when status === SKIPPED or CACHED.
+    skipReason;
+    reusedFromRunId;
+    // Monotonic per-run sequence used for deterministic ordering of multiple
+    // updates to the same row. Derived from the Redis stream entry id timestamp
+    // portion (the `<ms>-<seq>` prefix split off the stream id). Strictly
+    // increasing within a run. The read endpoint orders by this.
+    // bigint is serialized as a string per pg-bigint convention.
+    eventSeq;
+    createdAt;
+    updatedAt;
+    standardFields;
+};
+exports.FlowRunVertexResult = FlowRunVertexResult;
+__decorate([
+    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "flowRunVertexResultId", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "organizationId", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { nullable: false, onDelete: 'CASCADE' }),
+    (0, typeorm_1.JoinColumn)({ name: 'organizationId', referencedColumnName: 'organizationId' }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "organization", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "flowRunId", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => flowRun_entity_1.FlowRun, { nullable: false, onDelete: 'CASCADE' }),
+    (0, typeorm_1.JoinColumn)({ name: 'flowRunId', referencedColumnName: 'flowRunId' }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "flowRun", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: false }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "vertexId", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: false }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "componentId", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "vendor", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'enum', enum: flowRunVertexResult_enum_1.VertexResultStatusENUM, nullable: false }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "status", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "startedAt", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "finishedAt", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'int', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "durationMs", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "inputSummary", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "outputSummary", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "error", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "skipReason", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "reusedFromRunId", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'bigint', nullable: false }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "eventSeq", void 0);
+__decorate([
+    (0, typeorm_1.CreateDateColumn)({ type: 'timestamptz', name: 'createdAt' }),
+    __metadata("design:type", Date)
+], FlowRunVertexResult.prototype, "createdAt", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "updatedAt", void 0);
+__decorate([
+    (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
+    __metadata("design:type", standardField_entity_1.StandardFields)
+], FlowRunVertexResult.prototype, "standardFields", void 0);
+exports.FlowRunVertexResult = FlowRunVertexResult = __decorate([
+    (0, typeorm_1.Entity)('flow_run_vertex_results'),
+    (0, typeorm_1.Index)(['flowRunId', 'eventSeq']),
+    (0, typeorm_1.Index)(['organizationId', 'createdAt']),
+    (0, typeorm_1.Index)(['componentId', 'status', 'createdAt']),
+    (0, typeorm_1.Unique)('uq_flow_run_vertex_result_run_vertex', ['flowRunId', 'vertexId'])
+], FlowRunVertexResult);

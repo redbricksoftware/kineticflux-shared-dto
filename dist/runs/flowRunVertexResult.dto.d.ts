@@ -1,0 +1,25 @@
+import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
+import type { VertexErrorPayload, VertexIOSummary, VertexSkipReason } from './flowRunVertexResult.entity';
+/**
+ * Wire DTO for `GET /organizations/:orgId/runs/:flowRunId/vertex-results`.
+ * Mirrors the entity field-for-field with timestamps serialized as ISO strings.
+ */
+export declare class FlowRunVertexResultDTO {
+    flowRunVertexResultId: string;
+    organizationId: string;
+    flowRunId: string;
+    vertexId: string;
+    componentId: string;
+    vendor: string | null;
+    status: VertexResultStatusENUM;
+    startedAt: string | null;
+    finishedAt: string | null;
+    durationMs: number | null;
+    inputSummary: VertexIOSummary | null;
+    outputSummary: VertexIOSummary | null;
+    error: VertexErrorPayload | null;
+    skipReason: VertexSkipReason | null;
+    reusedFromRunId: string | null;
+    eventSeq: string;
+    createdAt: string;
+}

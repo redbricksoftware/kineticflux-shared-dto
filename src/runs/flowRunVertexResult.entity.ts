@@ -1,0 +1,149 @@
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  Relation,
+  Unique,
+} from 'typeorm';
+import { Organization } from '../auth/organization.entity';
+import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
+import { StandardFields } from '../shared/models/standardField.entity';
+import { FlowRun } from './flowRun.entity';
+
+/**
+ * Single-line, sanitized error summary persisted on a per-vertex result row.
+ * `errorType` is the engine's classification ('ComponentExecutionError',
+ * 'TimeoutError', 'AbortError', 'Unknown'). `redactedStack` is optional and
+ * is the engine's `trimStack()` output (first 5 frames, no env values).
+ */
+export interface VertexErrorPayload {
+  errorType: string;
+  message: string;
+  retryable: boolean;
+  redactedStack?: string;
+}
+
+/**
+ * Compact summary of a per-vertex input or output payload. Full payloads are
+ * not persisted on this entity (see spec §8.4 Option C — full output payloads
+ * remain on `FlowRun.result.outputs`). Only top-level keys + serialized byte
+ * size live here for cheap dashboard aggregation.
+ */
+export interface VertexIOSummary {
+  keys: string[];
+  size: number;
+}
+
+/**
+ * Skip context — only populated when status === SKIPPED or CACHED.
+ * 'reused-from-prior-run' maps to status=CACHED in the consumer; everything
+ * else maps to status=SKIPPED.
+ */
+export type VertexSkipReason =
+  | 'upstream-failed'
+  | 'upstream-cancelled'
+  | 'reused-from-prior-run';
+
+/**
+ * Durable per-vertex execution metadata for a single FlowRun. Populated by
+ * the svc-side XREADGROUP consumer (`RunEventsConsumerService`) reading the
+ * shared `kf:run-events` Redis stream. One row per (flowRunId, vertexId).
+ *
+ * Source of truth for status / timing / error / skip context — the existing
+ * `FlowRun.result.outputs` jsonb remains canonical for full output payloads
+ * (see spec §8.4 Option C).
+ */
+@Entity('flow_run_vertex_results')
+@Index(['flowRunId', 'eventSeq'])
+@Index(['organizationId', 'createdAt'])
+@Index(['componentId', 'status', 'createdAt'])
+@Unique('uq_flow_run_vertex_result_run_vertex', ['flowRunId', 'vertexId'])
+export class FlowRunVertexResult {
+  @PrimaryGeneratedColumn('uuid')
+  flowRunVertexResultId: string;
+
+  @Column({ type: 'uuid', nullable: false })
+  organizationId: string;
+
+  @ManyToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
+  organization: Relation<Organization>;
+
+  @Column({ type: 'uuid', nullable: false })
+  flowRunId: string;
+
+  @ManyToOne(() => FlowRun, { nullable: false, onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'flowRunId', referencedColumnName: 'flowRunId' })
+  flowRun: Relation<FlowRun>;
+
+  // Graph vertex id from flow.data — NOT a uuid. Vertex ids are author-assigned
+  // strings in the flow's JSON DAG. Stored as text to match the source.
+  @Column({ type: 'text', nullable: false })
+  vertexId: string;
+
+  // Manifest componentId at run time, e.g. 'slack.postMessage'. Captured here
+  // (not joined live) because the manifest may evolve after the run completes.
+  @Column({ type: 'text', nullable: false })
+  componentId: string;
+
+  // Optional vendor extracted from componentId for cheap dashboard aggregation.
+  // 'slack' for 'slack.postMessage'. The consumer splits at the first '.'.
+  @Column({ type: 'text', nullable: true })
+  vendor: string | null;
+
+  @Column({ type: 'enum', enum: VertexResultStatusENUM, nullable: false })
+  status: VertexResultStatusENUM;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  startedAt: Date | null;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  finishedAt: Date | null;
+
+  @Column({ type: 'int', nullable: true })
+  durationMs: number | null;
+
+  // Compact summary of the resolved input. NULL until the runner emits
+  // inputSummary on vertex-started (see spec §10.2). Schema is here so the
+  // consumer can persist it the moment the runner ships the field.
+  @Column({ type: 'jsonb', nullable: true })
+  inputSummary: VertexIOSummary | null;
+
+  // Compact summary of the output. Comes from the `vertex-built` event's
+  // outputSummary. Full output payload remains on FlowRun.result.outputs.
+  @Column({ type: 'jsonb', nullable: true })
+  outputSummary: VertexIOSummary | null;
+
+  // null when status is BUILT, CACHED, or SKIPPED (without error). Populated
+  // for FAILED, FAILED_HANDLED, TIMED_OUT, and CANCELLED-with-error.
+  @Column({ type: 'jsonb', nullable: true })
+  error: VertexErrorPayload | null;
+
+  // Skip context — only populated when status === SKIPPED or CACHED.
+  @Column({ type: 'text', nullable: true })
+  skipReason: VertexSkipReason | null;
+
+  @Column({ type: 'uuid', nullable: true })
+  reusedFromRunId: string | null;
+
+  // Monotonic per-run sequence used for deterministic ordering of multiple
+  // updates to the same row. Derived from the Redis stream entry id timestamp
+  // portion (the `<ms>-<seq>` prefix split off the stream id). Strictly
+  // increasing within a run. The read endpoint orders by this.
+  // bigint is serialized as a string per pg-bigint convention.
+  @Column({ type: 'bigint', nullable: false })
+  eventSeq: string;
+
+  @CreateDateColumn({ type: 'timestamptz', name: 'createdAt' })
+  createdAt: Date;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  updatedAt: Date | null;
+
+  @Column(() => StandardFields, { prefix: false })
+  standardFields: StandardFields;
+}
