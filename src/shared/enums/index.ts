@@ -24,3 +24,5 @@ export * from './tokenApiKeyScope.enum';
 export * from './tokenAlertThreshold.enum';
 export * from './tokenBillingExportStatus.enum';
 export * from './tokenBudgetBlocker.enum';
+export * from './destination-kind.enum';
+export * from './runner-capability.enum';

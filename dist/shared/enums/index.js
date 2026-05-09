@@ -40,3 +40,5 @@ __exportStar(require("./tokenApiKeyScope.enum"), exports);
 __exportStar(require("./tokenAlertThreshold.enum"), exports);
 __exportStar(require("./tokenBillingExportStatus.enum"), exports);
 __exportStar(require("./tokenBudgetBlocker.enum"), exports);
+__exportStar(require("./destination-kind.enum"), exports);
+__exportStar(require("./runner-capability.enum"), exports);
