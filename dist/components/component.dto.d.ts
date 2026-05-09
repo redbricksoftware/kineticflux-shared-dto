@@ -90,8 +90,10 @@ export interface LoadOptionsDeclaration {
     allowedHosts: string[];
     /** Optional gating: only fire loadOptions when these input values match
      *  the supplied snapshot keys. Useful when one dropdown is loadable
-     *  for some `dependsOn` values and declarative for others. */
-    activeWhen?: Record<string, string>;
+     *  for some `dependsOn` values and declarative for others. Values may be
+     *  strings, numbers, or booleans because `dependsOn` inputs can come
+     *  from boolean (`Input.boolean`) or integer (`Input.integer`) inputs. */
+    activeWhen?: Record<string, string | number | boolean>;
 }
 export interface TableColumnDTO {
     name: string;
