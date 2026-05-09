@@ -7,6 +7,7 @@ export * from './permission.enum';
 export * from './role.enum';
 export * from './secretKind.enum';
 export * from './templateScope.enum';
+export * from './trigger.enum';
 export * from '../../assist/assist-message-role.enum';
 export * from '../../assist/assist-tool-name.enum';
 export * from './assistMode.enum';

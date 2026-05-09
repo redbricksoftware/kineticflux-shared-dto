@@ -25,4 +25,5 @@ __exportStar(require("./component-ai-metadata"), exports);
 __exportStar(require("./components"), exports);
 __exportStar(require("./secrets"), exports);
 __exportStar(require("./templates"), exports);
+__exportStar(require("./triggers"), exports);
 __exportStar(require("./validators"), exports);

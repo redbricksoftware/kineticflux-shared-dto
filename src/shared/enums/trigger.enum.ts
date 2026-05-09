@@ -1,0 +1,31 @@
+export enum TriggerKindENUM {
+  WEBHOOK = 'WEBHOOK',
+  SCHEDULE = 'SCHEDULE',
+  QUEUE = 'QUEUE',
+  MANUAL = 'MANUAL',
+}
+
+export enum SignatureStrategyENUM {
+  HMAC_SHA256 = 'HMAC_SHA256',
+  ADP_SHARED_SECRET = 'ADP_SHARED_SECRET',
+  NONE = 'NONE',
+}
+
+export enum WebhookDeliveryResultENUM {
+  /** Run was enqueued successfully (HTTP 202). */
+  ACCEPTED = 'ACCEPTED',
+  /** HMAC / shared-secret signature did not verify (HTTP 401). */
+  SIGNATURE_INVALID = 'SIGNATURE_INVALID',
+  /** Timestamp header was outside the configured replay window (HTTP 401). */
+  REPLAY_WINDOW_EXPIRED = 'REPLAY_WINDOW_EXPIRED',
+  /** Body exceeded the per-trigger size cap (HTTP 413). */
+  PAYLOAD_TOO_LARGE = 'PAYLOAD_TOO_LARGE',
+  /** Trigger row exists but has `enabled = false` (HTTP 410). */
+  TRIGGER_DISABLED = 'TRIGGER_DISABLED',
+  /** No matching trigger row for the URL params (HTTP 404). */
+  NOT_FOUND = 'NOT_FOUND',
+  /** Body was missing, malformed, or otherwise rejected (HTTP 400). */
+  BAD_REQUEST = 'BAD_REQUEST',
+  /** Unexpected server-side error during ingress (HTTP 500). */
+  ERROR = 'ERROR',
+}

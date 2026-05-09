@@ -1,0 +1,35 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.WebhookDeliveryResultENUM = exports.SignatureStrategyENUM = exports.TriggerKindENUM = void 0;
+var TriggerKindENUM;
+(function (TriggerKindENUM) {
+    TriggerKindENUM["WEBHOOK"] = "WEBHOOK";
+    TriggerKindENUM["SCHEDULE"] = "SCHEDULE";
+    TriggerKindENUM["QUEUE"] = "QUEUE";
+    TriggerKindENUM["MANUAL"] = "MANUAL";
+})(TriggerKindENUM || (exports.TriggerKindENUM = TriggerKindENUM = {}));
+var SignatureStrategyENUM;
+(function (SignatureStrategyENUM) {
+    SignatureStrategyENUM["HMAC_SHA256"] = "HMAC_SHA256";
+    SignatureStrategyENUM["ADP_SHARED_SECRET"] = "ADP_SHARED_SECRET";
+    SignatureStrategyENUM["NONE"] = "NONE";
+})(SignatureStrategyENUM || (exports.SignatureStrategyENUM = SignatureStrategyENUM = {}));
+var WebhookDeliveryResultENUM;
+(function (WebhookDeliveryResultENUM) {
+    /** Run was enqueued successfully (HTTP 202). */
+    WebhookDeliveryResultENUM["ACCEPTED"] = "ACCEPTED";
+    /** HMAC / shared-secret signature did not verify (HTTP 401). */
+    WebhookDeliveryResultENUM["SIGNATURE_INVALID"] = "SIGNATURE_INVALID";
+    /** Timestamp header was outside the configured replay window (HTTP 401). */
+    WebhookDeliveryResultENUM["REPLAY_WINDOW_EXPIRED"] = "REPLAY_WINDOW_EXPIRED";
+    /** Body exceeded the per-trigger size cap (HTTP 413). */
+    WebhookDeliveryResultENUM["PAYLOAD_TOO_LARGE"] = "PAYLOAD_TOO_LARGE";
+    /** Trigger row exists but has `enabled = false` (HTTP 410). */
+    WebhookDeliveryResultENUM["TRIGGER_DISABLED"] = "TRIGGER_DISABLED";
+    /** No matching trigger row for the URL params (HTTP 404). */
+    WebhookDeliveryResultENUM["NOT_FOUND"] = "NOT_FOUND";
+    /** Body was missing, malformed, or otherwise rejected (HTTP 400). */
+    WebhookDeliveryResultENUM["BAD_REQUEST"] = "BAD_REQUEST";
+    /** Unexpected server-side error during ingress (HTTP 500). */
+    WebhookDeliveryResultENUM["ERROR"] = "ERROR";
+})(WebhookDeliveryResultENUM || (exports.WebhookDeliveryResultENUM = WebhookDeliveryResultENUM = {}));

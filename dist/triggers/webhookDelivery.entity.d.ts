@@ -1,0 +1,47 @@
+import { Relation } from 'typeorm';
+import { Organization } from '../auth/organization.entity';
+import { Flow } from '../runs/flow.entity';
+import { FlowRun } from '../runs/flowRun.entity';
+import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum';
+import { Trigger } from './trigger.entity';
+/**
+ * Append-only audit row for every webhook ingress hit — accept OR reject.
+ * Pruned by retention cron (Phase 3); Phase 1 just writes them.
+ *
+ * `bodyHash` (sha256 of raw bytes) is captured by default. The actual body
+ * lands in the resulting `FlowRun.inputs` only when the trigger config sets
+ * `captureBody: true`, so by default no PII passes through this table.
+ */
+export declare class WebhookDelivery {
+    webhookDeliveryId: string;
+    organizationId: string;
+    organization: Relation<Organization>;
+    /**
+     * Nullable to support the `NOT_FOUND` reject-path: when the URL params
+     * resolve to no row, we still want a delivery record but cannot reference
+     * a non-existent trigger.
+     */
+    triggerId: string | null;
+    trigger: Relation<Trigger> | null;
+    flowId: string | null;
+    flow: Relation<Flow> | null;
+    /** Set on ACCEPTED rows; null on every reject path. */
+    flowRunId: string | null;
+    flowRun: Relation<FlowRun> | null;
+    result: WebhookDeliveryResultENUM;
+    receivedAt: Date;
+    sourceIp: string | null;
+    userAgent: string | null;
+    /** SHA-256 hex of the raw request body — for forensic dedupe, not the body itself. */
+    bodyHash: string | null;
+    /**
+     * Signature header value as received. Keep it for forensic comparison; the
+     * service-layer logger redacts it before logging. Never the secret.
+     */
+    sigHeader: string | null;
+    /** HTTP status code returned to the caller. */
+    status: number;
+    latencyMs: number | null;
+    /** Capped to 500 chars by the service before insert. */
+    errorMessage: string | null;
+}
