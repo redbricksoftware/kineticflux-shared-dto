@@ -13,7 +13,7 @@ describe('Catalog DTOs', () => {
 
   it('CreateModelDTO requires llmId + slug', () => {
     const ok = plainToInstance(CreateModelDTO, {
-      llmId: '11111111-2222-3333-4444-555555555555',
+      llmId: '11111111-2222-4333-8444-555555555555',
       slug: 'claude-sonnet-4-6',
       displayName: 'Claude Sonnet 4.6',
     });

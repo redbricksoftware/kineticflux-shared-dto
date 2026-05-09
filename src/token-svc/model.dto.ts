@@ -1,12 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsOptional, IsString, Length, Matches } from 'class-validator';
-
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { IsBoolean, IsOptional, IsString, IsUUID, Length, Matches } from 'class-validator';
 
 export class CreateModelDTO {
   @ApiProperty({ description: 'Owning LLM id.', type: String, format: 'uuid' })
-  @IsString()
-  @Matches(UUID_PATTERN)
+  @IsUUID()
   llmId!: string;
 
   @ApiProperty({ description: 'Model slug (unique within an LLM).', example: 'claude-sonnet-4-6', type: String, minLength: 1, maxLength: 200 })
