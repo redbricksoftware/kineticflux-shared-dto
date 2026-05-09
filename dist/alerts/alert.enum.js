@@ -22,6 +22,9 @@ var AlertKindENUM;
     AlertKindENUM["MAINTENANCE_WINDOW"] = "MAINTENANCE_WINDOW";
     AlertKindENUM["DLQ_DEPTH"] = "DLQ_DEPTH";
     AlertKindENUM["SCHEMA_MISMATCH"] = "SCHEMA_MISMATCH";
+    // Budget (producer: token-svc webhook ingress)
+    AlertKindENUM["BUDGET_THRESHOLD_WARNING"] = "BUDGET_THRESHOLD_WARNING";
+    AlertKindENUM["BUDGET_THRESHOLD_CUTOFF"] = "BUDGET_THRESHOLD_CUTOFF";
 })(AlertKindENUM || (exports.AlertKindENUM = AlertKindENUM = {}));
 var AlertSeverityENUM;
 (function (AlertSeverityENUM) {
