@@ -1,0 +1,85 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  IsNumberString,
+  IsOptional,
+  IsString,
+  Length,
+  Matches,
+} from 'class-validator';
+
+const moneyOpts = { description: 'Money amount in integer cents (BIGINT-safe string).', type: String, example: '10000000' };
+
+export class UpdateOrgBudgetConfigDTO {
+  @ApiProperty(moneyOpts)
+  @IsNumberString({ no_symbols: true })
+  yearlyWarningCents!: string;
+
+  @ApiProperty(moneyOpts)
+  @IsNumberString({ no_symbols: true })
+  yearlyCutoffCents!: string;
+
+  @ApiPropertyOptional(moneyOpts)
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  monthlyWarningCents?: string | null;
+
+  @ApiPropertyOptional(moneyOpts)
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  monthlyCutoffCents?: string | null;
+
+  @ApiPropertyOptional(moneyOpts)
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  weeklyWarningCents?: string | null;
+
+  @ApiPropertyOptional(moneyOpts)
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  weeklyCutoffCents?: string | null;
+
+  @ApiPropertyOptional(moneyOpts)
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  dailyWarningCents?: string | null;
+
+  @ApiPropertyOptional(moneyOpts)
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  dailyCutoffCents?: string | null;
+}
+
+export class OrgBudgetConfigDTO {
+  @ApiProperty({ description: 'Owning organization id.', type: String, format: 'uuid' })
+  orgId!: string;
+
+  @ApiProperty(moneyOpts)
+  yearlyWarningCents!: string;
+
+  @ApiProperty(moneyOpts)
+  yearlyCutoffCents!: string;
+
+  @ApiPropertyOptional(moneyOpts)
+  monthlyWarningCents!: string | null;
+
+  @ApiPropertyOptional(moneyOpts)
+  monthlyCutoffCents!: string | null;
+
+  @ApiPropertyOptional(moneyOpts)
+  weeklyWarningCents!: string | null;
+
+  @ApiPropertyOptional(moneyOpts)
+  weeklyCutoffCents!: string | null;
+
+  @ApiPropertyOptional(moneyOpts)
+  dailyWarningCents!: string | null;
+
+  @ApiPropertyOptional(moneyOpts)
+  dailyCutoffCents!: string | null;
+
+  @ApiProperty({ description: 'ISO-4217 currency code copied from the org.', example: 'USD', type: String })
+  @IsString()
+  @Length(3, 3)
+  @Matches(/^[A-Z]{3}$/)
+  currency!: string;
+}
