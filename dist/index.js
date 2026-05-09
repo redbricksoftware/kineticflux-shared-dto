@@ -33,3 +33,4 @@ __exportStar(require("./templates"), exports);
 __exportStar(require("./triggers"), exports);
 __exportStar(require("./validators"), exports);
 __exportStar(require("./token-svc"), exports);
+__exportStar(require("./rateLimits"), exports);

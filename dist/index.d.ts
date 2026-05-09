@@ -15,3 +15,4 @@ export * from './templates';
 export * from './triggers';
 export * from './validators';
 export * from './token-svc';
+export * from './rateLimits';

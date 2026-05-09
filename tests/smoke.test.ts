@@ -34,5 +34,13 @@ describe('shared-dto smoke', () => {
     expect(mod.CreateFlowDTO).toBeDefined();
     expect(mod.UpdateFlowDTO).toBeDefined();
     expect(mod.CreateFlowRunDTO).toBeDefined();
+    // rateLimits namespace
+    expect(mod.CurrentRateLimitDTO).toBeDefined();
+    expect(mod.ConnectorRateLimit).toBeDefined();
+    expect(mod.CreateConnectorRateLimitDTO).toBeDefined();
+    expect(mod.UpdateConnectorRateLimitDTO).toBeDefined();
+    expect(mod.SLIDING_WINDOW_LUA_SCRIPT).toBeDefined();
+    expect(mod.SLIDING_WINDOW_READ_LUA_SCRIPT).toBeDefined();
+    // RateLimiter and RateLimitReading are type-only — no runtime assertion needed
   });
 });
