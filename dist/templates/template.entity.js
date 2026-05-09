@@ -420,6 +420,7 @@ __decorate([
         format: 'uuid',
         required: false,
     }),
+    (0, class_validator_1.ValidateIf)((o) => !o.graph),
     (0, class_validator_1.IsUUID)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
@@ -430,13 +431,14 @@ __decorate([
         description: 'Inline graph for direct edits. Mutually exclusive with `sourceFlowId`.',
         required: false,
     }),
+    (0, class_validator_1.ValidateIf)((o) => !o.sourceFlowId),
     (0, class_validator_1.ValidateNested)(),
     (0, class_transformer_1.Type)(() => graphPayload_dto_1.GraphPayloadDTO),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", graphPayload_dto_1.GraphPayloadDTO)
 ], UpdateTemplateDTO.prototype, "graph", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Optimistic-lock version loaded with the template. Server returns 409 on mismatch.' }),
+    (0, swagger_1.ApiProperty)({ type: Number, description: 'Optimistic-lock version loaded with the template. Server returns 409 on mismatch.' }),
     (0, class_validator_1.IsInt)(),
     __metadata("design:type", Number)
 ], UpdateTemplateDTO.prototype, "lockVersion", void 0);

@@ -20,6 +20,7 @@ export type FlowNode = RFNode<FlowNodeData>;
 export type FlowEdge = RFEdge;
 export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
 
+@Index('idx_flow_ephemeral_created', ['isEphemeralTestRun', 'standardFields.createdDate'])
 @Entity('flows')
 export class Flow {
   @ApiProperty({ description: 'Unique flow identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
@@ -90,7 +91,6 @@ export class Flow {
   // ─── Ephemeral test-run flag ─────────────────────────────────────────────
 
   @ApiProperty({ description: 'True when this flow was scaffolded as a temporary test-run target for a template edit session; purged by a scheduled cleanup job.', example: false, type: Boolean })
-  @Index('idx_flow_ephemeral_created', ['isEphemeralTestRun', 'createdAt'])
   @Column({ type: 'boolean', nullable: false, default: false })
   isEphemeralTestRun: boolean;
 

@@ -123,7 +123,6 @@ __decorate([
 ], Flow.prototype, "draftVersion", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'True when this flow was scaffolded as a temporary test-run target for a template edit session; purged by a scheduled cleanup job.', example: false, type: Boolean }),
-    (0, typeorm_1.Index)('idx_flow_ephemeral_created', ['isEphemeralTestRun', 'createdAt']),
     (0, typeorm_1.Column)({ type: 'boolean', nullable: false, default: false }),
     __metadata("design:type", Boolean)
 ], Flow.prototype, "isEphemeralTestRun", void 0);
@@ -154,6 +153,7 @@ __decorate([
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], Flow.prototype, "standardFields", void 0);
 exports.Flow = Flow = __decorate([
+    (0, typeorm_1.Index)('idx_flow_ephemeral_created', ['isEphemeralTestRun', 'standardFields.createdDate']),
     (0, typeorm_1.Entity)('flows')
 ], Flow);
 class CreateFlowDTO {
