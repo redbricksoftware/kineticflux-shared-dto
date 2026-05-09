@@ -24,29 +24,74 @@ export interface SecretFileInputDTO extends CommonInputFields {
 export interface StringInputDTO extends CommonInputFields {
     type: InputTypeENUM.STRING;
     value?: string;
+    /** When true, the input renders without a left-edge handle dot. Used for
+     *  connector-specific inputs where wiring upstream values doesn't apply
+     *  (e.g. an Ollama base URL that must be a literal). Default false. */
+    noHandle?: boolean;
 }
 export interface MultilineStringInputDTO extends CommonInputFields {
     type: InputTypeENUM.MULTILINE_STRING;
     value?: string;
+    /** When true, the input renders without a left-edge handle dot. Used for
+     *  connector-specific inputs where wiring upstream values doesn't apply
+     *  (e.g. an Ollama base URL that must be a literal). Default false. */
+    noHandle?: boolean;
 }
 export interface DropdownInputDTO extends CommonInputFields {
     type: InputTypeENUM.DROPDOWN;
     options: string[];
     value?: string;
     realTimeRefresh?: boolean;
+    /** When true, the input renders without a left-edge handle dot. Used for
+     *  connector-specific inputs where wiring upstream values doesn't apply
+     *  (e.g. an Ollama base URL that must be a literal). Default false. */
+    noHandle?: boolean;
+    /** Names of other inputs whose values trigger an option re-derivation. */
+    dependsOn?: string[];
+    /** Static option lists keyed by `dependsOn[0]`'s value. */
+    optionsByDep?: Record<string, string[]>;
+    /** Declares this dropdown as svc-loadable. Implementing component must
+     *  provide a `static async loadOptions(...)` method. */
+    loadOptions?: LoadOptionsDeclaration;
 }
 export interface MultiselectInputDTO extends CommonInputFields {
     type: InputTypeENUM.MULTISELECT;
     options: string[];
     value?: string[];
+    /** When true, the input renders without a left-edge handle dot. Used for
+     *  connector-specific inputs where wiring upstream values doesn't apply
+     *  (e.g. an Ollama base URL that must be a literal). Default false. */
+    noHandle?: boolean;
 }
 export interface BooleanInputDTO extends CommonInputFields {
     type: InputTypeENUM.BOOLEAN;
     value?: boolean;
+    /** When true, the input renders without a left-edge handle dot. Used for
+     *  connector-specific inputs where wiring upstream values doesn't apply
+     *  (e.g. an Ollama base URL that must be a literal). Default false. */
+    noHandle?: boolean;
 }
 export interface IntegerInputDTO extends CommonInputFields {
     type: InputTypeENUM.INTEGER;
     value?: number;
+    /** When true, the input renders without a left-edge handle dot. Used for
+     *  connector-specific inputs where wiring upstream values doesn't apply
+     *  (e.g. an Ollama base URL that must be a literal). Default false. */
+    noHandle?: boolean;
+}
+/** Configuration for an svc-loadable dropdown. The component must implement
+ *  a `static async loadOptions(...)` method that the svc invokes. */
+export interface LoadOptionsDeclaration {
+    /** Where the loadOptions invocation is dispatched. Only 'svc' is supported in v1. */
+    source: 'svc';
+    /** Hostname allowlist enforced by the svc-side SSRF guard. Exact match,
+     *  or wildcard subdomain via `*.example.com`. Internal/metadata IPs are
+     *  always denied regardless of this list (see svc/src/components/services/ssrfGuard.ts). */
+    allowedHosts: string[];
+    /** Optional gating: only fire loadOptions when these input values match
+     *  the supplied snapshot keys. Useful when one dropdown is loadable
+     *  for some `dependsOn` values and declarative for others. */
+    activeWhen?: Record<string, string>;
 }
 export interface TableColumnDTO {
     name: string;
@@ -61,6 +106,10 @@ export interface TableInputDTO extends CommonInputFields {
 }
 export interface DataInputDTO extends CommonInputFields {
     type: InputTypeENUM.DATA;
+    /** When true, the input renders without a left-edge handle dot. Used for
+     *  connector-specific inputs where wiring upstream values doesn't apply
+     *  (e.g. an Ollama base URL that must be a literal). Default false. */
+    noHandle?: boolean;
 }
 export interface HandleInputDTO extends CommonInputFields {
     type: InputTypeENUM.HANDLE;
@@ -71,6 +120,10 @@ export interface TabInputDTO extends CommonInputFields {
     type: InputTypeENUM.TAB;
     options: string[];
     value?: string;
+    /** When true, the input renders without a left-edge handle dot. Used for
+     *  connector-specific inputs where wiring upstream values doesn't apply
+     *  (e.g. an Ollama base URL that must be a literal). Default false. */
+    noHandle?: boolean;
 }
 export type InputDefinitionDTO = SecretInputDTO | SecretFileInputDTO | StringInputDTO | MultilineStringInputDTO | DropdownInputDTO | MultiselectInputDTO | BooleanInputDTO | IntegerInputDTO | TableInputDTO | DataInputDTO | HandleInputDTO | TabInputDTO | DataMapperConfigInputDTO;
 export interface HandleOutputDTO {
