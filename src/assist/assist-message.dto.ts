@@ -64,7 +64,7 @@ export class AssistMessageDTO {
     type: Number,
     nullable: true,
   })
-  cacheCreationTokens?: number | null;
+  cacheCreationTokens: number | null;
 
   @ApiPropertyOptional({
     description: 'Anthropic prompt-cache read tokens (cache hit).',
@@ -72,7 +72,7 @@ export class AssistMessageDTO {
     type: Number,
     nullable: true,
   })
-  cacheReadTokens?: number | null;
+  cacheReadTokens: number | null;
 
   @ApiPropertyOptional({
     description: 'Computed cost in USD as a string (decimal-safe).',
