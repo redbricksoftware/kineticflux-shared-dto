@@ -1,0 +1,145 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  IsDateString,
+  IsNumberString,
+  IsObject,
+  IsOptional,
+  IsString,
+  MaxLength,
+} from 'class-validator';
+
+const tokenOpts = { description: 'Integer token count (BIGINT-safe string).', type: String, example: '1000' };
+const moneyOpts = { description: 'Integer cents (BIGINT-safe string).', type: String, example: '12345' };
+
+export class PostUsageDTO {
+  @ApiProperty({ description: 'Caller-supplied event label (e.g. agent name).', type: String, maxLength: 200, example: 'agent-run' })
+  @IsString()
+  @MaxLength(200)
+  name!: string;
+
+  @ApiPropertyOptional({ description: 'Free-text description.', type: String, maxLength: 2000 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  description?: string;
+
+  @ApiProperty({ description: 'Client-supplied event time (ISO 8601).', type: String, format: 'date-time', example: '2026-05-09T00:00:00.000Z' })
+  @IsDateString()
+  occurredAt!: string;
+
+  @ApiProperty({ description: 'LLM vendor slug.', type: String, example: 'anthropic' })
+  @IsString()
+  llm!: string;
+
+  @ApiProperty({ description: 'Model slug (unique within the LLM).', type: String, example: 'claude-sonnet-4-6' })
+  @IsString()
+  model!: string;
+
+  @ApiProperty(tokenOpts)
+  @IsNumberString({ no_symbols: true })
+  inputTokens!: string;
+
+  @ApiProperty(tokenOpts)
+  @IsNumberString({ no_symbols: true })
+  outputTokens!: string;
+
+  @ApiPropertyOptional(tokenOpts)
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  cacheWriteTokens?: string;
+
+  @ApiPropertyOptional(tokenOpts)
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  cacheReadTokens?: string;
+
+  @ApiPropertyOptional({ description: 'Caller-supplied idempotency key.', type: String, maxLength: 200 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  idempotencyKey?: string;
+
+  @ApiPropertyOptional({ description: 'Free-form metadata; persisted verbatim.', type: 'object', additionalProperties: true })
+  @IsOptional()
+  @IsObject()
+  metadata?: Record<string, unknown>;
+}
+
+export class UsageBalancesDTO {
+  @ApiPropertyOptional({ description: 'Cents accrued in the current UTC day.', type: String, nullable: true })
+  day?: string | null;
+
+  @ApiPropertyOptional({ description: 'Cents accrued in the current ISO week.', type: String, nullable: true })
+  week?: string | null;
+
+  @ApiPropertyOptional({ description: 'Cents accrued in the current calendar month.', type: String, nullable: true })
+  month?: string | null;
+
+  @ApiProperty({ description: 'Cents accrued in the current calendar year.', type: String })
+  year!: string;
+}
+
+export class UsageEventResponseDTO {
+  @ApiProperty({ description: 'Event id.', type: String, format: 'uuid' })
+  id!: string;
+
+  @ApiProperty({ description: 'Computed cost in integer cents.', type: String, example: '12345' })
+  costCents!: string;
+
+  @ApiProperty({ description: 'Computed cost as a display string in the response currency.', type: String, example: '123.45' })
+  costUsd!: string;
+
+  @ApiProperty({ description: 'ISO-4217 currency code for cost values.', type: String, example: 'USD' })
+  currency!: string;
+
+  @ApiProperty({ description: 'Refreshed balances after this event.', type: () => UsageBalancesDTO })
+  balances!: UsageBalancesDTO;
+}
+
+export class UsageEventRowDTO {
+  @ApiProperty({ description: 'Event id.', type: String, format: 'uuid' })
+  id!: string;
+
+  @ApiProperty({ description: 'Owning org id.', type: String, format: 'uuid' })
+  orgId!: string;
+
+  @ApiProperty({ description: 'Client-supplied event time.', type: String, format: 'date-time' })
+  occurredAt!: string;
+
+  @ApiProperty({ description: 'Event label.', type: String })
+  name!: string;
+
+  @ApiPropertyOptional({ description: 'Free-text description.', type: String, nullable: true })
+  description!: string | null;
+
+  @ApiProperty({ description: 'Resolved model id.', type: String, format: 'uuid' })
+  modelId!: string;
+
+  @ApiProperty({ description: 'Frozen price-row id used to compute cost.', type: String, format: 'uuid' })
+  modelPriceId!: string;
+
+  @ApiProperty({ description: 'LLM slug copied for display.', type: String, example: 'anthropic' })
+  llm!: string;
+
+  @ApiProperty({ description: 'Model slug copied for display.', type: String, example: 'claude-sonnet-4-6' })
+  model!: string;
+
+  @ApiProperty(tokenOpts) inputTokens!: string;
+  @ApiProperty(tokenOpts) outputTokens!: string;
+  @ApiProperty(tokenOpts) cacheWriteTokens!: string;
+  @ApiProperty(tokenOpts) cacheReadTokens!: string;
+
+  @ApiProperty(moneyOpts) costCents!: string;
+
+  @ApiProperty({ description: 'ISO-4217 currency code.', example: 'USD', type: String })
+  currency!: string;
+
+  @ApiPropertyOptional({ description: 'Idempotency key, if supplied.', type: String, nullable: true })
+  idempotencyKey!: string | null;
+
+  @ApiPropertyOptional({ description: 'Free-form metadata.', type: 'object', additionalProperties: true, nullable: true })
+  metadata!: Record<string, unknown> | null;
+
+  @ApiProperty({ description: 'Inserted-at ISO datetime.', type: String, format: 'date-time' })
+  createdAt!: string;
+}
