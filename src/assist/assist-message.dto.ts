@@ -9,6 +9,8 @@ export interface AssistMessageDTO {
   blocks: AssistMessageBlock[];
   inputTokens: number | null;
   outputTokens: number | null;
+  cacheCreationTokens: number | null;
+  cacheReadTokens: number | null;
   costUsd: string | null;
   modelId: string | null;
   createdAt: string;

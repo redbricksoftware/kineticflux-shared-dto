@@ -24,6 +24,13 @@ export type AssistStreamEvent =
   | { type: 'flow-snapshot'; messageId: string; graph: FlowGraph }
   | { type: 'form-prompt'; messageId: string; callId: string; form: AssistFormDescriptor }
   | { type: 'form-submission'; messageId: string; callId: string; values: AssistFormSubmissionValues }
-  | { type: 'usage'; messageId: string; inputTokens: number; outputTokens: number; costUsd: string | null; modelId: string }
+  | { type: 'usage';
+      messageId: string;
+      inputTokens: number;
+      outputTokens: number;
+      cacheCreationTokens: number;
+      cacheReadTokens: number;
+      costUsd: string | null;
+      modelId: string }
   | { type: 'error'; messageId: string; code: string; message: string }
   | { type: 'done'; messageId: string };

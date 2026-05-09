@@ -50,6 +50,8 @@ export type AssistStreamEvent = {
     messageId: string;
     inputTokens: number;
     outputTokens: number;
+    cacheCreationTokens: number;
+    cacheReadTokens: number;
     costUsd: string | null;
     modelId: string;
 } | {
