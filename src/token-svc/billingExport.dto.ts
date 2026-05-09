@@ -1,0 +1,99 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsString, Length, Matches } from 'class-validator';
+import { TokenBillingExportStatusENUM } from '../shared/enums/tokenBillingExportStatus.enum';
+
+const tokenOpts = { description: 'Integer token count (BIGINT-safe string).', type: String };
+const moneyOpts = { description: 'Integer cents (BIGINT-safe string).', type: String };
+
+export class TriggerBillingExportDTO {
+  @ApiProperty({ description: 'Calendar month to export, formatted YYYY-MM.', example: '2026-04', type: String })
+  @IsString()
+  @Length(7, 7)
+  @Matches(/^\d{4}-(0[1-9]|1[0-2])$/)
+  period!: string;
+}
+
+export class BillingExportBreakdownRowDTO {
+  @ApiProperty({ description: 'LLM slug.', type: String, example: 'anthropic' })
+  llm!: string;
+
+  @ApiProperty({ description: 'Model slug.', type: String, example: 'claude-sonnet-4-6' })
+  model!: string;
+
+  @ApiProperty(tokenOpts) inputTokens!: string;
+  @ApiProperty(tokenOpts) outputTokens!: string;
+  @ApiProperty(tokenOpts) cacheWriteTokens!: string;
+  @ApiProperty(tokenOpts) cacheReadTokens!: string;
+
+  @ApiProperty(moneyOpts) costCents!: string;
+}
+
+export class BillingExportPeriodDTO {
+  @ApiProperty({ description: 'Period start (inclusive UTC).', type: String, format: 'date-time' })
+  start!: string;
+
+  @ApiProperty({ description: 'Period end (exclusive UTC).', type: String, format: 'date-time' })
+  end!: string;
+}
+
+export class BillingExportPayloadDTO {
+  @ApiProperty({ description: 'Owning org id.', type: String, format: 'uuid' })
+  orgId!: string;
+
+  @ApiProperty({ description: 'ISO-4217 currency code.', type: String, example: 'USD' })
+  currency!: string;
+
+  @ApiProperty({ description: 'Period covered by this export.', type: () => BillingExportPeriodDTO })
+  period!: BillingExportPeriodDTO;
+
+  @ApiProperty(moneyOpts) totalCostCents!: string;
+
+  @ApiProperty({ description: 'Total event count in the period.', type: Number })
+  eventCount!: number;
+
+  @ApiProperty({ description: 'Cost breakdown by model.', type: () => [BillingExportBreakdownRowDTO] })
+  breakdownByModel!: BillingExportBreakdownRowDTO[];
+
+  @ApiProperty({ description: 'Presigned URL for the line-item CSV.', type: String })
+  lineItemsUrl!: string;
+}
+
+export class BillingExportRunRowDTO {
+  @ApiProperty({ description: 'Run id.', type: String, format: 'uuid' })
+  id!: string;
+
+  @ApiProperty({ description: 'Owning org id.', type: String, format: 'uuid' })
+  orgId!: string;
+
+  @ApiProperty({ description: 'Period start (inclusive UTC).', type: String, format: 'date-time' })
+  periodStart!: string;
+
+  @ApiProperty({ description: 'Period end (exclusive UTC).', type: String, format: 'date-time' })
+  periodEnd!: string;
+
+  @ApiProperty(moneyOpts) totalCostCents!: string;
+
+  @ApiProperty({ description: 'ISO-4217 currency code.', type: String, example: 'USD' })
+  currency!: string;
+
+  @ApiProperty({ description: 'Total event count.', type: Number })
+  eventCount!: number;
+
+  @ApiProperty({ description: 'Delivery status.', enum: TokenBillingExportStatusENUM, enumName: 'TokenBillingExportStatusENUM' })
+  status!: TokenBillingExportStatusENUM;
+
+  @ApiProperty({ description: 'Delivery attempts.', type: Number })
+  attempts!: number;
+
+  @ApiPropertyOptional({ description: 'Last delivery error.', type: String, nullable: true })
+  lastError!: string | null;
+
+  @ApiPropertyOptional({ description: 'Delivered-at ISO datetime.', type: String, format: 'date-time', nullable: true })
+  deliveredAt!: string | null;
+
+  @ApiProperty({ description: 'sha256 of canonicalized payload.', type: String })
+  payloadHash!: string;
+
+  @ApiProperty({ description: 'Run created-at ISO datetime.', type: String, format: 'date-time' })
+  createdAt!: string;
+}
