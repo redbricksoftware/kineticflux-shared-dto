@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { ArrayUnique, IsArray, IsEnum, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, ValidateNested } from 'class-validator';
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn, Relation, UpdateDateColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn, Relation, UpdateDateColumn, VersionColumn } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
@@ -167,6 +167,13 @@ export class Template {
     inverseJoinColumn: { name: 'categoryId', referencedColumnName: 'categoryId' },
   })
   categories: Category[];
+
+  @ApiProperty({
+    description: 'Optimistic-lock version. Pass this back in UpdateTemplateDTO.lockVersion to prevent concurrent edit conflicts.',
+    type: Number,
+  })
+  @VersionColumn()
+  lockVersion: number;
 
   @ApiProperty({
     description: 'Row creation timestamp.',

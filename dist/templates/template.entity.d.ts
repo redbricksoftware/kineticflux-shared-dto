@@ -21,6 +21,7 @@ export declare class Template {
     aiSummary: string | null;
     aiUsageNotes: string | null;
     categories: Category[];
+    lockVersion: number;
     createdAt: Date;
     updatedAt: Date;
 }

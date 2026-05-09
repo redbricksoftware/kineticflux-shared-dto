@@ -23,6 +23,7 @@ export declare class Flow {
     publishedVersion: Relation<unknown> | null;
     draftVersionId: string | null;
     draftVersion: Relation<unknown> | null;
+    isEphemeralTestRun: boolean;
     isLocked: boolean;
     lockedByUserId: string | null;
     lockedByUser: Relation<User> | null;

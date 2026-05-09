@@ -36,6 +36,8 @@ let Flow = class Flow {
     draftVersionId;
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     draftVersion;
+    // ─── Ephemeral test-run flag ─────────────────────────────────────────────
+    isEphemeralTestRun;
     // ─── Lock fields ─────────────────────────────────────────────────────────
     isLocked;
     lockedByUserId;
@@ -119,6 +121,12 @@ __decorate([
     (0, typeorm_1.JoinColumn)({ name: 'draftVersionId', referencedColumnName: 'flowVersionId' }),
     __metadata("design:type", Object)
 ], Flow.prototype, "draftVersion", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'True when this flow was scaffolded as a temporary test-run target for a template edit session; purged by a scheduled cleanup job.', example: false, type: Boolean }),
+    (0, typeorm_1.Index)('idx_flow_ephemeral_created', ['isEphemeralTestRun', 'createdAt']),
+    (0, typeorm_1.Column)({ type: 'boolean', nullable: false, default: false }),
+    __metadata("design:type", Boolean)
+], Flow.prototype, "isEphemeralTestRun", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Whether the flow is currently locked for editing by another user', example: false, type: Boolean }),
     (0, typeorm_1.Column)({ type: 'boolean', default: false }),

@@ -35,6 +35,7 @@ let Template = class Template {
     aiSummary;
     aiUsageNotes;
     categories;
+    lockVersion;
     createdAt;
     updatedAt;
 };
@@ -210,6 +211,14 @@ __decorate([
     }),
     __metadata("design:type", Array)
 ], Template.prototype, "categories", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Optimistic-lock version. Pass this back in UpdateTemplateDTO.lockVersion to prevent concurrent edit conflicts.',
+        type: Number,
+    }),
+    (0, typeorm_1.VersionColumn)(),
+    __metadata("design:type", Number)
+], Template.prototype, "lockVersion", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
         description: 'Row creation timestamp.',
