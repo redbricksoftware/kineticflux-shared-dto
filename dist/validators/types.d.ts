@@ -30,7 +30,7 @@ export type ValidationError = {
     targetNodeId: string;
     targetHandle: string;
 } | {
-    code: 'INPUT_NOT_HANDLE';
+    code: 'INPUT_TYPE_INCOMPATIBLE';
     edgeId: string;
     targetNodeId: string;
     targetHandle: string;

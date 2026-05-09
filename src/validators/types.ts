@@ -9,7 +9,7 @@ export type ValidationError =
   | { code: 'UNKNOWN_COMPONENT_ID'; nodeId: string; componentId: string }
   | { code: 'UNKNOWN_OUTPUT_HANDLE'; edgeId: string; sourceNodeId: string; sourceHandle: string }
   | { code: 'UNKNOWN_INPUT_HANDLE'; edgeId: string; targetNodeId: string; targetHandle: string }
-  | { code: 'INPUT_NOT_HANDLE'; edgeId: string; targetNodeId: string; targetHandle: string }
+  | { code: 'INPUT_TYPE_INCOMPATIBLE'; edgeId: string; targetNodeId: string; targetHandle: string }
   | { code: 'HANDLE_TYPE_MISMATCH'; edgeId: string; sourceHandleType: string; targetAccepts: readonly string[] }
   // Component-era input-value validation (NEW in C.5)
   | { code: 'MISSING_REQUIRED_INPUT'; nodeId: string; inputName: string }
