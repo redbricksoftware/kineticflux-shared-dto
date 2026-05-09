@@ -32,3 +32,4 @@ __exportStar(require("./secrets"), exports);
 __exportStar(require("./templates"), exports);
 __exportStar(require("./triggers"), exports);
 __exportStar(require("./validators"), exports);
+__exportStar(require("./token-svc"), exports);
