@@ -1,0 +1,11 @@
+export declare enum VertexResultStatusENUM {
+    PENDING = "PENDING",
+    BUILDING = "BUILDING",
+    BUILT = "BUILT",
+    CACHED = "CACHED",
+    FAILED = "FAILED",
+    FAILED_HANDLED = "FAILED_HANDLED",
+    SKIPPED = "SKIPPED",
+    TIMED_OUT = "TIMED_OUT",
+    CANCELLED = "CANCELLED"
+}
