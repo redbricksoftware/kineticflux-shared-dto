@@ -13,6 +13,7 @@ var PermissionENUM;
     PermissionENUM["FLOW_READ"] = "FLOW_READ";
     PermissionENUM["FLOW_EDIT"] = "FLOW_EDIT";
     PermissionENUM["FLOW_EXECUTE"] = "FLOW_EXECUTE";
+    PermissionENUM["FLOW_PUBLISH"] = "FLOW_PUBLISH";
     PermissionENUM["MEMBERSHIP_MANAGE"] = "MEMBERSHIP_MANAGE";
     PermissionENUM["SECRET_MANAGE"] = "SECRET_MANAGE";
     // Templates + categories

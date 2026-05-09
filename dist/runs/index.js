@@ -1,11 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.REUSE_STRATEGY_VALUES = exports.PartialRunPreviewResponseDTO = exports.PartialRunPreviewRequestDTO = exports.computeVertexConfigHash = exports.RUN_EVENT_TYPES = exports.FlowRun = exports.CreateFlowRunDTO = exports.CreatePartialRunDTO = exports.UpdateFlowDTO = exports.FlowRowDTO = exports.Flow = exports.CreateFlowDTO = void 0;
+exports.REUSE_STRATEGY_VALUES = exports.PartialRunPreviewResponseDTO = exports.PartialRunPreviewRequestDTO = exports.computeVertexConfigHash = exports.RUN_EVENT_TYPES = exports.FlowRun = exports.CreateFlowRunDTO = exports.CreatePartialRunDTO = exports.FlowVersionDetailDTO = exports.FlowVersionRowDTO = exports.FlowVersion = exports.UpdateFlowDTO = exports.FlowRowDTO = exports.Flow = exports.CreateFlowDTO = void 0;
 var flow_entity_1 = require("./flow.entity");
 Object.defineProperty(exports, "CreateFlowDTO", { enumerable: true, get: function () { return flow_entity_1.CreateFlowDTO; } });
 Object.defineProperty(exports, "Flow", { enumerable: true, get: function () { return flow_entity_1.Flow; } });
 Object.defineProperty(exports, "FlowRowDTO", { enumerable: true, get: function () { return flow_entity_1.FlowRowDTO; } });
 Object.defineProperty(exports, "UpdateFlowDTO", { enumerable: true, get: function () { return flow_entity_1.UpdateFlowDTO; } });
+var flowVersion_entity_1 = require("./flowVersion.entity");
+Object.defineProperty(exports, "FlowVersion", { enumerable: true, get: function () { return flowVersion_entity_1.FlowVersion; } });
+Object.defineProperty(exports, "FlowVersionRowDTO", { enumerable: true, get: function () { return flowVersion_entity_1.FlowVersionRowDTO; } });
+Object.defineProperty(exports, "FlowVersionDetailDTO", { enumerable: true, get: function () { return flowVersion_entity_1.FlowVersionDetailDTO; } });
 var createPartialRun_dto_1 = require("./createPartialRun.dto");
 Object.defineProperty(exports, "CreatePartialRunDTO", { enumerable: true, get: function () { return createPartialRun_dto_1.CreatePartialRunDTO; } });
 var flowRun_entity_1 = require("./flowRun.entity");

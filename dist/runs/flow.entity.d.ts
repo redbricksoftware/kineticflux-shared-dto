@@ -1,6 +1,7 @@
 import { Relation } from 'typeorm';
 import type { Edge as RFEdge, Node as RFNode, ReactFlowJsonObject } from '@xyflow/react';
 import { Organization } from '../auth/organization.entity';
+import { User } from '../auth/user.entity';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { Template } from '../templates/template.entity';
 export type FlowNodeData = Record<string, unknown>;
@@ -12,13 +13,20 @@ export declare class Flow {
     organizationId: string;
     organization: Relation<Organization>;
     name: string;
-    data: FlowGraph;
     isActive: boolean;
     description: string | null;
     icon: string | null;
     gradient: string | null;
     basedOnTemplateId: string | null;
     basedOnTemplate: Relation<Template> | null;
+    publishedVersionId: string | null;
+    publishedVersion: Relation<unknown> | null;
+    draftVersionId: string | null;
+    draftVersion: Relation<unknown> | null;
+    isLocked: boolean;
+    lockedByUserId: string | null;
+    lockedByUser: Relation<User> | null;
+    lockedAt: Date | null;
     standardFields: StandardFields;
 }
 export declare class CreateFlowDTO {

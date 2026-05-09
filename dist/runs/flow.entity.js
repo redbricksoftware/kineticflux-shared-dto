@@ -14,6 +14,7 @@ const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
+const user_entity_1 = require("../auth/user.entity");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const template_entity_1 = require("../templates/template.entity");
 let Flow = class Flow {
@@ -21,13 +22,26 @@ let Flow = class Flow {
     organizationId;
     organization;
     name;
-    data;
     isActive;
     description;
     icon;
     gradient;
     basedOnTemplateId;
     basedOnTemplate;
+    // ─── Version pointers ────────────────────────────────────────────────────
+    publishedVersionId;
+    // Lazy arrow to avoid circular reference at module evaluation time.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    publishedVersion;
+    draftVersionId;
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    draftVersion;
+    // ─── Lock fields ─────────────────────────────────────────────────────────
+    isLocked;
+    lockedByUserId;
+    lockedByUser;
+    lockedAt;
+    // ─── Standard audit fields ───────────────────────────────────────────────
     standardFields;
 };
 exports.Flow = Flow;
@@ -49,14 +63,6 @@ __decorate([
     (0, typeorm_1.Column)({ nullable: false }),
     __metadata("design:type", String)
 ], Flow.prototype, "name", void 0);
-__decorate([
-    (0, typeorm_1.Column)({
-        type: 'jsonb',
-        nullable: false,
-        default: () => `'{"nodes":[],"edges":[],"viewport":{"x":0,"y":0,"zoom":1}}'`,
-    }),
-    __metadata("design:type", Object)
-], Flow.prototype, "data", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'boolean', default: true }),
     __metadata("design:type", Boolean)
@@ -83,6 +89,41 @@ __decorate([
     (0, typeorm_1.JoinColumn)({ name: 'basedOnTemplateId', referencedColumnName: 'templateId' }),
     __metadata("design:type", Object)
 ], Flow.prototype, "basedOnTemplate", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "publishedVersionId", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => require('./flowVersion.entity').FlowVersion, { nullable: true, onDelete: 'SET NULL' }),
+    (0, typeorm_1.JoinColumn)({ name: 'publishedVersionId', referencedColumnName: 'flowVersionId' }),
+    __metadata("design:type", Object)
+], Flow.prototype, "publishedVersion", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "draftVersionId", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => require('./flowVersion.entity').FlowVersion, { nullable: true, onDelete: 'SET NULL' }),
+    (0, typeorm_1.JoinColumn)({ name: 'draftVersionId', referencedColumnName: 'flowVersionId' }),
+    __metadata("design:type", Object)
+], Flow.prototype, "draftVersion", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'boolean', default: false }),
+    __metadata("design:type", Boolean)
+], Flow.prototype, "isLocked", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "lockedByUserId", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => user_entity_1.User, { nullable: true, onDelete: 'SET NULL' }),
+    (0, typeorm_1.JoinColumn)({ name: 'lockedByUserId', referencedColumnName: 'userId' }),
+    __metadata("design:type", Object)
+], Flow.prototype, "lockedByUser", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "lockedAt", void 0);
 __decorate([
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
     __metadata("design:type", standardField_entity_1.StandardFields)

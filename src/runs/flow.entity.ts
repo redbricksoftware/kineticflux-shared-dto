@@ -11,6 +11,7 @@ import {
 } from 'typeorm';
 import type { Edge as RFEdge, Node as RFNode, ReactFlowJsonObject } from '@xyflow/react';
 import { Organization } from '../auth/organization.entity';
+import { User } from '../auth/user.entity';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { Template } from '../templates/template.entity';
 
@@ -35,13 +36,6 @@ export class Flow {
   @Column({ nullable: false })
   name: string;
 
-  @Column({
-    type: 'jsonb',
-    nullable: false,
-    default: () => `'{"nodes":[],"edges":[],"viewport":{"x":0,"y":0,"zoom":1}}'`,
-  })
-  data: FlowGraph;
-
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
 
@@ -61,6 +55,42 @@ export class Flow {
   @ManyToOne(() => Template, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'basedOnTemplateId', referencedColumnName: 'templateId' })
   basedOnTemplate: Relation<Template> | null;
+
+  // ─── Version pointers ────────────────────────────────────────────────────
+
+  @Column({ type: 'uuid', nullable: true })
+  publishedVersionId: string | null;
+
+  // Lazy arrow to avoid circular reference at module evaluation time.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  @ManyToOne(() => require('./flowVersion.entity').FlowVersion, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'publishedVersionId', referencedColumnName: 'flowVersionId' })
+  publishedVersion: Relation<unknown> | null;
+
+  @Column({ type: 'uuid', nullable: true })
+  draftVersionId: string | null;
+
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  @ManyToOne(() => require('./flowVersion.entity').FlowVersion, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'draftVersionId', referencedColumnName: 'flowVersionId' })
+  draftVersion: Relation<unknown> | null;
+
+  // ─── Lock fields ─────────────────────────────────────────────────────────
+
+  @Column({ type: 'boolean', default: false })
+  isLocked: boolean;
+
+  @Column({ type: 'uuid', nullable: true })
+  lockedByUserId: string | null;
+
+  @ManyToOne(() => User, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'lockedByUserId', referencedColumnName: 'userId' })
+  lockedByUser: Relation<User> | null;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  lockedAt: Date | null;
+
+  // ─── Standard audit fields ───────────────────────────────────────────────
 
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;

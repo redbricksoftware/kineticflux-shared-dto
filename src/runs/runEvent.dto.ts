@@ -34,7 +34,7 @@ export type RunEvent =
                                       error: RunErrorSummary }
   | { type: 'vertex-cancelled';       runId: string; vertexId: string; ts: string }
   | { type: 'vertex-skipped';         runId: string; vertexId: string; ts: string;
-                                      reason: 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run';
+                                      reason: 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run' | 'conditional-branch-not-taken';
                                       reusedFromRunId?: string }
   | { type: 'run-finished';           runId: string; ts: string;
                                       status: 'SUCCEEDED' | 'FAILED' | 'TIMED_OUT' | 'CANCELLED' };

@@ -92,6 +92,13 @@ export interface HandleOutputDTO {
      * (ADPConnection, SlackConnection, etc.).
      */
     secret?: boolean;
+    /**
+     * If true, the executor treats a `null` value on this output as a signal
+     * to skip all downstream vertices connected to this handle. Used by
+     * IfThenSplit to skip the unselected branch without an error.
+     * Default false (undefined = false).
+     */
+    conditionalOutput?: boolean;
 }
 export interface DataOutputDTO {
     type: 'DATA';
