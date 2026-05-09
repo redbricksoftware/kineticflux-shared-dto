@@ -25,4 +25,5 @@ var PermissionENUM;
     PermissionENUM["ASSIST_PLATFORM_CONFIGURE"] = "ASSIST_PLATFORM_CONFIGURE";
     PermissionENUM["ASSIST_ORG_CONFIGURE"] = "ASSIST_ORG_CONFIGURE";
     PermissionENUM["CONNECTOR_MANAGE"] = "CONNECTOR_MANAGE";
+    PermissionENUM["DASHBOARD_VIEW"] = "DASHBOARD_VIEW";
 })(PermissionENUM || (exports.PermissionENUM = PermissionENUM = {}));

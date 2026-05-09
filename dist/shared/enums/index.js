@@ -14,6 +14,7 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
     for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.ConnectorHealthStatusENUM = void 0;
 __exportStar(require("../../alerts/alert.enum"), exports);
 __exportStar(require("./componentCategory.enum"), exports);
 __exportStar(require("./componentKind.enum"), exports);
@@ -33,3 +34,6 @@ __exportStar(require("./assistProvider.enum"), exports);
 __exportStar(require("./connectorAuthType.enum"), exports);
 __exportStar(require("./connectorCategory.enum"), exports);
 __exportStar(require("./connectorStatus.enum"), exports);
+__exportStar(require("./timeRange.enum"), exports);
+var connectorHealth_dto_1 = require("../../dashboard/connectorHealth.dto");
+Object.defineProperty(exports, "ConnectorHealthStatusENUM", { enumerable: true, get: function () { return connectorHealth_dto_1.ConnectorHealthStatusENUM; } });
