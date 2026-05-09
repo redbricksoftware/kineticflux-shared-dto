@@ -329,6 +329,7 @@ export class UpdateTemplateDTO {
     format: 'uuid',
     required: false,
   })
+  @ValidateIf((o) => !o.graph)
   @IsUUID()
   @IsOptional()
   sourceFlowId?: string;
@@ -338,12 +339,13 @@ export class UpdateTemplateDTO {
     description: 'Inline graph for direct edits. Mutually exclusive with `sourceFlowId`.',
     required: false,
   })
+  @ValidateIf((o) => !o.sourceFlowId)
   @ValidateNested()
   @Type(() => GraphPayloadDTO)
   @IsOptional()
   graph?: GraphPayloadDTO;
 
-  @ApiProperty({ description: 'Optimistic-lock version loaded with the template. Server returns 409 on mismatch.' })
+  @ApiProperty({ type: Number, description: 'Optimistic-lock version loaded with the template. Server returns 409 on mismatch.' })
   @IsInt()
   lockVersion: number;
 
