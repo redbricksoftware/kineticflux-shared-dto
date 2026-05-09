@@ -5,6 +5,7 @@ export * from './alerts';
 export * from './assist';
 export * from './auth/index';
 export * from './connectors';
+export * from './dashboard';
 export * from './runs/index';
 export * from './component-ai-metadata';
 export * from './components';
