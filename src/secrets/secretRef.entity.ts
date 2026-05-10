@@ -6,11 +6,11 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   Relation,
   Unique,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { SecretKindENUM } from '../shared/enums/secretKind.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 
@@ -23,7 +23,7 @@ export class SecretRef {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   secretRefId: string;
 
   @ApiProperty({

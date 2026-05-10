@@ -5,13 +5,13 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   Relation,
   Unique,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import { Flow } from '../runs/flow.entity';
 import { SecretRef } from '../secrets/secretRef.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { TriggerKindENUM } from '../shared/enums/trigger.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 
@@ -40,7 +40,7 @@ export class Trigger {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   triggerId: string;
 
   @ApiProperty({

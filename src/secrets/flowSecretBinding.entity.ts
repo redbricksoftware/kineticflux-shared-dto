@@ -5,12 +5,12 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   Relation,
   Unique,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import { Flow } from '../runs/flow.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { SecretRef } from './secretRef.entity';
 
@@ -24,7 +24,7 @@ export class FlowSecretBinding {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   flowSecretBindingId: string;
 
   // Denormalized from flows.organizationId. Populated on insert and kept in

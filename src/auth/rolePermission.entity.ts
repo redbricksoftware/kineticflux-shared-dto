@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Relation, RelationId } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, Relation, RelationId } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { Permission } from './permission.entity';
 import { Role } from './role.entity';
@@ -12,7 +13,7 @@ export class RolePermission {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   rolePermissionId: string;
 
   @ManyToOne(() => Role, (role) => role.rolePermissions, { nullable: false })

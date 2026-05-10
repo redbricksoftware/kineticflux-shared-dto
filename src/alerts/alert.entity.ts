@@ -7,7 +7,6 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   Relation,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
@@ -17,6 +16,7 @@ import {
   AlertSeverityENUM,
   AlertSourceENUM,
 } from './alert.enum';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { StandardFields } from '../shared/models/standardField.entity';
 
 /**
@@ -50,7 +50,7 @@ export class Alert {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   alertId: string;
 
   @ApiProperty({

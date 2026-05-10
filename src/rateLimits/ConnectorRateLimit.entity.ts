@@ -5,10 +5,10 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   Relation,
   Unique,
 } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { Connector } from '../connectors/connector.entity';
 
@@ -34,7 +34,7 @@ export class ConnectorRateLimit {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   connectorRateLimitId: string;
 
   @ApiProperty({

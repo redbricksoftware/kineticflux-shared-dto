@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsArray, IsOptional, IsString, IsUUID } from 'class-validator';
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, OneToMany } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { RoleENUM } from '../shared/enums/role.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { RoleMembership } from './roleMembership.entity';
@@ -14,7 +15,7 @@ export class Role {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   roleId: string;
 
   @ApiProperty({

@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsOptional, IsString, Length, MaxLength } from 'class-validator';
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { AssistProviderENUM } from '../shared/enums/assistProvider.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 
@@ -12,7 +13,7 @@ export class AssistPlatformConfig {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   assistPlatformConfigId: string;
 
   @ApiProperty({

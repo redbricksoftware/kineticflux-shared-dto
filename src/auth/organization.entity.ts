@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Column, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Index } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { RunPriorityTierENUM } from '../shared/enums/flowRun.enum';
 import { AssistModeENUM } from '../shared/enums/assistMode.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
@@ -12,7 +13,7 @@ export class Organization {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   organizationId: string;
 
   @ApiProperty({

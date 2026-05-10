@@ -1,5 +1,6 @@
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Column, Entity, Generated, Index, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, Index, OneToMany } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { RoleMembership } from './roleMembership.entity';
 import { StandardFields } from '../shared/models/standardField.entity';
 
@@ -11,7 +12,7 @@ export class User {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   userId: string;
 
   @ApiProperty({

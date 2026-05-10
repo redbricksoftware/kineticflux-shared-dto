@@ -6,12 +6,12 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   Relation,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import { Flow } from '../runs/flow.entity';
 import { FlowRun } from '../runs/flowRun.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum';
 import { Trigger } from './trigger.entity';
 
@@ -33,7 +33,7 @@ export class WebhookDelivery {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   webhookDeliveryId: string;
 
   /**

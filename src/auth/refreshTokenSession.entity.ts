@@ -1,5 +1,6 @@
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Relation, RelationId } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, Relation, RelationId } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { User } from './user.entity';
 
@@ -11,7 +12,7 @@ export class RefreshTokenSession {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   refreshTokenSessionId: string;
 
   // Sensitive — never serialized in responses.

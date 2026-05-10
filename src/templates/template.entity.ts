@@ -1,9 +1,10 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { ArrayUnique, IsArray, IsEnum, IsInt, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, ValidateNested } from 'class-validator';
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn, Relation, UpdateDateColumn, VersionColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, Relation, UpdateDateColumn, VersionColumn } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
 import { Category, CategoryRowDTO } from './category.entity';
 import { GraphPayloadDTO } from './graphPayload.dto';
@@ -21,7 +22,7 @@ export class Template {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   templateId: string;
 
   @ApiProperty({

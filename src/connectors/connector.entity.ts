@@ -1,5 +1,6 @@
-import { Column, Entity, PrimaryGeneratedColumn, Unique } from 'typeorm';
+import { Column, Entity, Unique } from 'typeorm';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
 import { ConnectorCategoryENUM } from '../shared/enums/connectorCategory.enum';
@@ -14,7 +15,7 @@ export class Connector {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   connectorId: string;
 
   @ApiProperty({

@@ -5,10 +5,10 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   Relation,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { SecretRef } from './secretRef.entity';
 
 export enum SecretAccessActorTypeENUM {
@@ -39,7 +39,7 @@ export class SecretAccessLog {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   accessLogId: string;
 
   // Nullable so platform-level operations (no owning org, e.g. Assist platform

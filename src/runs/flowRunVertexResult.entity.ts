@@ -5,11 +5,11 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   Relation,
   Unique,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { FlowRun } from './flowRun.entity';
@@ -63,7 +63,7 @@ export type VertexSkipReason =
 @Index(['componentId', 'status', 'createdAt'])
 @Unique('uq_flow_run_vertex_result_run_vertex', ['flowRunId', 'vertexId'])
 export class FlowRunVertexResult {
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   flowRunVertexResultId: string;
 
   @Column({ type: 'uuid', nullable: false })

@@ -8,11 +8,11 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   Relation,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import { User } from '../auth/user.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import {
   FlowRunKindENUM,
   RunPriorityTierENUM,
@@ -30,7 +30,7 @@ import { Flow } from './flow.entity';
 @Entity('flow_runs')
 export class FlowRun {
   @ApiProperty({ description: 'Unique flow-run identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   flowRunId: string;
 
   @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })

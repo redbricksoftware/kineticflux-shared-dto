@@ -6,11 +6,11 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   Relation,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import { FlowRun } from '../runs/flowRun.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { DestinationKindENUM } from '../shared/enums/destination-kind.enum';
 
@@ -43,7 +43,7 @@ export class RunArtifact {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   runArtifactId: string;
 
   @ApiProperty({

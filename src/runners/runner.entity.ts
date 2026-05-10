@@ -4,9 +4,9 @@ import {
   CreateDateColumn,
   Entity,
   Index,
-  PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators';
 import { RunnerCapabilityENUM } from '../shared/enums/runner-capability.enum';
 
 /**
@@ -36,7 +36,7 @@ export class Runner {
     type: String,
     format: 'uuid',
   })
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   runnerId: string;
 
   @ApiProperty({
