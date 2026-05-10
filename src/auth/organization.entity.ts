@@ -65,6 +65,25 @@ export class Organization {
   @Column({ type: 'enum', enum: AssistModeENUM, nullable: false, default: AssistModeENUM.PLATFORM_KEY })
   assistMode: AssistModeENUM;
 
+  /**
+   * Email addresses notified when any flow in this org fails.
+   *
+   * Effective recipient list for the future notifier is:
+   *   uniqByLowercase([...org.flowFailureContacts, flow.flowFailureContact].filter(Boolean))
+   *
+   * Append-not-replace: a flow's per-flow contact augments this list; it does NOT silence it.
+   * Email delivery itself is deferred (Phase 3 of the alerts spec).
+   */
+  @ApiProperty({
+    description:
+      'Emails notified when any flow in this org fails. Appended-to (not replaced by) a flow-level contact.',
+    example: ['oncall@acme.com'],
+    type: [String],
+    default: [],
+  })
+  @Column({ type: 'text', array: true, nullable: false, default: () => "'{}'" })
+  flowFailureContacts: string[];
+
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
 }
