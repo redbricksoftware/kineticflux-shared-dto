@@ -1,0 +1,80 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  Index,
+  OneToMany,
+  PrimaryColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum';
+import { EvalTestCaseTool } from './eval-test-case-tool.entity';
+
+@Entity('test_cases')
+@Index('IDX_test_cases_name', ['name'], { unique: true })
+@Index('IDX_test_cases_enabled_tags', ['enabled', 'tags'])
+export class EvalTestCase {
+  @ApiProperty({ format: 'uuid' })
+  @PrimaryColumn({ type: 'uuid' })
+  id!: string;
+
+  @ApiProperty({ maxLength: 200 })
+  @Column({ type: 'varchar', length: 200 })
+  name!: string;
+
+  @ApiPropertyOptional()
+  @Column({ type: 'text', nullable: true })
+  description!: string | null;
+
+  @ApiProperty({ enum: EvalInputTypeENUM })
+  @Column({ type: 'enum', enum: EvalInputTypeENUM })
+  inputType!: EvalInputTypeENUM;
+
+  @ApiProperty({ description: 'JSON object for inputType=JSON, or { text: string } for TEXT', type: 'object', additionalProperties: true })
+  @Column({ type: 'jsonb' })
+  inputs!: Record<string, unknown>;
+
+  @ApiProperty({ maxLength: 200 })
+  @Column({ type: 'varchar', length: 200 })
+  expectedToolName!: string;
+
+  @ApiProperty({ description: 'Expected MCP tool args object', type: 'object', additionalProperties: true })
+  @Column({ type: 'jsonb' })
+  expectedArgs!: Record<string, unknown>;
+
+  @ApiProperty({ description: 'Per-field validation rules envelope (see spec §6)', type: 'object', additionalProperties: true })
+  @Column({ type: 'jsonb' })
+  validationRules!: Record<string, unknown>;
+
+  @ApiPropertyOptional({ description: 'Optional payload-level judge fallback config', type: 'object', additionalProperties: true })
+  @Column({ type: 'jsonb', nullable: true })
+  payloadJudge!: Record<string, unknown> | null;
+
+  @ApiProperty({ type: [String] })
+  @Column({ type: 'text', array: true, default: () => "'{}'::text[]" })
+  tags!: string[];
+
+  @ApiProperty()
+  @Column({ type: 'boolean', default: true })
+  enabled!: boolean;
+
+  @ApiPropertyOptional({ description: 'User ID who created this test case' })
+  @Column({ type: 'varchar', length: 64, nullable: true })
+  createdBy!: string | null;
+
+  @ApiPropertyOptional({ description: 'User ID who last updated this test case' })
+  @Column({ type: 'varchar', length: 64, nullable: true })
+  updatedBy!: string | null;
+
+  @ApiProperty()
+  @CreateDateColumn({ type: 'timestamptz' })
+  createdAt!: Date;
+
+  @ApiProperty()
+  @UpdateDateColumn({ type: 'timestamptz' })
+  updatedAt!: Date;
+
+  @OneToMany(() => EvalTestCaseTool, (tool) => tool.testCase, { cascade: ['insert', 'update'] })
+  tools!: EvalTestCaseTool[];
+}

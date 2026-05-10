@@ -1,0 +1,20 @@
+import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum';
+import { EvalTestCaseTool } from './eval-test-case-tool.entity';
+export declare class EvalTestCase {
+    id: string;
+    name: string;
+    description: string | null;
+    inputType: EvalInputTypeENUM;
+    inputs: Record<string, unknown>;
+    expectedToolName: string;
+    expectedArgs: Record<string, unknown>;
+    validationRules: Record<string, unknown>;
+    payloadJudge: Record<string, unknown> | null;
+    tags: string[];
+    enabled: boolean;
+    createdBy: string | null;
+    updatedBy: string | null;
+    createdAt: Date;
+    updatedAt: Date;
+    tools: EvalTestCaseTool[];
+}
