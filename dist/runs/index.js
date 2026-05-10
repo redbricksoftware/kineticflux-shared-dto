@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.REUSE_STRATEGY_VALUES = exports.PartialRunPreviewResponseDTO = exports.PartialRunPreviewRequestDTO = exports.computeVertexConfigHash = exports.RUN_EVENT_TYPES = exports.FlowRunVertexResultDTO = exports.FlowRunVertexResult = exports.FlowRun = exports.CreateFlowRunDTO = exports.CreatePartialRunDTO = exports.FlowVersionDetailDTO = exports.FlowVersionRowDTO = exports.FlowVersion = exports.UpdateFlowDTO = exports.FlowRowDTO = exports.Flow = exports.CreateFlowDTO = void 0;
+exports.TERMINAL_STATUS_VALUES = exports.PostRunTerminalDTO = exports.REUSE_STRATEGY_VALUES = exports.PartialRunPreviewResponseDTO = exports.PartialRunPreviewRequestDTO = exports.computeVertexConfigHash = exports.RUN_EVENT_TYPES = exports.FlowRunVertexResultDTO = exports.FlowRunVertexResult = exports.FlowRun = exports.CreateFlowRunDTO = exports.CreatePartialRunDTO = exports.FlowVersionDetailDTO = exports.FlowVersionRowDTO = exports.FlowVersion = exports.UpdateFlowDTO = exports.FlowRowDTO = exports.Flow = exports.CreateFlowDTO = void 0;
 var flow_entity_1 = require("./flow.entity");
 Object.defineProperty(exports, "CreateFlowDTO", { enumerable: true, get: function () { return flow_entity_1.CreateFlowDTO; } });
 Object.defineProperty(exports, "Flow", { enumerable: true, get: function () { return flow_entity_1.Flow; } });
@@ -28,3 +28,6 @@ Object.defineProperty(exports, "PartialRunPreviewRequestDTO", { enumerable: true
 Object.defineProperty(exports, "PartialRunPreviewResponseDTO", { enumerable: true, get: function () { return partialRunPreview_dto_1.PartialRunPreviewResponseDTO; } });
 var createPartialRun_dto_2 = require("./createPartialRun.dto");
 Object.defineProperty(exports, "REUSE_STRATEGY_VALUES", { enumerable: true, get: function () { return createPartialRun_dto_2.REUSE_STRATEGY_VALUES; } });
+var postRunTerminal_dto_1 = require("./postRunTerminal.dto");
+Object.defineProperty(exports, "PostRunTerminalDTO", { enumerable: true, get: function () { return postRunTerminal_dto_1.PostRunTerminalDTO; } });
+Object.defineProperty(exports, "TERMINAL_STATUS_VALUES", { enumerable: true, get: function () { return postRunTerminal_dto_1.TERMINAL_STATUS_VALUES; } });

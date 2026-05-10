@@ -13,3 +13,5 @@ export { computeVertexConfigHash } from './computeVertexConfigHash';
 export { PartialRunPreviewRequestDTO, PartialRunPreviewResponseDTO } from './partialRunPreview.dto';
 export type { ReuseStrategy } from './createPartialRun.dto';
 export { REUSE_STRATEGY_VALUES } from './createPartialRun.dto';
+export { PostRunTerminalDTO, TERMINAL_STATUS_VALUES } from './postRunTerminal.dto';
+export type { RunTerminalEventPayload, TerminalStatusString } from './postRunTerminal.dto';
