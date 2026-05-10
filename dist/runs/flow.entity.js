@@ -77,6 +77,16 @@ let Flow = class Flow {
     lockedByUserId;
     lockedByUser;
     lockedAt;
+    /**
+     * Optional per-flow failure-notification recipient.
+     *
+     * Effective recipient list is:
+     *   uniqByLowercase([...org.flowFailureContacts, flow.flowFailureContact].filter(Boolean))
+     *
+     * Append-not-replace: setting this does NOT silence the org-level list.
+     * Email delivery is deferred (Phase 3 of the alerts spec).
+     */
+    flowFailureContact;
     // ─── Standard audit fields ───────────────────────────────────────────────
     standardFields;
 };
@@ -182,6 +192,16 @@ __decorate([
     __metadata("design:type", Object)
 ], Flow.prototype, "lockedAt", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional email notified IN ADDITION to the org-level list when this flow fails. Null = none.',
+        example: 'flow-owner@acme.com',
+        type: String,
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({ type: 'varchar', length: 255, nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "flowFailureContact", void 0);
+__decorate([
     (0, swagger_1.ApiProperty)({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => standardField_entity_1.StandardFields }),
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
     __metadata("design:type", standardField_entity_1.StandardFields)
@@ -197,6 +217,7 @@ class CreateFlowDTO {
     gradient;
     data;
     basedOnTemplateId;
+    flowFailureContact;
 }
 exports.CreateFlowDTO = CreateFlowDTO;
 __decorate([
@@ -244,6 +265,17 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], CreateFlowDTO.prototype, "basedOnTemplateId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional email notified IN ADDITION to the org-level list when this flow fails.',
+        example: 'flow-owner@acme.com',
+        type: String,
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsEmail)(),
+    (0, class_validator_1.MaxLength)(255),
+    __metadata("design:type", String)
+], CreateFlowDTO.prototype, "flowFailureContact", void 0);
 class UpdateFlowDTO {
     name;
     // Three-state field: absent = leave alone, null = clear, string = set.
@@ -252,6 +284,8 @@ class UpdateFlowDTO {
     gradient;
     data;
     isActive;
+    // Three-state field: absent = leave alone, null = clear, string = set.
+    flowFailureContact;
 }
 exports.UpdateFlowDTO = UpdateFlowDTO;
 __decorate([
@@ -301,6 +335,19 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Boolean)
 ], UpdateFlowDTO.prototype, "isActive", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional per-flow failure recipient; pass null to clear, omit to leave unchanged.',
+        example: 'flow-owner@acme.com',
+        type: String,
+        nullable: true,
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.ValidateIf)((_, v) => v !== null),
+    (0, class_validator_1.IsEmail)(),
+    (0, class_validator_1.MaxLength)(255),
+    __metadata("design:type", Object)
+], UpdateFlowDTO.prototype, "flowFailureContact", void 0);
 class FlowRowDTO {
     flowId;
     organizationId;
@@ -313,6 +360,7 @@ class FlowRowDTO {
     createdAt;
     updatedAt;
     componentIds;
+    flowFailureContact;
 }
 exports.FlowRowDTO = FlowRowDTO;
 __decorate([
@@ -363,3 +411,12 @@ __decorate([
     }),
     __metadata("design:type", Array)
 ], FlowRowDTO.prototype, "componentIds", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional per-flow failure recipient',
+        example: null,
+        type: String,
+        nullable: true,
+    }),
+    __metadata("design:type", Object)
+], FlowRowDTO.prototype, "flowFailureContact", void 0);

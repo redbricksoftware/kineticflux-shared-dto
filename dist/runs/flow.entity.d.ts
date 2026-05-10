@@ -30,6 +30,16 @@ export declare class Flow {
     lockedByUserId: string | null;
     lockedByUser: Relation<User> | null;
     lockedAt: Date | null;
+    /**
+     * Optional per-flow failure-notification recipient.
+     *
+     * Effective recipient list is:
+     *   uniqByLowercase([...org.flowFailureContacts, flow.flowFailureContact].filter(Boolean))
+     *
+     * Append-not-replace: setting this does NOT silence the org-level list.
+     * Email delivery is deferred (Phase 3 of the alerts spec).
+     */
+    flowFailureContact: string | null;
     standardFields: StandardFields;
 }
 export declare class CreateFlowDTO {
@@ -39,6 +49,7 @@ export declare class CreateFlowDTO {
     gradient?: string;
     data?: FlowGraph;
     basedOnTemplateId?: string;
+    flowFailureContact?: string;
 }
 export declare class UpdateFlowDTO {
     name?: string;
@@ -47,6 +58,7 @@ export declare class UpdateFlowDTO {
     gradient?: string;
     data?: FlowGraph;
     isActive?: boolean;
+    flowFailureContact?: string | null;
 }
 export declare class FlowRowDTO {
     flowId: string;
@@ -60,4 +72,5 @@ export declare class FlowRowDTO {
     createdAt: Date | null;
     updatedAt: Date | null;
     componentIds: string[];
+    flowFailureContact: string | null;
 }

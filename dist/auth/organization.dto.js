@@ -46,6 +46,7 @@ class UpdateOrganizationDTO {
     name;
     slug;
     isActive;
+    flowFailureContacts;
 }
 exports.UpdateOrganizationDTO = UpdateOrganizationDTO;
 __decorate([
@@ -82,6 +83,18 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Boolean)
 ], UpdateOrganizationDTO.prototype, "isActive", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Emails notified when any flow in this org fails. Up to 20 addresses. Email delivery is not yet wired — stored only.',
+        example: ['oncall@acme.com', 'eng-manager@acme.com'],
+        type: [String],
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ArrayMaxSize)(20),
+    (0, class_validator_1.IsEmail)({}, { each: true }),
+    __metadata("design:type", Array)
+], UpdateOrganizationDTO.prototype, "flowFailureContacts", void 0);
 class ListOrgsQueryDTO {
     search;
     isActive;
