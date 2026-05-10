@@ -60,7 +60,7 @@ export class PostRunTerminalDTO {
     description: 'Terminal status of the run.',
     enum: ['FAILED', 'SUCCEEDED', 'TIMED_OUT', 'CANCELLED'],
   })
-  @IsIn(TERMINAL_STATUS_VALUES as unknown as string[])
+  @IsIn(TERMINAL_STATUS_VALUES as readonly string[])
   status: TerminalStatusString;
 
   @ApiPropertyOptional({

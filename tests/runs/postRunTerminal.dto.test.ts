@@ -25,7 +25,12 @@ describe('PostRunTerminalDTO', () => {
   });
 
   it('accepts a minimal payload (omitting optional fields)', async () => {
-    const { flowName, errorType, errorMessage, ...minimal } = valid;
+    const minimal = {
+      organizationId: valid.organizationId,
+      flowId: valid.flowId,
+      status: valid.status,
+      finishedAt: valid.finishedAt,
+    };
     expect(await violations(minimal)).toEqual([]);
   });
 
@@ -69,5 +74,19 @@ describe('PostRunTerminalDTO', () => {
     const v = await violations({ ...valid, errorMessage: 'x'.repeat(2001) });
     expect(v.length).toBeGreaterThan(0);
     expect(v[0]?.property).toBe('errorMessage');
+  });
+
+  it('rejects when finishedAt is omitted', async () => {
+    const withoutFinishedAt = {
+      organizationId: valid.organizationId,
+      flowId: valid.flowId,
+      flowName: valid.flowName,
+      status: valid.status,
+      errorType: valid.errorType,
+      errorMessage: valid.errorMessage,
+    };
+    const v = await violations(withoutFinishedAt);
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('finishedAt');
   });
 });
