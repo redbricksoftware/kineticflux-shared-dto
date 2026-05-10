@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, IsUUID, Length } from 'class-validator';
+import { IsEnum, IsOptional, IsString, Length } from 'class-validator';
 import {
   Column,
   Entity,
@@ -79,15 +79,6 @@ export class SecretRef {
 }
 
 export class CreateSecretRefDTO {
-  @ApiProperty({
-    description: 'Owning organization id. Must match the URL :orgId for org-scoped routes.',
-    example: '11111111-2222-3333-4444-555555555555',
-    type: String,
-    format: 'uuid',
-  })
-  @IsUUID()
-  organizationId: string;
-
   @ApiProperty({
     description: 'User-facing label for the secret. Unique per (organizationId, name).',
     example: 'Slack OAuth — Production',

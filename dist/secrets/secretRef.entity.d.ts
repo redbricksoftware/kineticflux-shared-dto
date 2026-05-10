@@ -13,7 +13,6 @@ export declare class SecretRef {
     standardFields: StandardFields;
 }
 export declare class CreateSecretRefDTO {
-    organizationId: string;
     name: string;
     kind: SecretKindENUM;
     value: string;

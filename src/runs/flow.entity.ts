@@ -1,5 +1,18 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsObject, IsOptional, IsString, IsUUID, MaxLength, ValidateIf } from 'class-validator';
+import {
+  IsBoolean,
+  IsObject,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+  Validate,
+  ValidateIf,
+  ValidatorConstraint,
+  type ValidationOptions,
+  type ValidatorConstraintInterface,
+} from 'class-validator';
+import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto';
 import {
   Column,
   Entity,
@@ -19,6 +32,31 @@ export type FlowNodeData = Record<string, unknown>;
 export type FlowNode = RFNode<FlowNodeData>;
 export type FlowEdge = RFEdge;
 export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
+
+@ValidatorConstraint({ name: 'IsBoundedFlowGraph', async: false })
+class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
+  validate(value: unknown): boolean {
+    if (value === null || value === undefined) return true;
+    if (typeof value !== 'object' || Array.isArray(value)) return false;
+    const v = value as { nodes?: unknown; edges?: unknown };
+    if (v.nodes !== undefined) {
+      if (!Array.isArray(v.nodes)) return false;
+      if (v.nodes.length > GRAPH_PAYLOAD_MAX_NODES) return false;
+    }
+    if (v.edges !== undefined) {
+      if (!Array.isArray(v.edges)) return false;
+      if (v.edges.length > GRAPH_PAYLOAD_MAX_EDGES) return false;
+    }
+    return true;
+  }
+  defaultMessage(): string {
+    return `data must be { nodes?: array (<= ${GRAPH_PAYLOAD_MAX_NODES}), edges?: array (<= ${GRAPH_PAYLOAD_MAX_EDGES}) }`;
+  }
+}
+
+export function IsBoundedFlowGraph(opts?: ValidationOptions): PropertyDecorator {
+  return Validate(IsBoundedFlowGraphConstraint, opts);
+}
 
 @Index('idx_flow_ephemeral_created', ['isEphemeralTestRun', 'standardFields.createdDate'])
 @Entity('flows')
@@ -152,6 +190,7 @@ export class CreateFlowDTO {
   })
   @IsObject()
   @IsOptional()
+  @IsBoundedFlowGraph()
   data?: FlowGraph;
 
   @ApiPropertyOptional({ description: 'Source template (lineage). Set on clone-from-template; immutable thereafter.', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
@@ -194,6 +233,7 @@ export class UpdateFlowDTO {
   })
   @IsObject()
   @IsOptional()
+  @IsBoundedFlowGraph()
   data?: FlowGraph;
 
   @ApiPropertyOptional({ description: 'Whether the flow is active', example: true, type: Boolean })

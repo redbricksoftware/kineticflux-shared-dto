@@ -166,6 +166,7 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MaxLength)(500),
+    (0, class_validator_1.IsUrl)({ require_protocol: true, protocols: ['http', 'https'], require_tld: false }),
     __metadata("design:type", String)
 ], UpdateAssistOrgConfigDTO.prototype, "baseUrl", void 0);
 class AssistOrgConfigViewDTO {

@@ -1,3 +1,4 @@
+import { type ValidationOptions } from 'class-validator';
 import { Relation } from 'typeorm';
 import type { Edge as RFEdge, Node as RFNode, ReactFlowJsonObject } from '@xyflow/react';
 import { Organization } from '../auth/organization.entity';
@@ -8,6 +9,7 @@ export type FlowNodeData = Record<string, unknown>;
 export type FlowNode = RFNode<FlowNodeData>;
 export type FlowEdge = RFEdge;
 export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
+export declare function IsBoundedFlowGraph(opts?: ValidationOptions): PropertyDecorator;
 export declare class Flow {
     flowId: string;
     organizationId: string;

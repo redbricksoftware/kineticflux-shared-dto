@@ -100,22 +100,11 @@ exports.SecretRef = SecretRef = __decorate([
     (0, typeorm_1.Entity)('secret_refs')
 ], SecretRef);
 class CreateSecretRefDTO {
-    organizationId;
     name;
     kind;
     value;
 }
 exports.CreateSecretRefDTO = CreateSecretRefDTO;
-__decorate([
-    (0, swagger_1.ApiProperty)({
-        description: 'Owning organization id. Must match the URL :orgId for org-scoped routes.',
-        example: '11111111-2222-3333-4444-555555555555',
-        type: String,
-        format: 'uuid',
-    }),
-    (0, class_validator_1.IsUUID)(),
-    __metadata("design:type", String)
-], CreateSecretRefDTO.prototype, "organizationId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
         description: 'User-facing label for the secret. Unique per (organizationId, name).',

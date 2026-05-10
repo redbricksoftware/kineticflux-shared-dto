@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, Length, MaxLength } from 'class-validator';
+import { IsEnum, IsOptional, IsString, IsUrl, Length, MaxLength } from 'class-validator';
 import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn, Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import { AssistModeENUM } from '../shared/enums/assistMode.enum';
@@ -124,6 +124,7 @@ export class UpdateAssistOrgConfigDTO {
   @IsOptional()
   @IsString()
   @MaxLength(500)
+  @IsUrl({ require_protocol: true, protocols: ['http', 'https'], require_tld: false })
   baseUrl?: string;
 }
 

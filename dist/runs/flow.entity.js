@@ -10,13 +10,46 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FlowRowDTO = exports.UpdateFlowDTO = exports.CreateFlowDTO = exports.Flow = void 0;
+exports.IsBoundedFlowGraph = IsBoundedFlowGraph;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+const graphPayload_dto_1 = require("../templates/graphPayload.dto");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const user_entity_1 = require("../auth/user.entity");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const template_entity_1 = require("../templates/template.entity");
+let IsBoundedFlowGraphConstraint = class IsBoundedFlowGraphConstraint {
+    validate(value) {
+        if (value === null || value === undefined)
+            return true;
+        if (typeof value !== 'object' || Array.isArray(value))
+            return false;
+        const v = value;
+        if (v.nodes !== undefined) {
+            if (!Array.isArray(v.nodes))
+                return false;
+            if (v.nodes.length > graphPayload_dto_1.GRAPH_PAYLOAD_MAX_NODES)
+                return false;
+        }
+        if (v.edges !== undefined) {
+            if (!Array.isArray(v.edges))
+                return false;
+            if (v.edges.length > graphPayload_dto_1.GRAPH_PAYLOAD_MAX_EDGES)
+                return false;
+        }
+        return true;
+    }
+    defaultMessage() {
+        return `data must be { nodes?: array (<= ${graphPayload_dto_1.GRAPH_PAYLOAD_MAX_NODES}), edges?: array (<= ${graphPayload_dto_1.GRAPH_PAYLOAD_MAX_EDGES}) }`;
+    }
+};
+IsBoundedFlowGraphConstraint = __decorate([
+    (0, class_validator_1.ValidatorConstraint)({ name: 'IsBoundedFlowGraph', async: false })
+], IsBoundedFlowGraphConstraint);
+function IsBoundedFlowGraph(opts) {
+    return (0, class_validator_1.Validate)(IsBoundedFlowGraphConstraint, opts);
+}
 let Flow = class Flow {
     flowId;
     organizationId;
@@ -201,6 +234,7 @@ __decorate([
     }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
+    IsBoundedFlowGraph(),
     __metadata("design:type", Object)
 ], CreateFlowDTO.prototype, "data", void 0);
 __decorate([
@@ -256,6 +290,7 @@ __decorate([
     }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
+    IsBoundedFlowGraph(),
     __metadata("design:type", Object)
 ], UpdateFlowDTO.prototype, "data", void 0);
 __decorate([
