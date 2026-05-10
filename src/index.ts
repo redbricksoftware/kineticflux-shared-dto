@@ -1,6 +1,4 @@
-export * from './shared/enums/index';
-export { StandardFields } from './shared/models/standardField.entity';
-export * from './shared/utils/index';
+export * from './shared';
 export * from './alerts';
 export * from './assist';
 export * from './auth/index';
