@@ -43,6 +43,21 @@ export class CostEstimateVertexDTO {
   @IsOptional()
   @IsString()
   notes?: string;
+
+  @ApiPropertyOptional({ description: 'LLM vendor slug (e.g., "anthropic", "openai") for Agent vertices.' })
+  @IsOptional()
+  @IsString()
+  llmVendor?: string | null;
+
+  @ApiPropertyOptional({ description: 'Estimated input token count, BIGINT-safe stringified.' })
+  @IsOptional()
+  @IsString()
+  inputTokens?: string | null;
+
+  @ApiPropertyOptional({ description: 'Estimated output token count, BIGINT-safe stringified.' })
+  @IsOptional()
+  @IsString()
+  outputTokens?: string | null;
 }
 
 export class CostEstimateTotalsDTO {

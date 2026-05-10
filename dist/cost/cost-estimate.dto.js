@@ -36,6 +36,9 @@ class CostEstimateVertexDTO {
     highUsd;
     resolvedModelId;
     notes;
+    llmVendor;
+    inputTokens;
+    outputTokens;
 }
 exports.CostEstimateVertexDTO = CostEstimateVertexDTO;
 __decorate([
@@ -75,6 +78,24 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CostEstimateVertexDTO.prototype, "notes", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'LLM vendor slug (e.g., "anthropic", "openai") for Agent vertices.' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", Object)
+], CostEstimateVertexDTO.prototype, "llmVendor", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Estimated input token count, BIGINT-safe stringified.' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", Object)
+], CostEstimateVertexDTO.prototype, "inputTokens", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Estimated output token count, BIGINT-safe stringified.' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", Object)
+], CostEstimateVertexDTO.prototype, "outputTokens", void 0);
 class CostEstimateTotalsDTO {
     lowUsd;
     expectedUsd;

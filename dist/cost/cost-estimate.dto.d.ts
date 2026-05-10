@@ -11,6 +11,9 @@ export declare class CostEstimateVertexDTO {
     highUsd: string;
     resolvedModelId: string | null;
     notes?: string;
+    llmVendor?: string | null;
+    inputTokens?: string | null;
+    outputTokens?: string | null;
 }
 export declare class CostEstimateTotalsDTO {
     lowUsd: string;
