@@ -35,6 +35,14 @@ export declare class FlowRun {
     finishedAt: Date | null;
     heartbeatAt: Date | null;
     enqueuedAt: Date;
+    /**
+     * SECURITY (audit runner-M2): per-run opaque nonce included in the BullMQ
+     * job payload. The runner verifies the payload nonce against this column
+     * before processing. A Redis-level attacker who replays a job payload
+     * can't forge a valid nonce, and a freshly-enqueued legitimate job
+     * always carries a fresh nonce.
+     */
+    enqueueNonce: string | null;
     standardFields: StandardFields;
 }
 export declare class CreateFlowRunDTO {

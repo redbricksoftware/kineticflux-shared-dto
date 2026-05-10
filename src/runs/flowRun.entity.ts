@@ -154,6 +154,17 @@ export class FlowRun {
   @CreateDateColumn({ type: 'timestamptz', name: 'enqueuedAt' })
   enqueuedAt: Date;
 
+  /**
+   * SECURITY (audit runner-M2): per-run opaque nonce included in the BullMQ
+   * job payload. The runner verifies the payload nonce against this column
+   * before processing. A Redis-level attacker who replays a job payload
+   * can't forge a valid nonce, and a freshly-enqueued legitimate job
+   * always carries a fresh nonce.
+   */
+  @ApiProperty({ description: 'Per-enqueue opaque nonce; verified by the worker.', example: '3f1a4e2b-8c91-49b7-9c1f-9a2b3c4d5e6f', type: String, nullable: true, format: 'uuid' })
+  @Column({ type: 'text', nullable: true })
+  enqueueNonce: string | null;
+
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
