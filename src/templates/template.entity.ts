@@ -203,6 +203,7 @@ export class BlankedFieldDTO {
     type: String,
   })
   @IsString()
+  @MaxLength(128)
   nodeId: string;
 
   @ApiProperty({
@@ -211,6 +212,7 @@ export class BlankedFieldDTO {
     type: String,
   })
   @IsString()
+  @MaxLength(255)
   fieldName: string;
 }
 
@@ -241,6 +243,7 @@ export class CreateTemplateDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(2000)
   description?: string;
 
   @ApiPropertyOptional({
@@ -271,6 +274,7 @@ export class CreateTemplateDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(2000)
   aiSummary?: string;
 
   @ApiPropertyOptional({
@@ -279,6 +283,7 @@ export class CreateTemplateDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(4000)
   aiUsageNotes?: string;
 
   @ApiPropertyOptional({
@@ -367,6 +372,7 @@ export class UpdateTemplateDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(2000)
   description?: string;
 
   @ApiPropertyOptional({
@@ -397,6 +403,7 @@ export class UpdateTemplateDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(2000)
   aiSummary?: string;
 
   @ApiPropertyOptional({
@@ -405,6 +412,7 @@ export class UpdateTemplateDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(4000)
   aiUsageNotes?: string;
 
   @ApiPropertyOptional({

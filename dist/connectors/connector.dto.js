@@ -124,6 +124,7 @@ __decorate([
         type: String,
     }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "vendor", void 0);
 __decorate([
@@ -133,6 +134,7 @@ __decorate([
         type: String,
     }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(255),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "displayName", void 0);
 __decorate([
@@ -153,6 +155,7 @@ __decorate([
     }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(128),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "icon", void 0);
 __decorate([
@@ -173,7 +176,7 @@ __decorate([
         format: 'uri',
     }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsUrl)(),
+    (0, class_validator_1.IsUrl)({ require_protocol: true, protocols: ['http', 'https'] }),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "docsUrl", void 0);
 __decorate([
@@ -195,6 +198,7 @@ __decorate([
     }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(4000),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "deprecationNote", void 0);
 class UpdateCatalogConnectorDTO {
@@ -213,6 +217,7 @@ __decorate([
     }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(255),
     __metadata("design:type", String)
 ], UpdateCatalogConnectorDTO.prototype, "displayName", void 0);
 __decorate([
@@ -223,6 +228,7 @@ __decorate([
     }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(128),
     __metadata("design:type", String)
 ], UpdateCatalogConnectorDTO.prototype, "icon", void 0);
 __decorate([
@@ -233,7 +239,7 @@ __decorate([
         format: 'uri',
     }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsUrl)(),
+    (0, class_validator_1.IsUrl)({ require_protocol: true, protocols: ['http', 'https'] }),
     __metadata("design:type", String)
 ], UpdateCatalogConnectorDTO.prototype, "docsUrl", void 0);
 __decorate([
@@ -255,5 +261,6 @@ __decorate([
     }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(4000),
     __metadata("design:type", String)
 ], UpdateCatalogConnectorDTO.prototype, "deprecationNote", void 0);

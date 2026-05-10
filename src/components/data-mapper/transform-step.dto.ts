@@ -1,12 +1,22 @@
 // shared-dto/src/components/data-mapper/transform-step.dto.ts
 
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Equals, IsObject, IsOptional, IsString, MaxLength } from 'class-validator';
 import { BuiltinOpENUM } from './builtin-op.enum';
+import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator';
 
 export type TransformStepDTO = TransformStepBuiltinDTO | TransformStepJsDTO;
 
-export interface TransformStepBuiltinDTO {
-  kind: 'builtin';
-  op: BuiltinOpENUM;
+export class TransformStepBuiltinDTO {
+  @ApiProperty({ enum: ['builtin'] })
+  @Equals('builtin')
+  kind!: 'builtin';
+
+  @ApiProperty({ enum: BuiltinOpENUM, enumName: 'BuiltinOpENUM' })
+  @IsString()
+  @MaxLength(64)
+  op!: BuiltinOpENUM;
+
   /**
    * Op-specific args. Validated by the runtime against the op's expected
    * args shape; invalid args fail at save time AND at run time.
@@ -19,11 +29,21 @@ export interface TransformStepBuiltinDTO {
    *  - REGEX_REPLACE: { pattern: string; flags?: string; replacement: string }
    *  - TRIM, LOWERCASE, UPPERCASE, PARSE_NUMBER: no args
    */
+  @ApiPropertyOptional({ type: 'object', additionalProperties: true })
+  @IsOptional()
+  @IsObject()
+  @MaxJsonSize(8 * 1024)
   args?: Record<string, unknown>;
 }
 
-export interface TransformStepJsDTO {
-  kind: 'js';
+export class TransformStepJsDTO {
+  @ApiProperty({ enum: ['js'] })
+  @Equals('js')
+  kind!: 'js';
+
   /** Single-expression JavaScript body. Must `return` a value. Bindings: `value`, `$source`. */
-  source: string;
+  @ApiProperty({ description: 'JS expression body. Bindings: value, $source. Capped at 4096 chars.', type: String, maxLength: 4096 })
+  @IsString()
+  @MaxLength(4096)
+  source!: string;
 }

@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
-import { IsBoolean, IsIn, IsInt, IsOptional, IsString, Matches, Max, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
 
 const SLUG_REGEX = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
 
@@ -13,6 +13,7 @@ export class CreateOrganizationDTO {
   })
   @IsString()
   @MinLength(1)
+  @MaxLength(255)
   name: string;
 
   @ApiPropertyOptional({
@@ -36,6 +37,7 @@ export class UpdateOrganizationDTO {
   @IsString()
   @IsOptional()
   @MinLength(1)
+  @MaxLength(255)
   name?: string;
 
   @ApiPropertyOptional({

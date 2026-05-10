@@ -13,6 +13,7 @@ exports.ProfileResponseDTO = exports.MembershipSummaryDTO = exports.UserAccessRe
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const permission_enum_1 = require("../shared/enums/permission.enum");
+const maxJsonSize_validator_1 = require("../shared/validators/maxJsonSize.validator");
 class LoginDTO {
     emailOrUserName;
     password;
@@ -143,6 +144,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(32),
     __metadata("design:type", String)
 ], UpdateProfileDTO.prototype, "preferredLanguage", void 0);
 __decorate([
@@ -153,6 +155,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(32),
     __metadata("design:type", String)
 ], UpdateProfileDTO.prototype, "preferredTheme", void 0);
 __decorate([
@@ -163,6 +166,7 @@ __decorate([
     }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
+    (0, maxJsonSize_validator_1.MaxJsonSize)(16 * 1024),
     __metadata("design:type", Object)
 ], UpdateProfileDTO.prototype, "notificationPreferences", void 0);
 class UserSummaryDTO {

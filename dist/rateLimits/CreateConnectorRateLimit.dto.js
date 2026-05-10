@@ -48,6 +48,7 @@ __decorate([
         type: String,
     }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], CreateConnectorRateLimitDTO.prototype, "vendor", void 0);
 __decorate([
@@ -57,6 +58,7 @@ __decorate([
         type: String,
     }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], CreateConnectorRateLimitDTO.prototype, "limitName", void 0);
 __decorate([
@@ -100,6 +102,7 @@ __decorate([
     }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(4000),
     __metadata("design:type", String)
 ], CreateConnectorRateLimitDTO.prototype, "notes", void 0);
 __decorate([

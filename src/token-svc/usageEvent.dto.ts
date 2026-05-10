@@ -29,10 +29,12 @@ export class PostUsageDTO {
 
   @ApiProperty({ description: 'LLM vendor slug.', type: String, example: 'anthropic' })
   @IsString()
+  @MaxLength(64)
   llm!: string;
 
   @ApiProperty({ description: 'Model slug (unique within the LLM).', type: String, example: 'claude-sonnet-4-6' })
   @IsString()
+  @MaxLength(64)
   model!: string;
 
   @ApiProperty(tokenOpts)

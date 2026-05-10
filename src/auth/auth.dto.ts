@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEmail, IsObject, IsOptional, IsString, MinLength } from 'class-validator';
+import { IsEmail, IsObject, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 import { PermissionENUM } from '../shared/enums/permission.enum';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
 
 export class LoginDTO {
   @ApiProperty({
@@ -103,6 +104,7 @@ export class UpdateProfileDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(32)
   preferredLanguage?: string;
 
   @ApiPropertyOptional({
@@ -112,6 +114,7 @@ export class UpdateProfileDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(32)
   preferredTheme?: string;
 
   @ApiPropertyOptional({
@@ -121,6 +124,7 @@ export class UpdateProfileDTO {
   })
   @IsObject()
   @IsOptional()
+  @MaxJsonSize(16 * 1024)
   notificationPreferences?: Record<string, unknown>;
 }
 

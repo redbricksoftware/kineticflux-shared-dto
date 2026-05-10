@@ -1,4 +1,5 @@
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude } from 'class-transformer';
 import { Column, Entity, Generated, Index, OneToMany } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators';
 import { RoleMembership } from './roleMembership.entity';
@@ -34,15 +35,13 @@ export class User {
   name: string;
 
   // Sensitive — never serialized in responses.
+  @Exclude()
   @ApiHideProperty()
   @Column({ nullable: true })
   hashedPassword?: string;
 
-  @ApiProperty({
-    description: 'Opaque verification code (UUID) used for email verification.',
-    example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
-    type: String,
-  })
+  @Exclude()
+  @ApiHideProperty()
   @Column({ nullable: false })
   @Generated('uuid')
   verificationCode: string;
@@ -97,6 +96,7 @@ export class User {
   tokenVersion: number;
 
   // Sensitive — never serialized in responses.
+  @Exclude()
   @ApiHideProperty()
   @Column({ type: 'text', nullable: true })
   passwordResetCodeHash?: string | null;

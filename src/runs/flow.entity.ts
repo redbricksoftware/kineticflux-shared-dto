@@ -203,6 +203,7 @@ export class UpdateFlowDTO {
   @ApiPropertyOptional({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String })
   @IsString()
   @IsOptional()
+  @MaxLength(255)
   name?: string;
 
   // Three-state field: absent = leave alone, null = clear, string = set.

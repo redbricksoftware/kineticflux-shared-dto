@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsObject, IsString, IsUUID } from 'class-validator';
 import { AssistFormSubmissionValues } from './assist-message-block.dto';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
 
 export class SubmitAssistFormDTO {
   @IsString()
@@ -14,8 +15,9 @@ export class SubmitAssistFormDTO {
   callId!: string;
 
   @IsObject()
+  @MaxJsonSize(64 * 1024)
   @ApiProperty({
-    description: 'fieldName -> value map. Secret fields are replaced with { variableName } references created via the secrets-from-form endpoint; never send raw secrets here.',
+    description: 'fieldName -> value map. Secret fields are replaced with { variableName } references created via the secrets-from-form endpoint; never send raw secrets here. Serialized JSON capped at 64 KB.',
     type: 'object',
     additionalProperties: true,
   })

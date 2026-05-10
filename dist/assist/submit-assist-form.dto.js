@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.SubmitAssistFormDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+const maxJsonSize_validator_1 = require("../shared/validators/maxJsonSize.validator");
 class SubmitAssistFormDTO {
     callId;
     values;
@@ -30,8 +31,9 @@ __decorate([
 ], SubmitAssistFormDTO.prototype, "callId", void 0);
 __decorate([
     (0, class_validator_1.IsObject)(),
+    (0, maxJsonSize_validator_1.MaxJsonSize)(64 * 1024),
     (0, swagger_1.ApiProperty)({
-        description: 'fieldName -> value map. Secret fields are replaced with { variableName } references created via the secrets-from-form endpoint; never send raw secrets here.',
+        description: 'fieldName -> value map. Secret fields are replaced with { variableName } references created via the secrets-from-form endpoint; never send raw secrets here. Serialized JSON capped at 64 KB.',
         type: 'object',
         additionalProperties: true,
     }),

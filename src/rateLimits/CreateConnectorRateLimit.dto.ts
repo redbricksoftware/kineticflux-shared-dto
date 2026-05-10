@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsInt, IsOptional, IsString, IsUUID, Max, Min } from 'class-validator';
+import { IsInt, IsOptional, IsString, IsUUID, Max, MaxLength, Min } from 'class-validator';
 
 /**
  * DTO for creating a `ConnectorRateLimit` catalog row.
@@ -25,6 +25,7 @@ export class CreateConnectorRateLimitDTO {
     type: String,
   })
   @IsString()
+  @MaxLength(64)
   vendor: string;
 
   @ApiProperty({
@@ -33,6 +34,7 @@ export class CreateConnectorRateLimitDTO {
     type: String,
   })
   @IsString()
+  @MaxLength(64)
   limitName: string;
 
   @ApiProperty({
@@ -72,6 +74,7 @@ export class CreateConnectorRateLimitDTO {
   })
   @IsOptional()
   @IsString()
+  @MaxLength(4000)
   notes?: string;
 
   @ApiPropertyOptional({

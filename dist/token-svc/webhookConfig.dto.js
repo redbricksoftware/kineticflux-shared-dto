@@ -28,9 +28,11 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateOrgWebhooksDTO.prototype, "alertWebhookUrl", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'HMAC-SHA256 secret for alert webhook.', type: String }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'HMAC-SHA256 secret for alert webhook (32–256 chars).', type: String, minLength: 32, maxLength: 256 }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MinLength)(32),
+    (0, class_validator_1.MaxLength)(256),
     __metadata("design:type", String)
 ], UpdateOrgWebhooksDTO.prototype, "alertWebhookSecret", void 0);
 __decorate([
@@ -40,9 +42,11 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateOrgWebhooksDTO.prototype, "billingWebhookUrl", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'HMAC-SHA256 secret for billing webhook.', type: String }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'HMAC-SHA256 secret for billing webhook (32–256 chars).', type: String, minLength: 32, maxLength: 256 }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MinLength)(32),
+    (0, class_validator_1.MaxLength)(256),
     __metadata("design:type", String)
 ], UpdateOrgWebhooksDTO.prototype, "billingWebhookSecret", void 0);
 __decorate([

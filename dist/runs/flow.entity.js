@@ -258,6 +258,7 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(255),
     __metadata("design:type", String)
 ], UpdateFlowDTO.prototype, "name", void 0);
 __decorate([

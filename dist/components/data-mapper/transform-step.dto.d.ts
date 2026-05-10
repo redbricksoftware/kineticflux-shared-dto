@@ -1,6 +1,6 @@
 import { BuiltinOpENUM } from './builtin-op.enum';
 export type TransformStepDTO = TransformStepBuiltinDTO | TransformStepJsDTO;
-export interface TransformStepBuiltinDTO {
+export declare class TransformStepBuiltinDTO {
     kind: 'builtin';
     op: BuiltinOpENUM;
     /**
@@ -17,7 +17,7 @@ export interface TransformStepBuiltinDTO {
      */
     args?: Record<string, unknown>;
 }
-export interface TransformStepJsDTO {
+export declare class TransformStepJsDTO {
     kind: 'js';
     /** Single-expression JavaScript body. Must `return` a value. Bindings: `value`, `$source`. */
     source: string;

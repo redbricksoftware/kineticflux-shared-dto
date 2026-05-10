@@ -94,6 +94,7 @@ __decorate([
         minLength: 1,
     }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(255),
     __metadata("design:type", String)
 ], CreateRoleDTO.prototype, "name", void 0);
 __decorate([
@@ -104,6 +105,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(2000),
     __metadata("design:type", String)
 ], CreateRoleDTO.prototype, "description", void 0);
 class UpdateRoleDTO {
@@ -120,6 +122,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(255),
     __metadata("design:type", String)
 ], UpdateRoleDTO.prototype, "name", void 0);
 __decorate([
@@ -130,6 +133,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(2000),
     __metadata("design:type", String)
 ], UpdateRoleDTO.prototype, "description", void 0);
 class BulkSetRolePermissionsDTO {

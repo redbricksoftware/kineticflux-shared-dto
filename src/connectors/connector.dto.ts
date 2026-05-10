@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, IsUrl } from 'class-validator';
+import { IsEnum, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
 import { ConnectorCategoryENUM } from '../shared/enums/connectorCategory.enum';
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum';
@@ -83,6 +83,7 @@ export class CreateCatalogConnectorDTO {
     type: String,
   })
   @IsString()
+  @MaxLength(64)
   vendor: string;
 
   @ApiProperty({
@@ -91,6 +92,7 @@ export class CreateCatalogConnectorDTO {
     type: String,
   })
   @IsString()
+  @MaxLength(255)
   displayName: string;
 
   @ApiProperty({
@@ -109,6 +111,7 @@ export class CreateCatalogConnectorDTO {
   })
   @IsOptional()
   @IsString()
+  @MaxLength(128)
   icon?: string;
 
   @ApiProperty({
@@ -127,7 +130,7 @@ export class CreateCatalogConnectorDTO {
     format: 'uri',
   })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_protocol: true, protocols: ['http', 'https'] })
   docsUrl?: string;
 
   @ApiPropertyOptional({
@@ -147,6 +150,7 @@ export class CreateCatalogConnectorDTO {
   })
   @IsOptional()
   @IsString()
+  @MaxLength(4000)
   deprecationNote?: string;
 }
 
@@ -158,6 +162,7 @@ export class UpdateCatalogConnectorDTO {
   })
   @IsOptional()
   @IsString()
+  @MaxLength(255)
   displayName?: string;
 
   @ApiPropertyOptional({
@@ -167,6 +172,7 @@ export class UpdateCatalogConnectorDTO {
   })
   @IsOptional()
   @IsString()
+  @MaxLength(128)
   icon?: string;
 
   @ApiPropertyOptional({
@@ -176,7 +182,7 @@ export class UpdateCatalogConnectorDTO {
     format: 'uri',
   })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_protocol: true, protocols: ['http', 'https'] })
   docsUrl?: string;
 
   @ApiPropertyOptional({
@@ -196,5 +202,6 @@ export class UpdateCatalogConnectorDTO {
   })
   @IsOptional()
   @IsString()
+  @MaxLength(4000)
   deprecationNote?: string;
 }

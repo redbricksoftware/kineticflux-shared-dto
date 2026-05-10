@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
+import { IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 
 /**
  * DTO for updating a `ConnectorRateLimit` catalog row.
@@ -51,5 +51,6 @@ export class UpdateConnectorRateLimitDTO {
   })
   @IsOptional()
   @IsString()
+  @MaxLength(4000)
   notes?: string;
 }

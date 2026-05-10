@@ -21,3 +21,4 @@ Object.defineProperty(exports, "StandardFields", { enumerable: true, get: functi
 __exportStar(require("./utils/index"), exports);
 __exportStar(require("./uuid"), exports);
 __exportStar(require("./decorators"), exports);
+__exportStar(require("./validators/maxJsonSize.validator"), exports);

@@ -257,6 +257,7 @@ __decorate([
         type: String,
     }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(128),
     __metadata("design:type", String)
 ], BlankedFieldDTO.prototype, "nodeId", void 0);
 __decorate([
@@ -266,6 +267,7 @@ __decorate([
         type: String,
     }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(255),
     __metadata("design:type", String)
 ], BlankedFieldDTO.prototype, "fieldName", void 0);
 class CreateTemplateDTO {
@@ -311,6 +313,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(2000),
     __metadata("design:type", String)
 ], CreateTemplateDTO.prototype, "description", void 0);
 __decorate([
@@ -344,6 +347,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(2000),
     __metadata("design:type", String)
 ], CreateTemplateDTO.prototype, "aiSummary", void 0);
 __decorate([
@@ -353,6 +357,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(4000),
     __metadata("design:type", String)
 ], CreateTemplateDTO.prototype, "aiUsageNotes", void 0);
 __decorate([
@@ -462,6 +467,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(2000),
     __metadata("design:type", String)
 ], UpdateTemplateDTO.prototype, "description", void 0);
 __decorate([
@@ -495,6 +501,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(2000),
     __metadata("design:type", String)
 ], UpdateTemplateDTO.prototype, "aiSummary", void 0);
 __decorate([
@@ -504,6 +511,7 @@ __decorate([
     }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.MaxLength)(4000),
     __metadata("design:type", String)
 ], UpdateTemplateDTO.prototype, "aiUsageNotes", void 0);
 __decorate([

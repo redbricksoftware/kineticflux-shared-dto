@@ -49,11 +49,13 @@ __decorate([
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'LLM vendor slug.', type: String, example: 'anthropic' }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], PostUsageDTO.prototype, "llm", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Model slug (unique within the LLM).', type: String, example: 'claude-sonnet-4-6' }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], PostUsageDTO.prototype, "model", void 0);
 __decorate([

@@ -8,7 +8,9 @@ import {
   IsString,
   IsUrl,
   Max,
+  MaxLength,
   Min,
+  MinLength,
 } from 'class-validator';
 
 export class UpdateOrgWebhooksDTO {
@@ -17,9 +19,11 @@ export class UpdateOrgWebhooksDTO {
   @IsOptional()
   alertWebhookUrl?: string;
 
-  @ApiPropertyOptional({ description: 'HMAC-SHA256 secret for alert webhook.', type: String })
+  @ApiPropertyOptional({ description: 'HMAC-SHA256 secret for alert webhook (32–256 chars).', type: String, minLength: 32, maxLength: 256 })
   @IsString()
   @IsOptional()
+  @MinLength(32)
+  @MaxLength(256)
   alertWebhookSecret?: string;
 
   @ApiPropertyOptional({ description: 'Billing-export webhook URL (HTTPS).', example: 'https://hooks.example.com/billing', type: String })
@@ -27,9 +31,11 @@ export class UpdateOrgWebhooksDTO {
   @IsOptional()
   billingWebhookUrl?: string;
 
-  @ApiPropertyOptional({ description: 'HMAC-SHA256 secret for billing webhook.', type: String })
+  @ApiPropertyOptional({ description: 'HMAC-SHA256 secret for billing webhook (32–256 chars).', type: String, minLength: 32, maxLength: 256 })
   @IsString()
   @IsOptional()
+  @MinLength(32)
+  @MaxLength(256)
   billingWebhookSecret?: string;
 
   @ApiPropertyOptional({ description: 'Recipients for cap alerts and billing-export emails.', type: [String], example: ['ops@acme.com'] })

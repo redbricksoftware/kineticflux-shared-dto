@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsOptional, IsString, IsUUID } from 'class-validator';
+import { IsArray, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
 import { Column, Entity, OneToMany } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators';
 import { RoleENUM } from '../shared/enums/role.enum';
@@ -61,6 +61,7 @@ export class CreateRoleDTO {
     minLength: 1,
   })
   @IsString()
+  @MaxLength(255)
   name: string;
 
   @ApiPropertyOptional({
@@ -70,6 +71,7 @@ export class CreateRoleDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(2000)
   description?: string;
 }
 
@@ -82,6 +84,7 @@ export class UpdateRoleDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(255)
   name?: string;
 
   @ApiPropertyOptional({
@@ -91,6 +94,7 @@ export class UpdateRoleDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(2000)
   description?: string;
 }
 

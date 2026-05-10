@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.User = void 0;
 const swagger_1 = require("@nestjs/swagger");
+const class_transformer_1 = require("class-transformer");
 const typeorm_1 = require("typeorm");
 const decorators_1 = require("../shared/decorators");
 const roleMembership_entity_1 = require("./roleMembership.entity");
@@ -70,16 +71,14 @@ __decorate([
     __metadata("design:type", String)
 ], User.prototype, "name", void 0);
 __decorate([
+    (0, class_transformer_1.Exclude)(),
     (0, swagger_1.ApiHideProperty)(),
     (0, typeorm_1.Column)({ nullable: true }),
     __metadata("design:type", String)
 ], User.prototype, "hashedPassword", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
-        description: 'Opaque verification code (UUID) used for email verification.',
-        example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
-        type: String,
-    }),
+    (0, class_transformer_1.Exclude)(),
+    (0, swagger_1.ApiHideProperty)(),
     (0, typeorm_1.Column)({ nullable: false }),
     (0, typeorm_1.Generated)('uuid'),
     __metadata("design:type", String)
@@ -140,6 +139,7 @@ __decorate([
     __metadata("design:type", Number)
 ], User.prototype, "tokenVersion", void 0);
 __decorate([
+    (0, class_transformer_1.Exclude)(),
     (0, swagger_1.ApiHideProperty)(),
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
