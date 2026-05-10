@@ -44,6 +44,15 @@ export default [
           ],
         },
       ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "Decorator[expression.callee.name='PrimaryGeneratedColumn'][expression.arguments.0.value='uuid']",
+          message:
+            "Use @PrimaryUuidV7Column from shared/decorators instead of @PrimaryGeneratedColumn('uuid'). See meta/docs/superpowers/specs/2026-05-09-uuid-v7-identifiers-design.md.",
+        },
+      ],
     },
   },
 ];
