@@ -15,6 +15,7 @@ const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
+const decorators_1 = require("../shared/decorators");
 const templateScope_enum_1 = require("../shared/enums/templateScope.enum");
 const category_entity_1 = require("./category.entity");
 const graphPayload_dto_1 = require("./graphPayload.dto");
@@ -48,7 +49,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], Template.prototype, "templateId", void 0);
 __decorate([

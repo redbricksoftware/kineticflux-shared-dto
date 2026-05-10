@@ -13,6 +13,7 @@ exports.AssignCategoriesDTO = exports.CategoryRowDTO = exports.UpdateCategoryDTO
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
+const decorators_1 = require("../shared/decorators");
 /** Curated palette keys; must stay in sync with web/src/modals/TemplatesCatalogModal/categoryPalette.ts */
 exports.CATEGORY_COLOR_KEYS = ['SLATE', 'BLUE', 'INDIGO', 'VIOLET', 'EMERALD', 'AMBER', 'ROSE', 'STONE'];
 let Category = class Category {
@@ -33,7 +34,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], Category.prototype, "categoryId", void 0);
 __decorate([

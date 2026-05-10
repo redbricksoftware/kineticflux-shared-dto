@@ -13,6 +13,7 @@ exports.SecretAccessLog = exports.SecretAccessSourceENUM = exports.SecretAccessA
 const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
+const decorators_1 = require("../shared/decorators");
 const secretRef_entity_1 = require("./secretRef.entity");
 var SecretAccessActorTypeENUM;
 (function (SecretAccessActorTypeENUM) {
@@ -59,7 +60,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "accessLogId", void 0);
 __decorate([

@@ -14,6 +14,7 @@ const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const flowRun_entity_1 = require("../runs/flowRun.entity");
+const decorators_1 = require("../shared/decorators");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const destination_kind_enum_1 = require("../shared/enums/destination-kind.enum");
 /**
@@ -61,7 +62,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], RunArtifact.prototype, "runArtifactId", void 0);
 __decorate([

@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.User = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
+const decorators_1 = require("../shared/decorators");
 const roleMembership_entity_1 = require("./roleMembership.entity");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 let User = class User {
@@ -45,7 +46,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], User.prototype, "userId", void 0);
 __decorate([

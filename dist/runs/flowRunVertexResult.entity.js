@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.FlowRunVertexResult = void 0;
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
+const decorators_1 = require("../shared/decorators");
 const flowRunVertexResult_enum_1 = require("../shared/enums/flowRunVertexResult.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const flowRun_entity_1 = require("./flowRun.entity");
@@ -68,7 +69,7 @@ let FlowRunVertexResult = class FlowRunVertexResult {
 };
 exports.FlowRunVertexResult = FlowRunVertexResult;
 __decorate([
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "flowRunVertexResultId", void 0);
 __decorate([

@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.RoleMembership = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
+const decorators_1 = require("../shared/decorators");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const organization_entity_1 = require("./organization.entity");
 const role_entity_1 = require("./role.entity");
@@ -36,7 +37,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], RoleMembership.prototype, "roleMembershipId", void 0);
 __decorate([

@@ -17,6 +17,7 @@ const graphPayload_dto_1 = require("../templates/graphPayload.dto");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const user_entity_1 = require("../auth/user.entity");
+const decorators_1 = require("../shared/decorators");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const template_entity_1 = require("../templates/template.entity");
 let IsBoundedFlowGraphConstraint = class IsBoundedFlowGraphConstraint {
@@ -82,7 +83,7 @@ let Flow = class Flow {
 exports.Flow = Flow;
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Unique flow identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], Flow.prototype, "flowId", void 0);
 __decorate([

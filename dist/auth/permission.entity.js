@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Permission = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
+const decorators_1 = require("../shared/decorators");
 const permission_enum_1 = require("../shared/enums/permission.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const rolePermission_entity_1 = require("./rolePermission.entity");
@@ -31,7 +32,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], Permission.prototype, "permissionId", void 0);
 __decorate([

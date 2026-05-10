@@ -15,6 +15,7 @@ const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const user_entity_1 = require("../auth/user.entity");
+const decorators_1 = require("../shared/decorators");
 const flowRun_enum_1 = require("../shared/enums/flowRun.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const flow_entity_1 = require("./flow.entity");
@@ -53,7 +54,7 @@ let FlowRun = class FlowRun {
 exports.FlowRun = FlowRun;
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Unique flow-run identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], FlowRun.prototype, "flowRunId", void 0);
 __decorate([

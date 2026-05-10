@@ -14,6 +14,7 @@ const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
+const decorators_1 = require("../shared/decorators");
 const secretKind_enum_1 = require("../shared/enums/secretKind.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 let SecretRef = class SecretRef {
@@ -34,7 +35,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], SecretRef.prototype, "secretRefId", void 0);
 __decorate([

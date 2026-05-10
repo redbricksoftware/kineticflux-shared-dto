@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Runner = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const typeorm_1 = require("typeorm");
+const decorators_1 = require("../shared/decorators");
 const runner_capability_enum_1 = require("../shared/enums/runner-capability.enum");
 /**
  * Runner / agent registration row.
@@ -49,7 +50,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], Runner.prototype, "runnerId", void 0);
 __decorate([

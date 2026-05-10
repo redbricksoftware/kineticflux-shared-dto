@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ConnectorInstance = void 0;
 const typeorm_1 = require("typeorm");
 const swagger_1 = require("@nestjs/swagger");
+const decorators_1 = require("../shared/decorators");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const organization_entity_1 = require("../auth/organization.entity");
 const secretRef_entity_1 = require("../secrets/secretRef.entity");
@@ -38,7 +39,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], ConnectorInstance.prototype, "connectorInstanceId", void 0);
 __decorate([

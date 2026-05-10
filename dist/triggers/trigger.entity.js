@@ -15,6 +15,7 @@ const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const flow_entity_1 = require("../runs/flow.entity");
 const secretRef_entity_1 = require("../secrets/secretRef.entity");
+const decorators_1 = require("../shared/decorators");
 const trigger_enum_1 = require("../shared/enums/trigger.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 /**
@@ -72,7 +73,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], Trigger.prototype, "triggerId", void 0);
 __decorate([

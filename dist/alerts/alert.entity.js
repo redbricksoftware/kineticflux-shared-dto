@@ -15,6 +15,7 @@ const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const user_entity_1 = require("../auth/user.entity");
 const alert_enum_1 = require("./alert.enum");
+const decorators_1 = require("../shared/decorators");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 /**
  * Persistent alert primitive — one row per distinct surfaced incident.
@@ -51,7 +52,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], Alert.prototype, "alertId", void 0);
 __decorate([

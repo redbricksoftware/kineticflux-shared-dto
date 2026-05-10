@@ -14,11 +14,7 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
     for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.StandardFields = void 0;
-__exportStar(require("./shared/enums/index"), exports);
-var standardField_entity_1 = require("./shared/models/standardField.entity");
-Object.defineProperty(exports, "StandardFields", { enumerable: true, get: function () { return standardField_entity_1.StandardFields; } });
-__exportStar(require("./shared/utils/index"), exports);
+__exportStar(require("./shared"), exports);
 __exportStar(require("./alerts"), exports);
 __exportStar(require("./assist"), exports);
 __exportStar(require("./auth/index"), exports);

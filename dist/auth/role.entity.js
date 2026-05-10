@@ -13,6 +13,7 @@ exports.BulkSetRolePermissionsDTO = exports.UpdateRoleDTO = exports.CreateRoleDT
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const typeorm_1 = require("typeorm");
+const decorators_1 = require("../shared/decorators");
 const role_enum_1 = require("../shared/enums/role.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const roleMembership_entity_1 = require("./roleMembership.entity");
@@ -34,7 +35,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], Role.prototype, "roleId", void 0);
 __decorate([

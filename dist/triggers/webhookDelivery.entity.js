@@ -15,6 +15,7 @@ const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const flow_entity_1 = require("../runs/flow.entity");
 const flowRun_entity_1 = require("../runs/flowRun.entity");
+const decorators_1 = require("../shared/decorators");
 const trigger_enum_1 = require("../shared/enums/trigger.enum");
 const trigger_entity_1 = require("./trigger.entity");
 /**
@@ -71,7 +72,7 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], WebhookDelivery.prototype, "webhookDeliveryId", void 0);
 __decorate([
