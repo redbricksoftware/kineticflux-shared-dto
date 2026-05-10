@@ -9,9 +9,9 @@ describe('Webhook config DTOs', () => {
   it('UpdateOrgWebhooksDTO accepts a full payload', () => {
     const dto = plainToInstance(UpdateOrgWebhooksDTO, {
       alertWebhookUrl: 'https://hooks.example.com/alerts',
-      alertWebhookSecret: 'secret-1',
+      alertWebhookSecret: 'a'.repeat(32),
       billingWebhookUrl: 'https://hooks.example.com/billing',
-      billingWebhookSecret: 'secret-2',
+      billingWebhookSecret: 'b'.repeat(32),
       emailRecipients: ['ops@acme.com'],
       billingExportDayOfMonth: 1,
     });

@@ -9,7 +9,6 @@ import {
   IsUUID,
   Max,
   Min,
-  ValidateIf,
   ValidateNested,
   registerDecorator,
   ValidationOptions,
@@ -254,7 +253,7 @@ export function IsDestination(validationOptions?: ValidationOptions) {
   return function (object: object, propertyName: string) {
     registerDecorator({
       name: 'IsDestination',
-      target: (object as { constructor: Function }).constructor,
+      target: (object as { constructor: new (...args: unknown[]) => unknown }).constructor,
       propertyName,
       options: validationOptions,
       validator: {

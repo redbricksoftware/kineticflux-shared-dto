@@ -3,7 +3,7 @@ import { plainToInstance } from 'class-transformer';
 import { CreateLlmDTO, LlmRowDTO } from '../../src/token-svc/llm.dto';
 import { CreateModelDTO, ModelRowDTO } from '../../src/token-svc/model.dto';
 import { ModelPriceRowDTO, SetModelPriceDTO } from '../../src/token-svc/modelPrice.dto';
-import { PublicLlmDTO, PublicModelDTO } from '../../src/token-svc/catalogPublic.dto';
+import { PublicModelDTO } from '../../src/token-svc/catalogPublic.dto';
 
 describe('Catalog DTOs', () => {
   it('CreateLlmDTO requires slug and displayName', () => {
