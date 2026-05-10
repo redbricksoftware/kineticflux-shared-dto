@@ -12,6 +12,7 @@ import {
 import { Organization } from '../auth/organization.entity';
 import { PrimaryUuidV7Column } from '../shared/decorators';
 import { SecretKindENUM } from '../shared/enums/secretKind.enum';
+import { SecretRefMigrationStateENUM } from '../shared/enums/secretRefMigrationState.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 
 @Unique('UQ_secret_refs_org_name', ['organizationId', 'name'])
@@ -76,6 +77,42 @@ export class SecretRef {
 
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
+
+  @ApiPropertyOptional({
+    description:
+      'Base64-encoded ciphertext: AES-256-GCM-wrapped (under K_derived) DEK, further wrapped by Vault Transit under the per-org KEK. Null for pre-migration (Phase 1) refs.',
+    example: 'vault:v1:base64encodedciphertexthere==',
+    type: String,
+    nullable: true,
+  })
+  @Column({ type: 'text', nullable: true })
+  wrappedDek?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'The integer version of the per-org Vault Transit key used to wrap the inner blob. Null for pre-migration refs.',
+    example: 1,
+    type: Number,
+    nullable: true,
+  })
+  @Column({ type: 'integer', nullable: true })
+  kekVersion?: number;
+
+  @ApiProperty({
+    description: 'Tracks per-ref migration progress from Phase 1 to Phase 2 envelope encryption.',
+    enum: SecretRefMigrationStateENUM,
+    enumName: 'SecretRefMigrationStateENUM',
+    example: SecretRefMigrationStateENUM.PHASE1,
+    default: SecretRefMigrationStateENUM.PHASE1,
+  })
+  @Column({
+    type: 'enum',
+    enum: SecretRefMigrationStateENUM,
+    enumName: 'secret_ref_migration_state_enum',
+    nullable: false,
+    default: SecretRefMigrationStateENUM.PHASE1,
+  })
+  migrationState: SecretRefMigrationStateENUM;
 }
 
 export class CreateSecretRefDTO {
