@@ -21,9 +21,11 @@ __exportStar(require("../../component-ai-metadata/component-ai-metadata-source.e
 __exportStar(require("./flowRun.enum"), exports);
 __exportStar(require("./flowRunVertexResult.enum"), exports);
 __exportStar(require("./inputType.enum"), exports);
+__exportStar(require("./orgVaultStatus.enum"), exports);
 __exportStar(require("./permission.enum"), exports);
 __exportStar(require("./role.enum"), exports);
 __exportStar(require("./secretKind.enum"), exports);
+__exportStar(require("./secretRefMigrationState.enum"), exports);
 __exportStar(require("./templateScope.enum"), exports);
 __exportStar(require("./trigger.enum"), exports);
 __exportStar(require("../../assist/assist-message-role.enum"), exports);

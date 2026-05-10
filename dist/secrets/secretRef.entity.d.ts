@@ -1,6 +1,7 @@
 import { Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import { SecretKindENUM } from '../shared/enums/secretKind.enum';
+import { SecretRefMigrationStateENUM } from '../shared/enums/secretRefMigrationState.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 export declare class SecretRef {
     secretRefId: string;
@@ -11,6 +12,9 @@ export declare class SecretRef {
     vaultPath: string;
     isActive: boolean;
     standardFields: StandardFields;
+    wrappedDek?: string;
+    kekVersion?: number;
+    migrationState: SecretRefMigrationStateENUM;
 }
 export declare class CreateSecretRefDTO {
     name: string;

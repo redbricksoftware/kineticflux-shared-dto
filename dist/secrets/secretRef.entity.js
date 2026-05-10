@@ -16,6 +16,7 @@ const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const decorators_1 = require("../shared/decorators");
 const secretKind_enum_1 = require("../shared/enums/secretKind.enum");
+const secretRefMigrationState_enum_1 = require("../shared/enums/secretRefMigrationState.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 let SecretRef = class SecretRef {
     secretRefId;
@@ -26,6 +27,9 @@ let SecretRef = class SecretRef {
     vaultPath;
     isActive;
     standardFields;
+    wrappedDek;
+    kekVersion;
+    migrationState;
 };
 exports.SecretRef = SecretRef;
 __decorate([
@@ -96,6 +100,43 @@ __decorate([
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], SecretRef.prototype, "standardFields", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Base64-encoded ciphertext: AES-256-GCM-wrapped (under K_derived) DEK, further wrapped by Vault Transit under the per-org KEK. Null for pre-migration (Phase 1) refs.',
+        example: 'vault:v1:base64encodedciphertexthere==',
+        type: String,
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", String)
+], SecretRef.prototype, "wrappedDek", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'The integer version of the per-org Vault Transit key used to wrap the inner blob. Null for pre-migration refs.',
+        example: 1,
+        type: Number,
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({ type: 'integer', nullable: true }),
+    __metadata("design:type", Number)
+], SecretRef.prototype, "kekVersion", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Tracks per-ref migration progress from Phase 1 to Phase 2 envelope encryption.',
+        enum: secretRefMigrationState_enum_1.SecretRefMigrationStateENUM,
+        enumName: 'SecretRefMigrationStateENUM',
+        example: secretRefMigrationState_enum_1.SecretRefMigrationStateENUM.PHASE1,
+        default: secretRefMigrationState_enum_1.SecretRefMigrationStateENUM.PHASE1,
+    }),
+    (0, typeorm_1.Column)({
+        type: 'enum',
+        enum: secretRefMigrationState_enum_1.SecretRefMigrationStateENUM,
+        enumName: 'secret_ref_migration_state_enum',
+        nullable: false,
+        default: secretRefMigrationState_enum_1.SecretRefMigrationStateENUM.PHASE1,
+    }),
+    __metadata("design:type", String)
+], SecretRef.prototype, "migrationState", void 0);
 exports.SecretRef = SecretRef = __decorate([
     (0, typeorm_1.Unique)('UQ_secret_refs_org_name', ['organizationId', 'name']),
     (0, typeorm_1.Entity)('secret_refs')
