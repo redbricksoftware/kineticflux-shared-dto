@@ -8,6 +8,7 @@ export * from './inputType.enum';
 export * from './permission.enum';
 export * from './role.enum';
 export * from './secretKind.enum';
+export * from './secretRefMigrationState.enum';
 export * from './templateScope.enum';
 export * from './trigger.enum';
 export * from '../../assist/assist-message-role.enum';
