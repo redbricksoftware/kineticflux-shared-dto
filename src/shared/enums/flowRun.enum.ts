@@ -14,6 +14,7 @@ export enum RunTriggerENUM {
   WEBHOOK = 'WEBHOOK',
   SCHEDULE = 'SCHEDULE',
   MCP = 'MCP',
+  TEMPLATE_TEST = 'TEMPLATE_TEST',
 }
 
 export enum RunPriorityTierENUM {

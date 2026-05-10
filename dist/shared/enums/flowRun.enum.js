@@ -18,6 +18,7 @@ var RunTriggerENUM;
     RunTriggerENUM["WEBHOOK"] = "WEBHOOK";
     RunTriggerENUM["SCHEDULE"] = "SCHEDULE";
     RunTriggerENUM["MCP"] = "MCP";
+    RunTriggerENUM["TEMPLATE_TEST"] = "TEMPLATE_TEST";
 })(RunTriggerENUM || (exports.RunTriggerENUM = RunTriggerENUM = {}));
 var RunPriorityTierENUM;
 (function (RunPriorityTierENUM) {
