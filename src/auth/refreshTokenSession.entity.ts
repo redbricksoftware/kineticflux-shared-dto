@@ -1,5 +1,5 @@
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Column, Entity, JoinColumn, ManyToOne, Relation, RelationId } from 'typeorm';
+import { Column, Entity, Index, JoinColumn, ManyToOne, Relation, RelationId } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { User } from './user.entity';
@@ -15,10 +15,16 @@ export class RefreshTokenSession {
   @PrimaryUuidV7Column()
   refreshTokenSessionId: string;
 
-  // Sensitive — never serialized in responses.
+  // Indexed sha256(jti) digest — never serialized in responses. Replaces the
+  // previous bcrypt(jti) column which forced refresh validation into an
+  // O(N×bcrypt) loop over every session for the user (60s+ on a hot test DB).
+  // sha256 is one-way + collision-free for the JTI's 122 bits of entropy, so
+  // the security property is preserved: even with the DB dumped, the JTI
+  // cannot be recovered to forge a refresh-token cookie.
   @ApiHideProperty()
-  @Column({ nullable: false })
-  refreshTokenHash: string;
+  @Index({ unique: true })
+  @Column({ type: 'varchar', length: 64, nullable: false })
+  jtiSha256: string;
 
   @ApiProperty({
     description: 'Client platform identifier ("web", "ios", "android", etc.).',

@@ -17,8 +17,13 @@ const standardField_entity_1 = require("../shared/models/standardField.entity");
 const user_entity_1 = require("./user.entity");
 let RefreshTokenSession = class RefreshTokenSession {
     refreshTokenSessionId;
-    // Sensitive — never serialized in responses.
-    refreshTokenHash;
+    // Indexed sha256(jti) digest — never serialized in responses. Replaces the
+    // previous bcrypt(jti) column which forced refresh validation into an
+    // O(N×bcrypt) loop over every session for the user (60s+ on a hot test DB).
+    // sha256 is one-way + collision-free for the JTI's 122 bits of entropy, so
+    // the security property is preserved: even with the DB dumped, the JTI
+    // cannot be recovered to forge a refresh-token cookie.
+    jtiSha256;
     platform;
     deviceInfo;
     lastUsed;
@@ -40,9 +45,10 @@ __decorate([
 ], RefreshTokenSession.prototype, "refreshTokenSessionId", void 0);
 __decorate([
     (0, swagger_1.ApiHideProperty)(),
-    (0, typeorm_1.Column)({ nullable: false }),
+    (0, typeorm_1.Index)({ unique: true }),
+    (0, typeorm_1.Column)({ type: 'varchar', length: 64, nullable: false }),
     __metadata("design:type", String)
-], RefreshTokenSession.prototype, "refreshTokenHash", void 0);
+], RefreshTokenSession.prototype, "jtiSha256", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
         description: 'Client platform identifier ("web", "ios", "android", etc.).',
