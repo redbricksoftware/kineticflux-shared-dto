@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsBoolean,
+  IsEmail,
   IsObject,
   IsOptional,
   IsString,
@@ -151,6 +152,25 @@ export class Flow {
   @Column({ type: 'timestamptz', nullable: true })
   lockedAt: Date | null;
 
+  /**
+   * Optional per-flow failure-notification recipient.
+   *
+   * Effective recipient list is:
+   *   uniqByLowercase([...org.flowFailureContacts, flow.flowFailureContact].filter(Boolean))
+   *
+   * Append-not-replace: setting this does NOT silence the org-level list.
+   * Email delivery is deferred (Phase 3 of the alerts spec).
+   */
+  @ApiPropertyOptional({
+    description:
+      'Optional email notified IN ADDITION to the org-level list when this flow fails. Null = none.',
+    example: 'flow-owner@acme.com',
+    type: String,
+    nullable: true,
+  })
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  flowFailureContact: string | null;
+
   // ─── Standard audit fields ───────────────────────────────────────────────
 
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })
@@ -197,6 +217,17 @@ export class CreateFlowDTO {
   @IsUUID()
   @IsOptional()
   basedOnTemplateId?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'Optional email notified IN ADDITION to the org-level list when this flow fails.',
+    example: 'flow-owner@acme.com',
+    type: String,
+  })
+  @IsOptional()
+  @IsEmail()
+  @MaxLength(255)
+  flowFailureContact?: string;
 }
 
 export class UpdateFlowDTO {
@@ -241,6 +272,20 @@ export class UpdateFlowDTO {
   @IsBoolean()
   @IsOptional()
   isActive?: boolean;
+
+  // Three-state field: absent = leave alone, null = clear, string = set.
+  @ApiPropertyOptional({
+    description:
+      'Optional per-flow failure recipient; pass null to clear, omit to leave unchanged.',
+    example: 'flow-owner@acme.com',
+    type: String,
+    nullable: true,
+  })
+  @IsOptional()
+  @ValidateIf((_, v) => v !== null)
+  @IsEmail()
+  @MaxLength(255)
+  flowFailureContact?: string | null;
 }
 
 export class FlowRowDTO {
@@ -280,4 +325,12 @@ export class FlowRowDTO {
     example: ['http.request', 'slack.postMessage'],
   })
   componentIds: string[];
+
+  @ApiPropertyOptional({
+    description: 'Optional per-flow failure recipient',
+    example: null,
+    type: String,
+    nullable: true,
+  })
+  flowFailureContact: string | null;
 }
