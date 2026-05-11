@@ -4,5 +4,6 @@ export declare enum ConnectorAuthTypeENUM {
     BASIC = "BASIC",
     MTLS_OAUTH2 = "MTLS_OAUTH2",
     NONE = "NONE",
-    SFTP = "SFTP"
+    SFTP = "SFTP",
+    S3_ACCESS_KEY = "S3_ACCESS_KEY"
 }

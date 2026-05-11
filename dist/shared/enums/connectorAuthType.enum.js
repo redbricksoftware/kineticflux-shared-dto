@@ -9,4 +9,5 @@ var ConnectorAuthTypeENUM;
     ConnectorAuthTypeENUM["MTLS_OAUTH2"] = "MTLS_OAUTH2";
     ConnectorAuthTypeENUM["NONE"] = "NONE";
     ConnectorAuthTypeENUM["SFTP"] = "SFTP";
+    ConnectorAuthTypeENUM["S3_ACCESS_KEY"] = "S3_ACCESS_KEY";
 })(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));
