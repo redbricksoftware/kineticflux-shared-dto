@@ -3,7 +3,7 @@
  * Start small; add as we add components. YAGNI.
  */
 export declare enum ComponentCategoryENUM {
-    CONNECTOR = "CONNECTOR",// vendor-scoped action components (catch-all for SaaS APIs)
+    CONNECTOR = "CONNECTOR",// vendor-scoped or vendor-agnostic action components (catch-all for SaaS APIs and HTTP/SFTP/SQL primitives)
     LLM = "LLM",// language model wrappers
     AGENT = "AGENT",// agent components that consume Tool[]
     TRIGGER = "TRIGGER",// entry points
