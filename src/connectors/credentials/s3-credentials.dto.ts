@@ -1,0 +1,52 @@
+import { IsBoolean, IsOptional, IsString, IsUrl, Length, Matches } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+/**
+ * Credentials for an S3-style ConnectorInstance. Same shape used by the
+ * existing artifact-store path (runner/src/worker/artifactStore/s3.ts);
+ * promoted here so svc can validate at instance create/update time.
+ *
+ * Single ConnectorInstance row serves both internal artifact storage
+ * (referenced by File Exporter's destination) AND user-facing S3
+ * components (Spec C). The role is determined by which component
+ * references the instance, not by the row itself.
+ *
+ * Spec: docs/superpowers/specs/2026-05-11-s3-connector-design.md §3.3
+ */
+export class S3CredentialsDTO {
+  @ApiProperty({ description: 'AWS access key ID.', example: 'AKIAIOSFODNN7EXAMPLE' })
+  @IsString()
+  @Matches(/^[A-Z0-9]{16,128}$/, { message: 'accessKeyId must be uppercase alphanumeric, 16-128 chars' })
+  accessKeyId: string;
+
+  @ApiProperty({ description: 'AWS secret access key.' })
+  @IsString()
+  @Length(16, 256)
+  secretAccessKey: string;
+
+  @ApiProperty({ description: 'AWS region. Required even for custom endpoints.', example: 'us-east-1' })
+  @IsString()
+  @Length(1, 64)
+  region: string;
+
+  @ApiProperty({ description: 'Default S3 bucket. May be overridden per-component.', example: 'my-data' })
+  @IsString()
+  @Matches(/^[a-z0-9][a-z0-9.-]{2,62}$/, { message: 'bucket must match S3 naming rules' })
+  bucket: string;
+
+  @ApiPropertyOptional({
+    description: 'Custom endpoint URL for Minio / Cloudflare R2 / MinIO-compatible storage. SSRF-checked at use.',
+    example: 'https://minio.internal.example.com',
+  })
+  @IsOptional()
+  @IsUrl({ require_protocol: true })
+  endpoint?: string;
+
+  @ApiPropertyOptional({
+    description: 'Force path-style addressing. Required for Minio; defaults true when endpoint is set.',
+    example: true,
+  })
+  @IsOptional()
+  @IsBoolean()
+  forcePathStyle?: boolean;
+}
