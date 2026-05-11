@@ -9,4 +9,5 @@ export enum ComponentCategoryENUM {
   TRIGGER = 'TRIGGER',               // entry points
   INPUT_OUTPUT = 'INPUT_OUTPUT',     // chat input/output, terminal sinks
   LOGIC = 'LOGIC',                   // if/else, conditions, switches
+  FILES = 'FILES',                   // file creation + transport (CreateFile, SFTP/S3 upload/download/list/delete, future GCS/Azure Blob)
 }
