@@ -34,6 +34,16 @@ export class CreateConnectorInstanceDTO {
   secretRefId?: string;
 
   @ApiPropertyOptional({
+    description: 'Connector credentials JSON. Shape is validated per connector.authType on the service side (e.g. SftpCredentialsDTO for SFTP auth-type).',
+    type: 'object',
+    additionalProperties: true,
+    example: { host: 'sftp.example.com', port: 22, username: 'svc', authMode: 'password', password: 'hunter2' },
+  })
+  @IsObject()
+  @IsOptional()
+  credsJson?: Record<string, unknown>;
+
+  @ApiPropertyOptional({
     description: 'Free-form per-vendor metadata (workspace ids, region, etc.). Stored verbatim as JSON.',
     type: 'object',
     additionalProperties: true,
@@ -75,6 +85,15 @@ export class UpdateConnectorInstanceDTO {
   @IsBoolean()
   @IsOptional()
   enabled?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Replacement connector credentials JSON. Shape is validated per connector.authType on the service side.',
+    type: 'object',
+    additionalProperties: true,
+  })
+  @IsObject()
+  @IsOptional()
+  credsJson?: Record<string, unknown>;
 
   @ApiPropertyOptional({
     description: 'Free-form per-vendor metadata. Replaces the existing object on PATCH.',

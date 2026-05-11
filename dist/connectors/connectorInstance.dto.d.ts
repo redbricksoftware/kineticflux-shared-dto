@@ -3,12 +3,14 @@ export declare class CreateConnectorInstanceDTO {
     connectorId: string;
     name: string;
     secretRefId?: string;
+    credsJson?: Record<string, unknown>;
     metadata?: Record<string, unknown>;
 }
 export declare class UpdateConnectorInstanceDTO {
     name?: string;
     secretRefId?: string;
     enabled?: boolean;
+    credsJson?: Record<string, unknown>;
     metadata?: Record<string, unknown>;
 }
 export declare class ConnectorInstanceRowDTO {

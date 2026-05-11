@@ -17,6 +17,7 @@ class CreateConnectorInstanceDTO {
     connectorId;
     name;
     secretRefId;
+    credsJson;
     metadata;
 }
 exports.CreateConnectorInstanceDTO = CreateConnectorInstanceDTO;
@@ -55,6 +56,17 @@ __decorate([
 ], CreateConnectorInstanceDTO.prototype, "secretRefId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
+        description: 'Connector credentials JSON. Shape is validated per connector.authType on the service side (e.g. SftpCredentialsDTO for SFTP auth-type).',
+        type: 'object',
+        additionalProperties: true,
+        example: { host: 'sftp.example.com', port: 22, username: 'svc', authMode: 'password', password: 'hunter2' },
+    }),
+    (0, class_validator_1.IsObject)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CreateConnectorInstanceDTO.prototype, "credsJson", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
         description: 'Free-form per-vendor metadata (workspace ids, region, etc.). Stored verbatim as JSON.',
         type: 'object',
         additionalProperties: true,
@@ -68,6 +80,7 @@ class UpdateConnectorInstanceDTO {
     name;
     secretRefId;
     enabled;
+    credsJson;
     metadata;
 }
 exports.UpdateConnectorInstanceDTO = UpdateConnectorInstanceDTO;
@@ -105,6 +118,16 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Boolean)
 ], UpdateConnectorInstanceDTO.prototype, "enabled", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Replacement connector credentials JSON. Shape is validated per connector.authType on the service side.',
+        type: 'object',
+        additionalProperties: true,
+    }),
+    (0, class_validator_1.IsObject)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], UpdateConnectorInstanceDTO.prototype, "credsJson", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'Free-form per-vendor metadata. Replaces the existing object on PATCH.',
