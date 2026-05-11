@@ -194,6 +194,14 @@ export interface DataOutputDTO {
   type: 'DATA';
   name: string;
   displayName: string;
+  /**
+   * Effective handleType for canvas-side connection compatibility. DATA
+   * outputs are pipeable downstream just like HANDLE outputs — they default
+   * to 'json' so any Input.handle({accepts: 'json'}) target accepts them.
+   * The DATA-vs-HANDLE distinction remains for inspector display purposes
+   * (DATA outputs are the user-facing "result" leaves).
+   */
+  handleType?: string;
 }
 export type OutputDefinitionDTO = HandleOutputDTO | DataOutputDTO;
 
