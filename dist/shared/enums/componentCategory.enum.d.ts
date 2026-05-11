@@ -8,5 +8,6 @@ export declare enum ComponentCategoryENUM {
     AGENT = "AGENT",// agent components that consume Tool[]
     TRIGGER = "TRIGGER",// entry points
     INPUT_OUTPUT = "INPUT_OUTPUT",// chat input/output, terminal sinks
-    LOGIC = "LOGIC"
+    LOGIC = "LOGIC",// if/else, conditions, switches
+    FILES = "FILES"
 }

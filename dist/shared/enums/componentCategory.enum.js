@@ -13,4 +13,5 @@ var ComponentCategoryENUM;
     ComponentCategoryENUM["TRIGGER"] = "TRIGGER";
     ComponentCategoryENUM["INPUT_OUTPUT"] = "INPUT_OUTPUT";
     ComponentCategoryENUM["LOGIC"] = "LOGIC";
+    ComponentCategoryENUM["FILES"] = "FILES";
 })(ComponentCategoryENUM || (exports.ComponentCategoryENUM = ComponentCategoryENUM = {}));
