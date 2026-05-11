@@ -49,6 +49,7 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'AWS region. Required even for custom endpoints.', example: 'us-east-1' }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Length)(1, 64),
+    (0, class_validator_1.Matches)(/^[a-z0-9-]{1,64}$/, { message: 'region must be lowercase letters, numbers, and hyphens (1-64 chars)' }),
     __metadata("design:type", String)
 ], S3CredentialsDTO.prototype, "region", void 0);
 __decorate([
