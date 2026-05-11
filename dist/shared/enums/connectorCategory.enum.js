@@ -10,4 +10,5 @@ var ConnectorCategoryENUM;
     ConnectorCategoryENUM["DATA"] = "DATA";
     ConnectorCategoryENUM["DEVTOOLS"] = "DEVTOOLS";
     ConnectorCategoryENUM["OTHER"] = "OTHER";
+    ConnectorCategoryENUM["STORAGE"] = "STORAGE";
 })(ConnectorCategoryENUM || (exports.ConnectorCategoryENUM = ConnectorCategoryENUM = {}));

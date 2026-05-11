@@ -5,5 +5,6 @@ export declare enum ConnectorCategoryENUM {
     LLM = "LLM",
     DATA = "DATA",
     DEVTOOLS = "DEVTOOLS",
-    OTHER = "OTHER"
+    OTHER = "OTHER",
+    STORAGE = "STORAGE"
 }

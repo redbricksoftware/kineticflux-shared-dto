@@ -8,4 +8,5 @@ var ConnectorAuthTypeENUM;
     ConnectorAuthTypeENUM["BASIC"] = "BASIC";
     ConnectorAuthTypeENUM["MTLS_OAUTH2"] = "MTLS_OAUTH2";
     ConnectorAuthTypeENUM["NONE"] = "NONE";
+    ConnectorAuthTypeENUM["SFTP"] = "SFTP";
 })(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));
