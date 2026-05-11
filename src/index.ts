@@ -15,5 +15,6 @@ export * from './validators';
 export * from './token-svc';
 export * from './rateLimits';
 export * from './run-artifact';
+export * from './file-handle';
 export * from './runners';
 export * from './eval';
