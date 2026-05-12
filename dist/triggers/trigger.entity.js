@@ -58,6 +58,14 @@ let Trigger = class Trigger {
     signingSecretRefId;
     signingSecretRef;
     /**
+     * Reference to the SecretRef that holds the polling API key plaintext in
+     * Vault. Null when the trigger has no polling credential — newly created
+     * webhook triggers get one alongside the signing secret; existing pre-feature
+     * rows have null until rotated. Plaintext never lands in Postgres.
+     */
+    pollingSecretRefId;
+    pollingSecretRef;
+    /**
      * Last time a request hit this trigger and was accepted. Used by the
      * editor to display "last triggered <relative-time> ago"; not load-bearing
      * for any execution decision.
@@ -169,6 +177,27 @@ __decorate([
     (0, typeorm_1.JoinColumn)({ name: 'signingSecretRefId', referencedColumnName: 'secretRefId' }),
     __metadata("design:type", Object)
 ], Trigger.prototype, "signingSecretRef", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Reference to the SecretRef that holds the polling API key plaintext. Null when the trigger has no polling credential — newly created webhook triggers get one alongside the signing secret; existing pre-feature rows have null until rotated. Plaintext never lands in Postgres.',
+        example: '7c2a8e1f-9b3d-4e5f-8a1c-2d3e4f5a6b7c',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Trigger.prototype, "pollingSecretRefId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Polling SecretRef relation; null when the trigger has no polling credential.',
+        type: () => secretRef_entity_1.SecretRef,
+        nullable: true,
+    }),
+    (0, typeorm_1.ManyToOne)(() => secretRef_entity_1.SecretRef, { nullable: true, onDelete: 'SET NULL' }),
+    (0, typeorm_1.JoinColumn)({ name: 'pollingSecretRefId', referencedColumnName: 'secretRefId' }),
+    __metadata("design:type", Object)
+], Trigger.prototype, "pollingSecretRef", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'Last time a request hit this trigger and was accepted. Used by the editor to display "last triggered ... ago".',

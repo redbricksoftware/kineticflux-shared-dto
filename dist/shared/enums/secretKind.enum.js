@@ -7,5 +7,6 @@ var SecretKindENUM;
     SecretKindENUM["OAUTH_TOKEN"] = "OAUTH_TOKEN";
     SecretKindENUM["DB_PASSWORD"] = "DB_PASSWORD";
     SecretKindENUM["WEBHOOK_SECRET"] = "WEBHOOK_SECRET";
+    SecretKindENUM["POLLING_SECRET"] = "POLLING_SECRET";
     SecretKindENUM["GENERIC"] = "GENERIC";
 })(SecretKindENUM || (exports.SecretKindENUM = SecretKindENUM = {}));

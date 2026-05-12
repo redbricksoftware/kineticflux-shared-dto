@@ -25,6 +25,7 @@ export declare class UpdateTriggerDTO {
     enabled?: boolean;
     config?: WebhookTriggerConfigDTO;
     rotateSecret?: boolean;
+    rotatePollingSecret?: boolean;
 }
 /**
  * Response shape for `POST /organizations/:orgId/flows/:flowId/triggers` and
@@ -42,4 +43,6 @@ export declare class TriggerWithSecretDTO {
     config: Record<string, unknown>;
     signingSecretRefId: string | null;
     signingSecret: string | null;
+    pollingSecret: string | null;
+    pollingSecretRefId: string | null;
 }

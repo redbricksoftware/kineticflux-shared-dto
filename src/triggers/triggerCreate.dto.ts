@@ -174,6 +174,15 @@ export class UpdateTriggerDTO {
   @IsOptional()
   @IsBoolean()
   rotateSecret?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'When true, generate a new polling key and rotate its SecretRef. Independent of `rotateSecret` — both may be true in the same call.',
+    example: false,
+    type: Boolean,
+  })
+  @IsBoolean()
+  @IsOptional()
+  rotatePollingSecret?: boolean;
 }
 
 /**
@@ -259,4 +268,21 @@ export class TriggerWithSecretDTO {
     nullable: true,
   })
   signingSecret: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Plaintext polling API key. Returned ONCE on create or after `rotatePollingSecret`; never on subsequent reads.',
+    example: '7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a',
+    type: String,
+    nullable: true,
+  })
+  pollingSecret: string | null;
+
+  @ApiPropertyOptional({
+    description: 'SecretRef id holding the polling key; null when the trigger has no polling credential.',
+    example: '7c2a8e1f-9b3d-4e5f-8a1c-2d3e4f5a6b7c',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
+  pollingSecretRefId: string | null;
 }

@@ -140,6 +140,32 @@ export class Trigger {
   signingSecretRef: Relation<SecretRef> | null;
 
   /**
+   * Reference to the SecretRef that holds the polling API key plaintext in
+   * Vault. Null when the trigger has no polling credential — newly created
+   * webhook triggers get one alongside the signing secret; existing pre-feature
+   * rows have null until rotated. Plaintext never lands in Postgres.
+   */
+  @ApiPropertyOptional({
+    description:
+      'Reference to the SecretRef that holds the polling API key plaintext. Null when the trigger has no polling credential — newly created webhook triggers get one alongside the signing secret; existing pre-feature rows have null until rotated. Plaintext never lands in Postgres.',
+    example: '7c2a8e1f-9b3d-4e5f-8a1c-2d3e4f5a6b7c',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
+  @Column({ type: 'uuid', nullable: true })
+  pollingSecretRefId: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Polling SecretRef relation; null when the trigger has no polling credential.',
+    type: () => SecretRef,
+    nullable: true,
+  })
+  @ManyToOne(() => SecretRef, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'pollingSecretRefId', referencedColumnName: 'secretRefId' })
+  pollingSecretRef: Relation<SecretRef> | null;
+
+  /**
    * Last time a request hit this trigger and was accepted. Used by the
    * editor to display "last triggered <relative-time> ago"; not load-bearing
    * for any execution decision.

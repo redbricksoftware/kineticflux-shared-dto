@@ -44,6 +44,14 @@ export declare class Trigger {
     signingSecretRefId: string | null;
     signingSecretRef: Relation<SecretRef> | null;
     /**
+     * Reference to the SecretRef that holds the polling API key plaintext in
+     * Vault. Null when the trigger has no polling credential — newly created
+     * webhook triggers get one alongside the signing secret; existing pre-feature
+     * rows have null until rotated. Plaintext never lands in Postgres.
+     */
+    pollingSecretRefId: string | null;
+    pollingSecretRef: Relation<SecretRef> | null;
+    /**
      * Last time a request hit this trigger and was accepted. Used by the
      * editor to display "last triggered <relative-time> ago"; not load-bearing
      * for any execution decision.
