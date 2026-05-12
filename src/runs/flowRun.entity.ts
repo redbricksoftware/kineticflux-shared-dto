@@ -22,6 +22,7 @@ import {
 import { StandardFields } from '../shared/models/standardField.entity';
 import type { FlowGraph } from './flow.entity';
 import { Flow } from './flow.entity';
+import type { Trigger } from '../triggers/trigger.entity';
 
 @Check(`("kind" = 'FULL' AND "targetVertexId" IS NULL) OR ("kind" = 'PARTIAL' AND "targetVertexId" IS NOT NULL)`)
 @Index(['organizationId', 'status'])
@@ -59,6 +60,15 @@ export class FlowRun {
   @ManyToOne(() => FlowRun, { nullable: true })
   @JoinColumn({ name: 'parentFlowRunId', referencedColumnName: 'flowRunId' })
   parentFlowRun: Relation<FlowRun> | null;
+
+  @ApiPropertyOptional({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true })
+  @Column({ type: 'uuid', nullable: true })
+  triggerId: string | null;
+
+  @ApiPropertyOptional({ description: 'Trigger (relation); null when not webhook/scheduled-triggered.', type: () => require('../triggers/trigger.entity').Trigger, nullable: true })
+  @ManyToOne(() => require('../triggers/trigger.entity').Trigger, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'triggerId', referencedColumnName: 'triggerId' })
+  trigger: Relation<Trigger> | null;
 
   @ApiProperty({ enum: RunStatusENUM, enumName: 'RunStatusENUM', description: 'Current run lifecycle status', example: RunStatusENUM.QUEUED })
   @Column({ type: 'enum', enum: RunStatusENUM, nullable: false })
@@ -214,4 +224,9 @@ export class CreateFlowRunDTO {
   @IsUUID()
   @IsOptional()
   parentFlowRunId?: string;
+
+  @ApiPropertyOptional({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs.', example: null, type: String, format: 'uuid' })
+  @IsUUID()
+  @IsOptional()
+  triggerId?: string | null;
 }

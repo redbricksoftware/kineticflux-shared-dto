@@ -27,6 +27,8 @@ let FlowRun = class FlowRun {
     flow;
     parentFlowRunId;
     parentFlowRun;
+    triggerId;
+    trigger;
     status;
     triggeredBy;
     actorUserId;
@@ -98,6 +100,17 @@ __decorate([
     (0, typeorm_1.JoinColumn)({ name: 'parentFlowRunId', referencedColumnName: 'flowRunId' }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "parentFlowRun", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true }),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "triggerId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Trigger (relation); null when not webhook/scheduled-triggered.', type: () => require('../triggers/trigger.entity').Trigger, nullable: true }),
+    (0, typeorm_1.ManyToOne)(() => require('../triggers/trigger.entity').Trigger, { nullable: true, onDelete: 'SET NULL' }),
+    (0, typeorm_1.JoinColumn)({ name: 'triggerId', referencedColumnName: 'triggerId' }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "trigger", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ enum: flowRun_enum_1.RunStatusENUM, enumName: 'RunStatusENUM', description: 'Current run lifecycle status', example: flowRun_enum_1.RunStatusENUM.QUEUED }),
     (0, typeorm_1.Column)({ type: 'enum', enum: flowRun_enum_1.RunStatusENUM, nullable: false }),
@@ -241,6 +254,7 @@ class CreateFlowRunDTO {
     timeoutSeconds;
     maxRetries;
     parentFlowRunId;
+    triggerId;
 }
 exports.CreateFlowRunDTO = CreateFlowRunDTO;
 __decorate([
@@ -296,3 +310,9 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], CreateFlowRunDTO.prototype, "parentFlowRunId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs.', example: null, type: String, format: 'uuid' }),
+    (0, class_validator_1.IsUUID)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CreateFlowRunDTO.prototype, "triggerId", void 0);

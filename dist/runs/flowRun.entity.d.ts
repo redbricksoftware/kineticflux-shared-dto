@@ -5,6 +5,7 @@ import { FlowRunKindENUM, RunPriorityTierENUM, RunStatusENUM, RunTriggerENUM } f
 import { StandardFields } from '../shared/models/standardField.entity';
 import type { FlowGraph } from './flow.entity';
 import { Flow } from './flow.entity';
+import type { Trigger } from '../triggers/trigger.entity';
 export declare class FlowRun {
     flowRunId: string;
     organizationId: string;
@@ -13,6 +14,8 @@ export declare class FlowRun {
     flow: Relation<Flow>;
     parentFlowRunId: string | null;
     parentFlowRun: Relation<FlowRun> | null;
+    triggerId: string | null;
+    trigger: Relation<Trigger> | null;
     status: RunStatusENUM;
     triggeredBy: RunTriggerENUM;
     actorUserId: string | null;
@@ -55,4 +58,5 @@ export declare class CreateFlowRunDTO {
     timeoutSeconds?: number;
     maxRetries?: number;
     parentFlowRunId?: string;
+    triggerId?: string | null;
 }
