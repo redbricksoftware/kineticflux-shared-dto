@@ -6,6 +6,12 @@ export enum TriggerKindENUM {
 }
 
 export enum SignatureStrategyENUM {
+  /**
+   * Bearer-token style: the trigger's stored secret is sent verbatim in the
+   * configured header (default `X-Api-Key`) and constant-time compared. No
+   * body signing, no timestamp. Default for new generic webhook triggers.
+   */
+  API_KEY = 'API_KEY',
   HMAC_SHA256 = 'HMAC_SHA256',
   ADP_SHARED_SECRET = 'ADP_SHARED_SECRET',
   NONE = 'NONE',
