@@ -10,3 +10,4 @@ export {
   DEFAULT_WEBHOOK_TRIGGER_CONFIG,
 } from './webhookTriggerConfig';
 export type { WebhookTriggerConfig } from './webhookTriggerConfig';
+export { WebhookRunStatusLinksDTO, WebhookRunStatusResponseDTO } from './webhookRunStatus.response';

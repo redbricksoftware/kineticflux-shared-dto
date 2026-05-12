@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DEFAULT_WEBHOOK_TRIGGER_CONFIG = exports.WebhookTriggerConfigDTO = exports.UpdateTriggerDTO = exports.TriggerWithSecretDTO = exports.CreateTriggerDTO = exports.WebhookDelivery = exports.Trigger = void 0;
+exports.WebhookRunStatusResponseDTO = exports.WebhookRunStatusLinksDTO = exports.DEFAULT_WEBHOOK_TRIGGER_CONFIG = exports.WebhookTriggerConfigDTO = exports.UpdateTriggerDTO = exports.TriggerWithSecretDTO = exports.CreateTriggerDTO = exports.WebhookDelivery = exports.Trigger = void 0;
 var trigger_entity_1 = require("./trigger.entity");
 Object.defineProperty(exports, "Trigger", { enumerable: true, get: function () { return trigger_entity_1.Trigger; } });
 var webhookDelivery_entity_1 = require("./webhookDelivery.entity");
@@ -12,3 +12,6 @@ Object.defineProperty(exports, "UpdateTriggerDTO", { enumerable: true, get: func
 Object.defineProperty(exports, "WebhookTriggerConfigDTO", { enumerable: true, get: function () { return triggerCreate_dto_1.WebhookTriggerConfigDTO; } });
 var webhookTriggerConfig_1 = require("./webhookTriggerConfig");
 Object.defineProperty(exports, "DEFAULT_WEBHOOK_TRIGGER_CONFIG", { enumerable: true, get: function () { return webhookTriggerConfig_1.DEFAULT_WEBHOOK_TRIGGER_CONFIG; } });
+var webhookRunStatus_response_1 = require("./webhookRunStatus.response");
+Object.defineProperty(exports, "WebhookRunStatusLinksDTO", { enumerable: true, get: function () { return webhookRunStatus_response_1.WebhookRunStatusLinksDTO; } });
+Object.defineProperty(exports, "WebhookRunStatusResponseDTO", { enumerable: true, get: function () { return webhookRunStatus_response_1.WebhookRunStatusResponseDTO; } });
