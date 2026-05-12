@@ -1,14 +1,15 @@
 /**
- * One cell of the execution-success heatmap — a (flow, hour-of-day) bucket
- * over the fixed 24h window. Sparse: only flow/hour pairs with at least one
- * run produce a cell.
+ * One cell of the execution-success heatmap — a (flow, calendar-day) bucket
+ * over the fixed 30-day window. Sparse: only flow/day pairs with at least
+ * one run produce a cell.
  *
- * Per spec §5.8 — the heatmap window is always last-24h regardless of the
- * dashboard time-range selector.
+ * The widget renders one column per day for the last 30 days regardless of
+ * the global time-range selector (the selector is greyed for this card).
+ * Overrides spec §5.8 which originally specified a 24h × hour-of-day grid.
  */
 export declare class SuccessHeatmapCellDTO {
     flowId: string;
-    hour: number;
+    bucket: string;
     successPct: number;
     totalRuns: number;
 }

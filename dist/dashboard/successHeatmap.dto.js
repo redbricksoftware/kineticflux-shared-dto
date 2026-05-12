@@ -12,16 +12,17 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.SuccessHeatmapDTO = exports.SuccessHeatmapCellDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
 /**
- * One cell of the execution-success heatmap — a (flow, hour-of-day) bucket
- * over the fixed 24h window. Sparse: only flow/hour pairs with at least one
- * run produce a cell.
+ * One cell of the execution-success heatmap — a (flow, calendar-day) bucket
+ * over the fixed 30-day window. Sparse: only flow/day pairs with at least
+ * one run produce a cell.
  *
- * Per spec §5.8 — the heatmap window is always last-24h regardless of the
- * dashboard time-range selector.
+ * The widget renders one column per day for the last 30 days regardless of
+ * the global time-range selector (the selector is greyed for this card).
+ * Overrides spec §5.8 which originally specified a 24h × hour-of-day grid.
  */
 class SuccessHeatmapCellDTO {
     flowId;
-    hour;
+    bucket;
     successPct;
     totalRuns;
 }
@@ -31,9 +32,9 @@ __decorate([
     __metadata("design:type", String)
 ], SuccessHeatmapCellDTO.prototype, "flowId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Hour of day in UTC, 0..23.', example: 14, type: Number, minimum: 0, maximum: 23 }),
-    __metadata("design:type", Number)
-], SuccessHeatmapCellDTO.prototype, "hour", void 0);
+    (0, swagger_1.ApiProperty)({ description: 'Calendar day in UTC (ISO `YYYY-MM-DD`).', example: '2026-05-03', type: String }),
+    __metadata("design:type", String)
+], SuccessHeatmapCellDTO.prototype, "bucket", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Percentage of runs in this bucket whose status is SUCCEEDED (0-100).', example: 96.5, type: Number }),
     __metadata("design:type", Number)
