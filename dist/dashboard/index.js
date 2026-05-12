@@ -26,3 +26,4 @@ __exportStar(require("./connectorHealth.dto"), exports);
 __exportStar(require("./connectorStatusRow.dto"), exports);
 __exportStar(require("./dashboardAlert.dto"), exports);
 __exportStar(require("./topFlowsRow.dto"), exports);
+__exportStar(require("./successHeatmap.dto"), exports);
