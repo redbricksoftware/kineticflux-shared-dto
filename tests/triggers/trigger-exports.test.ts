@@ -10,6 +10,7 @@ import {
   WebhookDeliveryResultENUM,
   WebhookTriggerConfigDTO,
 } from '../../src/index';
+import { DECORATORS } from '@nestjs/swagger/dist/constants';
 
 describe('triggers barrel exports', () => {
   it('exposes the entity classes', () => {
@@ -34,11 +35,33 @@ describe('triggers barrel exports', () => {
   });
 
   it('default webhook config has sane defaults matching the spec', () => {
-    expect(DEFAULT_WEBHOOK_TRIGGER_CONFIG.signatureStrategy).toBe(SignatureStrategyENUM.HMAC_SHA256);
-    expect(DEFAULT_WEBHOOK_TRIGGER_CONFIG.signatureHeader).toBe('X-Kf-Signature');
-    expect(DEFAULT_WEBHOOK_TRIGGER_CONFIG.timestampHeader).toBe('X-Kf-Timestamp');
+    expect(DEFAULT_WEBHOOK_TRIGGER_CONFIG.signatureStrategy).toBe(SignatureStrategyENUM.API_KEY);
+    expect(DEFAULT_WEBHOOK_TRIGGER_CONFIG.signatureHeader).toBe('X-Api-Key');
+    expect(DEFAULT_WEBHOOK_TRIGGER_CONFIG.timestampHeader).toBeNull();
     expect(DEFAULT_WEBHOOK_TRIGGER_CONFIG.replayWindowSeconds).toBe(300);
     expect(DEFAULT_WEBHOOK_TRIGGER_CONFIG.maxBodyBytes).toBe(1_048_576);
     expect(DEFAULT_WEBHOOK_TRIGGER_CONFIG.vendor).toBe('generic');
+  });
+
+  it('WebhookTriggerConfigDTO swagger defaults align with API_KEY mode', () => {
+    const signatureMeta = Reflect.getMetadata(
+      DECORATORS.API_MODEL_PROPERTIES,
+      WebhookTriggerConfigDTO.prototype,
+      'signatureStrategy',
+    ) as { default?: unknown };
+    const signatureHeaderMeta = Reflect.getMetadata(
+      DECORATORS.API_MODEL_PROPERTIES,
+      WebhookTriggerConfigDTO.prototype,
+      'signatureHeader',
+    ) as { default?: unknown };
+    const timestampHeaderMeta = Reflect.getMetadata(
+      DECORATORS.API_MODEL_PROPERTIES,
+      WebhookTriggerConfigDTO.prototype,
+      'timestampHeader',
+    ) as { default?: unknown };
+
+    expect(signatureMeta?.default).toBe(SignatureStrategyENUM.API_KEY);
+    expect(signatureHeaderMeta?.default).toBe('X-Api-Key');
+    expect(timestampHeaderMeta?.default).toBeNull();
   });
 });

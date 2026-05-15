@@ -13,7 +13,7 @@ export class WebhookTriggerConfigDTO {
     description: 'Signature verification strategy applied to ingress requests.',
     enum: SignatureStrategyENUM,
     enumName: 'SignatureStrategyENUM',
-    default: SignatureStrategyENUM.HMAC_SHA256,
+    default: SignatureStrategyENUM.API_KEY,
   })
   @IsOptional()
   @IsEnum(SignatureStrategyENUM)
@@ -21,9 +21,9 @@ export class WebhookTriggerConfigDTO {
 
   @ApiPropertyOptional({
     description: 'HTTP header carrying the signature value.',
-    example: 'X-Kf-Signature',
+    example: 'X-Api-Key',
     type: String,
-    default: 'X-Kf-Signature',
+    default: 'X-Api-Key',
   })
   @IsOptional()
   @IsString()
@@ -32,9 +32,9 @@ export class WebhookTriggerConfigDTO {
 
   @ApiPropertyOptional({
     description: 'HTTP header carrying the request timestamp; null disables replay check.',
-    example: 'X-Kf-Timestamp',
+    example: null,
     type: String,
-    default: 'X-Kf-Timestamp',
+    default: null,
     nullable: true,
   })
   @IsOptional()

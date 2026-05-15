@@ -34,6 +34,27 @@ describe('CreateFlowDTO.flowFailureContact', () => {
     const v = await violations(CreateFlowDTO, { name: 'My Flow', flowFailureContact: long });
     expect(v.length).toBeGreaterThan(0);
   });
+
+  it('accepts data.authProfiles metadata when provided', async () => {
+    expect(
+      await violations(CreateFlowDTO, {
+        name: 'My Flow',
+        data: {
+          nodes: [],
+          edges: [],
+          viewport: { x: 0, y: 0, zoom: 1 },
+          authProfiles: [
+            {
+              profileId: '8f61d4f4-b8c5-4a89-ad8f-c00587f39029',
+              connectorVendor: 'slack',
+              name: 'Slack Auth',
+              secretRefId: '9c76f63b-0a1a-4f7a-9749-2d94490e6dae',
+            },
+          ],
+        },
+      }),
+    ).toEqual([]);
+  });
 });
 
 describe('UpdateFlowDTO.flowFailureContact', () => {
@@ -54,5 +75,25 @@ describe('UpdateFlowDTO.flowFailureContact', () => {
   it('rejects an invalid email', async () => {
     const v = await violations(UpdateFlowDTO, { flowFailureContact: 'bad' });
     expect(v.length).toBeGreaterThan(0);
+  });
+
+  it('accepts data.authProfiles metadata when provided', async () => {
+    expect(
+      await violations(UpdateFlowDTO, {
+        data: {
+          nodes: [],
+          edges: [],
+          viewport: { x: 0, y: 0, zoom: 1 },
+          authProfiles: [
+            {
+              profileId: '8f61d4f4-b8c5-4a89-ad8f-c00587f39029',
+              connectorVendor: 'gmail',
+              name: 'Gmail Auth',
+              secretRefId: '9c76f63b-0a1a-4f7a-9749-2d94490e6dae',
+            },
+          ],
+        },
+      }),
+    ).toEqual([]);
   });
 });

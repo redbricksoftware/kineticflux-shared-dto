@@ -249,8 +249,20 @@ __decorate([
 ], CreateFlowDTO.prototype, "gradient", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'ReactFlow graph definition: { nodes, edges, viewport }. Defaults to empty graph.',
-        example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
+        description: 'ReactFlow graph definition: { nodes, edges, viewport, authProfiles? }. Defaults to empty graph.',
+        example: {
+            nodes: [],
+            edges: [],
+            viewport: { x: 0, y: 0, zoom: 1 },
+            authProfiles: [
+                {
+                    profileId: '8f61d4f4-b8c5-4a89-ad8f-c00587f39029',
+                    connectorVendor: 'slack',
+                    name: 'Slack Auth',
+                    secretRefId: '9c76f63b-0a1a-4f7a-9749-2d94490e6dae',
+                },
+            ],
+        },
         type: 'object',
         additionalProperties: true,
     }),
@@ -319,8 +331,20 @@ __decorate([
 ], UpdateFlowDTO.prototype, "gradient", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'ReactFlow graph definition: { nodes, edges, viewport }.',
-        example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
+        description: 'ReactFlow graph definition: { nodes, edges, viewport, authProfiles? }.',
+        example: {
+            nodes: [],
+            edges: [],
+            viewport: { x: 0, y: 0, zoom: 1 },
+            authProfiles: [
+                {
+                    profileId: '8f61d4f4-b8c5-4a89-ad8f-c00587f39029',
+                    connectorVendor: 'slack',
+                    name: 'Slack Auth',
+                    secretRefId: '9c76f63b-0a1a-4f7a-9749-2d94490e6dae',
+                },
+            ],
+        },
         type: 'object',
         additionalProperties: true,
     }),
