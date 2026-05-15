@@ -15,4 +15,5 @@ var AssistToolNameENUM;
     AssistToolNameENUM["REQUEST_USER_INPUT"] = "request_user_input";
     AssistToolNameENUM["LIST_USER_VARIABLES"] = "list_user_variables";
     AssistToolNameENUM["PROPOSE_CONFIG_UPDATE"] = "propose_config_update";
+    AssistToolNameENUM["SUGGEST_PRO_SERVICE_QUOTE"] = "suggest_pro_service_quote";
 })(AssistToolNameENUM || (exports.AssistToolNameENUM = AssistToolNameENUM = {}));

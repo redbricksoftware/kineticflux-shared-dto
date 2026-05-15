@@ -10,5 +10,6 @@ export declare enum AssistToolNameENUM {
     APPLY_TEMPLATE = "apply_template",
     REQUEST_USER_INPUT = "request_user_input",
     LIST_USER_VARIABLES = "list_user_variables",
-    PROPOSE_CONFIG_UPDATE = "propose_config_update"
+    PROPOSE_CONFIG_UPDATE = "propose_config_update",
+    SUGGEST_PRO_SERVICE_QUOTE = "suggest_pro_service_quote"
 }
