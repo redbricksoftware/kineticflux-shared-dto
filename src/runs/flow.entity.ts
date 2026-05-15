@@ -37,7 +37,10 @@ export interface FlowConnectorAuthProfile {
   profileId: string;
   connectorVendor: string;
   name: string;
-  secretRefId: string;
+  fields: Record<string, string>;
+  /** Legacy support for older graph payloads. */
+  secretRefId?: string;
+  vertexIds?: string[];
 }
 
 export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge> & {
@@ -224,7 +227,8 @@ export class CreateFlowDTO {
           profileId: '8f61d4f4-b8c5-4a89-ad8f-c00587f39029',
           connectorVendor: 'slack',
           name: 'Slack Auth',
-          secretRefId: '9c76f63b-0a1a-4f7a-9749-2d94490e6dae',
+          fields: { botToken: '9c76f63b-0a1a-4f7a-9749-2d94490e6dae' },
+          vertexIds: ['vertex-1'],
         },
       ],
     },
@@ -291,7 +295,8 @@ export class UpdateFlowDTO {
           profileId: '8f61d4f4-b8c5-4a89-ad8f-c00587f39029',
           connectorVendor: 'slack',
           name: 'Slack Auth',
-          secretRefId: '9c76f63b-0a1a-4f7a-9749-2d94490e6dae',
+          fields: { botToken: '9c76f63b-0a1a-4f7a-9749-2d94490e6dae' },
+          vertexIds: ['vertex-1'],
         },
       ],
     },

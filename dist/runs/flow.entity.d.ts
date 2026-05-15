@@ -12,7 +12,10 @@ export interface FlowConnectorAuthProfile {
     profileId: string;
     connectorVendor: string;
     name: string;
-    secretRefId: string;
+    fields: Record<string, string>;
+    /** Legacy support for older graph payloads. */
+    secretRefId?: string;
+    vertexIds?: string[];
 }
 export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge> & {
     authProfiles?: FlowConnectorAuthProfile[];

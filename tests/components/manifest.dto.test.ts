@@ -46,4 +46,16 @@ describe('component DTOs', () => {
     expect(input.type).toBe(InputTypeENUM.SECRET);
     expect('value' in input).toBe(false);
   });
+
+  it('supports connector auth metadata on SECRET inputs', () => {
+    const input: InputDefinitionDTO = {
+      type: InputTypeENUM.SECRET,
+      name: 'client_id',
+      displayName: 'Client ID',
+      required: true,
+      auth: { scope: 'connector', fieldKey: 'client_id' },
+    };
+    expect(input.auth?.scope).toBe('connector');
+    expect(input.auth?.fieldKey).toBe('client_id');
+  });
 });

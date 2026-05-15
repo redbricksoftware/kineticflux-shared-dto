@@ -3,6 +3,10 @@ import { ComponentKindENUM } from '../shared/enums/componentKind.enum';
 import { InputTypeENUM } from '../shared/enums/inputType.enum';
 import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-definition.dto';
 import type { ComponentCostContractDTO } from '../cost/component-cost-contract.dto';
+export interface ConnectorAuthInputMetadataDTO {
+    scope: 'connector';
+    fieldKey: string;
+}
 export interface CommonInputFields {
     name: string;
     displayName: string;
@@ -14,6 +18,9 @@ export interface CommonInputFields {
      *  field has an acronym or alias ("Also called 'AOID' or 'worker ID'").
      *  Propagates through the manifest and is included in AI context automatically. */
     aiHint?: string;
+    /** Optional metadata that marks this input as connector authentication state
+     *  managed by flow-level auth profiles. */
+    auth?: ConnectorAuthInputMetadataDTO;
 }
 export interface SecretInputDTO extends CommonInputFields {
     type: InputTypeENUM.SECRET;
