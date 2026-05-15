@@ -3,6 +3,7 @@ import { ComponentKindENUM } from '../shared/enums/componentKind.enum';
 import { InputTypeENUM } from '../shared/enums/inputType.enum';
 import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-definition.dto';
 import type { ComponentCostContractDTO } from '../cost/component-cost-contract.dto';
+import type { ComponentChangelogEntry } from './component-changelog.dto';
 
 export interface ConnectorAuthInputMetadataDTO {
   scope: 'connector';
@@ -237,6 +238,15 @@ export interface ComponentManifestDTO {
   category: ComponentCategoryENUM;
   kind: ComponentKindENUM;
   version: number;           // bump on breaking input/output changes
+  /**
+   * Append-only history of bumps. The entry with version === manifest.version
+   * is the "current" entry; older entries describe how the component reached
+   * the current version. Sorted ascending by version. Empty array allowed
+   * for a never-bumped v1 component.
+   *
+   * Spec: docs/superpowers/specs/2026-05-15-component-lifecycle-versioning-and-update-modal-design.md §3.2
+   */
+  changelog: ReadonlyArray<ComponentChangelogEntry>;
   documentation?: string;    // optional URL
   inputs: InputDefinitionDTO[];
   outputs: OutputDefinitionDTO[];

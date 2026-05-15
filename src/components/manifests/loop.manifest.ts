@@ -24,6 +24,7 @@ export const loopManifest: ComponentManifestDTO = {
   category: ComponentCategoryENUM.LOGIC,
   kind: ComponentKindENUM.ACTION,
   version: 1,
+  changelog: [],
   inputs: [
     {
       type: InputTypeENUM.HANDLE,
