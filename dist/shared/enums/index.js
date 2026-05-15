@@ -51,3 +51,5 @@ __exportStar(require("./eval-run-cell-status.enum"), exports);
 __exportStar(require("./eval-provider.enum"), exports);
 __exportStar(require("./eval-presence.enum"), exports);
 __exportStar(require("./eval-matcher.enum"), exports);
+__exportStar(require("./quote-status.enum"), exports);
+__exportStar(require("./quote-close-reason.enum"), exports);

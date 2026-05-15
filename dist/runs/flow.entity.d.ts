@@ -52,6 +52,7 @@ export declare class Flow {
      */
     flowFailureContact: string | null;
     standardFields: StandardFields;
+    proServiceQuoteActive: boolean;
 }
 export declare class CreateFlowDTO {
     name: string;

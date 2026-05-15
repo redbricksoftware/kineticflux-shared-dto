@@ -89,6 +89,7 @@ let Flow = class Flow {
     flowFailureContact;
     // ─── Standard audit fields ───────────────────────────────────────────────
     standardFields;
+    proServiceQuoteActive;
 };
 exports.Flow = Flow;
 __decorate([
@@ -206,6 +207,11 @@ __decorate([
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], Flow.prototype, "standardFields", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'True when there is an active open/in-progress pro-service quote for this flow', example: false, type: Boolean }),
+    (0, typeorm_1.Column)({ type: 'boolean', default: false, nullable: false }),
+    __metadata("design:type", Boolean)
+], Flow.prototype, "proServiceQuoteActive", void 0);
 exports.Flow = Flow = __decorate([
     (0, typeorm_1.Index)('idx_flow_ephemeral_created', ['isEphemeralTestRun', 'standardFields.createdDate']),
     (0, typeorm_1.Entity)('flows')

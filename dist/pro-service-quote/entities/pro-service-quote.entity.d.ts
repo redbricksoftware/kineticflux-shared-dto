@@ -1,0 +1,32 @@
+import { Organization } from '../../auth/organization.entity';
+import { User } from '../../auth/user.entity';
+import { Flow } from '../../runs/flow.entity';
+import { QuoteStatusENUM } from '../../shared/enums/quote-status.enum';
+import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum';
+export declare class ProServiceQuote {
+    id: string;
+    organizationId: string;
+    organization: Organization;
+    flowId: string | null;
+    flow: Flow | null;
+    requesterUserId: string;
+    requester: User;
+    status: QuoteStatusENUM;
+    assignedAdminUserId: string | null;
+    estimatedMinutesLow: number;
+    estimatedMinutesHigh: number;
+    rateLowPerHour: string | null;
+    rateHighPerHour: string | null;
+    headlineSummary: string;
+    narrative: string;
+    conversationSummary: string | null;
+    orgNotes: string | null;
+    adminNotes: string | null;
+    submittedAt: Date;
+    inProgressAt: Date | null;
+    closedAt: Date | null;
+    closedByUserId: string | null;
+    closeReason: QuoteCloseReasonENUM | null;
+    createdAt: Date;
+    updatedAt: Date;
+}
