@@ -14,6 +14,7 @@ const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../../auth/organization.entity");
 const user_entity_1 = require("../../auth/user.entity");
 const flow_entity_1 = require("../../runs/flow.entity");
+const decorators_1 = require("../../shared/decorators");
 const quote_status_enum_1 = require("../../shared/enums/quote-status.enum");
 const quote_close_reason_enum_1 = require("../../shared/enums/quote-close-reason.enum");
 let ProServiceQuote = class ProServiceQuote {
@@ -26,6 +27,7 @@ let ProServiceQuote = class ProServiceQuote {
     requester;
     status;
     assignedAdminUserId;
+    assignedAdmin;
     estimatedMinutesLow;
     estimatedMinutesHigh;
     rateLowPerHour;
@@ -39,13 +41,14 @@ let ProServiceQuote = class ProServiceQuote {
     inProgressAt;
     closedAt;
     closedByUserId;
+    closedBy;
     closeReason;
     createdAt;
     updatedAt;
 };
 exports.ProServiceQuote = ProServiceQuote;
 __decorate([
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], ProServiceQuote.prototype, "id", void 0);
 __decorate([
@@ -76,13 +79,18 @@ __decorate([
     __metadata("design:type", user_entity_1.User)
 ], ProServiceQuote.prototype, "requester", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'enum', enum: quote_status_enum_1.QuoteStatusENUM, default: quote_status_enum_1.QuoteStatusENUM.OPEN }),
+    (0, typeorm_1.Column)({ type: 'enum', enum: quote_status_enum_1.QuoteStatusENUM, enumName: 'quote_status_enum', default: quote_status_enum_1.QuoteStatusENUM.OPEN }),
     __metadata("design:type", String)
 ], ProServiceQuote.prototype, "status", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], ProServiceQuote.prototype, "assignedAdminUserId", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => user_entity_1.User, { onDelete: 'SET NULL', nullable: true }),
+    (0, typeorm_1.JoinColumn)({ name: 'assignedAdminUserId', referencedColumnName: 'userId' }),
+    __metadata("design:type", Object)
+], ProServiceQuote.prototype, "assignedAdmin", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'integer', nullable: false }),
     __metadata("design:type", Number)
@@ -136,7 +144,12 @@ __decorate([
     __metadata("design:type", Object)
 ], ProServiceQuote.prototype, "closedByUserId", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'enum', enum: quote_close_reason_enum_1.QuoteCloseReasonENUM, nullable: true }),
+    (0, typeorm_1.ManyToOne)(() => user_entity_1.User, { onDelete: 'SET NULL', nullable: true }),
+    (0, typeorm_1.JoinColumn)({ name: 'closedByUserId', referencedColumnName: 'userId' }),
+    __metadata("design:type", Object)
+], ProServiceQuote.prototype, "closedBy", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'enum', enum: quote_close_reason_enum_1.QuoteCloseReasonENUM, enumName: 'quote_close_reason_enum', nullable: true }),
     __metadata("design:type", Object)
 ], ProServiceQuote.prototype, "closeReason", void 0);
 __decorate([

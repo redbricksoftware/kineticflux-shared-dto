@@ -24,6 +24,7 @@ exports.loopEndManifest = {
     category: componentCategory_enum_1.ComponentCategoryENUM.LOGIC,
     kind: componentKind_enum_1.ComponentKindENUM.ACTION,
     version: 1,
+    changelog: [],
     inputs: [
         {
             type: inputType_enum_1.InputTypeENUM.HANDLE,

@@ -13,6 +13,7 @@ export declare class ProServiceQuote {
     requester: User;
     status: QuoteStatusENUM;
     assignedAdminUserId: string | null;
+    assignedAdmin: User | null;
     estimatedMinutesLow: number;
     estimatedMinutesHigh: number;
     rateLowPerHour: string | null;
@@ -26,6 +27,7 @@ export declare class ProServiceQuote {
     inProgressAt: Date | null;
     closedAt: Date | null;
     closedByUserId: string | null;
+    closedBy: User | null;
     closeReason: QuoteCloseReasonENUM | null;
     createdAt: Date;
     updatedAt: Date;

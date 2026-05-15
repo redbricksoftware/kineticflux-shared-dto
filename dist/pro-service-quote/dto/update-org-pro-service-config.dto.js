@@ -20,12 +20,12 @@ exports.UpdateOrgProServiceConfigDTO = UpdateOrgProServiceConfigDTO;
 __decorate([
     (0, swagger_1.ApiProperty)({ required: false }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumberString)(),
+    (0, class_validator_1.IsNumberString)({ no_symbols: true }),
     __metadata("design:type", String)
 ], UpdateOrgProServiceConfigDTO.prototype, "rateLowPerHour", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ required: false }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumberString)(),
+    (0, class_validator_1.IsNumberString)({ no_symbols: true }),
     __metadata("design:type", String)
 ], UpdateOrgProServiceConfigDTO.prototype, "rateHighPerHour", void 0);

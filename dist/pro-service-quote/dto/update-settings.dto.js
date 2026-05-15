@@ -22,19 +22,19 @@ exports.UpdateProServiceQuoteSettingsDTO = UpdateProServiceQuoteSettingsDTO;
 __decorate([
     (0, swagger_1.ApiProperty)({ required: false }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumberString)(),
+    (0, class_validator_1.IsNumberString)({ no_symbols: true }),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteSettingsDTO.prototype, "defaultRateLowPerHour", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ required: false }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumberString)(),
+    (0, class_validator_1.IsNumberString)({ no_symbols: true }),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteSettingsDTO.prototype, "defaultRateHighPerHour", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ required: false }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsUrl)({ protocols: ['https'] }),
+    (0, class_validator_1.IsUrl)({ require_protocol: true, protocols: ['https'] }),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteSettingsDTO.prototype, "webhookUrl", void 0);
 __decorate([

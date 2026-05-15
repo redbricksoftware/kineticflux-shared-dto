@@ -2,13 +2,13 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsNumberString, IsOptional, IsString, IsUrl } from 'class-validator';
 
 export class UpdateProServiceQuoteSettingsDTO {
-  @ApiProperty({ required: false }) @IsOptional() @IsNumberString()
+  @ApiProperty({ required: false }) @IsOptional() @IsNumberString({ no_symbols: true })
   defaultRateLowPerHour?: string;
 
-  @ApiProperty({ required: false }) @IsOptional() @IsNumberString()
+  @ApiProperty({ required: false }) @IsOptional() @IsNumberString({ no_symbols: true })
   defaultRateHighPerHour?: string;
 
-  @ApiProperty({ required: false }) @IsOptional() @IsUrl({ protocols: ['https'] })
+  @ApiProperty({ required: false }) @IsOptional() @IsUrl({ require_protocol: true, protocols: ['https'] })
   webhookUrl?: string;
 
   @ApiProperty({ required: false, description: 'Write-only — never returned' })

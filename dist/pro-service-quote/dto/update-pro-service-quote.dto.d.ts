@@ -6,6 +6,4 @@ export declare class UpdateProServiceQuoteDTO {
     adminNotes?: string;
     orgNotes?: string;
     closeReason?: QuoteCloseReasonENUM;
-    headlineSummary?: string;
-    narrative?: string;
 }

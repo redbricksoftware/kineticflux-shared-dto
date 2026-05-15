@@ -2,10 +2,10 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsNumberString, IsOptional } from 'class-validator';
 
 export class UpdateOrgProServiceConfigDTO {
-  @ApiProperty({ required: false }) @IsOptional() @IsNumberString()
+  @ApiProperty({ required: false }) @IsOptional() @IsNumberString({ no_symbols: true })
   rateLowPerHour?: string;
 
-  @ApiProperty({ required: false }) @IsOptional() @IsNumberString()
+  @ApiProperty({ required: false }) @IsOptional() @IsNumberString({ no_symbols: true })
   rateHighPerHour?: string;
 }
 

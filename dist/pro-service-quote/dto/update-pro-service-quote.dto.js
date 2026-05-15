@@ -20,8 +20,6 @@ class UpdateProServiceQuoteDTO {
     adminNotes;
     orgNotes;
     closeReason;
-    headlineSummary;
-    narrative;
 }
 exports.UpdateProServiceQuoteDTO = UpdateProServiceQuoteDTO;
 __decorate([
@@ -54,16 +52,3 @@ __decorate([
     (0, class_validator_1.IsEnum)(quote_close_reason_enum_1.QuoteCloseReasonENUM),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteDTO.prototype, "closeReason", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ required: false, maxLength: 240 }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(240),
-    __metadata("design:type", String)
-], UpdateProServiceQuoteDTO.prototype, "headlineSummary", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], UpdateProServiceQuoteDTO.prototype, "narrative", void 0);

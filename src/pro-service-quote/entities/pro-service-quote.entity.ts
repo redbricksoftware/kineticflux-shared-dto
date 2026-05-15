@@ -5,12 +5,12 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { Organization } from '../../auth/organization.entity';
 import { User } from '../../auth/user.entity';
 import { Flow } from '../../runs/flow.entity';
+import { PrimaryUuidV7Column } from '../../shared/decorators';
 import { QuoteStatusENUM } from '../../shared/enums/quote-status.enum';
 import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum';
 
@@ -19,7 +19,7 @@ import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum
 @Index('ix_pro_service_quotes_status_created', ['status', 'createdAt'])
 @Index('ix_pro_service_quotes_flow_id', ['flowId'])
 export class ProServiceQuote {
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryUuidV7Column()
   id!: string;
 
   @Column({ type: 'uuid', nullable: false })
@@ -43,11 +43,15 @@ export class ProServiceQuote {
   @JoinColumn({ name: 'requesterUserId', referencedColumnName: 'userId' })
   requester!: User;
 
-  @Column({ type: 'enum', enum: QuoteStatusENUM, default: QuoteStatusENUM.OPEN })
+  @Column({ type: 'enum', enum: QuoteStatusENUM, enumName: 'quote_status_enum', default: QuoteStatusENUM.OPEN })
   status!: QuoteStatusENUM;
 
   @Column({ type: 'uuid', nullable: true })
   assignedAdminUserId!: string | null;
+
+  @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
+  @JoinColumn({ name: 'assignedAdminUserId', referencedColumnName: 'userId' })
+  assignedAdmin!: User | null;
 
   @Column({ type: 'integer', nullable: false })
   estimatedMinutesLow!: number;
@@ -88,7 +92,11 @@ export class ProServiceQuote {
   @Column({ type: 'uuid', nullable: true })
   closedByUserId!: string | null;
 
-  @Column({ type: 'enum', enum: QuoteCloseReasonENUM, nullable: true })
+  @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
+  @JoinColumn({ name: 'closedByUserId', referencedColumnName: 'userId' })
+  closedBy!: User | null;
+
+  @Column({ type: 'enum', enum: QuoteCloseReasonENUM, enumName: 'quote_close_reason_enum', nullable: true })
   closeReason!: QuoteCloseReasonENUM | null;
 
   @CreateDateColumn({ type: 'timestamptz' })
