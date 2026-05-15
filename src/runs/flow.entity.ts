@@ -189,6 +189,10 @@ export class Flow {
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
+
+  @ApiProperty({ description: 'True when there is an active open/in-progress pro-service quote for this flow', example: false, type: Boolean })
+  @Column({ type: 'boolean', default: false, nullable: false })
+  proServiceQuoteActive!: boolean;
 }
 
 export class CreateFlowDTO {
