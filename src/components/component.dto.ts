@@ -260,4 +260,14 @@ export interface ComponentManifestDTO {
 
   /** Optional declarative cost metadata. Components without a costContract contribute $0. */
   costContract?: ComponentCostContractDTO;
+
+  /** Human-readable vendor label for palette grouping (e.g. 'Slack', 'Google Drive').
+   *  Set when this component should group under a vendor parent in the palette and
+   *  manual.html sidebar. Components without it render flat in their section.
+   *  Spec: docs/superpowers/specs/2026-05-15-palette-vendor-grouping-design.md */
+  vendorDisplayName?: string;
+
+  /** Lucide icon name or vendor logo identifier rendered next to the vendor
+   *  parent row. Required when `vendorDisplayName` is set; ignored otherwise. */
+  vendorIcon?: string;
 }
