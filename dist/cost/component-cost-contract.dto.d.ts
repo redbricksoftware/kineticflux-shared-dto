@@ -28,4 +28,12 @@ export type ComponentCostContractDTO = {
     kind: 'apiCall';
     pricePerCallUsd: number;
     outputSize: SizeHintDTO;
+} | {
+    kind: 'llmCall';
+    modelFrom: {
+        handleInput: string;
+    };
+    promptInputs: readonly string[];
+    schemaInput: string;
+    retryFactor: number;
 };

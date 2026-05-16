@@ -28,4 +28,11 @@ export type ComponentCostContractDTO =
       kind: 'apiCall';                              // future: paid HTTP connectors
       pricePerCallUsd: number;                      // 0 today; extensible
       outputSize: SizeHintDTO;
+    }
+  | {
+      kind: 'llmCall';                               // single-shot LLM call with schema-constrained output
+      modelFrom: { handleInput: string };            // e.g. 'llm'
+      promptInputs: readonly string[];               // e.g. ['data', 'instructions', 'systemPrompt']
+      schemaInput: string;                           // e.g. 'schema' — estimator walks for output sizing
+      retryFactor: number;                           // 1 (no retry) or 2 (single retry like LlmExtract)
     };

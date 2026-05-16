@@ -2,6 +2,7 @@ import { ComponentCategoryENUM } from '../shared/enums/componentCategory.enum';
 import { ComponentKindENUM } from '../shared/enums/componentKind.enum';
 import { InputTypeENUM } from '../shared/enums/inputType.enum';
 import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-definition.dto';
+import type { JsonSchemaInputDTO } from './llm-extract/json-schema-input.dto';
 import type { ComponentCostContractDTO } from '../cost/component-cost-contract.dto';
 import type { ComponentChangelogEntry } from './component-changelog.dto';
 
@@ -181,7 +182,8 @@ export type InputDefinitionDTO =
   | DataInputDTO
   | HandleInputDTO
   | TabInputDTO
-  | DataMapperConfigInputDTO;
+  | DataMapperConfigInputDTO
+  | JsonSchemaInputDTO;
 
 // ─── Output variants ─────────────────────────────────────────────────────────
 export interface HandleOutputDTO {

@@ -18,6 +18,7 @@ __exportStar(require("./component.dto"), exports);
 __exportStar(require("./tool.dto"), exports);
 __exportStar(require("./component-node.dto"), exports);
 __exportStar(require("./data-mapper"), exports);
+__exportStar(require("./llm-extract"), exports);
 __exportStar(require("./manifests"), exports);
 __exportStar(require("./component-changelog.dto"), exports);
 __exportStar(require("./component-drift.dto"), exports);

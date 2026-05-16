@@ -18,5 +18,6 @@ export declare enum InputTypeENUM {
     DATA = "DATA",
     HANDLE = "HANDLE",
     TAB = "TAB",
-    DATA_MAPPER_CONFIG = "DATA_MAPPER_CONFIG"
+    DATA_MAPPER_CONFIG = "DATA_MAPPER_CONFIG",
+    JSON_SCHEMA = "JSON_SCHEMA"
 }

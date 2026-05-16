@@ -2,6 +2,7 @@ import { ComponentCategoryENUM } from '../shared/enums/componentCategory.enum';
 import { ComponentKindENUM } from '../shared/enums/componentKind.enum';
 import { InputTypeENUM } from '../shared/enums/inputType.enum';
 import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-definition.dto';
+import type { JsonSchemaInputDTO } from './llm-extract/json-schema-input.dto';
 import type { ComponentCostContractDTO } from '../cost/component-cost-contract.dto';
 import type { ComponentChangelogEntry } from './component-changelog.dto';
 export interface ConnectorAuthInputMetadataDTO {
@@ -148,7 +149,7 @@ export interface TabInputDTO extends CommonInputFields {
      *  (e.g. an Ollama base URL that must be a literal). Default false. */
     noHandle?: boolean;
 }
-export type InputDefinitionDTO = SecretInputDTO | SecretFileInputDTO | StringInputDTO | MultilineStringInputDTO | DropdownInputDTO | MultiselectInputDTO | BooleanInputDTO | IntegerInputDTO | TableInputDTO | DataInputDTO | HandleInputDTO | TabInputDTO | DataMapperConfigInputDTO;
+export type InputDefinitionDTO = SecretInputDTO | SecretFileInputDTO | StringInputDTO | MultilineStringInputDTO | DropdownInputDTO | MultiselectInputDTO | BooleanInputDTO | IntegerInputDTO | TableInputDTO | DataInputDTO | HandleInputDTO | TabInputDTO | DataMapperConfigInputDTO | JsonSchemaInputDTO;
 export interface HandleOutputDTO {
     type: 'HANDLE';
     name: string;
