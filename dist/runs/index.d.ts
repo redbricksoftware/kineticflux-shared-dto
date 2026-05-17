@@ -1,6 +1,6 @@
 export { CreateFlowDTO, Flow, FlowRowDTO, UpdateFlowDTO } from './flow.entity';
 export { FlowVersion, FlowVersionRowDTO, FlowVersionDetailDTO } from './flowVersion.entity';
-export type { FlowConnectorAuthProfile, FlowEdge, FlowGraph, FlowNode, FlowNodeData } from './flow.entity';
+export type { FlowEdge, FlowGraph, FlowNode, FlowNodeData } from './flow.entity';
 export { CreatePartialRunDTO } from './createPartialRun.dto';
 export { CreateFlowRunDTO, FlowRun } from './flowRun.entity';
 export { FlowRunVertexResult } from './flowRunVertexResult.entity';

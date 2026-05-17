@@ -33,19 +33,7 @@ export type FlowNodeData = Record<string, unknown>;
 export type FlowNode = RFNode<FlowNodeData>;
 export type FlowEdge = RFEdge;
 
-export interface FlowConnectorAuthProfile {
-  profileId: string;
-  connectorVendor: string;
-  name: string;
-  fields: Record<string, string>;
-  /** Legacy support for older graph payloads. */
-  secretRefId?: string;
-  vertexIds?: string[];
-}
-
-export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge> & {
-  authProfiles?: FlowConnectorAuthProfile[];
-};
+export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
 
 @ValidatorConstraint({ name: 'IsBoundedFlowGraph', async: false })
 class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
@@ -221,20 +209,11 @@ export class CreateFlowDTO {
 
   @ApiPropertyOptional({
     description:
-      'ReactFlow graph definition: { nodes, edges, viewport, authProfiles? }. Defaults to empty graph.',
+      'ReactFlow graph definition: { nodes, edges, viewport }. Defaults to empty graph.',
     example: {
       nodes: [],
       edges: [],
       viewport: { x: 0, y: 0, zoom: 1 },
-      authProfiles: [
-        {
-          profileId: '8f61d4f4-b8c5-4a89-ad8f-c00587f39029',
-          connectorVendor: 'slack',
-          name: 'Slack Auth',
-          fields: { botToken: '9c76f63b-0a1a-4f7a-9749-2d94490e6dae' },
-          vertexIds: ['vertex-1'],
-        },
-      ],
     },
     type: 'object',
     additionalProperties: true,
@@ -289,20 +268,11 @@ export class UpdateFlowDTO {
   gradient?: string;
 
   @ApiPropertyOptional({
-    description: 'ReactFlow graph definition: { nodes, edges, viewport, authProfiles? }.',
+    description: 'ReactFlow graph definition: { nodes, edges, viewport }.',
     example: {
       nodes: [],
       edges: [],
       viewport: { x: 0, y: 0, zoom: 1 },
-      authProfiles: [
-        {
-          profileId: '8f61d4f4-b8c5-4a89-ad8f-c00587f39029',
-          connectorVendor: 'slack',
-          name: 'Slack Auth',
-          fields: { botToken: '9c76f63b-0a1a-4f7a-9749-2d94490e6dae' },
-          vertexIds: ['vertex-1'],
-        },
-      ],
     },
     type: 'object',
     additionalProperties: true,

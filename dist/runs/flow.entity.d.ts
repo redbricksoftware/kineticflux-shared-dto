@@ -8,18 +8,7 @@ import { Template } from '../templates/template.entity';
 export type FlowNodeData = Record<string, unknown>;
 export type FlowNode = RFNode<FlowNodeData>;
 export type FlowEdge = RFEdge;
-export interface FlowConnectorAuthProfile {
-    profileId: string;
-    connectorVendor: string;
-    name: string;
-    fields: Record<string, string>;
-    /** Legacy support for older graph payloads. */
-    secretRefId?: string;
-    vertexIds?: string[];
-}
-export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge> & {
-    authProfiles?: FlowConnectorAuthProfile[];
-};
+export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
 export declare function IsBoundedFlowGraph(opts?: ValidationOptions): PropertyDecorator;
 export declare class Flow {
     flowId: string;
