@@ -17,6 +17,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./sftp-credentials.dto"), exports);
 __exportStar(require("./s3-credentials.dto"), exports);
 __exportStar(require("./slack-bot-token-credentials.dto"), exports);
+__exportStar(require("./slack-oauth2-credentials.dto"), exports);
 __exportStar(require("./adp-mtls-oauth2-credentials.dto"), exports);
 __exportStar(require("./generic-http-none-credentials.dto"), exports);
 __exportStar(require("./generic-http-bearer-credentials.dto"), exports);
