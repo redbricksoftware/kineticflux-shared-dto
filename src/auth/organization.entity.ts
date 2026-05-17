@@ -42,6 +42,17 @@ export class Organization {
   isActive: boolean;
 
   @ApiProperty({
+    description:
+      'Optional identifier linking this organization to a record in an external system (CRM, ticketing, professional-services tracking). Free-form, up to 128 characters.',
+    example: 'ACME-001',
+    type: String,
+    required: false,
+    nullable: true,
+  })
+  @Column({ type: 'varchar', length: 128, nullable: true })
+  externalOrgId: string | null;
+
+  @ApiProperty({
     description: 'Maximum concurrent flow runs allowed for this organization.',
     example: 5,
     type: Number,
