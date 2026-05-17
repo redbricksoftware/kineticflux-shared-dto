@@ -15,4 +15,5 @@ var ConnectorAuthTypeENUM;
     ConnectorAuthTypeENUM["OAUTH2_CLIENT_CREDENTIALS"] = "OAUTH2_CLIENT_CREDENTIALS";
     ConnectorAuthTypeENUM["AZURE_BLOB_KEY"] = "AZURE_BLOB_KEY";
     ConnectorAuthTypeENUM["SALESFORCE_USERPASS"] = "SALESFORCE_USERPASS";
+    ConnectorAuthTypeENUM["GOOGLE_OAUTH2"] = "GOOGLE_OAUTH2";
 })(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));

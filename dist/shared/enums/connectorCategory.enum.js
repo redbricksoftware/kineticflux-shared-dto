@@ -11,4 +11,10 @@ var ConnectorCategoryENUM;
     ConnectorCategoryENUM["DEVTOOLS"] = "DEVTOOLS";
     ConnectorCategoryENUM["OTHER"] = "OTHER";
     ConnectorCategoryENUM["STORAGE"] = "STORAGE";
+    // Cloud-giant categories (Phase 7). Cross-cut storage/comms/llm/etc. with a
+    // vendor-family grouping so the catalog browses by "Google" / "Microsoft" /
+    // "Amazon" first, then by individual service.
+    ConnectorCategoryENUM["GOOGLE"] = "GOOGLE";
+    ConnectorCategoryENUM["MICROSOFT"] = "MICROSOFT";
+    ConnectorCategoryENUM["AMAZON"] = "AMAZON";
 })(ConnectorCategoryENUM || (exports.ConnectorCategoryENUM = ConnectorCategoryENUM = {}));

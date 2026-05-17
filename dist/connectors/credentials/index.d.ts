@@ -11,3 +11,5 @@ export * from './generic-http-oauth2-client-credentials.dto';
 export * from './api-key-credentials.dto';
 export * from './azure-blob-credentials.dto';
 export * from './salesforce-userpass-credentials.dto';
+export * from './google-oauth2-credentials.dto';
+export * from './google-oauth2-credentials-input.dto';

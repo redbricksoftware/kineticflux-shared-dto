@@ -6,5 +6,8 @@ export declare enum ConnectorCategoryENUM {
     DATA = "DATA",
     DEVTOOLS = "DEVTOOLS",
     OTHER = "OTHER",
-    STORAGE = "STORAGE"
+    STORAGE = "STORAGE",// NEW — SFTP, S3, future GCS/Azure Blob/MinIO
+    GOOGLE = "GOOGLE",
+    MICROSOFT = "MICROSOFT",
+    AMAZON = "AMAZON"
 }

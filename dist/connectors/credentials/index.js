@@ -27,3 +27,5 @@ __exportStar(require("./generic-http-oauth2-client-credentials.dto"), exports);
 __exportStar(require("./api-key-credentials.dto"), exports);
 __exportStar(require("./azure-blob-credentials.dto"), exports);
 __exportStar(require("./salesforce-userpass-credentials.dto"), exports);
+__exportStar(require("./google-oauth2-credentials.dto"), exports);
+__exportStar(require("./google-oauth2-credentials-input.dto"), exports);
