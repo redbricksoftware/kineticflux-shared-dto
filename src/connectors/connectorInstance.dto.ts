@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsObject, IsOptional, IsString, IsUUID, Length } from 'class-validator';
+import { IsBoolean, IsEnum, IsObject, IsOptional, IsString, IsUUID, Length } from 'class-validator';
+import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum';
 
 export class CreateConnectorInstanceDTO {
@@ -34,7 +35,7 @@ export class CreateConnectorInstanceDTO {
   secretRefId?: string;
 
   @ApiPropertyOptional({
-    description: 'Connector credentials JSON. Shape is validated per connector.authType on the service side (e.g. SftpCredentialsDTO for SFTP auth-type).',
+    description: 'Connector credentials JSON. Shape is validated per (connector.vendor, authType) on the service side (e.g. SftpCredentialsDTO for SFTP, GenericHttpBearerCredentialsDTO for generic_http+BEARER).',
     type: 'object',
     additionalProperties: true,
     example: { host: 'sftp.example.com', port: 22, username: 'svc', authMode: 'password', password: 'hunter2' },
@@ -42,6 +43,16 @@ export class CreateConnectorInstanceDTO {
   @IsObject()
   @IsOptional()
   credsJson?: Record<string, unknown>;
+
+  @ApiPropertyOptional({
+    description: 'Per-instance auth scheme. Required only when the catalog connector has more than one allowedAuthTypes value (e.g. generic_http). Must be a member of connector.allowedAuthTypes.',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    example: ConnectorAuthTypeENUM.BEARER,
+  })
+  @IsEnum(ConnectorAuthTypeENUM)
+  @IsOptional()
+  authType?: ConnectorAuthTypeENUM;
 
   @ApiPropertyOptional({
     description: 'Free-form per-vendor metadata (workspace ids, region, etc.). Stored verbatim as JSON.',
@@ -87,13 +98,23 @@ export class UpdateConnectorInstanceDTO {
   enabled?: boolean;
 
   @ApiPropertyOptional({
-    description: 'Replacement connector credentials JSON. Shape is validated per connector.authType on the service side.',
+    description: 'Replacement connector credentials JSON. Shape is validated per (connector.vendor, authType) on the service side.',
     type: 'object',
     additionalProperties: true,
   })
   @IsObject()
   @IsOptional()
   credsJson?: Record<string, unknown>;
+
+  @ApiPropertyOptional({
+    description: 'Replacement per-instance auth scheme. Permitted only when the catalog connector has more than one allowedAuthTypes value (e.g. generic_http). Must be a member of connector.allowedAuthTypes. Changing the authType requires credsJson too (the credential shape varies by mode).',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    example: ConnectorAuthTypeENUM.BEARER,
+  })
+  @IsEnum(ConnectorAuthTypeENUM)
+  @IsOptional()
+  authType?: ConnectorAuthTypeENUM;
 
   @ApiPropertyOptional({
     description: 'Free-form per-vendor metadata. Replaces the existing object on PATCH.',
@@ -162,6 +183,15 @@ export class ConnectorInstanceRowDTO {
   connectorStatus: ConnectorStatusENUM;
 
   @ApiProperty({
+    description: 'Auth schemes permitted by the catalog connector. Copied for display convenience so the wizard can decide whether to show an auth-method picker without a second fetch.',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    isArray: true,
+    example: [ConnectorAuthTypeENUM.BOT_TOKEN],
+  })
+  connectorAllowedAuthTypes: ConnectorAuthTypeENUM[];
+
+  @ApiProperty({
     description: 'User-facing instance name.',
     example: 'Production Slack',
     type: String,
@@ -169,13 +199,22 @@ export class ConnectorInstanceRowDTO {
   name: string;
 
   @ApiPropertyOptional({
-    description: 'Linked SecretRef id; null only when connector authType = NONE.',
+    description: 'Linked SecretRef id; null when the instance carries no sensitive credential (e.g. generic_http with authType=NONE).',
     example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
     type: String,
     format: 'uuid',
     nullable: true,
   })
   secretRefId: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Per-instance auth scheme (multi-auth vendors only). Null on instances of single-auth vendors; the runtime resolver falls back to connector.authType.',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    example: ConnectorAuthTypeENUM.BEARER,
+    nullable: true,
+  })
+  authType: ConnectorAuthTypeENUM | null;
 
   @ApiProperty({
     description: 'Soft-disable flag. Disabled instances cause runs to fail at start.',

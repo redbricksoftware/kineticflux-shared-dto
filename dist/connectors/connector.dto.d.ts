@@ -8,6 +8,7 @@ export declare class CatalogConnectorDTO {
     category: ConnectorCategoryENUM;
     icon: string | null;
     authType: ConnectorAuthTypeENUM;
+    allowedAuthTypes: ConnectorAuthTypeENUM[];
     status: ConnectorStatusENUM;
     docsUrl: string | null;
     deprecationNote: string | null;

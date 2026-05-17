@@ -9,6 +9,7 @@ export declare class Connector {
     category: ConnectorCategoryENUM;
     icon: string | null;
     authType: ConnectorAuthTypeENUM;
+    allowedAuthTypes: ConnectorAuthTypeENUM[];
     docsUrl: string | null;
     status: ConnectorStatusENUM;
     deprecationNote: string | null;

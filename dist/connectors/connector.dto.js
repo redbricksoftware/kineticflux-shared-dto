@@ -22,6 +22,7 @@ class CatalogConnectorDTO {
     category;
     icon;
     authType;
+    allowedAuthTypes;
     status;
     docsUrl;
     deprecationNote;
@@ -72,13 +73,23 @@ __decorate([
 ], CatalogConnectorDTO.prototype, "icon", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
-        description: 'Authentication scheme expected when an instance is created for this connector.',
+        description: 'Default authentication scheme for this connector. For single-auth vendors this is the only value an instance can use. For multi-auth vendors (e.g. generic_http) it equals allowedAuthTypes[0]; the wizard reads allowedAuthTypes to render the auth-method picker.',
         enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
         enumName: 'ConnectorAuthTypeENUM',
         example: connectorAuthType_enum_1.ConnectorAuthTypeENUM.OAUTH2,
     }),
     __metadata("design:type", String)
 ], CatalogConnectorDTO.prototype, "authType", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Auth schemes this connector permits per instance. Always non-empty. Single-auth vendors have one entry equal to authType; multi-auth vendors (e.g. generic_http) carry the full allowed set. The wizard renders an auth-method picker when length > 1.',
+        enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        isArray: true,
+        example: [connectorAuthType_enum_1.ConnectorAuthTypeENUM.BOT_TOKEN],
+    }),
+    __metadata("design:type", Array)
+], CatalogConnectorDTO.prototype, "allowedAuthTypes", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
         description: 'Lifecycle / readiness status of the connector in the catalog.',

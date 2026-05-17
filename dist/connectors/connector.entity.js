@@ -24,6 +24,7 @@ let Connector = class Connector {
     category;
     icon;
     authType;
+    allowedAuthTypes;
     docsUrl;
     status;
     deprecationNote;
@@ -80,7 +81,7 @@ __decorate([
 ], Connector.prototype, "icon", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
-        description: 'Authentication scheme expected when an instance is created for this connector.',
+        description: 'Default authentication scheme for this connector. For single-auth vendors this is the only value an instance can use. For multi-auth vendors (e.g. generic_http) it equals allowedAuthTypes[0] and serves as the catalog default; the resolver reads instance.authType when allowedAuthTypes.length > 1.',
         enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
         enumName: 'ConnectorAuthTypeENUM',
         example: connectorAuthType_enum_1.ConnectorAuthTypeENUM.OAUTH2,
@@ -88,6 +89,17 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'enum', enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM, enumName: 'connectors_authtype_enum', nullable: false }),
     __metadata("design:type", String)
 ], Connector.prototype, "authType", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Auth schemes this connector permits per instance. Always non-empty. Single-auth vendors have one entry equal to authType; multi-auth vendors (e.g. generic_http) carry the full allowed set. The wizard renders an auth-method picker when length > 1.',
+        enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        isArray: true,
+        example: [connectorAuthType_enum_1.ConnectorAuthTypeENUM.BOT_TOKEN],
+    }),
+    (0, typeorm_1.Column)({ type: 'text', array: true, nullable: false, default: [] }),
+    __metadata("design:type", Array)
+], Connector.prototype, "allowedAuthTypes", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'Public docs landing page URL; null if no docs are linked.',

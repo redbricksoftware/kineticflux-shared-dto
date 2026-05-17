@@ -44,12 +44,21 @@ export class CatalogConnectorDTO {
   icon: string | null;
 
   @ApiProperty({
-    description: 'Authentication scheme expected when an instance is created for this connector.',
+    description: 'Default authentication scheme for this connector. For single-auth vendors this is the only value an instance can use. For multi-auth vendors (e.g. generic_http) it equals allowedAuthTypes[0]; the wizard reads allowedAuthTypes to render the auth-method picker.',
     enum: ConnectorAuthTypeENUM,
     enumName: 'ConnectorAuthTypeENUM',
     example: ConnectorAuthTypeENUM.OAUTH2,
   })
   authType: ConnectorAuthTypeENUM;
+
+  @ApiProperty({
+    description: 'Auth schemes this connector permits per instance. Always non-empty. Single-auth vendors have one entry equal to authType; multi-auth vendors (e.g. generic_http) carry the full allowed set. The wizard renders an auth-method picker when length > 1.',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    isArray: true,
+    example: [ConnectorAuthTypeENUM.BOT_TOKEN],
+  })
+  allowedAuthTypes: ConnectorAuthTypeENUM[];
 
   @ApiProperty({
     description: 'Lifecycle / readiness status of the connector in the catalog.',

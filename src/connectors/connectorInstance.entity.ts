@@ -5,6 +5,7 @@ import { StandardFields } from '../shared/models/standardField.entity';
 import { Organization } from '../auth/organization.entity';
 import { SecretRef } from '../secrets/secretRef.entity';
 import { Connector } from './connector.entity';
+import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
 
 @Unique('UQ_connector_instances_org_name', ['organizationId', 'name'])
 @Index('IX_connector_instances_org_connector', ['organizationId', 'connectorId'])
@@ -56,7 +57,7 @@ export class ConnectorInstance {
   name: string;
 
   @ApiPropertyOptional({
-    description: 'Linked SecretRef id. Null only when connector authType = NONE.',
+    description: 'Linked SecretRef id. Null when the instance carries no sensitive credential (e.g. generic_http with authType=NONE).',
     example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
     type: String,
     format: 'uuid',
@@ -64,6 +65,16 @@ export class ConnectorInstance {
   })
   @Column({ type: 'uuid', nullable: true })
   secretRefId: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Per-instance auth scheme for connectors with multiple allowedAuthTypes (e.g. generic_http). Null on instances of single-auth vendors; the resolver falls back to connector.authType.',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    example: ConnectorAuthTypeENUM.BEARER,
+    nullable: true,
+  })
+  @Column({ type: 'enum', enum: ConnectorAuthTypeENUM, enumName: 'connectors_authtype_enum', nullable: true })
+  authType: ConnectorAuthTypeENUM | null;
 
   @ManyToOne(() => SecretRef, { nullable: true, onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'secretRefId', referencedColumnName: 'secretRefId' })

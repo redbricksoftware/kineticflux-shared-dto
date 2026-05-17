@@ -17,6 +17,7 @@ const standardField_entity_1 = require("../shared/models/standardField.entity");
 const organization_entity_1 = require("../auth/organization.entity");
 const secretRef_entity_1 = require("../secrets/secretRef.entity");
 const connector_entity_1 = require("./connector.entity");
+const connectorAuthType_enum_1 = require("../shared/enums/connectorAuthType.enum");
 let ConnectorInstance = class ConnectorInstance {
     connectorInstanceId;
     organizationId;
@@ -25,6 +26,7 @@ let ConnectorInstance = class ConnectorInstance {
     connector;
     name;
     secretRefId;
+    authType;
     secretRef;
     enabled;
     lastUsedAt;
@@ -85,7 +87,7 @@ __decorate([
 ], ConnectorInstance.prototype, "name", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'Linked SecretRef id. Null only when connector authType = NONE.',
+        description: 'Linked SecretRef id. Null when the instance carries no sensitive credential (e.g. generic_http with authType=NONE).',
         example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
         type: String,
         format: 'uuid',
@@ -94,6 +96,17 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], ConnectorInstance.prototype, "secretRefId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Per-instance auth scheme for connectors with multiple allowedAuthTypes (e.g. generic_http). Null on instances of single-auth vendors; the resolver falls back to connector.authType.',
+        enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        example: connectorAuthType_enum_1.ConnectorAuthTypeENUM.BEARER,
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({ type: 'enum', enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM, enumName: 'connectors_authtype_enum', nullable: true }),
+    __metadata("design:type", Object)
+], ConnectorInstance.prototype, "authType", void 0);
 __decorate([
     (0, typeorm_1.ManyToOne)(() => secretRef_entity_1.SecretRef, { nullable: true, onDelete: 'RESTRICT' }),
     (0, typeorm_1.JoinColumn)({ name: 'secretRefId', referencedColumnName: 'secretRefId' }),

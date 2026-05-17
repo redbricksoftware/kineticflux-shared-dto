@@ -12,12 +12,14 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ConnectorInstanceRowDTO = exports.UpdateConnectorInstanceDTO = exports.CreateConnectorInstanceDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+const connectorAuthType_enum_1 = require("../shared/enums/connectorAuthType.enum");
 const connectorStatus_enum_1 = require("../shared/enums/connectorStatus.enum");
 class CreateConnectorInstanceDTO {
     connectorId;
     name;
     secretRefId;
     credsJson;
+    authType;
     metadata;
 }
 exports.CreateConnectorInstanceDTO = CreateConnectorInstanceDTO;
@@ -56,7 +58,7 @@ __decorate([
 ], CreateConnectorInstanceDTO.prototype, "secretRefId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'Connector credentials JSON. Shape is validated per connector.authType on the service side (e.g. SftpCredentialsDTO for SFTP auth-type).',
+        description: 'Connector credentials JSON. Shape is validated per (connector.vendor, authType) on the service side (e.g. SftpCredentialsDTO for SFTP, GenericHttpBearerCredentialsDTO for generic_http+BEARER).',
         type: 'object',
         additionalProperties: true,
         example: { host: 'sftp.example.com', port: 22, username: 'svc', authMode: 'password', password: 'hunter2' },
@@ -65,6 +67,17 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], CreateConnectorInstanceDTO.prototype, "credsJson", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Per-instance auth scheme. Required only when the catalog connector has more than one allowedAuthTypes value (e.g. generic_http). Must be a member of connector.allowedAuthTypes.',
+        enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        example: connectorAuthType_enum_1.ConnectorAuthTypeENUM.BEARER,
+    }),
+    (0, class_validator_1.IsEnum)(connectorAuthType_enum_1.ConnectorAuthTypeENUM),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateConnectorInstanceDTO.prototype, "authType", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'Free-form per-vendor metadata (workspace ids, region, etc.). Stored verbatim as JSON.',
@@ -81,6 +94,7 @@ class UpdateConnectorInstanceDTO {
     secretRefId;
     enabled;
     credsJson;
+    authType;
     metadata;
 }
 exports.UpdateConnectorInstanceDTO = UpdateConnectorInstanceDTO;
@@ -120,7 +134,7 @@ __decorate([
 ], UpdateConnectorInstanceDTO.prototype, "enabled", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'Replacement connector credentials JSON. Shape is validated per connector.authType on the service side.',
+        description: 'Replacement connector credentials JSON. Shape is validated per (connector.vendor, authType) on the service side.',
         type: 'object',
         additionalProperties: true,
     }),
@@ -128,6 +142,17 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], UpdateConnectorInstanceDTO.prototype, "credsJson", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Replacement per-instance auth scheme. Permitted only when the catalog connector has more than one allowedAuthTypes value (e.g. generic_http). Must be a member of connector.allowedAuthTypes. Changing the authType requires credsJson too (the credential shape varies by mode).',
+        enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        example: connectorAuthType_enum_1.ConnectorAuthTypeENUM.BEARER,
+    }),
+    (0, class_validator_1.IsEnum)(connectorAuthType_enum_1.ConnectorAuthTypeENUM),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateConnectorInstanceDTO.prototype, "authType", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'Free-form per-vendor metadata. Replaces the existing object on PATCH.',
@@ -147,8 +172,10 @@ class ConnectorInstanceRowDTO {
     connectorDisplayName;
     connectorIcon;
     connectorStatus;
+    connectorAllowedAuthTypes;
     name;
     secretRefId;
+    authType;
     enabled;
     lastUsedAt;
     createdAt;
@@ -219,6 +246,16 @@ __decorate([
 ], ConnectorInstanceRowDTO.prototype, "connectorStatus", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
+        description: 'Auth schemes permitted by the catalog connector. Copied for display convenience so the wizard can decide whether to show an auth-method picker without a second fetch.',
+        enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        isArray: true,
+        example: [connectorAuthType_enum_1.ConnectorAuthTypeENUM.BOT_TOKEN],
+    }),
+    __metadata("design:type", Array)
+], ConnectorInstanceRowDTO.prototype, "connectorAllowedAuthTypes", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
         description: 'User-facing instance name.',
         example: 'Production Slack',
         type: String,
@@ -227,7 +264,7 @@ __decorate([
 ], ConnectorInstanceRowDTO.prototype, "name", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'Linked SecretRef id; null only when connector authType = NONE.',
+        description: 'Linked SecretRef id; null when the instance carries no sensitive credential (e.g. generic_http with authType=NONE).',
         example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
         type: String,
         format: 'uuid',
@@ -235,6 +272,16 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], ConnectorInstanceRowDTO.prototype, "secretRefId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Per-instance auth scheme (multi-auth vendors only). Null on instances of single-auth vendors; the runtime resolver falls back to connector.authType.',
+        enum: connectorAuthType_enum_1.ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        example: connectorAuthType_enum_1.ConnectorAuthTypeENUM.BEARER,
+        nullable: true,
+    }),
+    __metadata("design:type", Object)
+], ConnectorInstanceRowDTO.prototype, "authType", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
         description: 'Soft-disable flag. Disabled instances cause runs to fail at start.',

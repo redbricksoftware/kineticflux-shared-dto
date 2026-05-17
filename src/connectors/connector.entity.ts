@@ -53,13 +53,23 @@ export class Connector {
   icon: string | null;
 
   @ApiProperty({
-    description: 'Authentication scheme expected when an instance is created for this connector.',
+    description: 'Default authentication scheme for this connector. For single-auth vendors this is the only value an instance can use. For multi-auth vendors (e.g. generic_http) it equals allowedAuthTypes[0] and serves as the catalog default; the resolver reads instance.authType when allowedAuthTypes.length > 1.',
     enum: ConnectorAuthTypeENUM,
     enumName: 'ConnectorAuthTypeENUM',
     example: ConnectorAuthTypeENUM.OAUTH2,
   })
   @Column({ type: 'enum', enum: ConnectorAuthTypeENUM, enumName: 'connectors_authtype_enum', nullable: false })
   authType: ConnectorAuthTypeENUM;
+
+  @ApiProperty({
+    description: 'Auth schemes this connector permits per instance. Always non-empty. Single-auth vendors have one entry equal to authType; multi-auth vendors (e.g. generic_http) carry the full allowed set. The wizard renders an auth-method picker when length > 1.',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    isArray: true,
+    example: [ConnectorAuthTypeENUM.BOT_TOKEN],
+  })
+  @Column({ type: 'text', array: true, nullable: false, default: [] })
+  allowedAuthTypes: ConnectorAuthTypeENUM[];
 
   @ApiPropertyOptional({
     description: 'Public docs landing page URL; null if no docs are linked.',

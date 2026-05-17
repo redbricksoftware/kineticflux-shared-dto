@@ -2,3 +2,8 @@ export * from './sftp-credentials.dto';
 export * from './s3-credentials.dto';
 export * from './slack-bot-token-credentials.dto';
 export * from './adp-mtls-oauth2-credentials.dto';
+export * from './generic-http-none-credentials.dto';
+export * from './generic-http-bearer-credentials.dto';
+export * from './generic-http-basic-credentials.dto';
+export * from './generic-http-api-key-credentials.dto';
+export * from './generic-http-oauth2-client-credentials.dto';
