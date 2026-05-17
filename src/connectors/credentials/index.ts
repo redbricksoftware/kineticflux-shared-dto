@@ -8,3 +8,4 @@ export * from './generic-http-bearer-credentials.dto';
 export * from './generic-http-basic-credentials.dto';
 export * from './generic-http-api-key-credentials.dto';
 export * from './generic-http-oauth2-client-credentials.dto';
+export * from './api-key-credentials.dto';

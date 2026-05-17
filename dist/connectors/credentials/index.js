@@ -24,3 +24,4 @@ __exportStar(require("./generic-http-bearer-credentials.dto"), exports);
 __exportStar(require("./generic-http-basic-credentials.dto"), exports);
 __exportStar(require("./generic-http-api-key-credentials.dto"), exports);
 __exportStar(require("./generic-http-oauth2-client-credentials.dto"), exports);
+__exportStar(require("./api-key-credentials.dto"), exports);
