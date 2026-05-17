@@ -19,3 +19,4 @@ export * from './file-handle';
 export * from './runners';
 export * from './eval';
 export * from './pro-service-quote';
+export * from './platform';

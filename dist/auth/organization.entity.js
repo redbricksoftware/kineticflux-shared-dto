@@ -21,6 +21,7 @@ let Organization = class Organization {
     name;
     slug;
     isActive;
+    externalOrgId;
     runsMaxConcurrent;
     runsPriorityTier;
     assistMode;
@@ -75,6 +76,17 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'boolean', default: true }),
     __metadata("design:type", Boolean)
 ], Organization.prototype, "isActive", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Optional identifier linking this organization to a record in an external system (CRM, ticketing, professional-services tracking). Free-form, up to 128 characters.',
+        example: 'ACME-001',
+        type: String,
+        required: false,
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({ type: 'varchar', length: 128, nullable: true }),
+    __metadata("design:type", Object)
+], Organization.prototype, "externalOrgId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
         description: 'Maximum concurrent flow runs allowed for this organization.',

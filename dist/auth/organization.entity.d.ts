@@ -6,6 +6,7 @@ export declare class Organization {
     name: string;
     slug: string;
     isActive: boolean;
+    externalOrgId: string | null;
     runsMaxConcurrent: number;
     runsPriorityTier: RunPriorityTierENUM;
     assistMode: AssistModeENUM;

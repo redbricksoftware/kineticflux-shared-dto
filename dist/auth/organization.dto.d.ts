@@ -7,6 +7,7 @@ export declare class UpdateOrganizationDTO {
     slug?: string;
     isActive?: boolean;
     flowFailureContacts?: string[];
+    externalOrgId?: string | null;
 }
 export declare class ListOrgsQueryDTO {
     search?: string;

@@ -47,6 +47,7 @@ class UpdateOrganizationDTO {
     slug;
     isActive;
     flowFailureContacts;
+    externalOrgId;
 }
 exports.UpdateOrganizationDTO = UpdateOrganizationDTO;
 __decorate([
@@ -95,6 +96,18 @@ __decorate([
     (0, class_validator_1.IsEmail)({}, { each: true }),
     __metadata("design:type", Array)
 ], UpdateOrganizationDTO.prototype, "flowFailureContacts", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional identifier linking this organization to a record in an external system (CRM, ticketing, PS tracking). Free-form, up to 128 characters. Pass null to clear.',
+        example: 'ACME-001',
+        type: String,
+        nullable: true,
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(128),
+    __metadata("design:type", Object)
+], UpdateOrganizationDTO.prototype, "externalOrgId", void 0);
 class ListOrgsQueryDTO {
     search;
     isActive;

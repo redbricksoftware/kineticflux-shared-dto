@@ -35,3 +35,4 @@ __exportStar(require("./file-handle"), exports);
 __exportStar(require("./runners"), exports);
 __exportStar(require("./eval"), exports);
 __exportStar(require("./pro-service-quote"), exports);
+__exportStar(require("./platform"), exports);
