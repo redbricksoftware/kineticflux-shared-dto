@@ -13,4 +13,6 @@ var ConnectorAuthTypeENUM;
     ConnectorAuthTypeENUM["BOT_TOKEN"] = "BOT_TOKEN";
     ConnectorAuthTypeENUM["BEARER"] = "BEARER";
     ConnectorAuthTypeENUM["OAUTH2_CLIENT_CREDENTIALS"] = "OAUTH2_CLIENT_CREDENTIALS";
+    ConnectorAuthTypeENUM["AZURE_BLOB_KEY"] = "AZURE_BLOB_KEY";
+    ConnectorAuthTypeENUM["SALESFORCE_USERPASS"] = "SALESFORCE_USERPASS";
 })(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));
