@@ -1,0 +1,47 @@
+import { ApiProperty } from '@nestjs/swagger';
+import { Column, CreateDateColumn, Entity, Index } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators';
+
+export type PlatformAuditActorRole = 'PLATFORM_ADMIN' | 'SUPER_ADMIN';
+
+@Entity('platform_audit_logs')
+@Index('idx_platform_audit_created_at', ['createdAt'])
+@Index('idx_platform_audit_actor', ['actorUserId', 'createdAt'])
+@Index('idx_platform_audit_target_org', ['targetOrgId', 'createdAt'])
+export class PlatformAuditLog {
+  @ApiProperty({ description: 'Stable UUID for the audit-log entry.', type: String, format: 'uuid' })
+  @PrimaryUuidV7Column()
+  id: string;
+
+  @ApiProperty({ description: 'When the entry was written (UTC).', type: String, format: 'date-time' })
+  @CreateDateColumn({ type: 'timestamptz' })
+  createdAt: Date;
+
+  @ApiProperty({ description: 'User who took the action.', type: String, format: 'uuid' })
+  @Column({ type: 'uuid' })
+  actorUserId: string;
+
+  @ApiProperty({ description: 'Platform-level role the actor was using at the time.', enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN'] })
+  @Column({ type: 'varchar', length: 32 })
+  actorRole: PlatformAuditActorRole;
+
+  @ApiProperty({ description: 'Dotted-action identifier (e.g. "platform.externalOrgId.updated").', type: String })
+  @Column({ type: 'varchar', length: 128 })
+  action: string;
+
+  @ApiProperty({ description: 'Organization the action targeted, if any.', type: String, format: 'uuid', nullable: true })
+  @Column({ type: 'uuid', nullable: true })
+  targetOrgId: string | null;
+
+  @ApiProperty({ description: 'Resource type targeted, if any (e.g. "flow", "run", "organization").', type: String, nullable: true })
+  @Column({ type: 'varchar', length: 32, nullable: true })
+  targetResourceType: string | null;
+
+  @ApiProperty({ description: 'Resource id targeted, if any.', type: String, nullable: true })
+  @Column({ type: 'varchar', length: 128, nullable: true })
+  targetResourceId: string | null;
+
+  @ApiProperty({ description: 'Structured metadata captured at write time.', type: 'object', additionalProperties: true, nullable: true })
+  @Column({ type: 'jsonb', nullable: true })
+  metadata: Record<string, unknown> | null;
+}
