@@ -1,0 +1,57 @@
+import { IsOptional, IsString, IsUrl, Length, Matches } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+const PEM_CERT_PATTERN =
+  /^-----BEGIN CERTIFICATE-----[\s\S]+-----END CERTIFICATE-----\s*$/;
+const PEM_KEY_PATTERN =
+  /^-----BEGIN (?:RSA |EC |ENCRYPTED )?PRIVATE KEY-----[\s\S]+-----END (?:RSA |EC |ENCRYPTED )?PRIVATE KEY-----\s*$/;
+
+/**
+ * Credentials for an ADP ConnectorInstance (authType=MTLS_OAUTH2).
+ * Stored encrypted in ConnectorInstance.credsJson by the existing svc
+ * machinery; resolved at runtime by ctx.connectorInstanceResolver into
+ * { authType: 'MTLS_OAUTH2', creds: { clientId, clientSecret, certificatePem, privateKeyPem, tokenUrl } }.
+ *
+ * Spec: docs/superpowers/specs/2026-05-16-connectors-settings-redesign.md §5 Phase 3
+ */
+export class AdpMTLSOAuth2CredentialsDTO {
+  @ApiProperty({ description: 'ADP OAuth2 client ID.' })
+  @IsString()
+  @Length(1, 256)
+  clientId: string;
+
+  @ApiProperty({ description: 'ADP OAuth2 client secret.' })
+  @IsString()
+  @Length(1, 512)
+  clientSecret: string;
+
+  @ApiProperty({
+    description: 'PEM-encoded client certificate used for ADP mTLS.',
+  })
+  @IsString()
+  @Length(50, 16384)
+  @Matches(PEM_CERT_PATTERN, {
+    message: 'certificatePem must be a PEM-encoded certificate',
+  })
+  certificatePem: string;
+
+  @ApiProperty({
+    description: 'PEM-encoded private key for the client certificate.',
+  })
+  @IsString()
+  @Length(50, 16384)
+  @Matches(PEM_KEY_PATTERN, {
+    message: 'privateKeyPem must be a PEM-encoded private key',
+  })
+  privateKeyPem: string;
+
+  @ApiPropertyOptional({
+    description:
+      'OAuth2 token endpoint URL. Defaults to https://accounts.adp.com/auth/oauth/v2/token.',
+    example: 'https://accounts.adp.com/auth/oauth/v2/token',
+  })
+  @IsOptional()
+  @IsString()
+  @IsUrl({ require_protocol: true, protocols: ['https'] })
+  tokenUrl?: string;
+}
