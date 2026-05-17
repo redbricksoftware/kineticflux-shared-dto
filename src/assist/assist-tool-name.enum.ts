@@ -12,4 +12,6 @@ export enum AssistToolNameENUM {
   LIST_USER_VARIABLES = 'list_user_variables',
   PROPOSE_CONFIG_UPDATE = 'propose_config_update',
   SUGGEST_PRO_SERVICE_QUOTE = 'suggest_pro_service_quote',
+  LIST_CONNECTOR_INSTANCES = 'list_connector_instances',
+  CREATE_CONNECTOR_INSTANCE = 'create_connector_instance',
 }
