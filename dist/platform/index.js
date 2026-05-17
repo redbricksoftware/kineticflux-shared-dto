@@ -16,3 +16,6 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./platformAuditLog.entity"), exports);
 __exportStar(require("./platformAuditLog.dto"), exports);
+__exportStar(require("./platformEventLog.entity"), exports);
+__exportStar(require("./platformEventLog.dto"), exports);
+__exportStar(require("./internalPlatformEvent.dto"), exports);
