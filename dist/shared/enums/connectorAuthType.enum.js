@@ -10,4 +10,5 @@ var ConnectorAuthTypeENUM;
     ConnectorAuthTypeENUM["NONE"] = "NONE";
     ConnectorAuthTypeENUM["SFTP"] = "SFTP";
     ConnectorAuthTypeENUM["S3_ACCESS_KEY"] = "S3_ACCESS_KEY";
+    ConnectorAuthTypeENUM["BOT_TOKEN"] = "BOT_TOKEN";
 })(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));
