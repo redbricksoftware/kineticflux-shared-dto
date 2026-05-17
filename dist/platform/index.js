@@ -19,3 +19,4 @@ __exportStar(require("./platformAuditLog.dto"), exports);
 __exportStar(require("./platformEventLog.entity"), exports);
 __exportStar(require("./platformEventLog.dto"), exports);
 __exportStar(require("./internalPlatformEvent.dto"), exports);
+__exportStar(require("./platformSearch.dto"), exports);
