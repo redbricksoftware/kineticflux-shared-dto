@@ -16,6 +16,7 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./connector.entity"), exports);
 __exportStar(require("./connectorInstance.entity"), exports);
+__exportStar(require("./connectorInstanceUsage.entity"), exports);
 __exportStar(require("./connector.dto"), exports);
 __exportStar(require("./connectorInstance.dto"), exports);
 __exportStar(require("./connectorInstanceUsage.dto"), exports);

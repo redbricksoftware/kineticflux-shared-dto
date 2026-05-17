@@ -1,5 +1,6 @@
 export * from './connector.entity';
 export * from './connectorInstance.entity';
+export * from './connectorInstanceUsage.entity';
 export * from './connector.dto';
 export * from './connectorInstance.dto';
 export * from './connectorInstanceUsage.dto';
