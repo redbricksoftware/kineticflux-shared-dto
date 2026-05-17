@@ -70,6 +70,18 @@ export class UpdateOrganizationDTO {
   @ArrayMaxSize(20)
   @IsEmail({}, { each: true })
   flowFailureContacts?: string[];
+
+  @ApiPropertyOptional({
+    description:
+      'Optional identifier linking this organization to a record in an external system (CRM, ticketing, PS tracking). Free-form, up to 128 characters. Pass null to clear.',
+    example: 'ACME-001',
+    type: String,
+    nullable: true,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(128)
+  externalOrgId?: string | null;
 }
 
 export class ListOrgsQueryDTO {
