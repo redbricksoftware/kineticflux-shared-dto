@@ -21,6 +21,7 @@ class PlatformAuditLogDTO {
     targetResourceType;
     targetResourceId;
     metadata;
+    impersonationSessionId;
 }
 exports.PlatformAuditLogDTO = PlatformAuditLogDTO;
 __decorate([
@@ -59,6 +60,10 @@ __decorate([
     (0, swagger_1.ApiProperty)({ type: 'object', additionalProperties: true, nullable: true }),
     __metadata("design:type", Object)
 ], PlatformAuditLogDTO.prototype, "metadata", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Linked impersonation session, if any.', type: String, format: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], PlatformAuditLogDTO.prototype, "impersonationSessionId", void 0);
 class PlatformAuditLogListDTO {
     items;
     nextCursor;

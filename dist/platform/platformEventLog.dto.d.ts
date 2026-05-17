@@ -16,6 +16,7 @@ export declare class PlatformEventLogDTO {
     actor: PlatformEventLogActorContext | null;
     redactionStatus: 'redacted' | 'unredacted_safe' | 'dropped';
     payload: Record<string, unknown>;
+    impersonationSessionId: string | null;
 }
 export declare class PlatformEventLogListDTO {
     items: PlatformEventLogDTO[];

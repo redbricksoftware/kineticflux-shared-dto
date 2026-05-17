@@ -6,6 +6,7 @@ var PermissionENUM;
     // Platform-level (cross-org)
     PermissionENUM["SUPER_ADMIN_SUPER_ADMIN"] = "SUPER_ADMIN_SUPER_ADMIN";
     PermissionENUM["PLATFORM_ADMIN"] = "PLATFORM_ADMIN";
+    PermissionENUM["PLATFORM_IMPERSONATE"] = "PLATFORM_IMPERSONATE";
     // Org-scoped
     PermissionENUM["ORGANIZATION_READ"] = "ORGANIZATION_READ";
     PermissionENUM["ORGANIZATION_UPDATE"] = "ORGANIZATION_UPDATE";

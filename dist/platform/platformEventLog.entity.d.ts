@@ -7,4 +7,5 @@ export declare class PlatformEventLog {
     actorUserId: string | null;
     payload: Record<string, unknown>;
     redactionStatus: PlatformEventLogRedactionStatus;
+    impersonationSessionId: string | null;
 }

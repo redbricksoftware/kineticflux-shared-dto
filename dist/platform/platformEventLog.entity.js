@@ -21,6 +21,7 @@ let PlatformEventLog = class PlatformEventLog {
     actorUserId;
     payload;
     redactionStatus;
+    impersonationSessionId;
 };
 exports.PlatformEventLog = PlatformEventLog;
 __decorate([
@@ -58,6 +59,12 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'varchar', length: 16, default: 'redacted' }),
     __metadata("design:type", String)
 ], PlatformEventLog.prototype, "redactionStatus", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'FK to impersonation_sessions.id when this event was emitted during impersonation.', type: String, format: 'uuid', nullable: true }),
+    (0, typeorm_1.Index)('idx_pel_impersonation_session'),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], PlatformEventLog.prototype, "impersonationSessionId", void 0);
 exports.PlatformEventLog = PlatformEventLog = __decorate([
     (0, typeorm_1.Entity)('platform_event_logs'),
     (0, typeorm_1.Index)('idx_pel_occurred_at', ['occurredAt']),

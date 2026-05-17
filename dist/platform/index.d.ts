@@ -4,3 +4,7 @@ export * from './platformEventLog.entity';
 export * from './platformEventLog.dto';
 export * from './internalPlatformEvent.dto';
 export * from './platformSearch.dto';
+export * from './impersonationSession.entity';
+export * from './impersonationSession.dto';
+export * from './impersonationElevation.entity';
+export * from './impersonationElevation.dto';

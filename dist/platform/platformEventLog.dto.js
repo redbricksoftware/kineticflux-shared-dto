@@ -21,6 +21,7 @@ class PlatformEventLogDTO {
     actor;
     redactionStatus;
     payload;
+    impersonationSessionId;
 }
 exports.PlatformEventLogDTO = PlatformEventLogDTO;
 __decorate([
@@ -59,6 +60,10 @@ __decorate([
     (0, swagger_1.ApiProperty)({ type: Object }),
     __metadata("design:type", Object)
 ], PlatformEventLogDTO.prototype, "payload", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: String, nullable: true }),
+    __metadata("design:type", Object)
+], PlatformEventLogDTO.prototype, "impersonationSessionId", void 0);
 class PlatformEventLogListDTO {
     items;
     nextCursor;

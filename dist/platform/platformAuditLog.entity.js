@@ -23,6 +23,7 @@ let PlatformAuditLog = class PlatformAuditLog {
     targetResourceType;
     targetResourceId;
     metadata;
+    impersonationSessionId;
 };
 exports.PlatformAuditLog = PlatformAuditLog;
 __decorate([
@@ -70,6 +71,12 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], PlatformAuditLog.prototype, "metadata", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'FK to impersonation_sessions.id when this audit row was written during impersonation.', type: String, format: 'uuid', nullable: true }),
+    (0, typeorm_1.Index)('idx_platform_audit_impersonation_session'),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], PlatformAuditLog.prototype, "impersonationSessionId", void 0);
 exports.PlatformAuditLog = PlatformAuditLog = __decorate([
     (0, typeorm_1.Entity)('platform_audit_logs'),
     (0, typeorm_1.Index)('idx_platform_audit_created_at', ['createdAt']),
