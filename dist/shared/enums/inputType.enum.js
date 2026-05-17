@@ -24,4 +24,5 @@ var InputTypeENUM;
     InputTypeENUM["TAB"] = "TAB";
     InputTypeENUM["DATA_MAPPER_CONFIG"] = "DATA_MAPPER_CONFIG";
     InputTypeENUM["JSON_SCHEMA"] = "JSON_SCHEMA";
+    InputTypeENUM["CONNECTOR_INSTANCE"] = "CONNECTOR_INSTANCE";
 })(InputTypeENUM || (exports.InputTypeENUM = InputTypeENUM = {}));

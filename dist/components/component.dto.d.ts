@@ -149,7 +149,21 @@ export interface TabInputDTO extends CommonInputFields {
      *  (e.g. an Ollama base URL that must be a literal). Default false. */
     noHandle?: boolean;
 }
-export type InputDefinitionDTO = SecretInputDTO | SecretFileInputDTO | StringInputDTO | MultilineStringInputDTO | DropdownInputDTO | MultiselectInputDTO | BooleanInputDTO | IntegerInputDTO | TableInputDTO | DataInputDTO | HandleInputDTO | TabInputDTO | DataMapperConfigInputDTO | JsonSchemaInputDTO;
+/** Picker input that binds a vertex to a ConnectorInstance row. The canvas
+ *  renders a vendor-scoped picker (filtered by `vendor`) plus an inline
+ *  "Create new" affordance that opens the ConnectorInstanceFormDialog
+ *  pre-filled with this vendor. Runtime resolves the chosen id via
+ *  `ctx.connectorInstanceResolver`. Default value is almost always undefined
+ *  since instance ids are org-specific. */
+export interface ConnectorInstanceInputDTO extends CommonInputFields {
+    type: InputTypeENUM.CONNECTOR_INSTANCE;
+    /** Vendor slug the picker filters by, e.g. 's3', 'sftp', 'slack'. Must
+     *  match the catalog Connector.vendor of every instance shown. */
+    vendor: string;
+    /** Optional default — almost always undefined. */
+    value?: string;
+}
+export type InputDefinitionDTO = SecretInputDTO | SecretFileInputDTO | StringInputDTO | MultilineStringInputDTO | DropdownInputDTO | MultiselectInputDTO | BooleanInputDTO | IntegerInputDTO | TableInputDTO | DataInputDTO | HandleInputDTO | TabInputDTO | ConnectorInstanceInputDTO | DataMapperConfigInputDTO | JsonSchemaInputDTO;
 export interface HandleOutputDTO {
     type: 'HANDLE';
     name: string;

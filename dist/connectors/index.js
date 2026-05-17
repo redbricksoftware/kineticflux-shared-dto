@@ -18,4 +18,6 @@ __exportStar(require("./connector.entity"), exports);
 __exportStar(require("./connectorInstance.entity"), exports);
 __exportStar(require("./connector.dto"), exports);
 __exportStar(require("./connectorInstance.dto"), exports);
+__exportStar(require("./connectorInstanceUsage.dto"), exports);
+__exportStar(require("./connectorPreviewTest.dto"), exports);
 __exportStar(require("./credentials"), exports);
