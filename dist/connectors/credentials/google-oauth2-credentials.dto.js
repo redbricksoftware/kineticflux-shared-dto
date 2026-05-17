@@ -30,6 +30,8 @@ const swagger_1 = require("@nestjs/swagger");
  */
 class GoogleOAuth2CredentialsDTO {
     refreshToken;
+    clientId;
+    clientSecret;
     accessToken;
     accessTokenExpiresAt;
     grantedScopes;
@@ -45,6 +47,28 @@ __decorate([
     (0, class_validator_1.Length)(10, 4096),
     __metadata("design:type", String)
 ], GoogleOAuth2CredentialsDTO.prototype, "refreshToken", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'OAuth client ID that minted the refresh token. Optional — omitted for platform-OAuth instances (which use the deployment-wide GOOGLE_CLIENT_ID env). Set for BYO Google Cloud project instances where the runner must use the user-supplied client to refresh.',
+        example: '123456789012-abc.apps.googleusercontent.com',
+        nullable: true,
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MinLength)(10),
+    __metadata("design:type", String)
+], GoogleOAuth2CredentialsDTO.prototype, "clientId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'OAuth client secret paired with clientId. Optional — omitted for platform-OAuth instances. Set for BYO Google Cloud project instances. Always Vault-encrypted at rest.',
+        example: 'GOCSPX-abc...xyz',
+        nullable: true,
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MinLength)(10),
+    __metadata("design:type", String)
+], GoogleOAuth2CredentialsDTO.prototype, "clientSecret", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'Cached OAuth access token (short-lived). Optional — the runner refreshes from refreshToken on miss.',

@@ -16,6 +16,8 @@
  */
 export declare class GoogleOAuth2CredentialsDTO {
     refreshToken: string;
+    clientId?: string;
+    clientSecret?: string;
     accessToken?: string;
     accessTokenExpiresAt?: string;
     grantedScopes: string[];
