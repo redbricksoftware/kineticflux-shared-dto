@@ -1,2 +1,4 @@
 export * from './platformAuditLog.entity';
 export * from './platformAuditLog.dto';
+export * from './platformEventLog.entity';
+export * from './platformEventLog.dto';
