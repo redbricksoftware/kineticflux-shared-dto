@@ -1,6 +1,6 @@
 import { AssistToolNameENUM } from './assist-tool-name.enum';
 
-export type AssistFormFieldKind = 'text' | 'secret' | 'select';
+export type AssistFormFieldKind = 'text' | 'secret' | 'select' | 'connectorInstance';
 
 export interface AssistFormSelectOption {
   value: string;
@@ -10,7 +10,11 @@ export interface AssistFormSelectOption {
 export type AssistFormField =
   | { name: string; label: string; description?: string; kind: 'text'; required?: boolean }
   | { name: string; label: string; description?: string; kind: 'secret'; required?: boolean }
-  | { name: string; label: string; description?: string; kind: 'select'; required?: boolean; options: AssistFormSelectOption[] };
+  | { name: string; label: string; description?: string; kind: 'select'; required?: boolean; options: AssistFormSelectOption[] }
+  // Picker form-kind backed by ConnectorInstance rows of the given vendor.
+  // Submission value is the chosen connectorInstanceId (a plain string), so
+  // it round-trips through AssistFormSubmissionValue unchanged.
+  | { name: string; label: string; description?: string; kind: 'connectorInstance'; vendor: string; required?: boolean };
 
 export interface AssistFormDescriptor {
   title?: string;

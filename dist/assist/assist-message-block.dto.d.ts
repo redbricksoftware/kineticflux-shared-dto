@@ -1,5 +1,5 @@
 import { AssistToolNameENUM } from './assist-tool-name.enum';
-export type AssistFormFieldKind = 'text' | 'secret' | 'select';
+export type AssistFormFieldKind = 'text' | 'secret' | 'select' | 'connectorInstance';
 export interface AssistFormSelectOption {
     value: string;
     label: string;
@@ -23,6 +23,13 @@ export type AssistFormField = {
     kind: 'select';
     required?: boolean;
     options: AssistFormSelectOption[];
+} | {
+    name: string;
+    label: string;
+    description?: string;
+    kind: 'connectorInstance';
+    vendor: string;
+    required?: boolean;
 };
 export interface AssistFormDescriptor {
     title?: string;
