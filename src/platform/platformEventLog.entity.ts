@@ -37,4 +37,9 @@ export class PlatformEventLog {
   @ApiProperty({ description: 'Redaction provenance for this row.', enum: ['redacted', 'unredacted_safe', 'dropped'] })
   @Column({ type: 'varchar', length: 16, default: 'redacted' })
   redactionStatus: PlatformEventLogRedactionStatus;
+
+  @ApiProperty({ description: 'FK to impersonation_sessions.id when this event was emitted during impersonation.', type: String, format: 'uuid', nullable: true })
+  @Index('idx_pel_impersonation_session')
+  @Column({ type: 'uuid', nullable: true })
+  impersonationSessionId: string | null;
 }

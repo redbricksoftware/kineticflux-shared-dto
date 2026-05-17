@@ -28,6 +28,9 @@ export class PlatformAuditLogDTO {
 
   @ApiProperty({ type: 'object', additionalProperties: true, nullable: true })
   metadata: Record<string, unknown> | null;
+
+  @ApiProperty({ description: 'Linked impersonation session, if any.', type: String, format: 'uuid', nullable: true })
+  impersonationSessionId: string | null;
 }
 
 export class PlatformAuditLogListDTO {

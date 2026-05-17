@@ -44,4 +44,9 @@ export class PlatformAuditLog {
   @ApiProperty({ description: 'Structured metadata captured at write time.', type: 'object', additionalProperties: true, nullable: true })
   @Column({ type: 'jsonb', nullable: true })
   metadata: Record<string, unknown> | null;
+
+  @ApiProperty({ description: 'FK to impersonation_sessions.id when this audit row was written during impersonation.', type: String, format: 'uuid', nullable: true })
+  @Index('idx_platform_audit_impersonation_session')
+  @Column({ type: 'uuid', nullable: true })
+  impersonationSessionId: string | null;
 }

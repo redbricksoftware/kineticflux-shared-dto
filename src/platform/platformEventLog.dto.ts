@@ -21,6 +21,7 @@ export class PlatformEventLogDTO {
   @ApiProperty({ enum: ['redacted', 'unredacted_safe', 'dropped'] })
   redactionStatus: 'redacted' | 'unredacted_safe' | 'dropped';
   @ApiProperty({ type: Object }) payload: Record<string, unknown>;
+  @ApiProperty({ type: String, nullable: true }) impersonationSessionId: string | null;
 }
 
 export class PlatformEventLogListDTO {
