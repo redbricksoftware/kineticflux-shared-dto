@@ -111,6 +111,63 @@ describe('CredentialSchemaDTO', () => {
     const errors = validateSync(dto);
     expect(errors.length).toBeGreaterThan(0);
   });
+
+  // ── helpUrl (vendor-level, optional) ────────────────────────────────────
+  // Drives the info-icon affordance in the web credential modal. Optional,
+  // string-typed; renders a "?" link to a kineticflux manual section when set.
+
+  it('accepts a schema with a string helpUrl', () => {
+    const dto = plainToInstance(CredentialSchemaDTO, {
+      vendor: 's3',
+      testable: true,
+      helpUrl: 'https://example.com/manual.html#credentials-s3',
+      fields: [
+        { key: 'accessKeyId', displayName: 'Access Key ID', type: 'text', required: true },
+        { key: 'secretAccessKey', displayName: 'Secret Access Key', type: 'password', required: true },
+      ],
+    });
+    const errors = validateSync(dto);
+    expect(errors).toHaveLength(0);
+  });
+
+  it('accepts a schema with a relative helpUrl path', () => {
+    const dto = plainToInstance(CredentialSchemaDTO, {
+      vendor: 's3',
+      testable: true,
+      helpUrl: '/manual.html#credentials-s3',
+      fields: [
+        { key: 'accessKeyId', displayName: 'Access Key ID', type: 'text', required: true },
+      ],
+    });
+    const errors = validateSync(dto);
+    expect(errors).toHaveLength(0);
+  });
+
+  it('accepts a schema without helpUrl (field is optional)', () => {
+    const dto = plainToInstance(CredentialSchemaDTO, {
+      vendor: 'adp',
+      testable: true,
+      fields: [
+        { key: 'clientId', displayName: 'Client ID', type: 'text', required: true },
+      ],
+    });
+    const errors = validateSync(dto);
+    expect(errors).toHaveLength(0);
+  });
+
+  it('rejects a schema with a non-string helpUrl', () => {
+    const dto = plainToInstance(CredentialSchemaDTO, {
+      vendor: 's3',
+      testable: true,
+      helpUrl: 123 as unknown as string,
+      fields: [
+        { key: 'accessKeyId', displayName: 'Access Key ID', type: 'text', required: true },
+      ],
+    });
+    const errors = validateSync(dto);
+    expect(errors.length).toBeGreaterThan(0);
+    expect(JSON.stringify(errors)).toMatch(/helpUrl/);
+  });
 });
 
 describe('CredentialFieldDTO validation', () => {

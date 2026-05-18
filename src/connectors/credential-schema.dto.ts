@@ -157,6 +157,20 @@ export class CredentialSchemaDTO {
   @IsBoolean()
   testable!: boolean;
 
+  /**
+   * Optional URL to a help page for credentials of this vendor. If set, the
+   * credential modal renders an info icon next to the title that opens this URL
+   * in a new tab. Should typically point to a kineticflux manual section, not a
+   * vendor's own docs — that way we control framing for non-vendor-savvy users
+   * and can update guidance without depending on third-party doc stability.
+   */
+  @ApiPropertyOptional({
+    description: 'Optional URL to a help page for credentials of this vendor. If set, the credential modal renders an info icon next to the title that opens this URL in a new tab.',
+  })
+  @IsOptional()
+  @IsString()
+  helpUrl?: string;
+
   @ApiProperty({ type: [CredentialFieldDTO] })
   @IsArray()
   @ArrayMinSize(1)

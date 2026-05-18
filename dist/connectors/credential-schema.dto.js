@@ -187,6 +187,14 @@ __decorate([
 class CredentialSchemaDTO {
     vendor;
     testable;
+    /**
+     * Optional URL to a help page for credentials of this vendor. If set, the
+     * credential modal renders an info icon next to the title that opens this URL
+     * in a new tab. Should typically point to a kineticflux manual section, not a
+     * vendor's own docs — that way we control framing for non-vendor-savvy users
+     * and can update guidance without depending on third-party doc stability.
+     */
+    helpUrl;
     fields;
 }
 exports.CredentialSchemaDTO = CredentialSchemaDTO;
@@ -200,6 +208,14 @@ __decorate([
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
 ], CredentialSchemaDTO.prototype, "testable", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Optional URL to a help page for credentials of this vendor. If set, the credential modal renders an info icon next to the title that opens this URL in a new tab.',
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CredentialSchemaDTO.prototype, "helpUrl", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ type: [CredentialFieldDTO] }),
     (0, class_validator_1.IsArray)(),
