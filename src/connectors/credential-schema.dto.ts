@@ -26,11 +26,11 @@ export class CredentialFieldDTO {
   @IsBoolean()
   required!: boolean;
 
-  @ApiProperty({ required: false, type: [String] })
+  @ApiProperty({ required: false, type: [String], description: 'Values passed directly to the HTML <input accept="..."> attribute. May include MIME types (e.g. "application/x-pem-file") and/or file extensions (e.g. ".pem", ".key").' })
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  acceptMimeTypes?: string[];
+  accept?: string[];
 }
 
 export class CredentialSchemaDTO {

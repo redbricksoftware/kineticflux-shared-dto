@@ -19,7 +19,7 @@ class CredentialFieldDTO {
     info;
     type;
     required;
-    acceptMimeTypes;
+    accept;
 }
 exports.CredentialFieldDTO = CredentialFieldDTO;
 __decorate([
@@ -49,12 +49,12 @@ __decorate([
     __metadata("design:type", Boolean)
 ], CredentialFieldDTO.prototype, "required", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false, type: [String] }),
+    (0, swagger_1.ApiProperty)({ required: false, type: [String], description: 'Values passed directly to the HTML <input accept="..."> attribute. May include MIME types (e.g. "application/x-pem-file") and/or file extensions (e.g. ".pem", ".key").' }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.IsString)({ each: true }),
     __metadata("design:type", Array)
-], CredentialFieldDTO.prototype, "acceptMimeTypes", void 0);
+], CredentialFieldDTO.prototype, "accept", void 0);
 class CredentialSchemaDTO {
     vendor;
     testable;

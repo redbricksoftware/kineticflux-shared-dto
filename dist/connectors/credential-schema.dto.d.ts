@@ -5,7 +5,7 @@ export declare class CredentialFieldDTO {
     info?: string;
     type: CredentialFieldType;
     required: boolean;
-    acceptMimeTypes?: string[];
+    accept?: string[];
 }
 export declare class CredentialSchemaDTO {
     vendor: string;

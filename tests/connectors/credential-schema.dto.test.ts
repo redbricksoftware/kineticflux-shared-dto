@@ -10,8 +10,8 @@ describe('CredentialSchemaDTO', () => {
       fields: [
         { key: 'clientId', displayName: 'Client ID', type: 'text', required: true },
         { key: 'clientSecret', displayName: 'Client Secret', type: 'password', required: true },
-        { key: 'certPem', displayName: 'Client Certificate (PEM)', type: 'pem', required: true, acceptMimeTypes: ['application/x-pem-file'] },
-        { key: 'keyPem', displayName: 'Private Key (PEM)', type: 'pem', required: true, acceptMimeTypes: ['application/x-pem-file'] },
+        { key: 'certPem', displayName: 'Client Certificate (PEM)', type: 'pem', required: true, accept: ['application/x-pem-file'] },
+        { key: 'keyPem', displayName: 'Private Key (PEM)', type: 'pem', required: true, accept: ['application/x-pem-file'] },
       ],
     });
     const errors = validateSync(dto);
