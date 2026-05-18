@@ -1,6 +1,6 @@
-import { validateSync } from 'class-validator';
+import { validate, validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CredentialSchemaDTO } from '../../src/connectors/credential-schema.dto';
+import { CredentialFieldDTO, CredentialSchemaDTO } from '../../src/connectors/credential-schema.dto';
 
 describe('CredentialSchemaDTO', () => {
   it('accepts a well-formed ADP schema', () => {
@@ -110,5 +110,32 @@ describe('CredentialSchemaDTO', () => {
     });
     const errors = validateSync(dto);
     expect(errors.length).toBeGreaterThan(0);
+  });
+});
+
+describe('CredentialFieldDTO validation', () => {
+  it('rejects type=select when options is missing', async () => {
+    const field = plainToInstance(CredentialFieldDTO, { key: 'mode', displayName: 'Mode', type: 'select', required: true });
+    const errors = await validate(field);
+    expect(errors.length).toBeGreaterThan(0);
+    expect(JSON.stringify(errors)).toMatch(/options/);
+  });
+
+  it('rejects type=select when options is empty array', async () => {
+    const field = plainToInstance(CredentialFieldDTO, { key: 'mode', displayName: 'Mode', type: 'select', required: true, options: [] });
+    const errors = await validate(field);
+    expect(errors.length).toBeGreaterThan(0);
+  });
+
+  it('accepts type=select with non-empty options', async () => {
+    const field = plainToInstance(CredentialFieldDTO, { key: 'mode', displayName: 'Mode', type: 'select', required: true, options: [{value:'a',label:'A'}] });
+    const errors = await validate(field);
+    expect(errors.length).toBe(0);
+  });
+
+  it('accepts type=text without options', async () => {
+    const field = plainToInstance(CredentialFieldDTO, { key: 'host', displayName: 'Host', type: 'text', required: true });
+    const errors = await validate(field);
+    expect(errors.length).toBe(0);
   });
 });

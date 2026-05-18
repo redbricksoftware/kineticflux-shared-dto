@@ -116,10 +116,10 @@ class CredentialFieldDTO {
      * Options for `type === 'select'` fields. Each option has a `value` (stored
      * in credsJson) and a `label` (shown in the UI).
      *
-     * Required when `type === 'select'`; the web modal skips rendering if this
-     * array is absent or empty (no-op rather than a hard error at the DTO level,
-     * because class-validator does not support `@ValidateIf`-style conditional
-     * required without a custom validator).
+     * **Required (and must be non-empty) when `type === 'select'`** — enforced by
+     * the `@ValidateIf` + `@IsArray` + `@ArrayMinSize(1)` decorators below. For
+     * any other `type`, the field is omitted from validation entirely and the
+     * web modal ignores it.
      */
     options;
     /**
@@ -149,8 +149,8 @@ __decorate([
     __metadata("design:type", String)
 ], CredentialFieldDTO.prototype, "info", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: ['text', 'password', 'url', 'pem', 'file', 'select'] }),
-    (0, class_validator_1.IsIn)(['text', 'password', 'url', 'pem', 'file', 'select']),
+    (0, swagger_1.ApiProperty)({ enum: ['text', 'password', 'url', 'pem', 'file', 'select', 'number'] }),
+    (0, class_validator_1.IsIn)(['text', 'password', 'url', 'pem', 'file', 'select', 'number']),
     __metadata("design:type", String)
 ], CredentialFieldDTO.prototype, "type", void 0);
 __decorate([
@@ -166,12 +166,10 @@ __decorate([
     __metadata("design:type", Array)
 ], CredentialFieldDTO.prototype, "accept", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
-        type: [CredentialFieldOptionDTO],
-        description: 'Required when type is "select". Dropdown choices rendered in the credential modal.',
-    }),
-    (0, class_validator_1.IsOptional)(),
+    (0, swagger_1.ApiProperty)({ required: false, type: () => [CredentialFieldOptionDTO] }),
+    (0, class_validator_1.ValidateIf)((o) => o.type === 'select'),
     (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ArrayMinSize)(1),
     (0, class_validator_1.ValidateNested)({ each: true }),
     (0, class_transformer_1.Type)(() => CredentialFieldOptionDTO),
     __metadata("design:type", Array)

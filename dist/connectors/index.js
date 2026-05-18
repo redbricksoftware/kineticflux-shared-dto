@@ -22,5 +22,6 @@ __exportStar(require("./connectorInstance.dto"), exports);
 __exportStar(require("./connectorInstanceUsage.dto"), exports);
 __exportStar(require("./connectorPreviewTest.dto"), exports);
 __exportStar(require("./credential-schema.dto"), exports);
+__exportStar(require("./credential-classification.util"), exports);
 __exportStar(require("./credential-test.dto"), exports);
 __exportStar(require("./credentials"), exports);

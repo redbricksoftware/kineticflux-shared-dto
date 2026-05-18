@@ -1,4 +1,4 @@
-export type CredentialFieldType = 'text' | 'password' | 'url' | 'pem' | 'file' | 'select';
+export type CredentialFieldType = 'text' | 'password' | 'url' | 'pem' | 'file' | 'select' | 'number';
 /**
  * A single option in a `select` field.
  */
@@ -80,10 +80,10 @@ export declare class CredentialFieldDTO {
      * Options for `type === 'select'` fields. Each option has a `value` (stored
      * in credsJson) and a `label` (shown in the UI).
      *
-     * Required when `type === 'select'`; the web modal skips rendering if this
-     * array is absent or empty (no-op rather than a hard error at the DTO level,
-     * because class-validator does not support `@ValidateIf`-style conditional
-     * required without a custom validator).
+     * **Required (and must be non-empty) when `type === 'select'`** — enforced by
+     * the `@ValidateIf` + `@IsArray` + `@ArrayMinSize(1)` decorators below. For
+     * any other `type`, the field is omitted from validation entirely and the
+     * web modal ignores it.
      */
     options?: CredentialFieldOptionDTO[];
     /**

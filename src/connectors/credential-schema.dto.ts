@@ -1,8 +1,8 @@
 import { Type } from 'class-transformer';
-import { ArrayMinSize, IsArray, IsBoolean, IsIn, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { ArrayMinSize, IsArray, IsBoolean, IsIn, IsOptional, IsString, ValidateIf, ValidateNested } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
-export type CredentialFieldType = 'text' | 'password' | 'url' | 'pem' | 'file' | 'select';
+export type CredentialFieldType = 'text' | 'password' | 'url' | 'pem' | 'file' | 'select' | 'number';
 
 /**
  * A single option in a `select` field.
@@ -100,8 +100,8 @@ export class CredentialFieldDTO {
    * }
    * ```
    */
-  @ApiProperty({ enum: ['text', 'password', 'url', 'pem', 'file', 'select'] })
-  @IsIn(['text', 'password', 'url', 'pem', 'file', 'select'])
+  @ApiProperty({ enum: ['text', 'password', 'url', 'pem', 'file', 'select', 'number'] })
+  @IsIn(['text', 'password', 'url', 'pem', 'file', 'select', 'number'])
   type!: CredentialFieldType;
 
   @ApiProperty()
@@ -118,17 +118,15 @@ export class CredentialFieldDTO {
    * Options for `type === 'select'` fields. Each option has a `value` (stored
    * in credsJson) and a `label` (shown in the UI).
    *
-   * Required when `type === 'select'`; the web modal skips rendering if this
-   * array is absent or empty (no-op rather than a hard error at the DTO level,
-   * because class-validator does not support `@ValidateIf`-style conditional
-   * required without a custom validator).
+   * **Required (and must be non-empty) when `type === 'select'`** — enforced by
+   * the `@ValidateIf` + `@IsArray` + `@ArrayMinSize(1)` decorators below. For
+   * any other `type`, the field is omitted from validation entirely and the
+   * web modal ignores it.
    */
-  @ApiPropertyOptional({
-    type: [CredentialFieldOptionDTO],
-    description: 'Required when type is "select". Dropdown choices rendered in the credential modal.',
-  })
-  @IsOptional()
+  @ApiProperty({ required: false, type: () => [CredentialFieldOptionDTO] })
+  @ValidateIf((o: CredentialFieldDTO) => o.type === 'select')
   @IsArray()
+  @ArrayMinSize(1)
   @ValidateNested({ each: true })
   @Type(() => CredentialFieldOptionDTO)
   options?: CredentialFieldOptionDTO[];
