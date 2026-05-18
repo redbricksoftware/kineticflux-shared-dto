@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsEnum, IsISO8601, IsObject, IsOptional, IsString, IsUUID, Length } from 'class-validator';
+import { IsBoolean, IsEnum, IsISO8601, IsNotEmptyObject, IsObject, IsOptional, IsString, IsUUID, Length } from 'class-validator';
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum';
 import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum';
@@ -190,13 +190,15 @@ export class UpdateConnectorInstanceDTO {
   @ApiPropertyOptional({
     description:
       'Partial credential update — fields listed here are merged on top of the existing credsJson.' +
-      ' Only non-secret fields should be sent; the existing Vault envelope (secret fields) is left untouched.' +
+      ' The svc always performs a full Vault envelope rotation on patch (load current, merge, split, write new SecretRef).' +
       ' Mutually exclusive with credsJson: provide one or the other, never both.' +
-      ' Use credsJson for full credential rotation (including secret fields).',
+      ' Use credsJson for full credential replacement (all fields at once).' +
+      ' Must be a non-empty object.',
     type: 'object',
     additionalProperties: true,
     example: { clientId: 'new-client-id', region: 'eu-west-1' },
   })
+  @IsNotEmptyObject()
   @IsObject()
   @IsOptional()
   credsJsonPatch?: Record<string, unknown>;
