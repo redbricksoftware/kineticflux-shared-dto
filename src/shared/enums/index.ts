@@ -37,3 +37,5 @@ export * from './eval-presence.enum';
 export * from './eval-matcher.enum';
 export * from './quote-status.enum';
 export * from './quote-close-reason.enum';
+export * from './connectorEnvironment.enum';
+export * from './credentialTestStatus.enum';

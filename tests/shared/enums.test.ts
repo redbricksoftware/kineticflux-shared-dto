@@ -1,0 +1,14 @@
+import { ConnectorEnvironmentENUM, CredentialTestStatusENUM } from '../../src/shared/enums';
+
+describe('connector enums', () => {
+  it('ConnectorEnvironmentENUM has SANDBOX and PRODUCTION', () => {
+    expect(ConnectorEnvironmentENUM.SANDBOX).toBe('SANDBOX');
+    expect(ConnectorEnvironmentENUM.PRODUCTION).toBe('PRODUCTION');
+  });
+
+  it('CredentialTestStatusENUM has VERIFIED, FAILED, NOT_TESTED', () => {
+    expect(CredentialTestStatusENUM.VERIFIED).toBe('VERIFIED');
+    expect(CredentialTestStatusENUM.FAILED).toBe('FAILED');
+    expect(CredentialTestStatusENUM.NOT_TESTED).toBe('NOT_TESTED');
+  });
+});
