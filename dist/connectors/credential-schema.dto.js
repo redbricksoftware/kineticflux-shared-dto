@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CredentialSchemaDTO = exports.CredentialFieldDTO = exports.CredentialFieldRequiredWhenDTO = exports.CredentialFieldOptionDTO = void 0;
+exports.discriminatorFieldKeys = discriminatorFieldKeys;
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const swagger_1 = require("@nestjs/swagger");
@@ -224,3 +225,26 @@ __decorate([
     (0, class_transformer_1.Type)(() => CredentialFieldDTO),
     __metadata("design:type", Array)
 ], CredentialSchemaDTO.prototype, "fields", void 0);
+/**
+ * Collect the keys of all fields that drive other fields' visibility/required
+ * behavior — i.e. the targets of `requiredWhen.fieldKey`. The
+ * `credsJsonPatch` fast-path must rotate when any of these change, because
+ * changing a discriminator can hide/reveal conditional fields whose
+ * required-ness depends on it.
+ *
+ * IF a new conditional-visibility/required mechanism is added to
+ * `CredentialFieldDTO` (e.g. `visibleWhen`, `enabledWhen`, `dependsOn`),
+ * EXTEND this function to collect those keys too — otherwise the fast-path
+ * mistakenly merges a discriminator-equivalent into metadata.
+ *
+ * Lives next to the DTO definition so an evolution of `CredentialFieldDTO`'s
+ * conditional-shape surface area updates the helper atomically.
+ */
+function discriminatorFieldKeys(schema) {
+    const keys = new Set();
+    for (const field of schema.fields) {
+        if (field.requiredWhen?.fieldKey)
+            keys.add(field.requiredWhen.fieldKey);
+    }
+    return keys;
+}

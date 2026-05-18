@@ -108,3 +108,19 @@ export declare class CredentialSchemaDTO {
     helpUrl?: string;
     fields: CredentialFieldDTO[];
 }
+/**
+ * Collect the keys of all fields that drive other fields' visibility/required
+ * behavior — i.e. the targets of `requiredWhen.fieldKey`. The
+ * `credsJsonPatch` fast-path must rotate when any of these change, because
+ * changing a discriminator can hide/reveal conditional fields whose
+ * required-ness depends on it.
+ *
+ * IF a new conditional-visibility/required mechanism is added to
+ * `CredentialFieldDTO` (e.g. `visibleWhen`, `enabledWhen`, `dependsOn`),
+ * EXTEND this function to collect those keys too — otherwise the fast-path
+ * mistakenly merges a discriminator-equivalent into metadata.
+ *
+ * Lives next to the DTO definition so an evolution of `CredentialFieldDTO`'s
+ * conditional-shape surface area updates the helper atomically.
+ */
+export declare function discriminatorFieldKeys(schema: CredentialSchemaDTO): Set<string>;

@@ -1,6 +1,6 @@
 import { validate, validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CredentialFieldDTO, CredentialSchemaDTO } from '../../src/connectors/credential-schema.dto';
+import { CredentialFieldDTO, CredentialSchemaDTO, discriminatorFieldKeys } from '../../src/connectors/credential-schema.dto';
 
 describe('CredentialSchemaDTO', () => {
   it('accepts a well-formed ADP schema', () => {
@@ -194,5 +194,56 @@ describe('CredentialFieldDTO validation', () => {
     const field = plainToInstance(CredentialFieldDTO, { key: 'host', displayName: 'Host', type: 'text', required: true });
     const errors = await validate(field);
     expect(errors.length).toBe(0);
+  });
+});
+
+describe('discriminatorFieldKeys', () => {
+  // The helper drives the credsJsonPatch fast-path / rotate-path decision in
+  // svc. Its contract: collect the keys of every field referenced by
+  // another field's `requiredWhen.fieldKey`. Schemas without any
+  // `requiredWhen` produce an empty set.
+  it('collects every key referenced by a requiredWhen.fieldKey (SFTP discriminator)', () => {
+    const schema: CredentialSchemaDTO = {
+      vendor: 'sftp', testable: true,
+      fields: [
+        { key: 'host',     displayName: 'Host',     type: 'text',     required: true },
+        { key: 'username', displayName: 'Username', type: 'text',     required: true },
+        { key: 'authMode', displayName: 'Mode',     type: 'select',   required: true,
+          options: [{ value: 'password', label: 'Password' }, { value: 'ssh_key', label: 'SSH Key' }] },
+        { key: 'password',   displayName: 'Password',   type: 'password', required: false,
+          requiredWhen: { fieldKey: 'authMode', equals: 'password' } },
+        { key: 'privateKey', displayName: 'Private Key', type: 'pem', required: false,
+          requiredWhen: { fieldKey: 'authMode', equals: ['ssh_key'] } },
+      ],
+    };
+    expect(discriminatorFieldKeys(schema)).toEqual(new Set(['authMode']));
+  });
+
+  it('returns an empty set for a schema with no requiredWhen anywhere (ADP)', () => {
+    const schema: CredentialSchemaDTO = {
+      vendor: 'adp', testable: true,
+      fields: [
+        { key: 'clientId',       displayName: 'Client ID',     type: 'text',     required: true },
+        { key: 'clientSecret',   displayName: 'Client Secret', type: 'password', required: true },
+        { key: 'certificatePem', displayName: 'Cert (PEM)',    type: 'pem',      required: true },
+        { key: 'privateKeyPem',  displayName: 'Key (PEM)',     type: 'pem',      required: true },
+      ],
+    };
+    expect(discriminatorFieldKeys(schema)).toEqual(new Set());
+  });
+
+  it('de-duplicates when multiple fields point at the same discriminator', () => {
+    const schema: CredentialSchemaDTO = {
+      vendor: 'sftp', testable: true,
+      fields: [
+        { key: 'authMode', displayName: 'Mode', type: 'select', required: true,
+          options: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }] },
+        { key: 'fieldA', displayName: 'A', type: 'text', required: false,
+          requiredWhen: { fieldKey: 'authMode', equals: 'a' } },
+        { key: 'fieldB', displayName: 'B', type: 'text', required: false,
+          requiredWhen: { fieldKey: 'authMode', equals: 'b' } },
+      ],
+    };
+    expect(discriminatorFieldKeys(schema)).toEqual(new Set(['authMode']));
   });
 });
