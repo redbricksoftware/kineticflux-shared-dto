@@ -1,7 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsEnum, IsObject, IsOptional, IsString, IsUUID, Length } from 'class-validator';
+import { IsBoolean, IsEnum, IsISO8601, IsObject, IsOptional, IsString, IsUUID, Length } from 'class-validator';
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum';
+import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum';
+import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum';
 
 export class CreateConnectorInstanceDTO {
   @ApiProperty({
@@ -63,6 +65,35 @@ export class CreateConnectorInstanceDTO {
   @IsObject()
   @IsOptional()
   metadata?: Record<string, unknown>;
+
+  @ApiProperty({
+    description: 'Deployment environment: SANDBOX for testing or PRODUCTION for live use.',
+    enum: ConnectorEnvironmentENUM,
+    enumName: 'ConnectorEnvironmentENUM',
+    example: ConnectorEnvironmentENUM.PRODUCTION,
+  })
+  @IsEnum(ConnectorEnvironmentENUM)
+  environment: ConnectorEnvironmentENUM;
+
+  @ApiPropertyOptional({
+    description: 'Credential verification status; only set if the user ran a Test before Save.',
+    enum: CredentialTestStatusENUM,
+    enumName: 'CredentialTestStatusENUM',
+    example: CredentialTestStatusENUM.VERIFIED,
+  })
+  @IsEnum(CredentialTestStatusENUM)
+  @IsOptional()
+  lastTestStatus?: CredentialTestStatusENUM;
+
+  @ApiPropertyOptional({
+    description: 'ISO datetime when the credential was last tested; null if never tested.',
+    example: '2026-05-17T20:00:00.000Z',
+    type: String,
+    format: 'date-time',
+  })
+  @IsISO8601()
+  @IsOptional()
+  lastTestedAt?: string;
 }
 
 export class UpdateConnectorInstanceDTO {
@@ -125,6 +156,36 @@ export class UpdateConnectorInstanceDTO {
   @IsObject()
   @IsOptional()
   metadata?: Record<string, unknown>;
+
+  @ApiPropertyOptional({
+    description: 'Deployment environment: SANDBOX for testing or PRODUCTION for live use.',
+    enum: ConnectorEnvironmentENUM,
+    enumName: 'ConnectorEnvironmentENUM',
+    example: ConnectorEnvironmentENUM.PRODUCTION,
+  })
+  @IsEnum(ConnectorEnvironmentENUM)
+  @IsOptional()
+  environment?: ConnectorEnvironmentENUM;
+
+  @ApiPropertyOptional({
+    description: 'Credential verification status.',
+    enum: CredentialTestStatusENUM,
+    enumName: 'CredentialTestStatusENUM',
+    example: CredentialTestStatusENUM.VERIFIED,
+  })
+  @IsEnum(CredentialTestStatusENUM)
+  @IsOptional()
+  lastTestStatus?: CredentialTestStatusENUM;
+
+  @ApiPropertyOptional({
+    description: 'ISO datetime when the credential was last tested.',
+    example: '2026-05-17T20:00:00.000Z',
+    type: String,
+    format: 'date-time',
+  })
+  @IsISO8601()
+  @IsOptional()
+  lastTestedAt?: string;
 }
 
 export class ConnectorInstanceRowDTO {
@@ -256,4 +317,30 @@ export class ConnectorInstanceRowDTO {
     nullable: true,
   })
   createdBy: string | null;
+
+  @ApiProperty({
+    description: 'Deployment environment: SANDBOX for testing or PRODUCTION for live use.',
+    enum: ConnectorEnvironmentENUM,
+    enumName: 'ConnectorEnvironmentENUM',
+    example: ConnectorEnvironmentENUM.PRODUCTION,
+  })
+  environment: ConnectorEnvironmentENUM;
+
+  @ApiPropertyOptional({
+    description: 'Credential verification status; null if never tested.',
+    enum: CredentialTestStatusENUM,
+    enumName: 'CredentialTestStatusENUM',
+    example: CredentialTestStatusENUM.VERIFIED,
+    nullable: true,
+  })
+  lastTestStatus: CredentialTestStatusENUM | null;
+
+  @ApiPropertyOptional({
+    description: 'ISO datetime when the credential was last tested; null if never tested.',
+    example: '2026-05-17T20:00:00.000Z',
+    type: String,
+    format: 'date-time',
+    nullable: true,
+  })
+  lastTestedAt: string | null;
 }
