@@ -6,9 +6,9 @@ describe('connector enums', () => {
     expect(ConnectorEnvironmentENUM.PRODUCTION).toBe('PRODUCTION');
   });
 
-  it('CredentialTestStatusENUM has VERIFIED, FAILED, NOT_TESTED', () => {
+  it('CredentialTestStatusENUM has VERIFIED and FAILED only (untested instances carry null)', () => {
     expect(CredentialTestStatusENUM.VERIFIED).toBe('VERIFIED');
     expect(CredentialTestStatusENUM.FAILED).toBe('FAILED');
-    expect(CredentialTestStatusENUM.NOT_TESTED).toBe('NOT_TESTED');
+    expect(Object.values(CredentialTestStatusENUM)).toEqual(['VERIFIED', 'FAILED']);
   });
 });

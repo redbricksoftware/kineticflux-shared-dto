@@ -5,5 +5,4 @@ var CredentialTestStatusENUM;
 (function (CredentialTestStatusENUM) {
     CredentialTestStatusENUM["VERIFIED"] = "VERIFIED";
     CredentialTestStatusENUM["FAILED"] = "FAILED";
-    CredentialTestStatusENUM["NOT_TESTED"] = "NOT_TESTED";
 })(CredentialTestStatusENUM || (exports.CredentialTestStatusENUM = CredentialTestStatusENUM = {}));
