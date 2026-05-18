@@ -53,3 +53,5 @@ __exportStar(require("./eval-presence.enum"), exports);
 __exportStar(require("./eval-matcher.enum"), exports);
 __exportStar(require("./quote-status.enum"), exports);
 __exportStar(require("./quote-close-reason.enum"), exports);
+__exportStar(require("./connectorEnvironment.enum"), exports);
+__exportStar(require("./credentialTestStatus.enum"), exports);

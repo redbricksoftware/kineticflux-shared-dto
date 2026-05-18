@@ -14,6 +14,8 @@ const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const connectorAuthType_enum_1 = require("../shared/enums/connectorAuthType.enum");
 const connectorStatus_enum_1 = require("../shared/enums/connectorStatus.enum");
+const connectorEnvironment_enum_1 = require("../shared/enums/connectorEnvironment.enum");
+const credentialTestStatus_enum_1 = require("../shared/enums/credentialTestStatus.enum");
 class CreateConnectorInstanceDTO {
     connectorId;
     name;
@@ -21,6 +23,9 @@ class CreateConnectorInstanceDTO {
     credsJson;
     authType;
     metadata;
+    environment;
+    lastTestStatus;
+    lastTestedAt;
 }
 exports.CreateConnectorInstanceDTO = CreateConnectorInstanceDTO;
 __decorate([
@@ -89,6 +94,38 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], CreateConnectorInstanceDTO.prototype, "metadata", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Deployment environment: SANDBOX for testing or PRODUCTION for live use.',
+        enum: connectorEnvironment_enum_1.ConnectorEnvironmentENUM,
+        enumName: 'ConnectorEnvironmentENUM',
+        example: connectorEnvironment_enum_1.ConnectorEnvironmentENUM.PRODUCTION,
+    }),
+    (0, class_validator_1.IsEnum)(connectorEnvironment_enum_1.ConnectorEnvironmentENUM),
+    __metadata("design:type", String)
+], CreateConnectorInstanceDTO.prototype, "environment", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Credential verification status; only set if the user ran a Test before Save.',
+        enum: credentialTestStatus_enum_1.CredentialTestStatusENUM,
+        enumName: 'CredentialTestStatusENUM',
+        example: credentialTestStatus_enum_1.CredentialTestStatusENUM.VERIFIED,
+    }),
+    (0, class_validator_1.IsEnum)(credentialTestStatus_enum_1.CredentialTestStatusENUM),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateConnectorInstanceDTO.prototype, "lastTestStatus", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'ISO datetime when the credential was last tested; null if never tested.',
+        example: '2026-05-17T20:00:00.000Z',
+        type: String,
+        format: 'date-time',
+    }),
+    (0, class_validator_1.IsISO8601)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateConnectorInstanceDTO.prototype, "lastTestedAt", void 0);
 class UpdateConnectorInstanceDTO {
     name;
     secretRefId;
@@ -96,6 +133,9 @@ class UpdateConnectorInstanceDTO {
     credsJson;
     authType;
     metadata;
+    environment;
+    lastTestStatus;
+    lastTestedAt;
 }
 exports.UpdateConnectorInstanceDTO = UpdateConnectorInstanceDTO;
 __decorate([
@@ -164,6 +204,39 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], UpdateConnectorInstanceDTO.prototype, "metadata", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Deployment environment: SANDBOX for testing or PRODUCTION for live use.',
+        enum: connectorEnvironment_enum_1.ConnectorEnvironmentENUM,
+        enumName: 'ConnectorEnvironmentENUM',
+        example: connectorEnvironment_enum_1.ConnectorEnvironmentENUM.PRODUCTION,
+    }),
+    (0, class_validator_1.IsEnum)(connectorEnvironment_enum_1.ConnectorEnvironmentENUM),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateConnectorInstanceDTO.prototype, "environment", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Credential verification status.',
+        enum: credentialTestStatus_enum_1.CredentialTestStatusENUM,
+        enumName: 'CredentialTestStatusENUM',
+        example: credentialTestStatus_enum_1.CredentialTestStatusENUM.VERIFIED,
+    }),
+    (0, class_validator_1.IsEnum)(credentialTestStatus_enum_1.CredentialTestStatusENUM),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateConnectorInstanceDTO.prototype, "lastTestStatus", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'ISO datetime when the credential was last tested.',
+        example: '2026-05-17T20:00:00.000Z',
+        type: String,
+        format: 'date-time',
+    }),
+    (0, class_validator_1.IsISO8601)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], UpdateConnectorInstanceDTO.prototype, "lastTestedAt", void 0);
 class ConnectorInstanceRowDTO {
     connectorInstanceId;
     organizationId;
@@ -181,6 +254,9 @@ class ConnectorInstanceRowDTO {
     createdAt;
     updatedAt;
     createdBy;
+    environment;
+    lastTestStatus;
+    lastTestedAt;
 }
 exports.ConnectorInstanceRowDTO = ConnectorInstanceRowDTO;
 __decorate([
@@ -328,3 +404,32 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], ConnectorInstanceRowDTO.prototype, "createdBy", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Deployment environment: SANDBOX for testing or PRODUCTION for live use.',
+        enum: connectorEnvironment_enum_1.ConnectorEnvironmentENUM,
+        enumName: 'ConnectorEnvironmentENUM',
+        example: connectorEnvironment_enum_1.ConnectorEnvironmentENUM.PRODUCTION,
+    }),
+    __metadata("design:type", String)
+], ConnectorInstanceRowDTO.prototype, "environment", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Credential verification status; null if never tested.',
+        enum: credentialTestStatus_enum_1.CredentialTestStatusENUM,
+        enumName: 'CredentialTestStatusENUM',
+        example: credentialTestStatus_enum_1.CredentialTestStatusENUM.VERIFIED,
+        nullable: true,
+    }),
+    __metadata("design:type", Object)
+], ConnectorInstanceRowDTO.prototype, "lastTestStatus", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'ISO datetime when the credential was last tested; null if never tested.',
+        example: '2026-05-17T20:00:00.000Z',
+        type: String,
+        format: 'date-time',
+        nullable: true,
+    }),
+    __metadata("design:type", Object)
+], ConnectorInstanceRowDTO.prototype, "lastTestedAt", void 0);

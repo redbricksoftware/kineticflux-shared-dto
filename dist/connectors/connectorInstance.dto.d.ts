@@ -1,5 +1,7 @@
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum';
+import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum';
+import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum';
 export declare class CreateConnectorInstanceDTO {
     connectorId: string;
     name: string;
@@ -7,6 +9,9 @@ export declare class CreateConnectorInstanceDTO {
     credsJson?: Record<string, unknown>;
     authType?: ConnectorAuthTypeENUM;
     metadata?: Record<string, unknown>;
+    environment: ConnectorEnvironmentENUM;
+    lastTestStatus?: CredentialTestStatusENUM;
+    lastTestedAt?: string;
 }
 export declare class UpdateConnectorInstanceDTO {
     name?: string;
@@ -15,6 +20,9 @@ export declare class UpdateConnectorInstanceDTO {
     credsJson?: Record<string, unknown>;
     authType?: ConnectorAuthTypeENUM;
     metadata?: Record<string, unknown>;
+    environment?: ConnectorEnvironmentENUM;
+    lastTestStatus?: CredentialTestStatusENUM;
+    lastTestedAt?: string;
 }
 export declare class ConnectorInstanceRowDTO {
     connectorInstanceId: string;
@@ -33,4 +41,7 @@ export declare class ConnectorInstanceRowDTO {
     createdAt: string;
     updatedAt: string;
     createdBy: string | null;
+    environment: ConnectorEnvironmentENUM;
+    lastTestStatus: CredentialTestStatusENUM | null;
+    lastTestedAt: string | null;
 }
