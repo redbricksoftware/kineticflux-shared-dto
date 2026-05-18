@@ -4,6 +4,8 @@ import { Organization } from '../auth/organization.entity';
 import { SecretRef } from '../secrets/secretRef.entity';
 import { Connector } from './connector.entity';
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
+import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum';
+import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum';
 export declare class ConnectorInstance {
     connectorInstanceId: string;
     organizationId: string;
@@ -17,5 +19,8 @@ export declare class ConnectorInstance {
     enabled: boolean;
     lastUsedAt: Date | null;
     metadata: Record<string, unknown> | null;
+    environment: ConnectorEnvironmentENUM;
+    lastTestStatus: CredentialTestStatusENUM | null;
+    lastTestedAt: Date | null;
     standardFields: StandardFields;
 }

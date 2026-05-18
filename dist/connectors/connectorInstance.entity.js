@@ -18,6 +18,8 @@ const organization_entity_1 = require("../auth/organization.entity");
 const secretRef_entity_1 = require("../secrets/secretRef.entity");
 const connector_entity_1 = require("./connector.entity");
 const connectorAuthType_enum_1 = require("../shared/enums/connectorAuthType.enum");
+const connectorEnvironment_enum_1 = require("../shared/enums/connectorEnvironment.enum");
+const credentialTestStatus_enum_1 = require("../shared/enums/credentialTestStatus.enum");
 let ConnectorInstance = class ConnectorInstance {
     connectorInstanceId;
     organizationId;
@@ -31,6 +33,9 @@ let ConnectorInstance = class ConnectorInstance {
     enabled;
     lastUsedAt;
     metadata;
+    environment;
+    lastTestStatus;
+    lastTestedAt;
     standardFields;
 };
 exports.ConnectorInstance = ConnectorInstance;
@@ -144,6 +149,50 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], ConnectorInstance.prototype, "metadata", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Label-only environment marker (Sandbox vs Production). Does not affect runtime URLs.',
+        enum: connectorEnvironment_enum_1.ConnectorEnvironmentENUM,
+        enumName: 'ConnectorEnvironmentENUM',
+        example: connectorEnvironment_enum_1.ConnectorEnvironmentENUM.PRODUCTION,
+        default: connectorEnvironment_enum_1.ConnectorEnvironmentENUM.PRODUCTION,
+    }),
+    (0, typeorm_1.Column)({
+        type: 'enum',
+        enum: connectorEnvironment_enum_1.ConnectorEnvironmentENUM,
+        enumName: 'connector_instances_environment_enum',
+        default: connectorEnvironment_enum_1.ConnectorEnvironmentENUM.PRODUCTION,
+        nullable: false,
+    }),
+    __metadata("design:type", String)
+], ConnectorInstance.prototype, "environment", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Outcome of the most recent credential Test. Null if the instance has never been tested.',
+        enum: credentialTestStatus_enum_1.CredentialTestStatusENUM,
+        enumName: 'CredentialTestStatusENUM',
+        example: credentialTestStatus_enum_1.CredentialTestStatusENUM.VERIFIED,
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({
+        type: 'enum',
+        enum: credentialTestStatus_enum_1.CredentialTestStatusENUM,
+        enumName: 'connector_instances_lastteststatus_enum',
+        nullable: true,
+    }),
+    __metadata("design:type", Object)
+], ConnectorInstance.prototype, "lastTestStatus", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Timestamp of the most recent credential Test. Null if never tested.',
+        example: '2026-05-17T20:00:00.000Z',
+        type: String,
+        format: 'date-time',
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], ConnectorInstance.prototype, "lastTestedAt", void 0);
 __decorate([
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
     __metadata("design:type", standardField_entity_1.StandardFields)

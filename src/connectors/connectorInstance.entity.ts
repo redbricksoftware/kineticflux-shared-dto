@@ -6,6 +6,8 @@ import { Organization } from '../auth/organization.entity';
 import { SecretRef } from '../secrets/secretRef.entity';
 import { Connector } from './connector.entity';
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
+import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum';
+import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum';
 
 @Unique('UQ_connector_instances_org_name', ['organizationId', 'name'])
 @Index('IX_connector_instances_org_connector', ['organizationId', 'connectorId'])
@@ -108,6 +110,47 @@ export class ConnectorInstance {
   })
   @Column({ type: 'jsonb', nullable: true })
   metadata: Record<string, unknown> | null;
+
+  @ApiProperty({
+    description: 'Label-only environment marker (Sandbox vs Production). Does not affect runtime URLs.',
+    enum: ConnectorEnvironmentENUM,
+    enumName: 'ConnectorEnvironmentENUM',
+    example: ConnectorEnvironmentENUM.PRODUCTION,
+    default: ConnectorEnvironmentENUM.PRODUCTION,
+  })
+  @Column({
+    type: 'enum',
+    enum: ConnectorEnvironmentENUM,
+    enumName: 'connector_instances_environment_enum',
+    default: ConnectorEnvironmentENUM.PRODUCTION,
+    nullable: false,
+  })
+  environment: ConnectorEnvironmentENUM;
+
+  @ApiPropertyOptional({
+    description: 'Outcome of the most recent credential Test. Null if the instance has never been tested.',
+    enum: CredentialTestStatusENUM,
+    enumName: 'CredentialTestStatusENUM',
+    example: CredentialTestStatusENUM.VERIFIED,
+    nullable: true,
+  })
+  @Column({
+    type: 'enum',
+    enum: CredentialTestStatusENUM,
+    enumName: 'connector_instances_lastteststatus_enum',
+    nullable: true,
+  })
+  lastTestStatus: CredentialTestStatusENUM | null;
+
+  @ApiPropertyOptional({
+    description: 'Timestamp of the most recent credential Test. Null if never tested.',
+    example: '2026-05-17T20:00:00.000Z',
+    type: String,
+    format: 'date-time',
+    nullable: true,
+  })
+  @Column({ type: 'timestamptz', nullable: true })
+  lastTestedAt: Date | null;
 
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
