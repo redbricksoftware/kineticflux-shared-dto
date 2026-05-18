@@ -31,5 +31,7 @@ export declare enum WebhookDeliveryResultENUM {
     /** Body was missing, malformed, or otherwise rejected (HTTP 400). */
     BAD_REQUEST = "BAD_REQUEST",
     /** Unexpected server-side error during ingress (HTTP 500). */
-    ERROR = "ERROR"
+    ERROR = "ERROR",
+    /** The flow this trigger belongs to has been soft-deleted (HTTP 410). */
+    FLOW_DELETED = "FLOW_DELETED"
 }
