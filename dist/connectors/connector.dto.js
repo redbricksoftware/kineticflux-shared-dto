@@ -141,7 +141,7 @@ __decorate([
 __decorate([
     (0, swagger_1.ApiProperty)({
         description: 'User-facing display name shown in the catalog UI.',
-        example: 'ADP Workforce Now',
+        example: 'ADP',
         type: String,
     }),
     (0, class_validator_1.IsString)(),
@@ -223,7 +223,7 @@ exports.UpdateCatalogConnectorDTO = UpdateCatalogConnectorDTO;
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'New display name shown in the catalog UI.',
-        example: 'ADP Workforce Now (Production)',
+        example: 'ADP (Production)',
         type: String,
     }),
     (0, class_validator_1.IsOptional)(),

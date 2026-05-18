@@ -97,7 +97,7 @@ export class CreateCatalogConnectorDTO {
 
   @ApiProperty({
     description: 'User-facing display name shown in the catalog UI.',
-    example: 'ADP Workforce Now',
+    example: 'ADP',
     type: String,
   })
   @IsString()
@@ -166,7 +166,7 @@ export class CreateCatalogConnectorDTO {
 export class UpdateCatalogConnectorDTO {
   @ApiPropertyOptional({
     description: 'New display name shown in the catalog UI.',
-    example: 'ADP Workforce Now (Production)',
+    example: 'ADP (Production)',
     type: String,
   })
   @IsOptional()
