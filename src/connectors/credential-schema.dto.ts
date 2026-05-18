@@ -76,7 +76,7 @@ export class CredentialFieldDTO {
    *   testable: true,
    *   fields: [
    *     { key: 'host', displayName: 'Host', type: 'text', required: true },
-   *     { key: 'port', displayName: 'Port', type: 'text', required: false },
+   *     { key: 'port', displayName: 'Port', type: 'number', required: false },
    *     { key: 'username', displayName: 'Username', type: 'text', required: true },
    *     { key: 'authMode', displayName: 'Auth Mode', type: 'select', required: true,
    *       options: [
