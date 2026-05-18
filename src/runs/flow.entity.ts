@@ -172,6 +172,34 @@ export class Flow {
   @Column({ type: 'varchar', length: 255, nullable: true })
   flowFailureContact: string | null;
 
+  // ─── Soft-delete fields ─────────────────────────────────────────────────
+
+  @ApiPropertyOptional({
+    description: 'When this flow was soft-deleted; null if active',
+    example: null,
+    type: String,
+    format: 'date-time',
+    nullable: true,
+  })
+  @Index()
+  @Column({ type: 'timestamptz', nullable: true })
+  deletedAt: Date | null;
+
+  @ApiPropertyOptional({
+    description: 'User who deleted this flow; null if active',
+    example: null,
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
+  @Column({ type: 'uuid', nullable: true })
+  deletedByUserId: string | null;
+
+  @ApiPropertyOptional({ description: 'User who deleted this flow (relation)', type: () => User, nullable: true })
+  @ManyToOne(() => User, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'deletedByUserId', referencedColumnName: 'userId' })
+  deletedByUser: Relation<User> | null;
+
   // ─── Standard audit fields ───────────────────────────────────────────────
 
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })

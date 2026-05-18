@@ -87,6 +87,10 @@ let Flow = class Flow {
      * Email delivery is deferred (Phase 3 of the alerts spec).
      */
     flowFailureContact;
+    // ─── Soft-delete fields ─────────────────────────────────────────────────
+    deletedAt;
+    deletedByUserId;
+    deletedByUser;
     // ─── Standard audit fields ───────────────────────────────────────────────
     standardFields;
     proServiceQuoteActive;
@@ -202,6 +206,35 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'varchar', length: 255, nullable: true }),
     __metadata("design:type", Object)
 ], Flow.prototype, "flowFailureContact", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'When this flow was soft-deleted; null if active',
+        example: null,
+        type: String,
+        format: 'date-time',
+        nullable: true,
+    }),
+    (0, typeorm_1.Index)(),
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "deletedAt", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'User who deleted this flow; null if active',
+        example: null,
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "deletedByUserId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'User who deleted this flow (relation)', type: () => user_entity_1.User, nullable: true }),
+    (0, typeorm_1.ManyToOne)(() => user_entity_1.User, { nullable: true, onDelete: 'SET NULL' }),
+    (0, typeorm_1.JoinColumn)({ name: 'deletedByUserId', referencedColumnName: 'userId' }),
+    __metadata("design:type", Object)
+], Flow.prototype, "deletedByUser", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => standardField_entity_1.StandardFields }),
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),

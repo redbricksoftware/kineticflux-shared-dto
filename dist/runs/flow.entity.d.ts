@@ -40,6 +40,9 @@ export declare class Flow {
      * Email delivery is deferred (Phase 3 of the alerts spec).
      */
     flowFailureContact: string | null;
+    deletedAt: Date | null;
+    deletedByUserId: string | null;
+    deletedByUser: Relation<User> | null;
     standardFields: StandardFields;
     proServiceQuoteActive: boolean;
 }

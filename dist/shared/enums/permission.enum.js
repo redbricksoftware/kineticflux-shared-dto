@@ -15,6 +15,7 @@ var PermissionENUM;
     PermissionENUM["FLOW_EDIT"] = "FLOW_EDIT";
     PermissionENUM["FLOW_EXECUTE"] = "FLOW_EXECUTE";
     PermissionENUM["FLOW_PUBLISH"] = "FLOW_PUBLISH";
+    PermissionENUM["FLOW_DELETE"] = "FLOW_DELETE";
     PermissionENUM["MEMBERSHIP_MANAGE"] = "MEMBERSHIP_MANAGE";
     PermissionENUM["SECRET_MANAGE"] = "SECRET_MANAGE";
     PermissionENUM["MANAGE_ORG_VAULT"] = "MANAGE_ORG_VAULT";
