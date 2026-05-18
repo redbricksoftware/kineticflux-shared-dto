@@ -199,7 +199,6 @@ export class UpdateConnectorInstanceDTO {
     example: { clientId: 'new-client-id', region: 'eu-west-1' },
   })
   @IsNotEmptyObject()
-  @IsObject()
   @IsOptional()
   credsJsonPatch?: Record<string, unknown>;
 }

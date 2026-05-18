@@ -250,7 +250,6 @@ __decorate([
         example: { clientId: 'new-client-id', region: 'eu-west-1' },
     }),
     (0, class_validator_1.IsNotEmptyObject)(),
-    (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], UpdateConnectorInstanceDTO.prototype, "credsJsonPatch", void 0);
