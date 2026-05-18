@@ -7,7 +7,6 @@ import {
   JoinColumn,
   ManyToOne,
   Relation,
-  Unique,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity';
 import { PrimaryUuidV7Column } from '../shared/decorators';
@@ -15,7 +14,15 @@ import { SecretKindENUM } from '../shared/enums/secretKind.enum';
 import { SecretRefMigrationStateENUM } from '../shared/enums/secretRefMigrationState.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 
-@Unique('UQ_secret_refs_org_name', ['organizationId', 'name'])
+// Partial unique index: an organization can have only ONE *active* SecretRef
+// with a given name. Soft-deleted rows (isActive = false) are retained for
+// audit purposes and intentionally excluded from the uniqueness constraint
+// so that credential rotation (which creates a new active ref before
+// soft-deleting the old) doesn't collide on the deterministic name.
+@Index('UQ_secret_refs_org_name', ['organizationId', 'name'], {
+  unique: true,
+  where: '"isActive" = true',
+})
 @Entity('secret_refs')
 export class SecretRef {
   @ApiProperty({

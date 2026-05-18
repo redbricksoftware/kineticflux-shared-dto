@@ -18,6 +18,11 @@ const decorators_1 = require("../shared/decorators");
 const secretKind_enum_1 = require("../shared/enums/secretKind.enum");
 const secretRefMigrationState_enum_1 = require("../shared/enums/secretRefMigrationState.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
+// Partial unique index: an organization can have only ONE *active* SecretRef
+// with a given name. Soft-deleted rows (isActive = false) are retained for
+// audit purposes and intentionally excluded from the uniqueness constraint
+// so that credential rotation (which creates a new active ref before
+// soft-deleting the old) doesn't collide on the deterministic name.
 let SecretRef = class SecretRef {
     secretRefId;
     organizationId;
@@ -138,7 +143,10 @@ __decorate([
     __metadata("design:type", String)
 ], SecretRef.prototype, "migrationState", void 0);
 exports.SecretRef = SecretRef = __decorate([
-    (0, typeorm_1.Unique)('UQ_secret_refs_org_name', ['organizationId', 'name']),
+    (0, typeorm_1.Index)('UQ_secret_refs_org_name', ['organizationId', 'name'], {
+        unique: true,
+        where: '"isActive" = true',
+    }),
     (0, typeorm_1.Entity)('secret_refs')
 ], SecretRef);
 class CreateSecretRefDTO {

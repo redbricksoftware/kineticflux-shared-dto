@@ -18,12 +18,7 @@ class CredentialTestRequestDTO {
 }
 exports.CredentialTestRequestDTO = CredentialTestRequestDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
-        description: 'Field values keyed by CredentialFieldDTO.key. SECRET-typed fields travel over TLS only. ' +
-            'Value type is unknown because the schema permits both string-typed fields (text/url/password/pem/file/select) ' +
-            'and number-typed fields (e.g. sftp.port) — the modal coerces each to its primitive at the boundary. ' +
-            'Strict per-field shape validation runs in CredentialTestController against the vendor schema.',
-    }),
+    (0, swagger_1.ApiProperty)({ description: 'Field values keyed by CredentialFieldDTO.key. SECRET-typed fields travel over TLS only.' }),
     (0, class_validator_1.IsObject)(),
     __metadata("design:type", Object)
 ], CredentialTestRequestDTO.prototype, "fields", void 0);

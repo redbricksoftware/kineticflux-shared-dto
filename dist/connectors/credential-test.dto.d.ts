@@ -1,6 +1,6 @@
 import { CredentialTestStatusENUM } from '../shared/enums';
 export declare class CredentialTestRequestDTO {
-    fields: Record<string, unknown>;
+    fields: Record<string, string>;
 }
 export declare class CredentialTestResponseDTO {
     status: CredentialTestStatusENUM;
