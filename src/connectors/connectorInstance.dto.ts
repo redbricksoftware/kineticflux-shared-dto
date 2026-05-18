@@ -186,6 +186,20 @@ export class UpdateConnectorInstanceDTO {
   @IsISO8601()
   @IsOptional()
   lastTestedAt?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'Partial credential update — fields listed here are merged on top of the existing credsJson.' +
+      ' Only non-secret fields should be sent; the existing Vault envelope (secret fields) is left untouched.' +
+      ' Mutually exclusive with credsJson: provide one or the other, never both.' +
+      ' Use credsJson for full credential rotation (including secret fields).',
+    type: 'object',
+    additionalProperties: true,
+    example: { clientId: 'new-client-id', region: 'eu-west-1' },
+  })
+  @IsObject()
+  @IsOptional()
+  credsJsonPatch?: Record<string, unknown>;
 }
 
 export class ConnectorInstanceRowDTO {

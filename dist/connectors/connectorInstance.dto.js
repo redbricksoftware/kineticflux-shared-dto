@@ -136,6 +136,7 @@ class UpdateConnectorInstanceDTO {
     environment;
     lastTestStatus;
     lastTestedAt;
+    credsJsonPatch;
 }
 exports.UpdateConnectorInstanceDTO = UpdateConnectorInstanceDTO;
 __decorate([
@@ -237,6 +238,20 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UpdateConnectorInstanceDTO.prototype, "lastTestedAt", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Partial credential update — fields listed here are merged on top of the existing credsJson.' +
+            ' Only non-secret fields should be sent; the existing Vault envelope (secret fields) is left untouched.' +
+            ' Mutually exclusive with credsJson: provide one or the other, never both.' +
+            ' Use credsJson for full credential rotation (including secret fields).',
+        type: 'object',
+        additionalProperties: true,
+        example: { clientId: 'new-client-id', region: 'eu-west-1' },
+    }),
+    (0, class_validator_1.IsObject)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], UpdateConnectorInstanceDTO.prototype, "credsJsonPatch", void 0);
 class ConnectorInstanceRowDTO {
     connectorInstanceId;
     organizationId;

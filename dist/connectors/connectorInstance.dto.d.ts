@@ -23,6 +23,7 @@ export declare class UpdateConnectorInstanceDTO {
     environment?: ConnectorEnvironmentENUM;
     lastTestStatus?: CredentialTestStatusENUM;
     lastTestedAt?: string;
+    credsJsonPatch?: Record<string, unknown>;
 }
 export declare class ConnectorInstanceRowDTO {
     connectorInstanceId: string;
