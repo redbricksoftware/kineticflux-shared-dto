@@ -9,17 +9,127 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CredentialSchemaDTO = exports.CredentialFieldDTO = void 0;
+exports.CredentialSchemaDTO = exports.CredentialFieldDTO = exports.CredentialFieldRequiredWhenDTO = exports.CredentialFieldOptionDTO = void 0;
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const swagger_1 = require("@nestjs/swagger");
+/**
+ * A single option in a `select` field.
+ */
+class CredentialFieldOptionDTO {
+    value;
+    label;
+}
+exports.CredentialFieldOptionDTO = CredentialFieldOptionDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CredentialFieldOptionDTO.prototype, "value", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CredentialFieldOptionDTO.prototype, "label", void 0);
+/**
+ * Conditional-visibility / conditional-required descriptor.
+ *
+ * When set on a field, the field is COMPLETELY HIDDEN (and its value excluded
+ * from the submit payload) unless the named sibling field's current form value
+ * matches `equals`. The modal evaluates this per-render.
+ *
+ * `equals` may be a single string or an array of strings (any-match).
+ */
+class CredentialFieldRequiredWhenDTO {
+    fieldKey;
+    /**
+     * The value (or values) the sibling field must equal for this field to become
+     * visible and required. Accepts either a single string or an array of strings;
+     * field is shown when the sibling matches any value in the array.
+     *
+     * NOTE: class-validator cannot easily enforce "string OR string[]" in a
+     * single decorator. We accept the array form here — the modal normalises a
+     * plain string to `[string]` before comparing, so both shapes work at runtime.
+     */
+    equals;
+}
+exports.CredentialFieldRequiredWhenDTO = CredentialFieldRequiredWhenDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'The key of the sibling field whose value drives visibility.' }),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CredentialFieldRequiredWhenDTO.prototype, "fieldKey", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] }),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Object)
+], CredentialFieldRequiredWhenDTO.prototype, "equals", void 0);
 class CredentialFieldDTO {
     key;
     displayName;
     info;
+    /**
+     * The UI control type for this field.
+     *
+     * - `text` / `password` / `url` → plain text input with the corresponding
+     *   `<input type>`.
+     * - `pem` / `file` → file-upload affordance; value is the file's text content.
+     * - `select` → dropdown (`<select>`). **`options` must be provided** when
+     *   `type === 'select'`; the modal skips rendering if `options` is absent or
+     *   empty.
+     *
+     * Example — SFTP discriminator schema (Task 27):
+     * ```ts
+     * {
+     *   vendor: 'sftp',
+     *   testable: true,
+     *   fields: [
+     *     { key: 'host', displayName: 'Host', type: 'text', required: true },
+     *     { key: 'port', displayName: 'Port', type: 'text', required: false },
+     *     { key: 'username', displayName: 'Username', type: 'text', required: true },
+     *     { key: 'authMode', displayName: 'Auth Mode', type: 'select', required: true,
+     *       options: [
+     *         { value: 'password', label: 'Password' },
+     *         { value: 'ssh_key', label: 'SSH Private Key' },
+     *         { value: 'ssh_key_with_passphrase', label: 'SSH Private Key + Passphrase' },
+     *       ],
+     *     },
+     *     { key: 'password', displayName: 'Password', type: 'password',
+     *       required: false,
+     *       requiredWhen: { fieldKey: 'authMode', equals: 'password' } },
+     *     { key: 'privateKey', displayName: 'Private Key (PEM)', type: 'pem',
+     *       required: false,
+     *       requiredWhen: { fieldKey: 'authMode', equals: ['ssh_key', 'ssh_key_with_passphrase'] },
+     *       accept: ['.pem', '.key', 'application/x-pem-file', 'text/plain'] },
+     *     { key: 'passphrase', displayName: 'Passphrase', type: 'password',
+     *       required: false,
+     *       requiredWhen: { fieldKey: 'authMode', equals: 'ssh_key_with_passphrase' } },
+     *     { key: 'hostKeyFingerprint', displayName: 'Server Host Key Fingerprint (SHA256:…)', type: 'text', required: false },
+     *   ],
+     * }
+     * ```
+     */
     type;
     required;
     accept;
+    /**
+     * Options for `type === 'select'` fields. Each option has a `value` (stored
+     * in credsJson) and a `label` (shown in the UI).
+     *
+     * Required when `type === 'select'`; the web modal skips rendering if this
+     * array is absent or empty (no-op rather than a hard error at the DTO level,
+     * because class-validator does not support `@ValidateIf`-style conditional
+     * required without a custom validator).
+     */
+    options;
+    /**
+     * When set, the field is COMPLETELY HIDDEN (and excluded from the submit
+     * payload) unless the named sibling field's current value matches `equals`.
+     * The field also becomes required when the condition is met (regardless of the
+     * static `required` flag) — callers should set `required: false` on
+     * conditional fields and rely on this descriptor for runtime required-ness.
+     */
+    requiredWhen;
 }
 exports.CredentialFieldDTO = CredentialFieldDTO;
 __decorate([
@@ -39,8 +149,8 @@ __decorate([
     __metadata("design:type", String)
 ], CredentialFieldDTO.prototype, "info", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: ['text', 'password', 'url', 'pem', 'file'] }),
-    (0, class_validator_1.IsIn)(['text', 'password', 'url', 'pem', 'file']),
+    (0, swagger_1.ApiProperty)({ enum: ['text', 'password', 'url', 'pem', 'file', 'select'] }),
+    (0, class_validator_1.IsIn)(['text', 'password', 'url', 'pem', 'file', 'select']),
     __metadata("design:type", String)
 ], CredentialFieldDTO.prototype, "type", void 0);
 __decorate([
@@ -55,6 +165,27 @@ __decorate([
     (0, class_validator_1.IsString)({ each: true }),
     __metadata("design:type", Array)
 ], CredentialFieldDTO.prototype, "accept", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        type: [CredentialFieldOptionDTO],
+        description: 'Required when type is "select". Dropdown choices rendered in the credential modal.',
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ValidateNested)({ each: true }),
+    (0, class_transformer_1.Type)(() => CredentialFieldOptionDTO),
+    __metadata("design:type", Array)
+], CredentialFieldDTO.prototype, "options", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        type: () => CredentialFieldRequiredWhenDTO,
+        description: 'Conditional-visibility rule. Field is hidden AND its value excluded from submit when the condition is not met.',
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.ValidateNested)(),
+    (0, class_transformer_1.Type)(() => CredentialFieldRequiredWhenDTO),
+    __metadata("design:type", CredentialFieldRequiredWhenDTO)
+], CredentialFieldDTO.prototype, "requiredWhen", void 0);
 class CredentialSchemaDTO {
     vendor;
     testable;

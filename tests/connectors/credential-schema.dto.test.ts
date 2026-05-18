@@ -27,4 +27,88 @@ describe('CredentialSchemaDTO', () => {
     const errors = validateSync(dto);
     expect(errors.length).toBeGreaterThan(0);
   });
+
+  it('accepts a well-formed SFTP-style schema with select + requiredWhen fields', () => {
+    const dto = plainToInstance(CredentialSchemaDTO, {
+      vendor: 'sftp',
+      testable: true,
+      fields: [
+        { key: 'host', displayName: 'Host', type: 'text', required: true },
+        { key: 'port', displayName: 'Port', type: 'text', required: false },
+        { key: 'username', displayName: 'Username', type: 'text', required: true },
+        {
+          key: 'authMode',
+          displayName: 'Auth Mode',
+          type: 'select',
+          required: true,
+          options: [
+            { value: 'password', label: 'Password' },
+            { value: 'ssh_key', label: 'SSH Private Key' },
+            { value: 'ssh_key_with_passphrase', label: 'SSH Private Key + Passphrase' },
+          ],
+        },
+        {
+          key: 'password',
+          displayName: 'Password',
+          type: 'password',
+          required: false,
+          requiredWhen: { fieldKey: 'authMode', equals: 'password' },
+        },
+        {
+          key: 'privateKey',
+          displayName: 'Private Key (PEM)',
+          type: 'pem',
+          required: false,
+          requiredWhen: { fieldKey: 'authMode', equals: ['ssh_key', 'ssh_key_with_passphrase'] },
+          accept: ['.pem', '.key', 'application/x-pem-file', 'text/plain'],
+        },
+        {
+          key: 'passphrase',
+          displayName: 'Passphrase',
+          type: 'password',
+          required: false,
+          requiredWhen: { fieldKey: 'authMode', equals: 'ssh_key_with_passphrase' },
+        },
+        { key: 'hostKeyFingerprint', displayName: 'Server Host Key Fingerprint (SHA256:…)', type: 'text', required: false },
+      ],
+    });
+    const errors = validateSync(dto, { whitelist: false });
+    expect(errors).toHaveLength(0);
+  });
+
+  it('accepts "select" as a valid field type (not rejected by @IsIn)', () => {
+    const dto = plainToInstance(CredentialSchemaDTO, {
+      vendor: 'test',
+      testable: false,
+      fields: [
+        {
+          key: 'mode',
+          displayName: 'Mode',
+          type: 'select',
+          required: true,
+          options: [{ value: 'a', label: 'A' }],
+        },
+      ],
+    });
+    const errors = validateSync(dto);
+    expect(errors).toHaveLength(0);
+  });
+
+  it('rejects a select field with malformed options (non-string value)', () => {
+    const dto = plainToInstance(CredentialSchemaDTO, {
+      vendor: 'test',
+      testable: false,
+      fields: [
+        {
+          key: 'mode',
+          displayName: 'Mode',
+          type: 'select',
+          required: true,
+          options: [{ value: 123, label: 'Bad' }],
+        },
+      ],
+    });
+    const errors = validateSync(dto);
+    expect(errors.length).toBeGreaterThan(0);
+  });
 });
