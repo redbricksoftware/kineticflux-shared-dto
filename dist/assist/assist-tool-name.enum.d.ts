@@ -13,5 +13,9 @@ export declare enum AssistToolNameENUM {
     PROPOSE_CONFIG_UPDATE = "propose_config_update",
     SUGGEST_PRO_SERVICE_QUOTE = "suggest_pro_service_quote",
     LIST_CONNECTOR_INSTANCES = "list_connector_instances",
-    CREATE_CONNECTOR_INSTANCE = "create_connector_instance"
+    CREATE_CONNECTOR_INSTANCE = "create_connector_instance",
+    GET_CREDENTIAL_SCHEMA = "get_credential_schema",
+    TEST_CREDENTIALS = "test_credentials",
+    UPDATE_CONNECTOR_INSTANCE = "update_connector_instance",
+    DELETE_CONNECTOR_INSTANCE = "delete_connector_instance"
 }

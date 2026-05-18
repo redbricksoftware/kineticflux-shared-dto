@@ -18,4 +18,8 @@ var AssistToolNameENUM;
     AssistToolNameENUM["SUGGEST_PRO_SERVICE_QUOTE"] = "suggest_pro_service_quote";
     AssistToolNameENUM["LIST_CONNECTOR_INSTANCES"] = "list_connector_instances";
     AssistToolNameENUM["CREATE_CONNECTOR_INSTANCE"] = "create_connector_instance";
+    AssistToolNameENUM["GET_CREDENTIAL_SCHEMA"] = "get_credential_schema";
+    AssistToolNameENUM["TEST_CREDENTIALS"] = "test_credentials";
+    AssistToolNameENUM["UPDATE_CONNECTOR_INSTANCE"] = "update_connector_instance";
+    AssistToolNameENUM["DELETE_CONNECTOR_INSTANCE"] = "delete_connector_instance";
 })(AssistToolNameENUM || (exports.AssistToolNameENUM = AssistToolNameENUM = {}));
