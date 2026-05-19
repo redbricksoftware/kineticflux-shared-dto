@@ -86,8 +86,7 @@ export type ValidationError = {
     secretRefId: string;
 } | {
     code: 'EMPTY_GRAPH';
-    reason: 'SOURCE_EMPTY' | 'SLICE_EMPTY';
-    targetVertexId?: string;
+    reason: 'SOURCE_EMPTY';
 };
 export interface SecretRefRow {
     secretRefId: string;
