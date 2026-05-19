@@ -26,12 +26,16 @@ import { StandardFields } from '../shared/models/standardField.entity';
  * full producer/consumer contract. The DB-level CHECK constraints encode the
  * ack-vs-resolve distinction (§3.4) and recovery-link invariants.
  */
-@Check(
-  // Only recovery alerts and CRITICAL incidents may carry resolvedAt.
-  // Plain non-recovery alerts use ackAt; resolvedAt stays NULL until either
-  // a recovery links them or a CRITICAL is manually resolved.
-  `"kind" IN ('RUN_RECOVERED','AUTH_RECOVERED') OR "resolvedAt" IS NULL OR "severity" = 'CRITICAL'`,
-)
+// NOTE (bug #13): there was a `kind IN ('RUN_RECOVERED','AUTH_RECOVERED') OR
+// "resolvedAt" IS NULL OR "severity" = 'CRITICAL'` CHECK here. It was
+// fundamentally wrong — Postgres CHECK runs on UPDATE as well as INSERT, so it
+// blocked the legitimate flow where the recovery handler sets resolvedAt on the
+// existing (non-recovery, non-CRITICAL) incident row. The active read model
+// across alerts.service / alertsQuery / alertsRetention all rely on a resolved
+// incident having resolvedAt set, so the constraint contradicted itself. The
+// INSERT-side intent (no resolved-on-insert) is already maintained by app code
+// in `insertFresh` and `insertRecoveryAndResolveIncident`, both of which hard-
+// code `resolvedAt: null` on the INSERT.
 @Check(
   // Only recovery kinds carry the back-pointer; forward incidents don't link.
   `"relatedAlertId" IS NULL OR "kind" IN ('RUN_RECOVERED','AUTH_RECOVERED')`,
