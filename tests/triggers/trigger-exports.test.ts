@@ -32,6 +32,7 @@ describe('triggers barrel exports', () => {
     expect(SignatureStrategyENUM.NONE).toBe('NONE');
     expect(WebhookDeliveryResultENUM.ACCEPTED).toBe('ACCEPTED');
     expect(WebhookDeliveryResultENUM.SIGNATURE_INVALID).toBe('SIGNATURE_INVALID');
+    expect(WebhookDeliveryResultENUM.TRIGGER_UNPUBLISHED).toBe('TRIGGER_UNPUBLISHED');
   });
 
   it('default webhook config has sane defaults matching the spec', () => {

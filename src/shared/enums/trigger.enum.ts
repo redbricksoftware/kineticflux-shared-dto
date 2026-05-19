@@ -36,4 +36,11 @@ export enum WebhookDeliveryResultENUM {
   ERROR = 'ERROR',
   /** The flow this trigger belongs to has been soft-deleted (HTTP 410). */
   FLOW_DELETED = 'FLOW_DELETED',
+  /**
+   * The trigger has no published presence — either the flow has never been
+   * published, or the trigger's vertex is not part of the current published
+   * version. The HTTP response is uniform 401 (matches NOT_FOUND) so external
+   * callers cannot tell draft-only triggers apart from non-existent ones.
+   */
+  TRIGGER_UNPUBLISHED = 'TRIGGER_UNPUBLISHED',
 }
