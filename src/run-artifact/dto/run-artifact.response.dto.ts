@@ -38,7 +38,7 @@ export class RunArtifactResponseDTO {
 
   @ApiProperty({
     description: 'Graph vertex id of the producing component.',
-    example: 'vertex-file-exporter-1',
+    example: 'vertex-record-artifact-1',
     type: String,
   })
   vertexId: string;

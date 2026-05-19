@@ -77,7 +77,7 @@ export class RunArtifact {
   @ApiProperty({
     description:
       'Author-assigned vertex id from the flow DAG that produced this artifact. NOT a UUID.',
-    example: 'vertex-file-exporter-1',
+    example: 'vertex-record-artifact-1',
     type: String,
   })
   @Column({ type: 'varchar', length: 64, nullable: false })

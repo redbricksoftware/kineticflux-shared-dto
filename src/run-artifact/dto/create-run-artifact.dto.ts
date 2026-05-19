@@ -39,7 +39,7 @@ export class CreateRunArtifactDTO {
     description:
       'The graph vertex id that produced this artifact. ' +
       'Author-assigned string from the flow DAG; NOT a UUID.',
-    example: 'vertex-file-exporter-1',
+    example: 'vertex-record-artifact-1',
     type: String,
   })
   @IsString()
