@@ -26,6 +26,17 @@ export interface CommonInputFields {
   /** Optional metadata that marks this input as connector authentication state
    *  managed by flow-level auth profiles. */
   auth?: ConnectorAuthInputMetadataDTO;
+  /** Names of other inputs whose values gate this input's visibility / requiredness
+   *  via `activeWhen`. Independently used by `DropdownInputDTO.optionsByDep` to key
+   *  per-dep option lists. May be empty when only `activeWhen` is set. */
+  dependsOn?: string[];
+  /** Input-level visibility / requiredness gate. When set, this input is treated
+   *  as inactive unless every (k,v) pair matches `node.data[k] === v`. Inactive
+   *  inputs are hidden by the canvas renderer and their `required: true` is
+   *  ignored by svc-side completeness validation. Values may be strings, numbers,
+   *  or booleans because gating inputs can be boolean/integer. Matches the
+   *  semantics already used by `LoadOptionsDeclaration.activeWhen`. */
+  activeWhen?: Record<string, string | number | boolean>;
 }
 
 // ─── Input variants ──────────────────────────────────────────────────────────
