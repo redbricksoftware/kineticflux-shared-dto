@@ -20,6 +20,7 @@ __exportStar(require("./platformEventLog.entity"), exports);
 __exportStar(require("./platformEventLog.dto"), exports);
 __exportStar(require("./internalPlatformEvent.dto"), exports);
 __exportStar(require("./platformSearch.dto"), exports);
+__exportStar(require("./platformLookup.dto"), exports);
 __exportStar(require("./impersonationSession.entity"), exports);
 __exportStar(require("./impersonationSession.dto"), exports);
 __exportStar(require("./impersonationElevation.entity"), exports);
