@@ -6,8 +6,8 @@ export declare class EstimateDTO {
     cacheReadTokens?: string;
 }
 export declare class BudgetCheckDTO {
-    llm: string;
-    model: string;
+    llm?: string;
+    model?: string;
     estimate?: EstimateDTO;
 }
 export declare class BudgetRemainingDTO {

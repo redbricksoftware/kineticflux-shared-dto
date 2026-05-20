@@ -47,18 +47,24 @@ __decorate([
     __metadata("design:type", String)
 ], EstimateDTO.prototype, "cacheReadTokens", void 0);
 class BudgetCheckDTO {
+    // llm / model are only required WHEN an estimate is supplied. A bare
+    // POST /budget/check {} is a valid "what's my balance" query — svc uses it
+    // to drive the usage widget. Service-layer guard re-validates when estimate
+    // is present.
     llm;
     model;
     estimate;
 }
 exports.BudgetCheckDTO = BudgetCheckDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'LLM slug.', example: 'anthropic', type: String }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'LLM slug. Required when estimate is provided.', example: 'anthropic', type: String }),
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], BudgetCheckDTO.prototype, "llm", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Model slug.', example: 'claude-sonnet-4-6', type: String }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Model slug. Required when estimate is provided.', example: 'claude-sonnet-4-6', type: String }),
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], BudgetCheckDTO.prototype, "model", void 0);

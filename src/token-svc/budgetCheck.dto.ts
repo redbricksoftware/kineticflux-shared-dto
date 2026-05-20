@@ -38,13 +38,19 @@ export class EstimateDTO {
 }
 
 export class BudgetCheckDTO {
-  @ApiProperty({ description: 'LLM slug.', example: 'anthropic', type: String })
+  // llm / model are only required WHEN an estimate is supplied. A bare
+  // POST /budget/check {} is a valid "what's my balance" query — svc uses it
+  // to drive the usage widget. Service-layer guard re-validates when estimate
+  // is present.
+  @ApiPropertyOptional({ description: 'LLM slug. Required when estimate is provided.', example: 'anthropic', type: String })
+  @IsOptional()
   @IsString()
-  llm!: string;
+  llm?: string;
 
-  @ApiProperty({ description: 'Model slug.', example: 'claude-sonnet-4-6', type: String })
+  @ApiPropertyOptional({ description: 'Model slug. Required when estimate is provided.', example: 'claude-sonnet-4-6', type: String })
+  @IsOptional()
   @IsString()
-  model!: string;
+  model?: string;
 
   @ApiPropertyOptional({ description: 'Optional estimate to weigh in the verdict.', type: () => EstimateDTO })
   @IsOptional()
