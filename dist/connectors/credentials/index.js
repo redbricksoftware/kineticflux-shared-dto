@@ -29,3 +29,4 @@ __exportStar(require("./azure-blob-credentials.dto"), exports);
 __exportStar(require("./salesforce-userpass-credentials.dto"), exports);
 __exportStar(require("./google-oauth2-credentials.dto"), exports);
 __exportStar(require("./google-oauth2-credentials-input.dto"), exports);
+__exportStar(require("./ollama-credentials.dto"), exports);

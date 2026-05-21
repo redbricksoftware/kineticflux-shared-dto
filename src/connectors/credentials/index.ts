@@ -13,3 +13,4 @@ export * from './azure-blob-credentials.dto';
 export * from './salesforce-userpass-credentials.dto';
 export * from './google-oauth2-credentials.dto';
 export * from './google-oauth2-credentials-input.dto';
+export * from './ollama-credentials.dto';
