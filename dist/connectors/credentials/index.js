@@ -33,3 +33,5 @@ __exportStar(require("./ollama-credentials.dto"), exports);
 __exportStar(require("./twilio-credentials.dto"), exports);
 __exportStar(require("./aws-sns-credentials.dto"), exports);
 __exportStar(require("./discord-webhook-credentials.dto"), exports);
+__exportStar(require("./sendgrid-credentials.dto"), exports);
+__exportStar(require("./smtp-credentials.dto"), exports);

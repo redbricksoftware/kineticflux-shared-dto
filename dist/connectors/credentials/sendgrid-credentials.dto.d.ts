@@ -1,0 +1,22 @@
+/**
+ * Credentials for a SendGrid ConnectorInstance.
+ *
+ * SendGrid authenticates via a Bearer API key against api.sendgrid.com.
+ * Keys are issued in the SendGrid console (Settings → API Keys) and start
+ * with `SG.` followed by a base64-encoded body.
+ *
+ * Resolved at runtime by ctx.connectorInstanceResolver into
+ * { authType: 'SENDGRID_API_KEY', creds: { apiKey } }. The sendgrid-send-email
+ * component passes the key to @sendgrid/mail via sgMail.setApiKey().
+ *
+ * Why a vendor-specific DTO instead of the generic ApiKeyCredentialsDTO:
+ * the resolver envelope's `authType` discriminator is the single source of
+ * truth for which secret-shape a component expects. SendGrid gets its own
+ * arm so future fields (e.g. a sender-domain identifier) can extend it
+ * without affecting unrelated API_KEY consumers.
+ *
+ * Spec: meta/todo_and_plans/2026-05-19-standalone-component-credential-migration-plan.md §Phase 4
+ */
+export declare class SendgridCredentialsDTO {
+    apiKey: string;
+}

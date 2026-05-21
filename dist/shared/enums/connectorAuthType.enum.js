@@ -49,4 +49,22 @@ var ConnectorAuthTypeENUM;
      * authentication.
      */
     ConnectorAuthTypeENUM["DISCORD_WEBHOOK"] = "DISCORD_WEBHOOK";
+    /**
+     * SendGrid API-key credential — single-field shape (apiKey), authenticated
+     * via Bearer against api.sendgrid.com. Distinct envelope arm from the
+     * generic API_KEY so future extensions (sender-domain identifier, separate
+     * inbound webhook key, etc.) can land without touching unrelated API_KEY
+     * consumers. Resolved envelope:
+     * `{ authType: 'SENDGRID_API_KEY', creds: { apiKey } }`.
+     */
+    ConnectorAuthTypeENUM["SENDGRID_API_KEY"] = "SENDGRID_API_KEY";
+    /**
+     * SMTP credential — five-field shape (host, port, secure, username,
+     * password). host/port/secure/username are metadata; password is Vault.
+     * Resolved envelope:
+     * `{ authType: 'SMTP', creds: { host, port, secure, username, password } }`.
+     * The smtp-send-email component passes these straight into
+     * nodemailer.createTransport.
+     */
+    ConnectorAuthTypeENUM["SMTP"] = "SMTP";
 })(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));
