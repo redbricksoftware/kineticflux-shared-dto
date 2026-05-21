@@ -16,6 +16,8 @@ const class_validator_1 = require("class-validator");
 class CostEstimateRequestDTO {
     flowData;
     sampleSizesByVertexId;
+    iterationsByLoopVertexId;
+    expectedIterationsByAgentVertexId;
 }
 exports.CostEstimateRequestDTO = CostEstimateRequestDTO;
 __decorate([
@@ -28,6 +30,18 @@ __decorate([
     (0, class_validator_1.IsObject)(),
     __metadata("design:type", Object)
 ], CostEstimateRequestDTO.prototype, "sampleSizesByVertexId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: 'object', additionalProperties: { type: 'number' } }),
+    (0, class_validator_1.IsObject)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CostEstimateRequestDTO.prototype, "iterationsByLoopVertexId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: 'object', additionalProperties: { type: 'number' } }),
+    (0, class_validator_1.IsObject)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CostEstimateRequestDTO.prototype, "expectedIterationsByAgentVertexId", void 0);
 class CostEstimateVertexDTO {
     vertexId;
     componentName;
@@ -39,6 +53,12 @@ class CostEstimateVertexDTO {
     llmVendor;
     inputTokens;
     outputTokens;
+    agentExpectedIterations;
+    agentMaxIterations;
+    loopIterationsUsed;
+    loopIterationsSource;
+    cacheableInputTokens;
+    freshInputTokens;
 }
 exports.CostEstimateVertexDTO = CostEstimateVertexDTO;
 __decorate([
@@ -96,6 +116,39 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", Object)
 ], CostEstimateVertexDTO.prototype, "outputTokens", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CostEstimateVertexDTO.prototype, "agentExpectedIterations", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CostEstimateVertexDTO.prototype, "agentMaxIterations", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CostEstimateVertexDTO.prototype, "loopIterationsUsed", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true, enum: ['override', 'sample', 'default'] }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", Object)
+], CostEstimateVertexDTO.prototype, "loopIterationsSource", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", Object)
+], CostEstimateVertexDTO.prototype, "cacheableInputTokens", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", Object)
+], CostEstimateVertexDTO.prototype, "freshInputTokens", void 0);
 class CostEstimateTotalsDTO {
     lowUsd;
     expectedUsd;
@@ -144,6 +197,7 @@ __decorate([
 class CostEstimateSampleSizesDTO {
     sampleSizesByVertexId;
     sourcedFromRunId;
+    sampleArrayLengthsByLoopVertexId;
 }
 exports.CostEstimateSampleSizesDTO = CostEstimateSampleSizesDTO;
 __decorate([
@@ -157,3 +211,8 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", Object)
 ], CostEstimateSampleSizesDTO.prototype, "sourcedFromRunId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: 'object', additionalProperties: { type: 'number' } }),
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", Object)
+], CostEstimateSampleSizesDTO.prototype, "sampleArrayLengthsByLoopVertexId", void 0);

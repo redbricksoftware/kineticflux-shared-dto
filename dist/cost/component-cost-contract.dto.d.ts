@@ -15,6 +15,8 @@ export type ComponentCostContractDTO = {
     iterationsFrom: string;
     expectedIterations: number;
     toolGrowthFactor: number;
+    cacheableInputs?: readonly string[];
+    providerCacheable?: 'anthropic-explicit' | 'none';
 } | {
     kind: 'llmHandle';
     modelFrom: string;
@@ -36,4 +38,10 @@ export type ComponentCostContractDTO = {
     promptInputs: readonly string[];
     schemaInput: string;
     retryFactor: number;
+} | {
+    kind: 'loop';
+    itemsInput: string;
+    itemsPath: string;
+    bodyVertexEndIdInput: string;
+    defaultIterations: number;
 };

@@ -2,6 +2,8 @@ import type { FlowGraph } from '../runs/flow.entity';
 export declare class CostEstimateRequestDTO {
     flowData: FlowGraph;
     sampleSizesByVertexId: Record<string, number>;
+    iterationsByLoopVertexId?: Record<string, number>;
+    expectedIterationsByAgentVertexId?: Record<string, number>;
 }
 export declare class CostEstimateVertexDTO {
     vertexId: string;
@@ -14,6 +16,12 @@ export declare class CostEstimateVertexDTO {
     llmVendor?: string | null;
     inputTokens?: string | null;
     outputTokens?: string | null;
+    agentExpectedIterations?: number | null;
+    agentMaxIterations?: number | null;
+    loopIterationsUsed?: number | null;
+    loopIterationsSource?: 'override' | 'sample' | 'default' | null;
+    cacheableInputTokens?: string | null;
+    freshInputTokens?: string | null;
 }
 export declare class CostEstimateTotalsDTO {
     lowUsd: string;
@@ -28,4 +36,5 @@ export declare class CostEstimateResponseDTO {
 export declare class CostEstimateSampleSizesDTO {
     sampleSizesByVertexId: Record<string, number>;
     sourcedFromRunId: string | null;
+    sampleArrayLengthsByLoopVertexId: Record<string, number>;
 }

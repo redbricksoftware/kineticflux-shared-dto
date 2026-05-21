@@ -11,6 +11,16 @@ export class CostEstimateRequestDTO {
   @ApiProperty({ description: 'Resolved char-size sample per vertex id.', type: 'object', additionalProperties: { type: 'number' } })
   @IsObject()
   sampleSizesByVertexId: Record<string, number>;
+
+  @ApiPropertyOptional({ type: 'object', additionalProperties: { type: 'number' } })
+  @IsObject()
+  @IsOptional()
+  iterationsByLoopVertexId?: Record<string, number>;
+
+  @ApiPropertyOptional({ type: 'object', additionalProperties: { type: 'number' } })
+  @IsObject()
+  @IsOptional()
+  expectedIterationsByAgentVertexId?: Record<string, number>;
 }
 
 export class CostEstimateVertexDTO {
@@ -58,6 +68,33 @@ export class CostEstimateVertexDTO {
   @IsOptional()
   @IsString()
   outputTokens?: string | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  @IsOptional()
+  agentExpectedIterations?: number | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  @IsOptional()
+  agentMaxIterations?: number | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  @IsOptional()
+  loopIterationsUsed?: number | null;
+
+  @ApiPropertyOptional({ nullable: true, enum: ['override', 'sample', 'default'] })
+  @IsOptional()
+  @IsString()
+  loopIterationsSource?: 'override' | 'sample' | 'default' | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  @IsOptional()
+  @IsString()
+  cacheableInputTokens?: string | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  @IsOptional()
+  @IsString()
+  freshInputTokens?: string | null;
 }
 
 export class CostEstimateTotalsDTO {
@@ -100,4 +137,8 @@ export class CostEstimateSampleSizesDTO {
   @IsOptional()
   @IsString()
   sourcedFromRunId: string | null;
+
+  @ApiProperty({ type: 'object', additionalProperties: { type: 'number' } })
+  @IsObject()
+  sampleArrayLengthsByLoopVertexId: Record<string, number>;
 }

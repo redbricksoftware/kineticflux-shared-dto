@@ -11,6 +11,8 @@ export type ComponentCostContractDTO =
       iterationsFrom: string;                       // e.g. 'maxIterations'
       expectedIterations: number;                   // typical-case middle (e.g. 3)
       toolGrowthFactor: number;                     // 0..1; per-iteration tool-result accumulation
+      cacheableInputs?: readonly string[];          // inputs eligible for prompt-cache (e.g. ['systemPrompt'])
+      providerCacheable?: 'anthropic-explicit' | 'none';  // cache mechanism supported by the provider
     }
   | {
       kind: 'llmHandle';                            // emits a handle, no direct cost
@@ -35,4 +37,11 @@ export type ComponentCostContractDTO =
       promptInputs: readonly string[];               // e.g. ['data', 'instructions', 'systemPrompt']
       schemaInput: string;                           // e.g. 'schema' — estimator walks for output sizing
       retryFactor: number;                           // 1 (no retry) or 2 (single retry like LlmExtract)
+    }
+  | {
+      kind: 'loop';
+      itemsInput: string;                            // input name holding the items array
+      itemsPath: string;                             // dot-path to items within that input
+      bodyVertexEndIdInput: string;                  // input name carrying the loop body's terminal vertex id
+      defaultIterations: number;                     // fallback when no sample/override available
     };
