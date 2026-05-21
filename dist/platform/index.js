@@ -25,3 +25,7 @@ __exportStar(require("./impersonationSession.entity"), exports);
 __exportStar(require("./impersonationSession.dto"), exports);
 __exportStar(require("./impersonationElevation.entity"), exports);
 __exportStar(require("./impersonationElevation.dto"), exports);
+__exportStar(require("./platformHealthTransition.entity"), exports);
+__exportStar(require("./healthEntitySnapshot.dto"), exports);
+__exportStar(require("./healthTransition.dto"), exports);
+__exportStar(require("./platformHealth.dto"), exports);

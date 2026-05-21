@@ -9,3 +9,7 @@ export * from './impersonationSession.entity';
 export * from './impersonationSession.dto';
 export * from './impersonationElevation.entity';
 export * from './impersonationElevation.dto';
+export * from './platformHealthTransition.entity';
+export * from './healthEntitySnapshot.dto';
+export * from './healthTransition.dto';
+export * from './platformHealth.dto';
