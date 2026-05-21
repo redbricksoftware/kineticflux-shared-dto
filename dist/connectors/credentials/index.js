@@ -35,3 +35,6 @@ __exportStar(require("./aws-sns-credentials.dto"), exports);
 __exportStar(require("./discord-webhook-credentials.dto"), exports);
 __exportStar(require("./sendgrid-credentials.dto"), exports);
 __exportStar(require("./smtp-credentials.dto"), exports);
+__exportStar(require("./postgres-credentials.dto"), exports);
+__exportStar(require("./mysql-credentials.dto"), exports);
+__exportStar(require("./mssql-credentials.dto"), exports);

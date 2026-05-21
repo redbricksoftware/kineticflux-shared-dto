@@ -19,3 +19,6 @@ export * from './aws-sns-credentials.dto';
 export * from './discord-webhook-credentials.dto';
 export * from './sendgrid-credentials.dto';
 export * from './smtp-credentials.dto';
+export * from './postgres-credentials.dto';
+export * from './mysql-credentials.dto';
+export * from './mssql-credentials.dto';

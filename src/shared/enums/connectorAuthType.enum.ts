@@ -63,4 +63,36 @@ export enum ConnectorAuthTypeENUM {
    * nodemailer.createTransport.
    */
   SMTP = 'SMTP',
+  /**
+   * Postgres credential — six-field shape (host, port, database, username,
+   * password, ssl). host/port/database/username/ssl are metadata; password is
+   * Vault. Resolved envelope:
+   * `{ authType: 'POSTGRES_USERPASS', creds: { host, port, database, username,
+   *   password, ssl } }`. Consumed by database-query, vector-search pgvector,
+   * and rag pgvector vector-store components which instantiate `pg.Client` per
+   * their per-component wrapper. Distinct arm from MYSQL_USERPASS / generic
+   * USERPASS so the runner dispatcher picks the right driver.
+   */
+  POSTGRES_USERPASS = 'POSTGRES_USERPASS',
+  /**
+   * MySQL credential — six-field shape (host, port, database, username,
+   * password, ssl). Field shape is byte-identical to POSTGRES_USERPASS but the
+   * envelope arm is distinct so the runner dispatcher loads `mysql2` rather
+   * than `pg`. host/port/database/username/ssl are metadata; password is
+   * Vault. Resolved envelope:
+   * `{ authType: 'MYSQL_USERPASS', creds: { host, port, database, username,
+   *   password, ssl } }`.
+   */
+  MYSQL_USERPASS = 'MYSQL_USERPASS',
+  /**
+   * SQL Server credential — six-field shape (server, port, database, username,
+   * password, encrypt). Field naming follows mssql idiom (`server` rather than
+   * `host`) and the encrypt toggle replaces the ssl mode select (mssql's TLS
+   * model is a boolean on the driver's options bag). server/port/database/
+   * username/encrypt are metadata; password is Vault. Resolved envelope:
+   * `{ authType: 'MSSQL_USERPASS', creds: { server, port, database, username,
+   *   password, encrypt } }`. Consumed by database-query which instantiates
+   * `mssql.ConnectionPool` per its per-component wrapper.
+   */
+  MSSQL_USERPASS = 'MSSQL_USERPASS',
 }
