@@ -175,6 +175,10 @@ export class FlowRun {
   @Column({ type: 'text', nullable: true })
   enqueueNonce: string | null;
 
+  @ApiProperty({ description: 'Sum of costMicros across all vertex rows for this run.', example: '4231', type: String })
+  @Column({ type: 'bigint', nullable: false, default: 0 })
+  totalCostMicros: string;
+
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;

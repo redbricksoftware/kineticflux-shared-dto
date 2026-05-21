@@ -59,6 +59,7 @@ let FlowRun = class FlowRun {
      * always carries a fresh nonce.
      */
     enqueueNonce;
+    totalCostMicros;
     standardFields;
 };
 exports.FlowRun = FlowRun;
@@ -232,6 +233,11 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "enqueueNonce", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Sum of costMicros across all vertex rows for this run.', example: '4231', type: String }),
+    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    __metadata("design:type", String)
+], FlowRun.prototype, "totalCostMicros", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => standardField_entity_1.StandardFields }),
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),

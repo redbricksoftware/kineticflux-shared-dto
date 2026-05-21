@@ -59,6 +59,27 @@ export declare class FlowRunVertexResult {
     skipReason: VertexSkipReason | null;
     reusedFromRunId: string | null;
     eventSeq: string;
+    inputTokens: string;
+    outputTokens: string;
+    cacheCreationTokens: string;
+    cacheReadTokens: string;
+    /** Authoritative for display. Computed locally from PricingCacheService — 1e-6 USD precision. */
+    costMicros: string;
+    /** token-svc usage_events.id. NULL when the token-svc record failed and retry cron has not yet succeeded. */
+    usageEventId: string | null;
+    modelSlug: string | null;
+    providerSlug: string | null;
+    /**
+     * Original event.ts of the LLM call — used by the retry cron to pass the real
+     * occurred-at to token-svc instead of the row's createdAt. NULL for rows that
+     * predate the column.
+     */
+    usageOccurredAt: Date | null;
+    /**
+     * Set of eventSeq values that have already contributed to tokens / cost.
+     * Guards against Redis redelivery and lets Loop iterations sum cleanly.
+     */
+    appliedEventSeqs: string[];
     createdAt: Date;
     updatedAt: Date | null;
     standardFields: StandardFields;

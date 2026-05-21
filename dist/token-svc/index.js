@@ -25,3 +25,4 @@ __exportStar(require("./catalogPublic.dto"), exports);
 __exportStar(require("./usageEvent.dto"), exports);
 __exportStar(require("./budgetCheck.dto"), exports);
 __exportStar(require("./billingExport.dto"), exports);
+__exportStar(require("./postAdminUsage.dto"), exports);

@@ -1,6 +1,17 @@
 // SSE wire format for per-vertex run events. Stable contract — once flows
 // are running in production, changes here ripple to every web client.
 
+export interface LlmUsageWireDTO {
+  inputTokens: number;
+  outputTokens: number;
+  cacheCreationTokens?: number;
+  cacheReadTokens?: number;
+  /** Provider slug, e.g. 'anthropic' — pass-through to token-svc `llm` field. */
+  provider: string;
+  /** Model slug, e.g. 'claude-sonnet-4-6' — pass-through to token-svc `model` field. */
+  model: string;
+}
+
 export const RUN_EVENT_TYPES = [
   'run-started',
   'vertex-started',
@@ -42,9 +53,11 @@ export type RunEvent =
   | { type: 'run-started';            runId: string; ts: string }
   | ({ type: 'vertex-started';         runId: string; vertexId: string; ts: string } & LoopIterationFields)
   | ({ type: 'vertex-built';           runId: string; vertexId: string; ts: string;
-                                      outputSummary?: VertexOutputSummary } & LoopIterationFields)
+                                      outputSummary?: VertexOutputSummary;
+                                      usage?: LlmUsageWireDTO } & LoopIterationFields)
   | ({ type: 'vertex-failed';          runId: string; vertexId: string; ts: string;
-                                      error: RunErrorSummary } & LoopIterationFields)
+                                      error: RunErrorSummary;
+                                      usage?: LlmUsageWireDTO } & LoopIterationFields)
   | ({ type: 'vertex-failed-handled';  runId: string; vertexId: string; ts: string;
                                       error: RunErrorSummary } & LoopIterationFields)
   | ({ type: 'vertex-cancelled';       runId: string; vertexId: string; ts: string } & LoopIterationFields)

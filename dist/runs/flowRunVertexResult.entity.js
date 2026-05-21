@@ -63,6 +63,28 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     // increasing within a run. The read endpoint orders by this.
     // bigint is serialized as a string per pg-bigint convention.
     eventSeq;
+    // === Cost tracking — added 2026-05-21 ===
+    inputTokens; // pg-bigint serialized as string
+    outputTokens;
+    cacheCreationTokens;
+    cacheReadTokens;
+    /** Authoritative for display. Computed locally from PricingCacheService — 1e-6 USD precision. */
+    costMicros;
+    /** token-svc usage_events.id. NULL when the token-svc record failed and retry cron has not yet succeeded. */
+    usageEventId;
+    modelSlug;
+    providerSlug;
+    /**
+     * Original event.ts of the LLM call — used by the retry cron to pass the real
+     * occurred-at to token-svc instead of the row's createdAt. NULL for rows that
+     * predate the column.
+     */
+    usageOccurredAt;
+    /**
+     * Set of eventSeq values that have already contributed to tokens / cost.
+     * Guards against Redis redelivery and lets Loop iterations sum cleanly.
+     */
+    appliedEventSeqs;
     createdAt;
     updatedAt;
     standardFields;
@@ -142,6 +164,46 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'bigint', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "eventSeq", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "inputTokens", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "outputTokens", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "cacheCreationTokens", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "cacheReadTokens", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    __metadata("design:type", String)
+], FlowRunVertexResult.prototype, "costMicros", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "usageEventId", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "modelSlug", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "providerSlug", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "usageOccurredAt", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'bigint', array: true, nullable: false, default: () => "'{}'::bigint[]" }),
+    __metadata("design:type", Array)
+], FlowRunVertexResult.prototype, "appliedEventSeqs", void 0);
 __decorate([
     (0, typeorm_1.CreateDateColumn)({ type: 'timestamptz', name: 'createdAt' }),
     __metadata("design:type", Date)

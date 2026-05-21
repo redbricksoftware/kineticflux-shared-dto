@@ -138,6 +138,49 @@ export class FlowRunVertexResult {
   @Column({ type: 'bigint', nullable: false })
   eventSeq: string;
 
+  // === Cost tracking — added 2026-05-21 ===
+
+  @Column({ type: 'bigint', nullable: false, default: 0 })
+  inputTokens: string;          // pg-bigint serialized as string
+
+  @Column({ type: 'bigint', nullable: false, default: 0 })
+  outputTokens: string;
+
+  @Column({ type: 'bigint', nullable: false, default: 0 })
+  cacheCreationTokens: string;
+
+  @Column({ type: 'bigint', nullable: false, default: 0 })
+  cacheReadTokens: string;
+
+  /** Authoritative for display. Computed locally from PricingCacheService — 1e-6 USD precision. */
+  @Column({ type: 'bigint', nullable: false, default: 0 })
+  costMicros: string;
+
+  /** token-svc usage_events.id. NULL when the token-svc record failed and retry cron has not yet succeeded. */
+  @Column({ type: 'uuid', nullable: true })
+  usageEventId: string | null;
+
+  @Column({ type: 'text', nullable: true })
+  modelSlug: string | null;
+
+  @Column({ type: 'text', nullable: true })
+  providerSlug: string | null;
+
+  /**
+   * Original event.ts of the LLM call — used by the retry cron to pass the real
+   * occurred-at to token-svc instead of the row's createdAt. NULL for rows that
+   * predate the column.
+   */
+  @Column({ type: 'timestamptz', nullable: true })
+  usageOccurredAt: Date | null;
+
+  /**
+   * Set of eventSeq values that have already contributed to tokens / cost.
+   * Guards against Redis redelivery and lets Loop iterations sum cleanly.
+   */
+  @Column({ type: 'bigint', array: true, nullable: false, default: () => "'{}'::bigint[]" })
+  appliedEventSeqs: string[];
+
   @CreateDateColumn({ type: 'timestamptz', name: 'createdAt' })
   createdAt: Date;
 

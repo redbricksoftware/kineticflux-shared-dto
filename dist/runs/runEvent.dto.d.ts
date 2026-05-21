@@ -1,3 +1,13 @@
+export interface LlmUsageWireDTO {
+    inputTokens: number;
+    outputTokens: number;
+    cacheCreationTokens?: number;
+    cacheReadTokens?: number;
+    /** Provider slug, e.g. 'anthropic' — pass-through to token-svc `llm` field. */
+    provider: string;
+    /** Model slug, e.g. 'claude-sonnet-4-6' — pass-through to token-svc `model` field. */
+    model: string;
+}
 export declare const RUN_EVENT_TYPES: readonly ["run-started", "vertex-started", "vertex-built", "vertex-failed", "vertex-failed-handled", "vertex-cancelled", "vertex-skipped", "loop-iteration-started", "loop-iteration-finished", "run-finished"];
 export type RunEventType = typeof RUN_EVENT_TYPES[number];
 export interface RunErrorSummary {
@@ -35,12 +45,14 @@ export type RunEvent = {
     vertexId: string;
     ts: string;
     outputSummary?: VertexOutputSummary;
+    usage?: LlmUsageWireDTO;
 } & LoopIterationFields) | ({
     type: 'vertex-failed';
     runId: string;
     vertexId: string;
     ts: string;
     error: RunErrorSummary;
+    usage?: LlmUsageWireDTO;
 } & LoopIterationFields) | ({
     type: 'vertex-failed-handled';
     runId: string;
