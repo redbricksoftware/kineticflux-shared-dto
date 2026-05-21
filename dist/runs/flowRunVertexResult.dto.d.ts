@@ -22,4 +22,13 @@ export declare class FlowRunVertexResultDTO {
     reusedFromRunId: string | null;
     eventSeq: string;
     createdAt: string;
+    inputTokens: string;
+    outputTokens: string;
+    cacheCreationTokens: string;
+    cacheReadTokens: string;
+    costMicros: string;
+    usageEventId: string | null;
+    modelSlug: string | null;
+    providerSlug: string | null;
+    usageOccurredAt: string | null;
 }

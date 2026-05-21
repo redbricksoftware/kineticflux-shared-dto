@@ -34,6 +34,16 @@ class FlowRunVertexResultDTO {
     reusedFromRunId;
     eventSeq;
     createdAt;
+    // === Cost tracking fields (added 2026-05-21) ===
+    inputTokens;
+    outputTokens;
+    cacheCreationTokens;
+    cacheReadTokens;
+    costMicros;
+    usageEventId;
+    modelSlug;
+    providerSlug;
+    usageOccurredAt;
 }
 exports.FlowRunVertexResultDTO = FlowRunVertexResultDTO;
 __decorate([
@@ -104,3 +114,39 @@ __decorate([
     (0, swagger_1.ApiProperty)({ type: String, format: 'date-time' }),
     __metadata("design:type", String)
 ], FlowRunVertexResultDTO.prototype, "createdAt", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: String, example: '0', description: 'LLM input tokens consumed (bigint serialized as string)' }),
+    __metadata("design:type", String)
+], FlowRunVertexResultDTO.prototype, "inputTokens", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: String, example: '0', description: 'LLM output tokens consumed (bigint serialized as string)' }),
+    __metadata("design:type", String)
+], FlowRunVertexResultDTO.prototype, "outputTokens", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: String, example: '0', description: 'Prompt cache creation tokens (bigint serialized as string)' }),
+    __metadata("design:type", String)
+], FlowRunVertexResultDTO.prototype, "cacheCreationTokens", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: String, example: '0', description: 'Prompt cache read tokens (bigint serialized as string)' }),
+    __metadata("design:type", String)
+], FlowRunVertexResultDTO.prototype, "cacheReadTokens", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: String, example: '0', description: 'Total cost in micros-USD (bigint serialized as string; 1e-6 USD precision)' }),
+    __metadata("design:type", String)
+], FlowRunVertexResultDTO.prototype, "costMicros", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: String, format: 'uuid', nullable: true, description: 'token-svc usage_events.id; null when the record has not yet been confirmed by token-svc' }),
+    __metadata("design:type", Object)
+], FlowRunVertexResultDTO.prototype, "usageEventId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: String, nullable: true, description: 'LLM model slug at time of call, e.g. "claude-sonnet-4-5"' }),
+    __metadata("design:type", Object)
+], FlowRunVertexResultDTO.prototype, "modelSlug", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: String, nullable: true, description: 'LLM provider slug at time of call, e.g. "anthropic"' }),
+    __metadata("design:type", Object)
+], FlowRunVertexResultDTO.prototype, "providerSlug", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: String, format: 'date-time', nullable: true, description: 'Original timestamp of the LLM call; null for rows predating the column' }),
+    __metadata("design:type", Object)
+], FlowRunVertexResultDTO.prototype, "usageOccurredAt", void 0);

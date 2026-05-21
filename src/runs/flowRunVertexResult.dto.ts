@@ -61,4 +61,33 @@ export class FlowRunVertexResultDTO {
 
   @ApiProperty({ type: String, format: 'date-time' })
   createdAt: string;
+
+  // === Cost tracking fields (added 2026-05-21) ===
+
+  @ApiProperty({ type: String, example: '0', description: 'LLM input tokens consumed (bigint serialized as string)' })
+  inputTokens: string;
+
+  @ApiProperty({ type: String, example: '0', description: 'LLM output tokens consumed (bigint serialized as string)' })
+  outputTokens: string;
+
+  @ApiProperty({ type: String, example: '0', description: 'Prompt cache creation tokens (bigint serialized as string)' })
+  cacheCreationTokens: string;
+
+  @ApiProperty({ type: String, example: '0', description: 'Prompt cache read tokens (bigint serialized as string)' })
+  cacheReadTokens: string;
+
+  @ApiProperty({ type: String, example: '0', description: 'Total cost in micros-USD (bigint serialized as string; 1e-6 USD precision)' })
+  costMicros: string;
+
+  @ApiPropertyOptional({ type: String, format: 'uuid', nullable: true, description: 'token-svc usage_events.id; null when the record has not yet been confirmed by token-svc' })
+  usageEventId: string | null;
+
+  @ApiPropertyOptional({ type: String, nullable: true, description: 'LLM model slug at time of call, e.g. "claude-sonnet-4-5"' })
+  modelSlug: string | null;
+
+  @ApiPropertyOptional({ type: String, nullable: true, description: 'LLM provider slug at time of call, e.g. "anthropic"' })
+  providerSlug: string | null;
+
+  @ApiPropertyOptional({ type: String, format: 'date-time', nullable: true, description: 'Original timestamp of the LLM call; null for rows predating the column' })
+  usageOccurredAt: string | null;
 }
