@@ -31,7 +31,7 @@ __decorate([
 ], PlatformHealthTransition.prototype, "id", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Health entity identifier (e.g., "postgres-primary").', type: String }),
-    (0, typeorm_1.Column)({ type: 'varchar', length: 64 }),
+    (0, typeorm_1.Column)({ type: 'varchar', length: 64, name: 'entity_id' }),
     __metadata("design:type", String)
 ], PlatformHealthTransition.prototype, "entityId", void 0);
 __decorate([

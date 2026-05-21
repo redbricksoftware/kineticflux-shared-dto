@@ -16,7 +16,7 @@ export class PlatformHealthTransition {
   id: string;
 
   @ApiProperty({ description: 'Health entity identifier (e.g., "postgres-primary").', type: String })
-  @Column({ type: 'varchar', length: 64 })
+  @Column({ type: 'varchar', length: 64, name: 'entity_id' })
   entityId: string;
 
   @ApiProperty({ description: 'Prior status.', enum: ['up', 'down', 'unknown'] })
