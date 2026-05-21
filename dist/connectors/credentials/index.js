@@ -30,3 +30,6 @@ __exportStar(require("./salesforce-userpass-credentials.dto"), exports);
 __exportStar(require("./google-oauth2-credentials.dto"), exports);
 __exportStar(require("./google-oauth2-credentials-input.dto"), exports);
 __exportStar(require("./ollama-credentials.dto"), exports);
+__exportStar(require("./twilio-credentials.dto"), exports);
+__exportStar(require("./aws-sns-credentials.dto"), exports);
+__exportStar(require("./discord-webhook-credentials.dto"), exports);

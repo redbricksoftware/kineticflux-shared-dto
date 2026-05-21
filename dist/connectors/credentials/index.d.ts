@@ -14,3 +14,6 @@ export * from './salesforce-userpass-credentials.dto';
 export * from './google-oauth2-credentials.dto';
 export * from './google-oauth2-credentials-input.dto';
 export * from './ollama-credentials.dto';
+export * from './twilio-credentials.dto';
+export * from './aws-sns-credentials.dto';
+export * from './discord-webhook-credentials.dto';

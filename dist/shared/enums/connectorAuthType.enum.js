@@ -25,4 +25,28 @@ var ConnectorAuthTypeENUM;
      * the svc test-credential boundary, not at resolve time.
      */
     ConnectorAuthTypeENUM["OLLAMA_CONNECTION"] = "OLLAMA_CONNECTION";
+    /**
+     * Twilio account credential — public Account SID (metadata) plus secret
+     * Auth Token (Vault). Resolved envelope:
+     * `{ authType: 'TWILIO', creds: { accountSid, authToken } }`. The
+     * sms-send Twilio client Base64-encodes the pair for HTTP Basic at call
+     * time.
+     */
+    ConnectorAuthTypeENUM["TWILIO"] = "TWILIO";
+    /**
+     * AWS SNS credential — public access key ID (metadata) plus secret access
+     * key (Vault) plus region (metadata). Distinct from S3_ACCESS_KEY because
+     * S3's envelope requires `bucket`, which has no meaning for SNS.
+     * Resolved envelope:
+     * `{ authType: 'AWS_SNS', creds: { accessKeyId, secretAccessKey, region } }`.
+     */
+    ConnectorAuthTypeENUM["AWS_SNS"] = "AWS_SNS";
+    /**
+     * Discord channel-webhook credential — the URL contains the channel-scoped
+     * token, so the entire URL lives in Vault as a single secret. Resolved
+     * envelope: `{ authType: 'DISCORD_WEBHOOK', creds: { webhookUrl } }`. The
+     * discord-message component POSTs to the URL directly with no header
+     * authentication.
+     */
+    ConnectorAuthTypeENUM["DISCORD_WEBHOOK"] = "DISCORD_WEBHOOK";
 })(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));
