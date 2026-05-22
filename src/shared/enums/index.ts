@@ -39,3 +39,4 @@ export * from './quote-status.enum';
 export * from './quote-close-reason.enum';
 export * from './connectorEnvironment.enum';
 export * from './credentialTestStatus.enum';
+export * from './eval-type.enum';
