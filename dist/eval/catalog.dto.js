@@ -27,7 +27,7 @@ __decorate([
     __metadata("design:type", String)
 ], CatalogModelDTO.prototype, "label", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
+    (0, swagger_1.ApiPropertyOptional)(),
     __metadata("design:type", String)
 ], CatalogModelDTO.prototype, "family", void 0);
 class CatalogProviderDTO {

@@ -1,6 +1,5 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { EvalProviderENUM } from '../shared/enums/eval-provider.enum';
-import { EvalRunCellStatusENUM } from '../shared/enums/eval-run-cell-status.enum';
+import { ApiProperty } from '@nestjs/swagger';
+import { EvalProviderENUM, EvalRunCellStatusENUM } from '../shared/enums';
 
 export class RunCellDTO {
   @ApiProperty({ format: 'uuid' })
@@ -18,16 +17,16 @@ export class RunCellDTO {
   @ApiProperty({ enum: EvalRunCellStatusENUM })
   status!: EvalRunCellStatusENUM;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   capturedOutput!: string | null;
 
-  @ApiPropertyOptional({ nullable: true, type: 'object', additionalProperties: true })
+  @ApiProperty({ nullable: true, type: 'object', additionalProperties: true })
   capturedJson!: unknown | null;
 
-  @ApiPropertyOptional({ nullable: true, type: 'object', additionalProperties: true, description: '{equivalent: bool, reasoning: string}' })
+  @ApiProperty({ nullable: true, type: 'object', additionalProperties: true, description: '{equivalent: bool, reasoning: string}' })
   judgeVerdict!: unknown | null;
 
-  @ApiPropertyOptional({ nullable: true, type: 'object', additionalProperties: true, description: '{missingKeys, extraKeys, diffPaths}' })
+  @ApiProperty({ nullable: true, type: 'object', additionalProperties: true, description: '{missingKeys, extraKeys, diffPaths}' })
   diffSummary!: unknown | null;
 
   @ApiProperty()
@@ -39,23 +38,23 @@ export class RunCellDTO {
   @ApiProperty()
   latencyMs!: number;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   costUsd!: number | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   errorCode!: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   errorMessage!: string | null;
 
   @ApiProperty()
   attempt!: number;
 
-  @ApiProperty()
-  createdAt!: Date;
+  @ApiProperty({ type: String, format: 'date-time' })
+  createdAt!: string;
 
-  @ApiPropertyOptional({ nullable: true })
-  completedAt!: Date | null;
+  @ApiProperty({ type: String, format: 'date-time', nullable: true })
+  completedAt!: string | null;
 }
 
 /**
@@ -87,21 +86,21 @@ export class RunCellSummaryDTO {
   @ApiProperty()
   latencyMs!: number;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   costUsd!: number | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   errorCode!: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   errorMessage!: string | null;
 
   @ApiProperty()
   attempt!: number;
 
-  @ApiProperty()
-  createdAt!: Date;
+  @ApiProperty({ type: String, format: 'date-time' })
+  createdAt!: string;
 
-  @ApiPropertyOptional({ nullable: true })
-  completedAt!: Date | null;
+  @ApiProperty({ type: String, format: 'date-time', nullable: true })
+  completedAt!: string | null;
 }

@@ -1,4 +1,4 @@
-import { EvalTypeENUM } from '../shared/enums/eval-type.enum';
+import { EvalTypeENUM } from '../shared/enums';
 import { ModelSelectionDTO } from './model-selection.dto';
 export declare class TestCaseDTO {
     id: string;
@@ -16,8 +16,8 @@ export declare class TestCaseDTO {
     enabled: boolean;
     createdBy: string | null;
     updatedBy: string | null;
-    createdAt: Date;
-    updatedAt: Date;
+    createdAt: string;
+    updatedAt: string;
 }
 export declare class CreateTestCaseDTO {
     name: string;

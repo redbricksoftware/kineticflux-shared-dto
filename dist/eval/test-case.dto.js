@@ -13,7 +13,7 @@ exports.UpdateTestCaseDTO = exports.CreateTestCaseDTO = exports.TestCaseDTO = vo
 const swagger_1 = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
-const eval_type_enum_1 = require("../shared/enums/eval-type.enum");
+const enums_1 = require("../shared/enums");
 const model_selection_dto_1 = require("./model-selection.dto");
 class TestCaseDTO {
     id;
@@ -60,7 +60,7 @@ __decorate([
     __metadata("design:type", String)
 ], TestCaseDTO.prototype, "inputData", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_type_enum_1.EvalTypeENUM }),
+    (0, swagger_1.ApiProperty)({ enum: enums_1.EvalTypeENUM }),
     __metadata("design:type", String)
 ], TestCaseDTO.prototype, "evalType", void 0);
 __decorate([
@@ -96,12 +96,12 @@ __decorate([
     __metadata("design:type", Object)
 ], TestCaseDTO.prototype, "updatedBy", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    __metadata("design:type", Date)
+    (0, swagger_1.ApiProperty)({ type: String, format: 'date-time' }),
+    __metadata("design:type", String)
 ], TestCaseDTO.prototype, "createdAt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    __metadata("design:type", Date)
+    (0, swagger_1.ApiProperty)({ type: String, format: 'date-time' }),
+    __metadata("design:type", String)
 ], TestCaseDTO.prototype, "updatedAt", void 0);
 class CreateTestCaseDTO {
     name;
@@ -121,32 +121,37 @@ exports.CreateTestCaseDTO = CreateTestCaseDTO;
 __decorate([
     (0, swagger_1.ApiProperty)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(200),
     __metadata("design:type", String)
 ], CreateTestCaseDTO.prototype, "name", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(2000),
     __metadata("design:type", String)
 ], CreateTestCaseDTO.prototype, "description", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(20000),
     __metadata("design:type", String)
 ], CreateTestCaseDTO.prototype, "systemPrompt", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(20000),
     __metadata("design:type", String)
 ], CreateTestCaseDTO.prototype, "userPrompt", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(50000),
     __metadata("design:type", String)
 ], CreateTestCaseDTO.prototype, "inputData", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_type_enum_1.EvalTypeENUM }),
-    (0, class_validator_1.IsEnum)(eval_type_enum_1.EvalTypeENUM),
+    (0, swagger_1.ApiProperty)({ enum: enums_1.EvalTypeENUM }),
+    (0, class_validator_1.IsEnum)(enums_1.EvalTypeENUM),
     __metadata("design:type", String)
 ], CreateTestCaseDTO.prototype, "evalType", void 0);
 __decorate([
@@ -158,6 +163,7 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(20000),
     __metadata("design:type", String)
 ], CreateTestCaseDTO.prototype, "evalPrompt", void 0);
 __decorate([
@@ -205,36 +211,41 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(200),
     __metadata("design:type", String)
 ], UpdateTestCaseDTO.prototype, "name", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(2000),
     __metadata("design:type", String)
 ], UpdateTestCaseDTO.prototype, "description", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(20000),
     __metadata("design:type", String)
 ], UpdateTestCaseDTO.prototype, "systemPrompt", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(20000),
     __metadata("design:type", String)
 ], UpdateTestCaseDTO.prototype, "userPrompt", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(50000),
     __metadata("design:type", String)
 ], UpdateTestCaseDTO.prototype, "inputData", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ enum: eval_type_enum_1.EvalTypeENUM }),
+    (0, swagger_1.ApiPropertyOptional)({ enum: enums_1.EvalTypeENUM }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsEnum)(eval_type_enum_1.EvalTypeENUM),
+    (0, class_validator_1.IsEnum)(enums_1.EvalTypeENUM),
     __metadata("design:type", String)
 ], UpdateTestCaseDTO.prototype, "evalType", void 0);
 __decorate([
@@ -246,6 +257,7 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(20000),
     __metadata("design:type", String)
 ], UpdateTestCaseDTO.prototype, "evalPrompt", void 0);
 __decorate([

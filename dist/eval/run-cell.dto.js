@@ -11,8 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RunCellSummaryDTO = exports.RunCellDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
-const eval_provider_enum_1 = require("../shared/enums/eval-provider.enum");
-const eval_run_cell_status_enum_1 = require("../shared/enums/eval-run-cell-status.enum");
+const enums_1 = require("../shared/enums");
 class RunCellDTO {
     id;
     runId;
@@ -43,7 +42,7 @@ __decorate([
     __metadata("design:type", String)
 ], RunCellDTO.prototype, "runId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_provider_enum_1.EvalProviderENUM }),
+    (0, swagger_1.ApiProperty)({ enum: enums_1.EvalProviderENUM }),
     __metadata("design:type", String)
 ], RunCellDTO.prototype, "provider", void 0);
 __decorate([
@@ -51,23 +50,23 @@ __decorate([
     __metadata("design:type", String)
 ], RunCellDTO.prototype, "modelId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_run_cell_status_enum_1.EvalRunCellStatusENUM }),
+    (0, swagger_1.ApiProperty)({ enum: enums_1.EvalRunCellStatusENUM }),
     __metadata("design:type", String)
 ], RunCellDTO.prototype, "status", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ nullable: true }),
     __metadata("design:type", Object)
 ], RunCellDTO.prototype, "capturedOutput", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true, type: 'object', additionalProperties: true }),
+    (0, swagger_1.ApiProperty)({ nullable: true, type: 'object', additionalProperties: true }),
     __metadata("design:type", Object)
 ], RunCellDTO.prototype, "capturedJson", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true, type: 'object', additionalProperties: true, description: '{equivalent: bool, reasoning: string}' }),
+    (0, swagger_1.ApiProperty)({ nullable: true, type: 'object', additionalProperties: true, description: '{equivalent: bool, reasoning: string}' }),
     __metadata("design:type", Object)
 ], RunCellDTO.prototype, "judgeVerdict", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true, type: 'object', additionalProperties: true, description: '{missingKeys, extraKeys, diffPaths}' }),
+    (0, swagger_1.ApiProperty)({ nullable: true, type: 'object', additionalProperties: true, description: '{missingKeys, extraKeys, diffPaths}' }),
     __metadata("design:type", Object)
 ], RunCellDTO.prototype, "diffSummary", void 0);
 __decorate([
@@ -83,15 +82,15 @@ __decorate([
     __metadata("design:type", Number)
 ], RunCellDTO.prototype, "latencyMs", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ nullable: true }),
     __metadata("design:type", Object)
 ], RunCellDTO.prototype, "costUsd", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ nullable: true }),
     __metadata("design:type", Object)
 ], RunCellDTO.prototype, "errorCode", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ nullable: true }),
     __metadata("design:type", Object)
 ], RunCellDTO.prototype, "errorMessage", void 0);
 __decorate([
@@ -99,11 +98,11 @@ __decorate([
     __metadata("design:type", Number)
 ], RunCellDTO.prototype, "attempt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    __metadata("design:type", Date)
+    (0, swagger_1.ApiProperty)({ type: String, format: 'date-time' }),
+    __metadata("design:type", String)
 ], RunCellDTO.prototype, "createdAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ type: String, format: 'date-time', nullable: true }),
     __metadata("design:type", Object)
 ], RunCellDTO.prototype, "completedAt", void 0);
 /**
@@ -136,7 +135,7 @@ __decorate([
     __metadata("design:type", String)
 ], RunCellSummaryDTO.prototype, "runId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_provider_enum_1.EvalProviderENUM }),
+    (0, swagger_1.ApiProperty)({ enum: enums_1.EvalProviderENUM }),
     __metadata("design:type", String)
 ], RunCellSummaryDTO.prototype, "provider", void 0);
 __decorate([
@@ -144,7 +143,7 @@ __decorate([
     __metadata("design:type", String)
 ], RunCellSummaryDTO.prototype, "modelId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_run_cell_status_enum_1.EvalRunCellStatusENUM }),
+    (0, swagger_1.ApiProperty)({ enum: enums_1.EvalRunCellStatusENUM }),
     __metadata("design:type", String)
 ], RunCellSummaryDTO.prototype, "status", void 0);
 __decorate([
@@ -160,15 +159,15 @@ __decorate([
     __metadata("design:type", Number)
 ], RunCellSummaryDTO.prototype, "latencyMs", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ nullable: true }),
     __metadata("design:type", Object)
 ], RunCellSummaryDTO.prototype, "costUsd", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ nullable: true }),
     __metadata("design:type", Object)
 ], RunCellSummaryDTO.prototype, "errorCode", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ nullable: true }),
     __metadata("design:type", Object)
 ], RunCellSummaryDTO.prototype, "errorMessage", void 0);
 __decorate([
@@ -176,10 +175,10 @@ __decorate([
     __metadata("design:type", Number)
 ], RunCellSummaryDTO.prototype, "attempt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    __metadata("design:type", Date)
+    (0, swagger_1.ApiProperty)({ type: String, format: 'date-time' }),
+    __metadata("design:type", String)
 ], RunCellSummaryDTO.prototype, "createdAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ type: String, format: 'date-time', nullable: true }),
     __metadata("design:type", Object)
 ], RunCellSummaryDTO.prototype, "completedAt", void 0);

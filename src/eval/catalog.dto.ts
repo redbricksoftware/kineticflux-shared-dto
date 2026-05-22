@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { EvalProviderENUM } from '../shared/enums';
 
 export class CatalogModelDTO {
@@ -8,7 +8,7 @@ export class CatalogModelDTO {
   @ApiProperty()
   label!: string;
 
-  @ApiProperty({ required: false })
+  @ApiPropertyOptional()
   family?: string;
 }
 

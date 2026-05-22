@@ -1,5 +1,4 @@
-import { EvalRunKindENUM } from '../shared/enums/eval-run-kind.enum';
-import { EvalRunStatusENUM } from '../shared/enums/eval-run-status.enum';
+import { EvalRunKindENUM, EvalRunStatusENUM } from '../shared/enums';
 export declare class RunDTO {
     id: string;
     testCaseId: string;
@@ -13,7 +12,7 @@ export declare class RunDTO {
     failedCells: number;
     erroredCells: number;
     totalCostUsd: number;
-    startedAt: Date | null;
-    completedAt: Date | null;
-    createdAt: Date;
+    startedAt: string | null;
+    completedAt: string | null;
+    createdAt: string;
 }

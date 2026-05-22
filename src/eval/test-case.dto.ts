@@ -7,9 +7,10 @@ import {
   IsEnum,
   IsOptional,
   IsString,
+  MaxLength,
   ValidateNested,
 } from 'class-validator';
-import { EvalTypeENUM } from '../shared/enums/eval-type.enum';
+import { EvalTypeENUM } from '../shared/enums';
 import { ModelSelectionDTO } from './model-selection.dto';
 
 export class TestCaseDTO {
@@ -58,33 +59,38 @@ export class TestCaseDTO {
   @ApiPropertyOptional({ nullable: true })
   updatedBy!: string | null;
 
-  @ApiProperty()
-  createdAt!: Date;
+  @ApiProperty({ type: String, format: 'date-time' })
+  createdAt!: string;
 
-  @ApiProperty()
-  updatedAt!: Date;
+  @ApiProperty({ type: String, format: 'date-time' })
+  updatedAt!: string;
 }
 
 export class CreateTestCaseDTO {
   @ApiProperty()
   @IsString()
+  @MaxLength(200)
   name!: string;
 
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  @MaxLength(2000)
   description?: string;
 
   @ApiProperty()
   @IsString()
+  @MaxLength(20000)
   systemPrompt!: string;
 
   @ApiProperty()
   @IsString()
+  @MaxLength(20000)
   userPrompt!: string;
 
   @ApiProperty()
   @IsString()
+  @MaxLength(50000)
   inputData!: string;
 
   @ApiProperty({ enum: EvalTypeENUM })
@@ -98,6 +104,7 @@ export class CreateTestCaseDTO {
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  @MaxLength(20000)
   evalPrompt?: string;
 
   @ApiProperty({ type: [ModelSelectionDTO] })
@@ -127,26 +134,31 @@ export class UpdateTestCaseDTO {
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  @MaxLength(200)
   name?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  @MaxLength(2000)
   description?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  @MaxLength(20000)
   systemPrompt?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  @MaxLength(20000)
   userPrompt?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  @MaxLength(50000)
   inputData?: string;
 
   @ApiPropertyOptional({ enum: EvalTypeENUM })
@@ -161,6 +173,7 @@ export class UpdateTestCaseDTO {
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  @MaxLength(20000)
   evalPrompt?: string;
 
   @ApiPropertyOptional({ type: [ModelSelectionDTO] })

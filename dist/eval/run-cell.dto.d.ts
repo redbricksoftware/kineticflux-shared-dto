@@ -1,5 +1,4 @@
-import { EvalProviderENUM } from '../shared/enums/eval-provider.enum';
-import { EvalRunCellStatusENUM } from '../shared/enums/eval-run-cell-status.enum';
+import { EvalProviderENUM, EvalRunCellStatusENUM } from '../shared/enums';
 export declare class RunCellDTO {
     id: string;
     runId: string;
@@ -17,8 +16,8 @@ export declare class RunCellDTO {
     errorCode: string | null;
     errorMessage: string | null;
     attempt: number;
-    createdAt: Date;
-    completedAt: Date | null;
+    createdAt: string;
+    completedAt: string | null;
 }
 /**
  * Table-view variant — omits heavy payload fields (capturedOutput, capturedJson,
@@ -37,6 +36,6 @@ export declare class RunCellSummaryDTO {
     errorCode: string | null;
     errorMessage: string | null;
     attempt: number;
-    createdAt: Date;
-    completedAt: Date | null;
+    createdAt: string;
+    completedAt: string | null;
 }

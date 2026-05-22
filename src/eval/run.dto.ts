@@ -1,6 +1,5 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { EvalRunKindENUM } from '../shared/enums/eval-run-kind.enum';
-import { EvalRunStatusENUM } from '../shared/enums/eval-run-status.enum';
+import { ApiProperty } from '@nestjs/swagger';
+import { EvalRunKindENUM, EvalRunStatusENUM } from '../shared/enums';
 
 export class RunDTO {
   @ApiProperty({ format: 'uuid' })
@@ -15,7 +14,7 @@ export class RunDTO {
   @ApiProperty({ enum: EvalRunKindENUM })
   kind!: EvalRunKindENUM;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   triggeredByUserId!: string | null;
 
   @ApiProperty({ enum: EvalRunStatusENUM })
@@ -39,12 +38,12 @@ export class RunDTO {
   @ApiProperty()
   totalCostUsd!: number;
 
-  @ApiPropertyOptional({ nullable: true })
-  startedAt!: Date | null;
+  @ApiProperty({ type: String, format: 'date-time', nullable: true })
+  startedAt!: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
-  completedAt!: Date | null;
+  @ApiProperty({ type: String, format: 'date-time', nullable: true })
+  completedAt!: string | null;
 
-  @ApiProperty()
-  createdAt!: Date;
+  @ApiProperty({ type: String, format: 'date-time' })
+  createdAt!: string;
 }

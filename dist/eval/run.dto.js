@@ -11,8 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RunDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
-const eval_run_kind_enum_1 = require("../shared/enums/eval-run-kind.enum");
-const eval_run_status_enum_1 = require("../shared/enums/eval-run-status.enum");
+const enums_1 = require("../shared/enums");
 class RunDTO {
     id;
     testCaseId;
@@ -44,15 +43,15 @@ __decorate([
     __metadata("design:type", Object)
 ], RunDTO.prototype, "testCaseSnapshot", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_run_kind_enum_1.EvalRunKindENUM }),
+    (0, swagger_1.ApiProperty)({ enum: enums_1.EvalRunKindENUM }),
     __metadata("design:type", String)
 ], RunDTO.prototype, "kind", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ nullable: true }),
     __metadata("design:type", Object)
 ], RunDTO.prototype, "triggeredByUserId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_run_status_enum_1.EvalRunStatusENUM }),
+    (0, swagger_1.ApiProperty)({ enum: enums_1.EvalRunStatusENUM }),
     __metadata("design:type", String)
 ], RunDTO.prototype, "status", void 0);
 __decorate([
@@ -80,14 +79,14 @@ __decorate([
     __metadata("design:type", Number)
 ], RunDTO.prototype, "totalCostUsd", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ type: String, format: 'date-time', nullable: true }),
     __metadata("design:type", Object)
 ], RunDTO.prototype, "startedAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    (0, swagger_1.ApiProperty)({ type: String, format: 'date-time', nullable: true }),
     __metadata("design:type", Object)
 ], RunDTO.prototype, "completedAt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    __metadata("design:type", Date)
+    (0, swagger_1.ApiProperty)({ type: String, format: 'date-time' }),
+    __metadata("design:type", String)
 ], RunDTO.prototype, "createdAt", void 0);
