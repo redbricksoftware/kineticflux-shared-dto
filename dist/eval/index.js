@@ -27,3 +27,4 @@ __exportStar(require("./test-case.dto"), exports);
 __exportStar(require("./run.dto"), exports);
 __exportStar(require("./run-cell.dto"), exports);
 __exportStar(require("./catalog.dto"), exports);
+__exportStar(require("./eval-settings.dto"), exports);
