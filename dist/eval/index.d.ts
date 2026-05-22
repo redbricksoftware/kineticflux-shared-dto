@@ -12,3 +12,4 @@ export * from './run.dto';
 export * from './run-cell.dto';
 export * from './catalog.dto';
 export * from './eval-settings.dto';
+export * from './create-cell-on-run.dto';

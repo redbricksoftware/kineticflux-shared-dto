@@ -28,3 +28,4 @@ __exportStar(require("./run.dto"), exports);
 __exportStar(require("./run-cell.dto"), exports);
 __exportStar(require("./catalog.dto"), exports);
 __exportStar(require("./eval-settings.dto"), exports);
+__exportStar(require("./create-cell-on-run.dto"), exports);
