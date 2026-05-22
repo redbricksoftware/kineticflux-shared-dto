@@ -24,8 +24,8 @@ __decorate([
     __metadata("design:type", String)
 ], CreateCellOnRunDTO.prototype, "provider", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({ minLength: 1, maxLength: 200 }),
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.Length)(1, 200),
     __metadata("design:type", String)
 ], CreateCellOnRunDTO.prototype, "modelId", void 0);
