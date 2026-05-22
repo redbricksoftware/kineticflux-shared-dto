@@ -6,3 +6,8 @@ export * from './eval-driver.dto';
 export * from './eval-validation-result.dto';
 export * from './eval-dry-run.dto';
 export * from './eval-run-cell.dto';
+export * from './model-selection.dto';
+export * from './test-case.dto';
+export * from './run.dto';
+export * from './run-cell.dto';
+export * from './catalog.dto';

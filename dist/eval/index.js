@@ -22,3 +22,8 @@ __exportStar(require("./eval-driver.dto"), exports);
 __exportStar(require("./eval-validation-result.dto"), exports);
 __exportStar(require("./eval-dry-run.dto"), exports);
 __exportStar(require("./eval-run-cell.dto"), exports);
+__exportStar(require("./model-selection.dto"), exports);
+__exportStar(require("./test-case.dto"), exports);
+__exportStar(require("./run.dto"), exports);
+__exportStar(require("./run-cell.dto"), exports);
+__exportStar(require("./catalog.dto"), exports);
