@@ -9,4 +9,6 @@ export * from './connectorPreviewTest.dto';
 export * from './credential-schema.dto';
 export * from './credential-classification.util';
 export * from './credential-test.dto';
+export * from './zendesk-installation.create.dto';
+export * from './zendesk-installation.dto';
 export * from './credentials';
