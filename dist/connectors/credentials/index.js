@@ -38,3 +38,4 @@ __exportStar(require("./smtp-credentials.dto"), exports);
 __exportStar(require("./postgres-credentials.dto"), exports);
 __exportStar(require("./mysql-credentials.dto"), exports);
 __exportStar(require("./mssql-credentials.dto"), exports);
+__exportStar(require("./zendesk-api-token-credentials.dto"), exports);

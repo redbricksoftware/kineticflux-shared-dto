@@ -22,3 +22,4 @@ export * from './smtp-credentials.dto';
 export * from './postgres-credentials.dto';
 export * from './mysql-credentials.dto';
 export * from './mssql-credentials.dto';
+export * from './zendesk-api-token-credentials.dto';
