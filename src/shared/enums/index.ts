@@ -17,6 +17,7 @@ export * from '../../assist/assist-tool-name.enum';
 export * from './assistMode.enum';
 export * from './assistProvider.enum';
 export * from './connectorAuthType.enum';
+export * from './connectorType.enum';
 export * from './connectorCategory.enum';
 export * from './connectorStatus.enum';
 export * from './timeRange.enum';
