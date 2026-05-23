@@ -1,10 +1,25 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { EdgeKindENUM } from '../shared/enums/edgeKind.enum';
 import { NodeTypeENUM } from '../shared/enums/nodeType.enum';
+import { FlowDependencyEdge } from './flowDependencyEdge.entity';
 
 export class GraphNodeDTO {
   @ApiProperty({ type: String }) id: string;
   @ApiProperty({ enum: NodeTypeENUM, enumName: 'NodeTypeENUM' }) type: NodeTypeENUM;
+  @ApiProperty({ type: String, nullable: true, description: 'Display name resolved from the source entity table (Flow.name, ConnectorInstance.name, SecretRef.name). Null if the entity was deleted but edges still exist.' })
+  name: string | null;
+}
+
+export class EdgesWithNamesDTO {
+  @ApiProperty({ type: [FlowDependencyEdge] })
+  edges: FlowDependencyEdge[];
+
+  @ApiProperty({
+    type: 'object',
+    additionalProperties: { type: 'string', nullable: true },
+    description: 'Map of node id → display name covering every distinct source/target id in `edges`. Null when the entity was deleted but edges still exist.',
+  })
+  nodeNames: Record<string, string | null>;
 }
 
 export class GraphEdgeDTO {

@@ -9,13 +9,15 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DependentFlowDTO = exports.ReconcileResultDTO = exports.AtlasPageDTO = exports.GraphEdgeDTO = exports.GraphNodeDTO = void 0;
+exports.DependentFlowDTO = exports.ReconcileResultDTO = exports.AtlasPageDTO = exports.GraphEdgeDTO = exports.EdgesWithNamesDTO = exports.GraphNodeDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const edgeKind_enum_1 = require("../shared/enums/edgeKind.enum");
 const nodeType_enum_1 = require("../shared/enums/nodeType.enum");
+const flowDependencyEdge_entity_1 = require("./flowDependencyEdge.entity");
 class GraphNodeDTO {
     id;
     type;
+    name;
 }
 exports.GraphNodeDTO = GraphNodeDTO;
 __decorate([
@@ -26,6 +28,27 @@ __decorate([
     (0, swagger_1.ApiProperty)({ enum: nodeType_enum_1.NodeTypeENUM, enumName: 'NodeTypeENUM' }),
     __metadata("design:type", String)
 ], GraphNodeDTO.prototype, "type", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: String, nullable: true, description: 'Display name resolved from the source entity table (Flow.name, ConnectorInstance.name, SecretRef.name). Null if the entity was deleted but edges still exist.' }),
+    __metadata("design:type", Object)
+], GraphNodeDTO.prototype, "name", void 0);
+class EdgesWithNamesDTO {
+    edges;
+    nodeNames;
+}
+exports.EdgesWithNamesDTO = EdgesWithNamesDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [flowDependencyEdge_entity_1.FlowDependencyEdge] }),
+    __metadata("design:type", Array)
+], EdgesWithNamesDTO.prototype, "edges", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        type: 'object',
+        additionalProperties: { type: 'string', nullable: true },
+        description: 'Map of node id → display name covering every distinct source/target id in `edges`. Null when the entity was deleted but edges still exist.',
+    }),
+    __metadata("design:type", Object)
+], EdgesWithNamesDTO.prototype, "nodeNames", void 0);
 class GraphEdgeDTO {
     id;
     source;
