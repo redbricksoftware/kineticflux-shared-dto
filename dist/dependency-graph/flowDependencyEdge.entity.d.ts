@@ -9,7 +9,7 @@ export interface FlowDependencyEdgeSourceLocation {
     componentVersion: number;
 }
 export declare class FlowDependencyEdge {
-    id: string;
+    flowDependencyEdgeId: string;
     organizationId: string;
     organization: Relation<Organization>;
     sourceType: NodeTypeENUM;
