@@ -95,4 +95,23 @@ export enum ConnectorAuthTypeENUM {
    * `mssql.ConnectionPool` per its per-component wrapper.
    */
   MSSQL_USERPASS = 'MSSQL_USERPASS',
+  /**
+   * Zendesk API-token credential — three-field shape (subdomain, email,
+   * apiToken). subdomain and email are metadata; apiToken is Vault.
+   * Resolved envelope:
+   * `{ authType: 'ZENDESK_API_TOKEN', creds: { subdomain, email, apiToken } }`.
+   * The runner-side client authenticates via HTTP Basic with
+   * `{email}/token:{apiToken}` against `https://{subdomain}.zendesk.com/api/v2`.
+   */
+  ZENDESK_API_TOKEN = 'ZENDESK_API_TOKEN',
+  /**
+   * Zendesk OAuth2 credential — three-field shape (subdomain, accessToken,
+   * refreshToken). subdomain is metadata; accessToken and refreshToken are
+   * Vault. Resolved envelope:
+   * `{ authType: 'ZENDESK_OAUTH2', creds: { subdomain, accessToken, refreshToken } }`.
+   * The runner-side client sends `Authorization: Bearer {accessToken}` against
+   * `https://{subdomain}.zendesk.com/api/v2`; token refresh uses
+   * refreshToken against the Zendesk OAuth2 token endpoint.
+   */
+  ZENDESK_OAUTH2 = 'ZENDESK_OAUTH2',
 }
