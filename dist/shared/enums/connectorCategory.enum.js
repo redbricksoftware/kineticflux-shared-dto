@@ -11,6 +11,7 @@ var ConnectorCategoryENUM;
     ConnectorCategoryENUM["DEVTOOLS"] = "DEVTOOLS";
     ConnectorCategoryENUM["OTHER"] = "OTHER";
     ConnectorCategoryENUM["STORAGE"] = "STORAGE";
+    ConnectorCategoryENUM["SUPPORT"] = "SUPPORT";
     // Cloud-giant categories (Phase 7). Cross-cut storage/comms/llm/etc. with a
     // vendor-family grouping so the catalog browses by "Google" / "Microsoft" /
     // "Amazon" first, then by individual service.

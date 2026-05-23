@@ -7,6 +7,7 @@ export declare enum ConnectorCategoryENUM {
     DEVTOOLS = "DEVTOOLS",
     OTHER = "OTHER",
     STORAGE = "STORAGE",// NEW — SFTP, S3, future GCS/Azure Blob/MinIO
+    SUPPORT = "SUPPORT",// Zendesk, Freshdesk, etc.
     GOOGLE = "GOOGLE",
     MICROSOFT = "MICROSOFT",
     AMAZON = "AMAZON"

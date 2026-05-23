@@ -42,3 +42,4 @@ export * from './quote-close-reason.enum';
 export * from './connectorEnvironment.enum';
 export * from './credentialTestStatus.enum';
 export * from './nodeType.enum';
+export * from './edgeKind.enum';
