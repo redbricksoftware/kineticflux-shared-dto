@@ -1,5 +1,6 @@
 export * from './shared';
 export * from './alerts';
+export * from './budget';
 export * from './assist';
 export * from './auth/index';
 export * from './connectors';

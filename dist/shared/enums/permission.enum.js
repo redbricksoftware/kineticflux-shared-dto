@@ -36,4 +36,6 @@ var PermissionENUM;
     // Dependency graph
     PermissionENUM["ORG_DEPENDENCY_GRAPH_READ"] = "ORG_DEPENDENCY_GRAPH_READ";
     PermissionENUM["ORG_DEPENDENCY_GRAPH_ADMIN"] = "ORG_DEPENDENCY_GRAPH_ADMIN";
+    // Budget management
+    PermissionENUM["ORG_BUDGET_MANAGE"] = "ORG_BUDGET_MANAGE";
 })(PermissionENUM || (exports.PermissionENUM = PermissionENUM = {}));
