@@ -59,3 +59,4 @@ __exportStar(require("./connectorEnvironment.enum"), exports);
 __exportStar(require("./credentialTestStatus.enum"), exports);
 __exportStar(require("./nodeType.enum"), exports);
 __exportStar(require("./edgeKind.enum"), exports);
+__exportStar(require("./usageBreakdownDimension.enum"), exports);
