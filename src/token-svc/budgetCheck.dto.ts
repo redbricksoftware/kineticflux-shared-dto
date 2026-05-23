@@ -74,6 +74,10 @@ export class BudgetRemainingDTO {
 }
 
 export class BudgetVerdictDTO {
+  @ApiProperty({ description: 'True when the org has a budget config row; false means no cap enforced.', type: Boolean })
+  @IsBoolean()
+  configured!: boolean;
+
   @ApiProperty({ description: 'True when the call may proceed under all configured caps.', type: Boolean })
   @IsBoolean()
   canProceed!: boolean;

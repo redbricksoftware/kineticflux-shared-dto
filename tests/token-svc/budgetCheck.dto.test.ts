@@ -29,6 +29,7 @@ describe('Budget check DTOs', () => {
 
   it('BudgetVerdictDTO is shape-compatible with a server verdict', () => {
     const v: BudgetVerdictDTO = {
+      configured: true,
       canProceed: true,
       warningTriggered: false,
       blockedBy: null,
@@ -41,6 +42,7 @@ describe('Budget check DTOs', () => {
 
   it('BudgetVerdictDTO carries blockedBy when canProceed is false', () => {
     const v: BudgetVerdictDTO = {
+      configured: true,
       canProceed: false,
       warningTriggered: true,
       blockedBy: TokenBudgetBlockerENUM.MONTH,
@@ -49,5 +51,18 @@ describe('Budget check DTOs', () => {
       remaining: { day: null, week: null, month: '0', year: '5000000' },
     };
     expect(v.blockedBy).toBe('MONTH');
+  });
+
+  it('BudgetVerdictDTO configured=false means no cap enforced', () => {
+    const v: BudgetVerdictDTO = {
+      configured: false,
+      canProceed: true,
+      warningTriggered: false,
+      blockedBy: null,
+      currency: 'USD',
+      estimatedCostCents: '0',
+      remaining: { day: null, week: null, month: null, year: '0' },
+    };
+    expect(v.configured).toBe(false);
   });
 });

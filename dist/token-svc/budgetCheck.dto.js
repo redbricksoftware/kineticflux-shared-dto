@@ -99,6 +99,7 @@ __decorate([
     __metadata("design:type", String)
 ], BudgetRemainingDTO.prototype, "year", void 0);
 class BudgetVerdictDTO {
+    configured;
     canProceed;
     warningTriggered;
     blockedBy;
@@ -107,6 +108,11 @@ class BudgetVerdictDTO {
     remaining;
 }
 exports.BudgetVerdictDTO = BudgetVerdictDTO;
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'True when the org has a budget config row; false means no cap enforced.', type: Boolean }),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], BudgetVerdictDTO.prototype, "configured", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'True when the call may proceed under all configured caps.', type: Boolean }),
     (0, class_validator_1.IsBoolean)(),

@@ -17,6 +17,7 @@ export declare class BudgetRemainingDTO {
     year: string;
 }
 export declare class BudgetVerdictDTO {
+    configured: boolean;
     canProceed: boolean;
     warningTriggered: boolean;
     blockedBy: TokenBudgetBlockerENUM | null;
