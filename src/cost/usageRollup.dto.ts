@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsString, ValidateNested } from 'class-validator';
+import { IsArray, IsNumberString, IsString, ValidateNested } from 'class-validator';
 
 export class DailyUsageRollupDTO {
   @ApiProperty({ description: 'Date in YYYY-MM-DD format' })
@@ -8,11 +8,11 @@ export class DailyUsageRollupDTO {
   date: string;
 
   @ApiProperty({ description: 'Total cost in cents, BIGINT-safe stringified' })
-  @IsString()
+  @IsNumberString({ no_symbols: true })
   totalCostCents: string;
 
   @ApiProperty({ description: 'Total event count, BIGINT-safe stringified' })
-  @IsString()
+  @IsNumberString({ no_symbols: true })
   eventCount: string;
 }
 

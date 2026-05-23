@@ -15,6 +15,17 @@ describe('TopFlowItemDTO', () => {
     expect(errors).toHaveLength(0);
   });
 
+  it('rejects runCount that is a negative-decimal string', async () => {
+    const item = plainToInstance(TopFlowItemDTO, {
+      flowId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+      flowName: 'My Flow',
+      totalCostCents: '300',
+      runCount: '-1.5',
+    });
+    const errors = await validate(item);
+    expect(errors.some((e) => e.property === 'runCount')).toBe(true);
+  });
+
   it('malformed flowId is rejected', async () => {
     const item = plainToInstance(TopFlowItemDTO, {
       flowId: 'not-a-uuid',

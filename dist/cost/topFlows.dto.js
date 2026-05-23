@@ -33,12 +33,12 @@ __decorate([
 ], TopFlowItemDTO.prototype, "flowName", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Total cost in cents, BIGINT-safe stringified' }),
-    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNumberString)({ no_symbols: true }),
     __metadata("design:type", String)
 ], TopFlowItemDTO.prototype, "totalCostCents", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Total run count, BIGINT-safe stringified' }),
-    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNumberString)({ no_symbols: true }),
     __metadata("design:type", String)
 ], TopFlowItemDTO.prototype, "runCount", void 0);
 class TopFlowsResponseDTO {

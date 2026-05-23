@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsEnum, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsArray, IsEnum, IsNumberString, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { UsageBreakdownDimensionENUM } from '../shared/enums/usageBreakdownDimension.enum';
 
 export class UsageBreakdownItemDTO {
@@ -14,11 +14,11 @@ export class UsageBreakdownItemDTO {
   label: string | null;
 
   @ApiProperty({ description: 'Total cost in cents, BIGINT-safe stringified' })
-  @IsString()
+  @IsNumberString({ no_symbols: true })
   totalCostCents: string;
 
   @ApiProperty({ description: 'Total event count, BIGINT-safe stringified' })
-  @IsString()
+  @IsNumberString({ no_symbols: true })
   eventCount: string;
 }
 

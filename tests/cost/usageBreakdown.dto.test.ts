@@ -26,6 +26,17 @@ describe('UsageBreakdownItemDTO', () => {
     const errors = await validate(item);
     expect(errors).toHaveLength(0);
   });
+
+  it('rejects totalCostCents that is a non-numeric string', async () => {
+    const item = plainToInstance(UsageBreakdownItemDTO, {
+      key: 'anthropic',
+      label: 'Anthropic',
+      totalCostCents: 'abc',
+      eventCount: '10',
+    });
+    const errors = await validate(item);
+    expect(errors.some((e) => e.property === 'totalCostCents')).toBe(true);
+  });
 });
 
 describe('UsageBreakdownResponseDTO', () => {

@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsInt, IsOptional, IsString, IsUUID, Min, ValidateNested } from 'class-validator';
+import { IsArray, IsInt, IsNumberString, IsOptional, IsString, IsUUID, Min, ValidateNested } from 'class-validator';
 
 export class TopFlowItemDTO {
   @ApiProperty({ description: 'Flow UUID' })
@@ -13,11 +13,11 @@ export class TopFlowItemDTO {
   flowName: string | null;
 
   @ApiProperty({ description: 'Total cost in cents, BIGINT-safe stringified' })
-  @IsString()
+  @IsNumberString({ no_symbols: true })
   totalCostCents: string;
 
   @ApiProperty({ description: 'Total run count, BIGINT-safe stringified' })
-  @IsString()
+  @IsNumberString({ no_symbols: true })
   runCount: string;
 }
 

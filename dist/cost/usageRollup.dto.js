@@ -26,12 +26,12 @@ __decorate([
 ], DailyUsageRollupDTO.prototype, "date", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Total cost in cents, BIGINT-safe stringified' }),
-    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNumberString)({ no_symbols: true }),
     __metadata("design:type", String)
 ], DailyUsageRollupDTO.prototype, "totalCostCents", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Total event count, BIGINT-safe stringified' }),
-    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNumberString)({ no_symbols: true }),
     __metadata("design:type", String)
 ], DailyUsageRollupDTO.prototype, "eventCount", void 0);
 class DailyUsageRollupResponseDTO {

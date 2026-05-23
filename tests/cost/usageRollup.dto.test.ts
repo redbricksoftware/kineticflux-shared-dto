@@ -34,6 +34,16 @@ describe('DailyUsageRollupDTO', () => {
     expect(errors.length).toBeGreaterThan(0);
     expect(errors[0].property).toBe('totalCostCents');
   });
+
+  it('rejects totalCostCents that is a non-numeric string', async () => {
+    const dto = plainToInstance(DailyUsageRollupDTO, {
+      date: '2026-05-23',
+      totalCostCents: 'abc',
+      eventCount: '37',
+    });
+    const errors = await validate(dto);
+    expect(errors.some((e) => e.property === 'totalCostCents')).toBe(true);
+  });
 });
 
 describe('DailyUsageRollupResponseDTO', () => {
