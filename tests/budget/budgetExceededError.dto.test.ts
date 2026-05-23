@@ -1,10 +1,11 @@
 import type { BudgetExceededErrorDTO } from '../../src/budget/budgetExceededError.dto';
+import { TokenBudgetBlockerENUM } from '../../src/shared/enums/tokenBudgetBlocker.enum';
 
 describe('BudgetExceededErrorDTO', () => {
   it('round-trips a fully-populated error body', () => {
     const dto: BudgetExceededErrorDTO = {
       code: 'BUDGET_EXCEEDED',
-      blockedBy: 'month',
+      blockedBy: TokenBudgetBlockerENUM.MONTH,
       remaining: { day: '5000', week: '20000', month: '0', year: '850000' },
       cap: { day: null, week: null, month: '100000', year: null },
       currency: 'USD',
@@ -12,7 +13,7 @@ describe('BudgetExceededErrorDTO', () => {
     };
     const json = JSON.parse(JSON.stringify(dto));
     expect(json.code).toBe('BUDGET_EXCEEDED');
-    expect(json.blockedBy).toBe('month');
+    expect(json.blockedBy).toBe('MONTH');
     expect(json.cap.month).toBe('100000');
     expect(json.remaining.month).toBe('0');
   });
@@ -20,7 +21,7 @@ describe('BudgetExceededErrorDTO', () => {
   it('accepts all-null caps when token-svc config fetch fails', () => {
     const dto: BudgetExceededErrorDTO = {
       code: 'BUDGET_EXCEEDED',
-      blockedBy: 'day',
+      blockedBy: TokenBudgetBlockerENUM.DAY,
       remaining: { day: '0', week: '0', month: '0', year: '0' },
       cap: { day: null, week: null, month: null, year: null },
       currency: 'USD',

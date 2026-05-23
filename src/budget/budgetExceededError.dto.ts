@@ -1,9 +1,22 @@
 import type { BudgetRemainingDTO } from '../token-svc/budgetCheck.dto';
+import type { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum';
 
+/**
+ * Wire body returned with HTTP 422 when a run is blocked by the org's budget cap.
+ * Consumed by web's axios interceptor to render the cap-reached toast.
+ */
 export interface BudgetExceededErrorDTO {
   code: 'BUDGET_EXCEEDED';
-  blockedBy: 'day' | 'week' | 'month' | 'year';
+  /** Period whose cutoff was exceeded. Uppercase matches `BudgetVerdictDTO.blockedBy`. */
+  blockedBy: TokenBudgetBlockerENUM;
+  /** Cents remaining per period (string-encoded bigint). Mirrors `BudgetVerdictDTO.remaining`. */
   remaining: BudgetRemainingDTO;
+  /**
+   * Configured cutoff cents per period (string-encoded bigint). A field is null when:
+   * (a) the org never configured a cutoff for that period (only yearly is required), OR
+   * (b) the secondary token-svc config fetch failed during exception construction
+   *     (svc fails open on the cap-lookup; renders a no-numbers toast in that case).
+   */
   cap: {
     day: string | null;
     week: string | null;
