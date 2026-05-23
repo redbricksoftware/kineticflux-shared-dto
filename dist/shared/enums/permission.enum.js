@@ -33,4 +33,7 @@ var PermissionENUM;
     PermissionENUM["PRO_SERVICE_QUOTE_SUBMIT"] = "PRO_SERVICE_QUOTE_SUBMIT";
     PermissionENUM["PRO_SERVICE_QUOTE_VIEW"] = "PRO_SERVICE_QUOTE_VIEW";
     PermissionENUM["PRO_SERVICE_QUOTE_ADMIN"] = "PRO_SERVICE_QUOTE_ADMIN";
+    // Dependency graph
+    PermissionENUM["ORG_DEPENDENCY_GRAPH_READ"] = "ORG_DEPENDENCY_GRAPH_READ";
+    PermissionENUM["ORG_DEPENDENCY_GRAPH_ADMIN"] = "ORG_DEPENDENCY_GRAPH_ADMIN";
 })(PermissionENUM || (exports.PermissionENUM = PermissionENUM = {}));
