@@ -1,0 +1,36 @@
+# Dist freshness guard.
+#
+# Downstream packages install @kineticflux/shared-dto via a GitHub URL
+# (`github:redbricksoftware/kineticflux-shared-dto`). npm resolves the
+# `main` field directly from the repo's checked-in `dist/`, so a commit
+# that updates source without rebuilding silently breaks every consumer
+# (memory: shared-dto-dist-must-be-pushed). This workflow rebuilds dist
+# in CI and fails if the result differs from what was pushed.
+name: dist-fresh
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rebuild-and-diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Verify dist/ is up to date
+        run: |
+          if ! git diff --exit-code -- dist/; then
+            echo "::error::dist/ is stale. Run 'npm run build' locally and commit the result."
+            exit 1
+          fi
