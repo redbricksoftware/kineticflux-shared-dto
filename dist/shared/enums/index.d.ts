@@ -45,3 +45,4 @@ export * from './nodeType.enum';
 export * from './edgeKind.enum';
 export * from './flowEdgeKind.enum';
 export * from './usageBreakdownDimension.enum';
+export * from './engineErrorCode.enum';

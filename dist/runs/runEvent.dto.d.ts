@@ -47,7 +47,10 @@ export declare const RUN_EVENT_TYPES: readonly ["run-started", "vertex-started",
 export type RunEventType = typeof RUN_EVENT_TYPES[number];
 export interface RunErrorSummary {
     errorType: string;
+    code: string | null;
     message: string;
+    retryable: boolean;
+    userMessage: string | null;
 }
 export interface VertexOutputSummary {
     keys: string[];
