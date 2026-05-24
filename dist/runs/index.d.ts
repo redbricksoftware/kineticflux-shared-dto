@@ -9,6 +9,7 @@ export { FlowRunVertexResultDTO } from './flowRunVertexResult.dto';
 export { LatestVertexOutputDTO } from './latestVertexOutput.dto';
 export { RUN_EVENT_TYPES } from './runEvent.dto';
 export type { RunEvent, RunErrorSummary, RunEventType, VertexOutputSummary, LoopIterationFields, LlmUsageWireDTO } from './runEvent.dto';
+export type { RunEventCategory, VertexContentBlockEvent, ContentBlock, ContentBlockErrorReason, } from './runEvent.dto';
 export type { VertexLogEvent } from './vertexLogEvent.dto';
 export { computeVertexConfigHash } from './computeVertexConfigHash';
 export { PartialRunPreviewRequestDTO, PartialRunPreviewResponseDTO } from './partialRunPreview.dto';

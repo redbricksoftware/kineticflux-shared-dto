@@ -1,3 +1,38 @@
+export type RunEventCategory = 'terminal' | 'content';
+export type ContentBlockErrorReason = 'cancelled' | 'parsing-error' | 'tool-error' | 'unknown';
+export type ContentBlock = {
+    type: 'text-delta';
+    text: string;
+} | {
+    type: 'tool-use';
+    toolCallId: string;
+    toolName: string;
+    toolInput: unknown;
+} | {
+    type: 'tool-result';
+    toolCallId: string;
+    output?: unknown;
+    isError?: boolean;
+    durationMs?: number;
+} | {
+    type: 'error';
+    message: string;
+    reason: ContentBlockErrorReason;
+} | {
+    type: 'custom';
+    rendererHint: string;
+    payload: Record<string, unknown>;
+};
+export type VertexContentBlockEvent = {
+    type: 'vertex-content-block';
+    category: 'content';
+    runId: string;
+    vertexId: string;
+    ts: string;
+    block: ContentBlock;
+    sessionId?: string;
+    agentDepth?: number;
+};
 export interface LlmUsageWireDTO {
     inputTokens: number;
     outputTokens: number;
@@ -30,55 +65,71 @@ export interface LoopIterationFields {
     iterationIndex?: number;
     iterationTotal?: number;
 }
-export type RunEvent = {
+export type RunEvent = ({
     type: 'run-started';
     runId: string;
     ts: string;
-} | ({
+} & {
+    category: 'terminal';
+}) | (({
     type: 'vertex-started';
     runId: string;
     vertexId: string;
     ts: string;
-} & LoopIterationFields) | ({
+} & LoopIterationFields) & {
+    category: 'terminal';
+}) | (({
     type: 'vertex-built';
     runId: string;
     vertexId: string;
     ts: string;
     outputSummary?: VertexOutputSummary;
     usage?: LlmUsageWireDTO;
-} & LoopIterationFields) | ({
+} & LoopIterationFields) & {
+    category: 'terminal';
+}) | (({
     type: 'vertex-failed';
     runId: string;
     vertexId: string;
     ts: string;
     error: RunErrorSummary;
     usage?: LlmUsageWireDTO;
-} & LoopIterationFields) | ({
+} & LoopIterationFields) & {
+    category: 'terminal';
+}) | (({
     type: 'vertex-failed-handled';
     runId: string;
     vertexId: string;
     ts: string;
     error: RunErrorSummary;
-} & LoopIterationFields) | ({
+} & LoopIterationFields) & {
+    category: 'terminal';
+}) | (({
     type: 'vertex-cancelled';
     runId: string;
     vertexId: string;
     ts: string;
-} & LoopIterationFields) | ({
+} & LoopIterationFields) & {
+    category: 'terminal';
+}) | (({
     type: 'vertex-skipped';
     runId: string;
     vertexId: string;
     ts: string;
     reason: 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run' | 'conditional-branch-not-taken';
     reusedFromRunId?: string;
-} & LoopIterationFields) | {
+} & LoopIterationFields) & {
+    category: 'terminal';
+}) | ({
     type: 'loop-iteration-started';
     runId: string;
     loopVertexId: string;
     iterationIndex: number;
     iterationTotal: number;
     ts: string;
-} | {
+} & {
+    category: 'terminal';
+}) | ({
     type: 'loop-iteration-finished';
     runId: string;
     loopVertexId: string;
@@ -86,9 +137,13 @@ export type RunEvent = {
     iterationTotal: number;
     status: 'BUILT' | 'FAILED' | 'CANCELLED';
     ts: string;
-} | {
+} & {
+    category: 'terminal';
+}) | ({
     type: 'run-finished';
     runId: string;
     ts: string;
     status: 'SUCCEEDED' | 'FAILED' | 'TIMED_OUT' | 'CANCELLED';
-};
+} & {
+    category: 'terminal';
+}) | VertexContentBlockEvent;
