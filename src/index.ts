@@ -22,3 +22,4 @@ export * from './eval';
 export * from './pro-service-quote';
 export * from './platform';
 export * from './dependency-graph';
+export * from './health';

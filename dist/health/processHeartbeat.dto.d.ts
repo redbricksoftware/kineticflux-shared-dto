@@ -1,0 +1,20 @@
+/**
+ * Process-level heartbeat payload — runner workers SETEX one of these into
+ * `kf:health:worker:${workerId}` in HEALTH_REDIS_URL every 10s with a 30s TTL.
+ * Consumed by svc System Health (RunnerPoolProbe) and svc Queue & Worker
+ * Health (LiveWorkersProbe).
+ *
+ * Owned by shared-dto so both runner (producer) and svc (consumer) reference
+ * one source of truth — prevents wire-shape drift (cf. artifact POST bug #48).
+ */
+export declare class ProcessHeartbeatPayload {
+    startedAt: string;
+    version: string;
+    pid: number;
+    /**
+     * Name of the BullMQ queue this worker process consumes
+     * (`runs-default` | `runs-high` | `runs-low`).
+     * Added 2026-05-23 for the Queue & Worker Health surface.
+     */
+    queue: string;
+}

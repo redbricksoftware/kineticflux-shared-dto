@@ -38,3 +38,4 @@ __exportStar(require("./eval"), exports);
 __exportStar(require("./pro-service-quote"), exports);
 __exportStar(require("./platform"), exports);
 __exportStar(require("./dependency-graph"), exports);
+__exportStar(require("./health"), exports);
