@@ -87,6 +87,8 @@ let Flow = class Flow {
      * Email delivery is deferred (Phase 3 of the alerts spec).
      */
     flowFailureContact;
+    webhookUrl;
+    webhookSecretRefId;
     // ─── Soft-delete fields ─────────────────────────────────────────────────
     deletedAt;
     deletedByUserId;
@@ -206,6 +208,27 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'varchar', length: 255, nullable: true }),
     __metadata("design:type", Object)
 ], Flow.prototype, "flowFailureContact", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Outbound webhook URL — POST on terminal run status. Null = no webhook.',
+        example: 'https://example.com/webhook',
+        type: String,
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "webhookUrl", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'SecretRef id for HMAC signing of outbound webhook payloads. Null = unsigned.',
+        example: null,
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Flow.prototype, "webhookSecretRefId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'When this flow was soft-deleted; null if active',

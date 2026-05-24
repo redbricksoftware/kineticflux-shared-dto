@@ -189,4 +189,13 @@ export class WebhookDelivery {
   })
   @Column({ type: 'text', nullable: true })
   errorMessage: string | null;
+
+  @ApiProperty({
+    description: 'Whether this delivery is inbound (trigger ingress) or outbound (terminal notification)',
+    example: 'inbound',
+    enum: ['inbound', 'outbound'],
+    type: String,
+  })
+  @Column({ type: 'varchar', length: 10, nullable: false, default: 'inbound' })
+  direction: 'inbound' | 'outbound';
 }

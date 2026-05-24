@@ -63,6 +63,7 @@ let WebhookDelivery = class WebhookDelivery {
     latencyMs;
     /** Capped to 500 chars by the service before insert. */
     errorMessage;
+    direction;
 };
 exports.WebhookDelivery = WebhookDelivery;
 __decorate([
@@ -225,6 +226,16 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "errorMessage", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Whether this delivery is inbound (trigger ingress) or outbound (terminal notification)',
+        example: 'inbound',
+        enum: ['inbound', 'outbound'],
+        type: String,
+    }),
+    (0, typeorm_1.Column)({ type: 'varchar', length: 10, nullable: false, default: 'inbound' }),
+    __metadata("design:type", String)
+], WebhookDelivery.prototype, "direction", void 0);
 exports.WebhookDelivery = WebhookDelivery = __decorate([
     (0, typeorm_1.Index)('IX_webhook_deliveries_trigger_received', ['triggerId', 'receivedAt']),
     (0, typeorm_1.Index)('IX_webhook_deliveries_received', ['receivedAt']),

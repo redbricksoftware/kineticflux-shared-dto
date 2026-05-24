@@ -49,4 +49,5 @@ export declare class WebhookDelivery {
     latencyMs: number | null;
     /** Capped to 500 chars by the service before insert. */
     errorMessage: string | null;
+    direction: 'inbound' | 'outbound';
 }

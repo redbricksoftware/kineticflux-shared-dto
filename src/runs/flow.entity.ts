@@ -172,6 +172,25 @@ export class Flow {
   @Column({ type: 'varchar', length: 255, nullable: true })
   flowFailureContact: string | null;
 
+  @ApiPropertyOptional({
+    description: 'Outbound webhook URL — POST on terminal run status. Null = no webhook.',
+    example: 'https://example.com/webhook',
+    type: String,
+    nullable: true,
+  })
+  @Column({ type: 'text', nullable: true })
+  webhookUrl: string | null;
+
+  @ApiPropertyOptional({
+    description: 'SecretRef id for HMAC signing of outbound webhook payloads. Null = unsigned.',
+    example: null,
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
+  @Column({ type: 'uuid', nullable: true })
+  webhookSecretRefId: string | null;
+
   // ─── Soft-delete fields ─────────────────────────────────────────────────
 
   @ApiPropertyOptional({
