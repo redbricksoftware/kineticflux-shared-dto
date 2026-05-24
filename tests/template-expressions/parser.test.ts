@@ -194,6 +194,60 @@ describe('parseTemplate — offset tracking', () => {
   });
 });
 
+describe('parseTemplate — $-prefixed node IDs', () => {
+  it('parses {{$loop.item}} as nodeId=$loop, path=[item]', () => {
+    const r = parseTemplate('{{$loop.item}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments).toHaveLength(1);
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.kind).toBe('ref');
+    expect(seg.nodeId).toBe('$loop');
+    expect(seg.path).toEqual([{ kind: 'prop', name: 'item' }]);
+    expect(seg.raw).toBe('{{$loop.item}}');
+  });
+
+  it('parses {{$loop.parent.item.name}} with nested path steps', () => {
+    const r = parseTemplate('{{$loop.parent.item.name}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.nodeId).toBe('$loop');
+    expect(seg.path).toEqual([
+      { kind: 'prop', name: 'parent' },
+      { kind: 'prop', name: 'item' },
+      { kind: 'prop', name: 'name' },
+    ]);
+  });
+
+  it("parses {{$loop.index | default('0')}} with default filter", () => {
+    const r = parseTemplate("{{$loop.index | default('0')}}");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.nodeId).toBe('$loop');
+    expect(seg.path).toEqual([{ kind: 'prop', name: 'index' }]);
+    expect(seg.filters).toEqual([{ name: 'default', arg: '0' }]);
+  });
+
+  it('parses generic $-prefixed identifier {{$foo.bar}}', () => {
+    const r = parseTemplate('{{$foo.bar}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.nodeId).toBe('$foo');
+    expect(seg.path).toEqual([{ kind: 'prop', name: 'bar' }]);
+  });
+
+  it('existing templates without $ continue to parse unchanged', () => {
+    const r = parseTemplate('Hello {{upstream.result}}!');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments).toHaveLength(3);
+    expect((r.segments[1] as RefSegment).nodeId).toBe('upstream');
+  });
+});
+
 describe('parseTemplate — parse errors', () => {
   it('returns error for empty ref {{}}', () => {
     const r = parseTemplate('{{}}');

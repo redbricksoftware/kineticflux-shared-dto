@@ -9,7 +9,7 @@ import type {
 } from './grammar';
 
 function isIdentStart(ch: string): boolean {
-  return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === '_';
+  return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === '_' || ch === '$';
 }
 
 function isIdentPart(ch: string): boolean {
