@@ -1,7 +1,10 @@
 // shared-dto/src/components/data-mapper/data-mapper-config.dto.ts
 
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { ArrayMaxSize, IsArray, IsIn, IsObject, IsOptional, ValidateNested } from 'class-validator';
+import { IsArray, IsIn, IsObject, IsOptional, ValidateNested } from 'class-validator';
+import { AiConfigDTO } from './ai-config.dto';
+import { DynamicFieldDTO } from './dynamic-field.dto';
 import { FieldMappingDTO } from './field-mapping.dto';
 import type { SchemaConfigDTO } from './schema-config.dto';
 
@@ -21,8 +24,8 @@ import type { SchemaConfigDTO } from './schema-config.dto';
  */
 export class DataMapperConfigDTO {
   /** Phase 1: only 'manual'. Phase 2 adds 'ai'. */
-  @IsIn(['manual'])
-  mode!: 'manual';
+  @IsIn(['manual', 'ai'])
+  mode!: 'manual' | 'ai';
 
   /**
    * SchemaConfigDTO is still an interface (no validators yet) — left as
@@ -42,13 +45,20 @@ export class DataMapperConfigDTO {
   mappings!: FieldMappingDTO[];
 
   /**
-   * Phase 1: always []. Phase 2 populates. The TS type is `never[]`, so the
-   * matching runtime constraint is "must be an empty array" — drop
-   * @ArrayMaxSize(0) when Phase 2's contract relaxes.
+   * Phase 2: populated by DynamicFieldDTO entries. Empty in Phase 1 configs
+   * is still valid (no min-length constraint).
    */
   @IsArray()
-  @ArrayMaxSize(0)
-  dynamicFields!: never[];
+  @ValidateNested({ each: true })
+  @Type(() => DynamicFieldDTO)
+  dynamicFields!: DynamicFieldDTO[];
+
+  /** AI-mode configuration. Required when mode === 'ai'. */
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => AiConfigDTO)
+  @ApiPropertyOptional({ type: () => AiConfigDTO })
+  ai?: AiConfigDTO;
 
   /** Whether the mapper's `result` output wraps the produced object in an array. */
   @IsIn(['single', 'wrapInArray'])

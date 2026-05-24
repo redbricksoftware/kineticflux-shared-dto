@@ -11,8 +11,11 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DataMapperConfigDTO = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
+const ai_config_dto_1 = require("./ai-config.dto");
+const dynamic_field_dto_1 = require("./dynamic-field.dto");
 const field_mapping_dto_1 = require("./field-mapping.dto");
 /**
  * The vertex-saved config object for a Data Mapper instance.
@@ -41,11 +44,12 @@ class DataMapperConfigDTO {
     /** Manual-mode mappings. Empty in Phase 1 if user has authored nothing. */
     mappings;
     /**
-     * Phase 1: always []. Phase 2 populates. The TS type is `never[]`, so the
-     * matching runtime constraint is "must be an empty array" — drop
-     * @ArrayMaxSize(0) when Phase 2's contract relaxes.
+     * Phase 2: populated by DynamicFieldDTO entries. Empty in Phase 1 configs
+     * is still valid (no min-length constraint).
      */
     dynamicFields;
+    /** AI-mode configuration. Required when mode === 'ai'. */
+    ai;
     /** Whether the mapper's `result` output wraps the produced object in an array. */
     outputMode;
     /** Mapping-level error mode. Per-line errors aggregate up. */
@@ -57,7 +61,7 @@ class DataMapperConfigDTO {
 }
 exports.DataMapperConfigDTO = DataMapperConfigDTO;
 __decorate([
-    (0, class_validator_1.IsIn)(['manual']),
+    (0, class_validator_1.IsIn)(['manual', 'ai']),
     __metadata("design:type", String)
 ], DataMapperConfigDTO.prototype, "mode", void 0);
 __decorate([
@@ -76,9 +80,17 @@ __decorate([
 ], DataMapperConfigDTO.prototype, "mappings", void 0);
 __decorate([
     (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ArrayMaxSize)(0),
+    (0, class_validator_1.ValidateNested)({ each: true }),
+    (0, class_transformer_1.Type)(() => dynamic_field_dto_1.DynamicFieldDTO),
     __metadata("design:type", Array)
 ], DataMapperConfigDTO.prototype, "dynamicFields", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.ValidateNested)(),
+    (0, class_transformer_1.Type)(() => ai_config_dto_1.AiConfigDTO),
+    (0, swagger_1.ApiPropertyOptional)({ type: () => ai_config_dto_1.AiConfigDTO }),
+    __metadata("design:type", ai_config_dto_1.AiConfigDTO)
+], DataMapperConfigDTO.prototype, "ai", void 0);
 __decorate([
     (0, class_validator_1.IsIn)(['single', 'wrapInArray']),
     __metadata("design:type", String)
