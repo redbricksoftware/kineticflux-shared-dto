@@ -1,0 +1,140 @@
+// shared-dto/src/components/data-mapper/dynamic-field.dto.ts
+
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import {
+  ArrayMaxSize,
+  Equals,
+  IsArray,
+  IsBoolean,
+  IsIn,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Max,
+  MaxLength,
+  Min,
+  ValidateNested,
+} from 'class-validator';
+
+// ---------------------------------------------------------------------------
+// Template token types
+// ---------------------------------------------------------------------------
+
+export class TemplateTokenLiteralDTO {
+  @ApiProperty({ enum: ['literal'] })
+  @Equals('literal')
+  kind!: 'literal';
+
+  @ApiProperty({ maxLength: 4096 })
+  @IsString()
+  @MaxLength(4096)
+  value!: string;
+}
+
+export class TemplateTokenFieldRefDTO {
+  @ApiProperty({ enum: ['fieldRef'] })
+  @Equals('fieldRef')
+  kind!: 'fieldRef';
+
+  @ApiProperty({ maxLength: 512 })
+  @IsString()
+  @MaxLength(512)
+  path!: string;
+}
+
+/** Discriminated union of template token shapes. */
+export type TemplateTokenDTO = TemplateTokenLiteralDTO | TemplateTokenFieldRefDTO;
+
+// ---------------------------------------------------------------------------
+// LLM field config
+// ---------------------------------------------------------------------------
+
+export class LlmFieldConfigDTO {
+  @ApiProperty({ maxLength: 8192 })
+  @IsString()
+  @MaxLength(8192)
+  prompt!: string;
+
+  @ApiProperty({ type: [String] })
+  @IsArray()
+  @IsString({ each: true })
+  bindings!: string[];
+
+  @ApiProperty({ maxLength: 128 })
+  @IsString()
+  @MaxLength(128)
+  model!: string;
+
+  @ApiProperty({ minimum: 0, maximum: 1 })
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  temperature!: number;
+}
+
+// ---------------------------------------------------------------------------
+// Dynamic field sub-configs
+// ---------------------------------------------------------------------------
+
+export class DynamicFieldTemplateConfigDTO {
+  @ApiProperty({ type: () => [Object], description: 'Ordered token list (literals + field refs)' })
+  @IsArray()
+  @ValidateNested({ each: true })
+  tokens!: TemplateTokenDTO[];
+}
+
+export class DynamicFieldJsConfigDTO {
+  @ApiProperty({ maxLength: 4096, description: 'Single-expression JS body. Bindings: $source, $fields.' })
+  @IsString()
+  @MaxLength(4096)
+  source!: string;
+}
+
+// ---------------------------------------------------------------------------
+// DynamicFieldDTO
+// ---------------------------------------------------------------------------
+
+export class DynamicFieldDTO {
+  /** Stable client-generated identifier. */
+  @ApiProperty()
+  @IsString()
+  id!: string;
+
+  @ApiProperty({ maxLength: 128 })
+  @IsString()
+  @MaxLength(128)
+  name!: string;
+
+  /** JSONPath scope under which this field is evaluated. '$' = root. */
+  @ApiProperty({ maxLength: 256 })
+  @IsString()
+  @MaxLength(256)
+  scope!: string;
+
+  @ApiProperty({ enum: ['string', 'number', 'boolean'] })
+  @IsIn(['string', 'number', 'boolean'])
+  outputType!: 'string' | 'number' | 'boolean';
+
+  @ApiProperty({ enum: ['template', 'js', 'llm'] })
+  @IsIn(['template', 'js', 'llm'])
+  kind!: 'template' | 'js' | 'llm';
+
+  @ApiPropertyOptional({ type: () => DynamicFieldTemplateConfigDTO })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => DynamicFieldTemplateConfigDTO)
+  template?: DynamicFieldTemplateConfigDTO;
+
+  @ApiPropertyOptional({ type: () => DynamicFieldJsConfigDTO })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => DynamicFieldJsConfigDTO)
+  js?: DynamicFieldJsConfigDTO;
+
+  @ApiPropertyOptional({ type: () => LlmFieldConfigDTO })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => LlmFieldConfigDTO)
+  llm?: LlmFieldConfigDTO;
+}

@@ -19,5 +19,7 @@ __exportStar(require("./schema-tree.dto"), exports);
 __exportStar(require("./schema-config.dto"), exports);
 __exportStar(require("./transform-step.dto"), exports);
 __exportStar(require("./field-mapping.dto"), exports);
+__exportStar(require("./dynamic-field.dto"), exports);
+__exportStar(require("./ai-config.dto"), exports);
 __exportStar(require("./data-mapper-config.dto"), exports);
 __exportStar(require("./data-mapper-input-definition.dto"), exports);
