@@ -13,7 +13,8 @@ export declare enum RunTriggerENUM {
     WEBHOOK = "WEBHOOK",
     SCHEDULE = "SCHEDULE",
     MCP = "MCP",
-    TEMPLATE_TEST = "TEMPLATE_TEST"
+    TEMPLATE_TEST = "TEMPLATE_TEST",
+    POLLING = "POLLING"
 }
 export declare enum RunPriorityTierENUM {
     HIGH = "HIGH",

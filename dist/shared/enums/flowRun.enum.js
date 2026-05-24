@@ -19,6 +19,7 @@ var RunTriggerENUM;
     RunTriggerENUM["SCHEDULE"] = "SCHEDULE";
     RunTriggerENUM["MCP"] = "MCP";
     RunTriggerENUM["TEMPLATE_TEST"] = "TEMPLATE_TEST";
+    RunTriggerENUM["POLLING"] = "POLLING";
 })(RunTriggerENUM || (exports.RunTriggerENUM = RunTriggerENUM = {}));
 var RunPriorityTierENUM;
 (function (RunPriorityTierENUM) {

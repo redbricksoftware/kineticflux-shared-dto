@@ -1,4 +1,5 @@
 export { Trigger } from './trigger.entity';
+export { TriggerPollCursor } from './trigger-poll-cursor.entity';
 export { WebhookDelivery } from './webhookDelivery.entity';
 export {
   CreateTriggerDTO,

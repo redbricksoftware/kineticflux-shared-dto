@@ -1,8 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.WebhookRunStatusResponseDTO = exports.WebhookRunStatusLinksDTO = exports.DEFAULT_WEBHOOK_TRIGGER_CONFIG = exports.WebhookTriggerConfigDTO = exports.UpdateTriggerDTO = exports.TriggerWithSecretDTO = exports.CreateTriggerDTO = exports.WebhookDelivery = exports.Trigger = void 0;
+exports.WebhookRunStatusResponseDTO = exports.WebhookRunStatusLinksDTO = exports.DEFAULT_WEBHOOK_TRIGGER_CONFIG = exports.WebhookTriggerConfigDTO = exports.UpdateTriggerDTO = exports.TriggerWithSecretDTO = exports.CreateTriggerDTO = exports.WebhookDelivery = exports.TriggerPollCursor = exports.Trigger = void 0;
 var trigger_entity_1 = require("./trigger.entity");
 Object.defineProperty(exports, "Trigger", { enumerable: true, get: function () { return trigger_entity_1.Trigger; } });
+var trigger_poll_cursor_entity_1 = require("./trigger-poll-cursor.entity");
+Object.defineProperty(exports, "TriggerPollCursor", { enumerable: true, get: function () { return trigger_poll_cursor_entity_1.TriggerPollCursor; } });
 var webhookDelivery_entity_1 = require("./webhookDelivery.entity");
 Object.defineProperty(exports, "WebhookDelivery", { enumerable: true, get: function () { return webhookDelivery_entity_1.WebhookDelivery; } });
 var triggerCreate_dto_1 = require("./triggerCreate.dto");
