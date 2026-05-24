@@ -49,3 +49,7 @@ __exportStar(require("./kafka-sasl-credentials.dto"), exports);
 __exportStar(require("./snowflake-keypair-credentials.dto"), exports);
 __exportStar(require("./snowflake-password-credentials.dto"), exports);
 __exportStar(require("./databricks-pat-credentials.dto"), exports);
+__exportStar(require("./notion-internal-credentials.dto"), exports);
+__exportStar(require("./notion-oauth2-credentials.dto"), exports);
+__exportStar(require("./airtable-pat-credentials.dto"), exports);
+__exportStar(require("./airtable-oauth2-credentials.dto"), exports);

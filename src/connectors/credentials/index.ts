@@ -33,3 +33,7 @@ export * from './kafka-sasl-credentials.dto';
 export * from './snowflake-keypair-credentials.dto';
 export * from './snowflake-password-credentials.dto';
 export * from './databricks-pat-credentials.dto';
+export * from './notion-internal-credentials.dto';
+export * from './notion-oauth2-credentials.dto';
+export * from './airtable-pat-credentials.dto';
+export * from './airtable-oauth2-credentials.dto';

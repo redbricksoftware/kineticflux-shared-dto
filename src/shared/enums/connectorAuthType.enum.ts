@@ -115,6 +115,24 @@ export enum ConnectorAuthTypeENUM {
    */
   ZENDESK_OAUTH2 = 'ZENDESK_OAUTH2',
   /**
+   * Airtable personal access token credential — single-field shape (token).
+   * The token is a `pat*` string generated from airtable.com/create/tokens.
+   * The entire payload lives in Vault. Resolved envelope:
+   * `{ authType: 'AIRTABLE_PAT', creds: { token } }`.
+   */
+  AIRTABLE_PAT = 'AIRTABLE_PAT',
+  /**
+   * Airtable OAuth2 credential — two-field Vault shape (accessToken +
+   * refreshToken). Both tokens are produced by the OAuth2 + PKCE handshake
+   * performed server-side in svc and stored encrypted via SecretRef.
+   * Resolved envelope:
+   * `{ authType: 'AIRTABLE_OAUTH2', creds: { accessToken, refreshToken } }`.
+   * The runner-side client sends `Authorization: Bearer {accessToken}` against
+   * the Airtable API; token refresh uses refreshToken against
+   * `https://airtable.com/oauth2/v1/token`.
+   */
+  AIRTABLE_OAUTH2 = 'AIRTABLE_OAUTH2',
+  /**
    * AWS access-key credential for SQS/general AWS SDK usage. Distinct arm from
    * AWS_SNS and S3_ACCESS_KEY; carries a queueUrl in the envelope for SQS
    * consumers. Resolved envelope:
@@ -174,4 +192,23 @@ export enum ConnectorAuthTypeENUM {
    *   database, warehouse, schema, role? } }`.
    */
   SNOWFLAKE_PASSWORD = 'SNOWFLAKE_PASSWORD',
+  /**
+   * Notion internal integration token — a single `token` field that starts
+   * with `secret_` (classic integrations) or `ntn_` (new integrations).
+   * The token is stored entirely in Vault — no metadata split needed because
+   * the only non-secret context is the token prefix, which is implicit.
+   * Resolved envelope:
+   * `{ authType: 'NOTION_INTERNAL', creds: { token } }`.
+   */
+  NOTION_INTERNAL = 'NOTION_INTERNAL',
+  /**
+   * Notion OAuth2 credential — permanent access token issued by the Notion
+   * OAuth handshake. Unlike most OAuth providers, Notion access tokens do NOT
+   * expire and there is NO refresh token — the token is valid until manually
+   * revoked by the user or the integration. The entire secret lives in Vault
+   * as a single `accessToken` field.
+   * Resolved envelope:
+   * `{ authType: 'NOTION_OAUTH2', creds: { accessToken } }`.
+   */
+  NOTION_OAUTH2 = 'NOTION_OAUTH2',
 }
