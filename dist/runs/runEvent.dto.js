@@ -14,4 +14,6 @@ exports.RUN_EVENT_TYPES = [
     'loop-iteration-started',
     'loop-iteration-finished',
     'run-finished',
+    'log',
+    'log_truncated',
 ];

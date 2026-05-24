@@ -49,6 +49,8 @@ export const RUN_EVENT_TYPES = [
   'loop-iteration-started',
   'loop-iteration-finished',
   'run-finished',
+  'log',
+  'log_truncated',
 ] as const;
 export type RunEventType = typeof RUN_EVENT_TYPES[number];
 
@@ -97,4 +99,6 @@ export type RunEvent =
                                       status: 'BUILT' | 'FAILED' | 'CANCELLED'; ts: string } & { category: 'terminal' })
   | ({ type: 'run-finished';           runId: string; ts: string;
                                       status: 'SUCCEEDED' | 'FAILED' | 'TIMED_OUT' | 'CANCELLED' } & { category: 'terminal' })
+  | ({ type: 'log'; runId: string; vertexId: string; level: 'debug' | 'info' | 'warn' | 'error'; message: string; meta?: Record<string, unknown>; ts: number } & { category: 'content' })
+  | ({ type: 'log_truncated'; runId: string; vertexId: string; dropped: number; ts: number } & { category: 'content' })
   | VertexContentBlockEvent;
