@@ -61,7 +61,10 @@ export type VertexSkipReason =
 @Index(['flowRunId', 'eventSeq'])
 @Index(['organizationId', 'createdAt'])
 @Index(['componentId', 'status', 'createdAt'])
-@Unique('uq_flow_run_vertex_result_run_vertex_iter', ['flowRunId', 'vertexId', 'iterationIndex'])
+// Note: The unique constraint on (flowRunId, vertexId, iterationIndex) is created in a raw migration
+// using NULLS NOT DISTINCT so that NULL iterationIndex values (non-loop vertices) are treated
+// as equal for deduplication purposes.
+@Index('idx_flow_run_vertex_result_run_vertex_iter', ['flowRunId', 'vertexId', 'iterationIndex'])
 export class FlowRunVertexResult {
   @PrimaryUuidV7Column()
   flowRunVertexResultId: string;

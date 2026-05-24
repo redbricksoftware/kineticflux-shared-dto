@@ -236,6 +236,10 @@ exports.FlowRunVertexResult = FlowRunVertexResult = __decorate([
     (0, typeorm_1.Entity)('flow_run_vertex_results'),
     (0, typeorm_1.Index)(['flowRunId', 'eventSeq']),
     (0, typeorm_1.Index)(['organizationId', 'createdAt']),
-    (0, typeorm_1.Index)(['componentId', 'status', 'createdAt']),
-    (0, typeorm_1.Unique)('uq_flow_run_vertex_result_run_vertex_iter', ['flowRunId', 'vertexId', 'iterationIndex'])
+    (0, typeorm_1.Index)(['componentId', 'status', 'createdAt'])
+    // Note: The unique constraint on (flowRunId, vertexId, iterationIndex) is created in a raw migration
+    // using NULLS NOT DISTINCT so that NULL iterationIndex values (non-loop vertices) are treated
+    // as equal for deduplication purposes.
+    ,
+    (0, typeorm_1.Index)('idx_flow_run_vertex_result_run_vertex_iter', ['flowRunId', 'vertexId', 'iterationIndex'])
 ], FlowRunVertexResult);
