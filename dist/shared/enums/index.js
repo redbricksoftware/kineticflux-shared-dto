@@ -62,3 +62,5 @@ __exportStar(require("./edgeKind.enum"), exports);
 __exportStar(require("./flowEdgeKind.enum"), exports);
 __exportStar(require("./usageBreakdownDimension.enum"), exports);
 __exportStar(require("./engineErrorCode.enum"), exports);
+__exportStar(require("./httpErrorCode.enum"), exports);
+__exportStar(require("./connectorErrorCode.enum"), exports);

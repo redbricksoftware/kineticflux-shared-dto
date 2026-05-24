@@ -16,3 +16,5 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./kf-error"), exports);
 __exportStar(require("./engine-error"), exports);
+__exportStar(require("./connector-error"), exports);
+__exportStar(require("./http-error"), exports);

@@ -46,3 +46,5 @@ export * from './edgeKind.enum';
 export * from './flowEdgeKind.enum';
 export * from './usageBreakdownDimension.enum';
 export * from './engineErrorCode.enum';
+export * from './httpErrorCode.enum';
+export * from './connectorErrorCode.enum';

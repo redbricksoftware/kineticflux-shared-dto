@@ -16,6 +16,7 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.StandardFields = void 0;
 __exportStar(require("./enums/index"), exports);
+__exportStar(require("./errors/index"), exports);
 var standardField_entity_1 = require("./models/standardField.entity");
 Object.defineProperty(exports, "StandardFields", { enumerable: true, get: function () { return standardField_entity_1.StandardFields; } });
 __exportStar(require("./utils/index"), exports);

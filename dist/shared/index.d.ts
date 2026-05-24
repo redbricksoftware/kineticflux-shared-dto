@@ -1,4 +1,5 @@
 export * from './enums/index';
+export * from './errors/index';
 export { StandardFields } from './models/standardField.entity';
 export * from './utils/index';
 export * from './uuid';
