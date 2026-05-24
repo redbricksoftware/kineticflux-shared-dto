@@ -49,6 +49,7 @@ export declare class FlowRun {
      * always carries a fresh nonce.
      */
     enqueueNonce: string | null;
+    rescueAttempt: number;
     totalCostMicros: string;
     standardFields: StandardFields;
 }

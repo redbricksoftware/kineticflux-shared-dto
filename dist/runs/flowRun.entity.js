@@ -62,6 +62,7 @@ let FlowRun = class FlowRun {
      * always carries a fresh nonce.
      */
     enqueueNonce;
+    rescueAttempt;
     totalCostMicros;
     standardFields;
 };
@@ -247,6 +248,11 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "enqueueNonce", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Number of times the stuck-queued sweeper has attempted to rescue this run', example: 0, type: Number }),
+    (0, typeorm_1.Column)({ type: 'smallint', nullable: false, default: 0 }),
+    __metadata("design:type", Number)
+], FlowRun.prototype, "rescueAttempt", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Sum of costMicros across all vertex rows for this run.', example: '4231', type: String }),
     (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),

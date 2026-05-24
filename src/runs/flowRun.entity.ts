@@ -185,6 +185,10 @@ export class FlowRun {
   @Column({ type: 'text', nullable: true })
   enqueueNonce: string | null;
 
+  @ApiProperty({ description: 'Number of times the stuck-queued sweeper has attempted to rescue this run', example: 0, type: Number })
+  @Column({ type: 'smallint', nullable: false, default: 0 })
+  rescueAttempt: number;
+
   @ApiProperty({ description: 'Sum of costMicros across all vertex rows for this run.', example: '4231', type: String })
   @Column({ type: 'bigint', nullable: false, default: 0 })
   totalCostMicros: string;
