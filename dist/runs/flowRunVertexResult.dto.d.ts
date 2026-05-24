@@ -34,4 +34,5 @@ export declare class FlowRunVertexResultDTO {
     modelSlug: string | null;
     providerSlug: string | null;
     usageOccurredAt: string | null;
+    payloadPurgedAt?: string | null;
 }

@@ -99,4 +99,7 @@ export class FlowRunVertexResultDTO {
 
   @ApiPropertyOptional({ type: String, format: 'date-time', nullable: true, description: 'Original timestamp of the LLM call; null for rows predating the column' })
   usageOccurredAt: string | null;
+
+  @ApiPropertyOptional({ description: 'When payload data was purged by retention worker', type: String, format: 'date-time', nullable: true })
+  payloadPurgedAt?: string | null;
 }

@@ -47,6 +47,7 @@ class FlowRunVertexResultDTO {
     modelSlug;
     providerSlug;
     usageOccurredAt;
+    payloadPurgedAt;
 }
 exports.FlowRunVertexResultDTO = FlowRunVertexResultDTO;
 __decorate([
@@ -165,3 +166,7 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ type: String, format: 'date-time', nullable: true, description: 'Original timestamp of the LLM call; null for rows predating the column' }),
     __metadata("design:type", Object)
 ], FlowRunVertexResultDTO.prototype, "usageOccurredAt", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'When payload data was purged by retention worker', type: String, format: 'date-time', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResultDTO.prototype, "payloadPurgedAt", void 0);

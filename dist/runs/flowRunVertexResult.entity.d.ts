@@ -11,8 +11,10 @@ import { FlowRun } from './flowRun.entity';
  */
 export interface VertexErrorPayload {
     errorType: string;
+    code: string | null;
     message: string;
     retryable: boolean;
+    userMessage: string | null;
     redactedStack?: string;
 }
 /**
@@ -58,6 +60,9 @@ export declare class FlowRunVertexResult {
     durationMs: number | null;
     inputSummary: VertexIOSummary | null;
     outputSummary: VertexIOSummary | null;
+    inputPayload: Record<string, unknown> | null;
+    outputPayload: Record<string, unknown> | null;
+    payloadPurgedAt: Date | null;
     error: VertexErrorPayload | null;
     skipReason: VertexSkipReason | null;
     reusedFromRunId: string | null;

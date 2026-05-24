@@ -22,8 +22,10 @@ import { FlowRun } from './flowRun.entity';
  */
 export interface VertexErrorPayload {
   errorType: string;
+  code: string | null;
   message: string;
   retryable: boolean;
+  userMessage: string | null;
   redactedStack?: string;
 }
 
@@ -130,6 +132,20 @@ export class FlowRunVertexResult {
   // outputSummary. Full output payload remains on FlowRun.result.outputs.
   @Column({ type: 'jsonb', nullable: true })
   outputSummary: VertexIOSummary | null;
+
+  // Full resolved inputs passed to component.build(), post-Layer-3 redaction.
+  // select:false prevents the list endpoint from loading TOAST pages.
+  @Column({ type: 'jsonb', nullable: true, select: false })
+  inputPayload: Record<string, unknown> | null;
+
+  // Full outputs returned by component.build(), post-stripHandleOutputs.
+  // select:false prevents the list endpoint from loading TOAST pages.
+  @Column({ type: 'jsonb', nullable: true, select: false })
+  outputPayload: Record<string, unknown> | null;
+
+  // Set when payload data is purged by the retention worker.
+  @Column({ type: 'timestamptz', nullable: true })
+  payloadPurgedAt: Date | null;
 
   // null when status is BUILT, CACHED, or SKIPPED (without error). Populated
   // for FAILED, FAILED_HANDLED, TIMED_OUT, and CANCELLED-with-error.

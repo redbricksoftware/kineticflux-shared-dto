@@ -55,6 +55,14 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     // Compact summary of the output. Comes from the `vertex-built` event's
     // outputSummary. Full output payload remains on FlowRun.result.outputs.
     outputSummary;
+    // Full resolved inputs passed to component.build(), post-Layer-3 redaction.
+    // select:false prevents the list endpoint from loading TOAST pages.
+    inputPayload;
+    // Full outputs returned by component.build(), post-stripHandleOutputs.
+    // select:false prevents the list endpoint from loading TOAST pages.
+    outputPayload;
+    // Set when payload data is purged by the retention worker.
+    payloadPurgedAt;
     // null when status is BUILT, CACHED, or SKIPPED (without error). Populated
     // for FAILED, FAILED_HANDLED, TIMED_OUT, and CANCELLED-with-error.
     error;
@@ -164,6 +172,18 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "outputSummary", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true, select: false }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "inputPayload", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true, select: false }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "outputPayload", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "payloadPurgedAt", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)

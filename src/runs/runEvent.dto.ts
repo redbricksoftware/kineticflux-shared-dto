@@ -55,8 +55,11 @@ export const RUN_EVENT_TYPES = [
 export type RunEventType = typeof RUN_EVENT_TYPES[number];
 
 export interface RunErrorSummary {
-  errorType: string;       // 'ValidationError' | 'ComponentExecutionError' | 'TimeoutError' | 'AbortError' | 'Unknown'
-  message: string;         // single-line, sanitized — no stack, no PII
+  errorType: string;
+  code: string | null;
+  message: string;
+  retryable: boolean;
+  userMessage: string | null;
 }
 
 export interface VertexOutputSummary {
