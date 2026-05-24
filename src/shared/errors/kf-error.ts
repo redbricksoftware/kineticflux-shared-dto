@@ -8,6 +8,7 @@ export interface KFErrorJSON {
 
 export interface IKFError {
   readonly code: string;
+  readonly message: string;
   readonly retryable: boolean;
   readonly userMessage?: string;
   toJSON(): KFErrorJSON;
