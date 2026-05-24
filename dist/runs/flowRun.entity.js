@@ -19,6 +19,7 @@ const decorators_1 = require("../shared/decorators");
 const flowRun_enum_1 = require("../shared/enums/flowRun.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const flow_entity_1 = require("./flow.entity");
+const flowVersion_entity_1 = require("./flowVersion.entity");
 let FlowRun = class FlowRun {
     flowRunId;
     organizationId;
@@ -27,6 +28,8 @@ let FlowRun = class FlowRun {
     flow;
     parentFlowRunId;
     parentFlowRun;
+    flowVersionId;
+    flowVersion;
     triggerId;
     trigger;
     status;
@@ -101,6 +104,17 @@ __decorate([
     (0, typeorm_1.JoinColumn)({ name: 'parentFlowRunId', referencedColumnName: 'flowRunId' }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "parentFlowRun", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'FlowVersion used for this run; null for pre-versioning runs', example: null, type: String, format: 'uuid', nullable: true }),
+    (0, typeorm_1.Index)(),
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "flowVersionId", void 0);
+__decorate([
+    (0, typeorm_1.ManyToOne)(() => flowVersion_entity_1.FlowVersion, { nullable: true }),
+    (0, typeorm_1.JoinColumn)({ name: 'flowVersionId', referencedColumnName: 'flowVersionId' }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "flowVersion", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),

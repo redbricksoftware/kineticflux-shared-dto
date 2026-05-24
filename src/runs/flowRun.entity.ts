@@ -23,6 +23,7 @@ import { StandardFields } from '../shared/models/standardField.entity';
 import type { FlowGraph } from './flow.entity';
 import { Flow } from './flow.entity';
 import type { Trigger } from '../triggers/trigger.entity';
+import { FlowVersion } from './flowVersion.entity';
 
 @Check(`("kind" = 'FULL' AND "targetVertexId" IS NULL) OR ("kind" = 'PARTIAL' AND "targetVertexId" IS NOT NULL)`)
 @Index(['organizationId', 'status'])
@@ -60,6 +61,15 @@ export class FlowRun {
   @ManyToOne(() => FlowRun, { nullable: true })
   @JoinColumn({ name: 'parentFlowRunId', referencedColumnName: 'flowRunId' })
   parentFlowRun: Relation<FlowRun> | null;
+
+  @ApiPropertyOptional({ description: 'FlowVersion used for this run; null for pre-versioning runs', example: null, type: String, format: 'uuid', nullable: true })
+  @Index()
+  @Column({ type: 'uuid', nullable: true })
+  flowVersionId: string | null;
+
+  @ManyToOne(() => FlowVersion, { nullable: true })
+  @JoinColumn({ name: 'flowVersionId', referencedColumnName: 'flowVersionId' })
+  flowVersion: Relation<FlowVersion>;
 
   @ApiPropertyOptional({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })

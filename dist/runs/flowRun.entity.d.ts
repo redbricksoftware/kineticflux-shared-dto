@@ -6,6 +6,7 @@ import { StandardFields } from '../shared/models/standardField.entity';
 import type { FlowGraph } from './flow.entity';
 import { Flow } from './flow.entity';
 import type { Trigger } from '../triggers/trigger.entity';
+import { FlowVersion } from './flowVersion.entity';
 export declare class FlowRun {
     flowRunId: string;
     organizationId: string;
@@ -14,6 +15,8 @@ export declare class FlowRun {
     flow: Relation<Flow>;
     parentFlowRunId: string | null;
     parentFlowRun: Relation<FlowRun> | null;
+    flowVersionId: string | null;
+    flowVersion: Relation<FlowVersion>;
     triggerId: string | null;
     trigger: Relation<Trigger> | null;
     status: RunStatusENUM;
