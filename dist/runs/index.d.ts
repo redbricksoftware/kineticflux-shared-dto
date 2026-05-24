@@ -18,3 +18,4 @@ export { REUSE_STRATEGY_VALUES } from './createPartialRun.dto';
 export { PostRunTerminalDTO, TERMINAL_STATUS_VALUES } from './postRunTerminal.dto';
 export type { RunTerminalEventPayload, TerminalStatusString } from './postRunTerminal.dto';
 export { LastRunVertexOutputDTO } from './last-run-vertex-output.dto';
+export type { ConnectorApiCallWireDTO } from './connectorApiCallWire.dto';

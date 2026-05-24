@@ -1,6 +1,8 @@
 // SSE wire format for per-vertex run events. Stable contract — once flows
 // are running in production, changes here ripple to every web client.
 
+import type { ConnectorApiCallWireDTO } from './connectorApiCallWire.dto';
+
 export type RunEventCategory = 'terminal' | 'content';
 
 export type ContentBlockErrorReason =
@@ -85,10 +87,12 @@ export type RunEvent =
   | (({ type: 'vertex-started';         runId: string; vertexId: string; ts: string } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-built';           runId: string; vertexId: string; ts: string;
                                       outputSummary?: VertexOutputSummary;
-                                      usage?: LlmUsageWireDTO } & LoopIterationFields) & { category: 'terminal' })
+                                      usage?: LlmUsageWireDTO;
+                                      connectorApiCalls?: ConnectorApiCallWireDTO[] } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-failed';          runId: string; vertexId: string; ts: string;
                                       error: RunErrorSummary;
-                                      usage?: LlmUsageWireDTO } & LoopIterationFields) & { category: 'terminal' })
+                                      usage?: LlmUsageWireDTO;
+                                      connectorApiCalls?: ConnectorApiCallWireDTO[] } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-failed-handled';  runId: string; vertexId: string; ts: string;
                                       error: RunErrorSummary } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-cancelled';       runId: string; vertexId: string; ts: string } & LoopIterationFields) & { category: 'terminal' })

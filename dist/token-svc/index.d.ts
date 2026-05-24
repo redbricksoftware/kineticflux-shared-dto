@@ -10,3 +10,4 @@ export * from './usageEvent.dto';
 export * from './budgetCheck.dto';
 export * from './billingExport.dto';
 export * from './postAdminUsage.dto';
+export * from './postConnectorUsage.dto';

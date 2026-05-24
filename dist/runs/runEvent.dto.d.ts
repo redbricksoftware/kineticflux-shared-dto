@@ -1,3 +1,4 @@
+import type { ConnectorApiCallWireDTO } from './connectorApiCallWire.dto';
 export type RunEventCategory = 'terminal' | 'content';
 export type ContentBlockErrorReason = 'cancelled' | 'parsing-error' | 'tool-error' | 'unknown';
 export type ContentBlock = {
@@ -88,6 +89,7 @@ export type RunEvent = ({
     ts: string;
     outputSummary?: VertexOutputSummary;
     usage?: LlmUsageWireDTO;
+    connectorApiCalls?: ConnectorApiCallWireDTO[];
 } & LoopIterationFields) & {
     category: 'terminal';
 }) | (({
@@ -97,6 +99,7 @@ export type RunEvent = ({
     ts: string;
     error: RunErrorSummary;
     usage?: LlmUsageWireDTO;
+    connectorApiCalls?: ConnectorApiCallWireDTO[];
 } & LoopIterationFields) & {
     category: 'terminal';
 }) | (({
