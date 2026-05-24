@@ -61,3 +61,5 @@ __exportStar(require("./intercom-access-token-credentials.dto"), exports);
 __exportStar(require("./intercom-oauth2-credentials.dto"), exports);
 __exportStar(require("./linear-api-key-credentials.dto"), exports);
 __exportStar(require("./linear-oauth2-credentials.dto"), exports);
+__exportStar(require("./redis-connection-credentials.dto"), exports);
+__exportStar(require("./rabbitmq-userpass-credentials.dto"), exports);

@@ -45,3 +45,5 @@ export * from './intercom-access-token-credentials.dto';
 export * from './intercom-oauth2-credentials.dto';
 export * from './linear-api-key-credentials.dto';
 export * from './linear-oauth2-credentials.dto';
+export * from './redis-connection-credentials.dto';
+export * from './rabbitmq-userpass-credentials.dto';

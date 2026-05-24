@@ -290,4 +290,22 @@ var ConnectorAuthTypeENUM;
      * `{ authType: 'LINEAR_OAUTH2', creds: { accessToken, refreshToken } }`.
      */
     ConnectorAuthTypeENUM["LINEAR_OAUTH2"] = "LINEAR_OAUTH2";
+    /**
+     * Redis connection credential — host + port + optional username (Redis 6+
+     * ACL) + optional password + db index (0-15) + ssl flag + optional CA cert.
+     * host/port/username/db/ssl are metadata; password and caCert are Vault.
+     * Resolved envelope:
+     * `{ authType: 'REDIS_CONNECTION', creds: { host, port, username?, password?,
+     *   db, ssl, caCert? } }`.
+     */
+    ConnectorAuthTypeENUM["REDIS_CONNECTION"] = "REDIS_CONNECTION";
+    /**
+     * RabbitMQ username/password credential — host + port + username + password
+     * + vhost + ssl flag + optional CA cert. host/port/username/vhost/ssl are
+     * metadata; password and caCert are Vault. Follows the POSTGRES_USERPASS /
+     * MYSQL_USERPASS pattern for connection-based auth. Resolved envelope:
+     * `{ authType: 'RABBITMQ_USERPASS', creds: { host, port, username, password,
+     *   vhost, ssl, caCert? } }`.
+     */
+    ConnectorAuthTypeENUM["RABBITMQ_USERPASS"] = "RABBITMQ_USERPASS";
 })(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));
