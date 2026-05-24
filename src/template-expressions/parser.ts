@@ -1,0 +1,262 @@
+import type {
+  FilterCall,
+  LiteralSegment,
+  ParseResult,
+  PathStep,
+  RefSegment,
+  Segment,
+  TemplateParseError,
+} from './grammar';
+
+function isIdentStart(ch: string): boolean {
+  return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === '_';
+}
+
+function isIdentPart(ch: string): boolean {
+  return isIdentStart(ch) || (ch >= '0' && ch <= '9');
+}
+
+function isDigit(ch: string): boolean {
+  return ch >= '0' && ch <= '9';
+}
+
+function isWS(ch: string): boolean {
+  return ch === ' ' || ch === '\t';
+}
+
+function parseError(message: string, offset: number): TemplateParseError {
+  return { code: 'TEMPLATE_PARSE_ERROR', message, offset };
+}
+
+class Scanner {
+  private pos: number = 0;
+
+  constructor(private readonly src: string) {}
+
+  get position(): number {
+    return this.pos;
+  }
+
+  peek(): string | undefined {
+    return this.src[this.pos];
+  }
+
+  peekAt(delta: number): string | undefined {
+    return this.src[this.pos + delta];
+  }
+
+  advance(): string {
+    return this.src[this.pos++];
+  }
+
+  skipWS(): void {
+    while (this.pos < this.src.length && isWS(this.src[this.pos])) {
+      this.pos++;
+    }
+  }
+
+  readIdentifier(): string | null {
+    const ch = this.peek();
+    if (ch === undefined || !isIdentStart(ch)) return null;
+    let id = '';
+    while (this.pos < this.src.length && isIdentPart(this.src[this.pos])) {
+      id += this.advance();
+    }
+    return id;
+  }
+
+  readNonNegativeInt(): number | null {
+    const ch = this.peek();
+    if (ch === undefined || !isDigit(ch)) return null;
+    let s = '';
+    while (this.pos < this.src.length && isDigit(this.src[this.pos])) {
+      s += this.advance();
+    }
+    return parseInt(s, 10);
+  }
+
+  readStringLiteral(): string | TemplateParseError {
+    const quote = this.peek();
+    if (quote !== "'" && quote !== '"') {
+      return parseError('Expected quoted string literal', this.pos);
+    }
+    const startOffset = this.pos;
+    this.advance();
+    let value = '';
+    while (this.pos < this.src.length) {
+      const ch = this.src[this.pos];
+      if (ch === '\\') {
+        this.advance();
+        if (this.pos >= this.src.length) {
+          return parseError('Unterminated string literal', startOffset);
+        }
+        const escaped = this.advance();
+        if (escaped === 'n') {
+          value += '\n';
+        } else if (escaped === 't') {
+          value += '\t';
+        } else {
+          value += escaped;
+        }
+      } else if (ch === quote) {
+        this.advance();
+        return value;
+      } else {
+        value += this.advance();
+      }
+    }
+    return parseError('Unterminated string literal', startOffset);
+  }
+
+  remaining(): number {
+    return this.src.length - this.pos;
+  }
+
+  done(): boolean {
+    return this.pos >= this.src.length;
+  }
+}
+
+function parseRefBody(
+  scanner: Scanner,
+  refStartOffset: number,
+): { nodeId: string; path: PathStep[]; filters: FilterCall[] } | TemplateParseError {
+  scanner.skipWS();
+
+  const nodeId = scanner.readIdentifier();
+  if (nodeId === null) {
+    return parseError('Expected identifier at start of ref expression', scanner.position);
+  }
+
+  const path: PathStep[] = [];
+
+  while (!scanner.done()) {
+    const ch = scanner.peek()!;
+
+    if (ch === '.') {
+      scanner.advance();
+      const propName = scanner.readIdentifier();
+      if (propName === null) {
+        return parseError('Expected property name after "."', scanner.position);
+      }
+      path.push({ kind: 'prop', name: propName });
+    } else if (ch === '[') {
+      scanner.advance();
+      const sign = scanner.peek();
+      if (sign === '-') {
+        return parseError('Negative bracket index is not allowed', scanner.position);
+      }
+      const idx = scanner.readNonNegativeInt();
+      if (idx === null) {
+        return parseError('Expected non-negative integer inside "["', scanner.position);
+      }
+      if (scanner.peek() !== ']') {
+        return parseError('Expected "]" to close bracket index', scanner.position);
+      }
+      scanner.advance();
+      path.push({ kind: 'index', index: idx });
+    } else {
+      break;
+    }
+  }
+
+  const filters: FilterCall[] = [];
+
+  scanner.skipWS();
+
+  while (!scanner.done() && scanner.peek() === '|') {
+    scanner.advance();
+    scanner.skipWS();
+
+    const filterName = scanner.readIdentifier();
+    if (filterName === null) {
+      return parseError('Expected filter name after "|"', scanner.position);
+    }
+    if (filterName !== 'default') {
+      return parseError(`Unknown filter "${filterName}" — only "default" is supported in v1`, scanner.position);
+    }
+
+    if (scanner.peek() !== '(') {
+      return parseError('Expected "(" after filter name', scanner.position);
+    }
+    scanner.advance();
+    scanner.skipWS();
+
+    const argResult = scanner.readStringLiteral();
+    if (typeof argResult !== 'string') {
+      return argResult;
+    }
+
+    scanner.skipWS();
+
+    if (scanner.peek() !== ')') {
+      return parseError('Expected ")" to close filter argument list', scanner.position);
+    }
+    scanner.advance();
+
+    filters.push({ name: 'default', arg: argResult });
+    scanner.skipWS();
+  }
+
+  return { nodeId, path, filters };
+}
+
+export function parseTemplate(input: string): ParseResult {
+  const scanner = new Scanner(input);
+  const segments: Segment[] = [];
+  let literalStart = 0;
+  let literalBuf = '';
+
+  while (!scanner.done()) {
+    const refStartOffset = scanner.position;
+    const ch = scanner.peek()!;
+
+    if (ch === '{' && scanner.peekAt(1) === '{') {
+      if (literalBuf.length > 0) {
+        segments.push({ kind: 'literal', text: literalBuf, offset: literalStart } satisfies LiteralSegment);
+        literalBuf = '';
+      }
+
+      scanner.advance();
+      scanner.advance();
+
+      const bodyResult = parseRefBody(scanner, refStartOffset);
+      if ('code' in bodyResult) {
+        return { ok: false, error: { ...bodyResult, offset: refStartOffset } };
+      }
+
+      scanner.skipWS();
+
+      if (scanner.peek() !== '}' || scanner.peekAt(1) !== '}') {
+        return {
+          ok: false,
+          error: parseError('Expected "}}" to close ref expression', scanner.position),
+        };
+      }
+      scanner.advance();
+      scanner.advance();
+
+      const rawEnd = scanner.position;
+      const raw = input.slice(refStartOffset, rawEnd);
+
+      segments.push({
+        kind: 'ref',
+        nodeId: bodyResult.nodeId,
+        path: bodyResult.path,
+        filters: bodyResult.filters,
+        offset: refStartOffset,
+        raw,
+      } satisfies RefSegment);
+
+      literalStart = scanner.position;
+    } else {
+      literalBuf += scanner.advance();
+    }
+  }
+
+  if (literalBuf.length > 0) {
+    segments.push({ kind: 'literal', text: literalBuf, offset: literalStart } satisfies LiteralSegment);
+  }
+
+  return { ok: true, segments };
+}

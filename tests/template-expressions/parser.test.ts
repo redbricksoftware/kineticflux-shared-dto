@@ -1,0 +1,253 @@
+import { parseTemplate } from '../../src/template-expressions/parser';
+import type { ParseResult, Segment, RefSegment, LiteralSegment } from '../../src/template-expressions/grammar';
+
+function lit(text: string, offset: number): LiteralSegment {
+  return { kind: 'literal', text, offset };
+}
+
+describe('parseTemplate — empty and plain literals', () => {
+  it('returns empty segments for empty string', () => {
+    const r = parseTemplate('');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments).toEqual([]);
+  });
+
+  it('returns a single literal for a string with no refs', () => {
+    const r = parseTemplate('hello world');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments).toEqual([lit('hello world', 0)]);
+  });
+});
+
+describe('parseTemplate — basic ref expressions', () => {
+  it('parses a bare identifier ref', () => {
+    const r = parseTemplate('{{webhook_in}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments).toHaveLength(1);
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.kind).toBe('ref');
+    expect(seg.nodeId).toBe('webhook_in');
+    expect(seg.path).toEqual([]);
+    expect(seg.filters).toEqual([]);
+    expect(seg.offset).toBe(0);
+    expect(seg.raw).toBe('{{webhook_in}}');
+  });
+
+  it('parses a ref with a dotted path', () => {
+    const r = parseTemplate('{{slack_trigger.user.name}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.nodeId).toBe('slack_trigger');
+    expect(seg.path).toEqual([
+      { kind: 'prop', name: 'user' },
+      { kind: 'prop', name: 'name' },
+    ]);
+    expect(seg.raw).toBe('{{slack_trigger.user.name}}');
+  });
+
+  it('parses a ref with a bracket index', () => {
+    const r = parseTemplate('{{webhook_in.items[0].id}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.nodeId).toBe('webhook_in');
+    expect(seg.path).toEqual([
+      { kind: 'prop', name: 'items' },
+      { kind: 'index', index: 0 },
+      { kind: 'prop', name: 'id' },
+    ]);
+  });
+
+  it('parses a ref with a single-quoted default filter', () => {
+    const r = parseTemplate("{{webhook_in.maybeMissing | default('Anonymous')}}");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.filters).toEqual([{ name: 'default', arg: 'Anonymous' }]);
+  });
+
+  it('parses a ref with a double-quoted default filter', () => {
+    const r = parseTemplate('{{webhook_in.user.email | default("noreply@example.com")}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.filters).toEqual([{ name: 'default', arg: 'noreply@example.com' }]);
+  });
+});
+
+describe('parseTemplate — mixed literal and ref', () => {
+  it('parses a greeting template with embedded ref and trailing literal', () => {
+    const input = "Hi {{slack_trigger.user.name | default('there')}}, you got \"{{slack_trigger.text}}\"";
+    const r = parseTemplate(input);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments).toHaveLength(5);
+    expect(r.segments[0]).toEqual(lit('Hi ', 0));
+    const ref1 = r.segments[1] as RefSegment;
+    expect(ref1.kind).toBe('ref');
+    expect(ref1.nodeId).toBe('slack_trigger');
+    expect(ref1.filters[0].arg).toBe('there');
+    expect(r.segments[2]).toEqual(lit(', you got "', ref1.offset + ref1.raw.length));
+    const ref2 = r.segments[3] as RefSegment;
+    expect(ref2.kind).toBe('ref');
+    expect(ref2.nodeId).toBe('slack_trigger');
+    expect(ref2.path).toEqual([{ kind: 'prop', name: 'text' }]);
+    expect(r.segments[4]).toEqual(lit('"', ref2.offset + ref2.raw.length));
+  });
+
+  it('parses multiple refs in one string', () => {
+    const r = parseTemplate('{{a.x}} and {{b.y}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments).toHaveLength(3);
+    expect((r.segments[0] as RefSegment).nodeId).toBe('a');
+    expect(r.segments[1]).toEqual(lit(' and ', 7));
+    expect((r.segments[2] as RefSegment).nodeId).toBe('b');
+  });
+
+  it('parses JSON with embedded refs', () => {
+    const input = '{ "name": "{{slack_trigger.user.name}}", "count": 5 }';
+    const r = parseTemplate(input);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const ref = r.segments.find(s => s.kind === 'ref') as RefSegment;
+    expect(ref.nodeId).toBe('slack_trigger');
+    expect(ref.path).toEqual([{ kind: 'prop', name: 'user' }, { kind: 'prop', name: 'name' }]);
+  });
+});
+
+describe('parseTemplate — whitespace tolerance', () => {
+  it('allows spaces around the path inside {{ }}', () => {
+    const r = parseTemplate('{{  webhook_in.foo  }}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.nodeId).toBe('webhook_in');
+    expect(seg.raw).toBe('{{  webhook_in.foo  }}');
+  });
+
+  it('allows spaces around | in a filter', () => {
+    const r = parseTemplate("{{x.y  |  default('z')}}");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.filters[0].arg).toBe('z');
+  });
+
+  it('allows spaces inside filter parens', () => {
+    const r = parseTemplate("{{x | default(  'z'  )}}");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.filters[0].arg).toBe('z');
+  });
+});
+
+describe('parseTemplate — escape sequences in filter args', () => {
+  it('handles backslash-escaped single quote in single-quoted string', () => {
+    const r = parseTemplate("{{x | default('it\\'s')}}");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.filters[0].arg).toBe("it's");
+  });
+
+  it('handles backslash-escaped double quote in double-quoted string', () => {
+    const r = parseTemplate('{{x | default("say \\"hi\\"")}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.filters[0].arg).toBe('say "hi"');
+  });
+
+  it('handles backslash-n as literal backslash-n (no special newline interpretation)', () => {
+    const r = parseTemplate("{{x | default('a\\nb')}}");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.filters[0].arg).toBe('a\nb');
+  });
+});
+
+describe('parseTemplate — offset tracking', () => {
+  it('tracks offset of a ref in the middle of a string', () => {
+    const input = 'before {{foo.bar}} after';
+    const r = parseTemplate(input);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments[0]).toEqual(lit('before ', 0));
+    const ref = r.segments[1] as RefSegment;
+    expect(ref.offset).toBe(7);
+    expect(r.segments[2]).toEqual(lit(' after', 7 + ref.raw.length));
+  });
+
+  it('tracks raw field containing the full {{...}} text', () => {
+    const r = parseTemplate("{{foo.bar | default('x')}}");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.raw).toBe("{{foo.bar | default('x')}}");
+  });
+});
+
+describe('parseTemplate — parse errors', () => {
+  it('returns error for empty ref {{}}', () => {
+    const r = parseTemplate('{{}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('returns error for unclosed ref', () => {
+    const r = parseTemplate('{{foo.bar');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('returns error for double-dot path segment', () => {
+    const r = parseTemplate('{{foo..bar}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('returns error for filter with no arg', () => {
+    const r = parseTemplate('{{foo.bar | default()}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('returns error for unknown filter name', () => {
+    const r = parseTemplate('{{foo.bar | upper}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('returns error for non-integer bracket index', () => {
+    const r = parseTemplate('{{foo[bar]}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('returns error for negative bracket index', () => {
+    const r = parseTemplate('{{foo[-1]}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('returns error with a non-zero offset for a ref later in the string', () => {
+    const r = parseTemplate('before {{}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.offset).toBe(7);
+  });
+});

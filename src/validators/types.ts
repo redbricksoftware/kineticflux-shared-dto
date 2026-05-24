@@ -24,6 +24,16 @@ export type ValidationError =
   // SecretRef row exists, but Vault has no data at its vaultPath — drift between
   // Postgres and Vault. Permanent (no retry) until the user re-puts the secret.
   | { code: 'SECRET_VAULT_MISSING'; nodeId: string; inputName: string; secretRefId: string }
+  // Template syntax & resolution
+  | { code: 'TEMPLATE_PARSE_ERROR';            nodeId: string; inputName: string; message: string; offset: number }
+  | { code: 'TEMPLATE_UNKNOWN_NODE_REF';       nodeId: string; inputName: string; referencedNodeId: string }
+  | { code: 'TEMPLATE_UNREACHABLE_NODE';       nodeId: string; inputName: string; referencedNodeId: string }
+  | { code: 'TEMPLATE_UNKNOWN_PATH';           nodeId: string; inputName: string; referencedNodeId: string; path: string }
+  | { code: 'TEMPLATE_DATA_JSON_INVALID';      nodeId: string; inputName: string; message: string }
+  // Runtime-only (emitted via flow_run_vertex_result.error, but typed here for consumer reuse):
+  | { code: 'TEMPLATE_PATH_UNRESOLVED';        nodeId: string; inputName: string; referencedNodeId: string; path: string }
+  | { code: 'TEMPLATE_OBJECT_IN_STRING';       nodeId: string; inputName: string; referencedNodeId: string; path: string; actualType: string }
+  | { code: 'TEMPLATE_JSON_PARSE_AFTER_RESOLVE'; nodeId: string; inputName: string; message: string }
   // Runner fail-fast for zero-vertex preparations (bug #12). The FlowRun's
   // flowSnapshot had no nodes — e.g. a Test Run that resolved against an
   // empty version, or a save→queue race. Without this gate the executor
