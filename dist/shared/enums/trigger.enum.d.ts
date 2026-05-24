@@ -2,7 +2,8 @@ export declare enum TriggerKindENUM {
     WEBHOOK = "WEBHOOK",
     SCHEDULE = "SCHEDULE",
     QUEUE = "QUEUE",
-    MANUAL = "MANUAL"
+    MANUAL = "MANUAL",
+    POLLING = "POLLING"
 }
 export declare enum SignatureStrategyENUM {
     /**

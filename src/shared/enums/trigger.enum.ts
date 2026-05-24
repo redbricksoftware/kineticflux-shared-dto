@@ -3,6 +3,7 @@ export enum TriggerKindENUM {
   SCHEDULE = 'SCHEDULE',
   QUEUE = 'QUEUE',
   MANUAL = 'MANUAL',
+  POLLING = 'POLLING',
 }
 
 export enum SignatureStrategyENUM {

@@ -113,5 +113,65 @@ export declare enum ConnectorAuthTypeENUM {
      * `https://{subdomain}.zendesk.com/api/v2`; token refresh uses
      * refreshToken against the Zendesk OAuth2 token endpoint.
      */
-    ZENDESK_OAUTH2 = "ZENDESK_OAUTH2"
+    ZENDESK_OAUTH2 = "ZENDESK_OAUTH2",
+    /**
+     * AWS access-key credential for SQS/general AWS SDK usage. Distinct arm from
+     * AWS_SNS and S3_ACCESS_KEY; carries a queueUrl in the envelope for SQS
+     * consumers. Resolved envelope:
+     * `{ authType: 'AWS_ACCESS_KEY', creds: { accessKeyId, secretAccessKey, region, queueUrl } }`.
+     */
+    AWS_ACCESS_KEY = "AWS_ACCESS_KEY",
+    /**
+     * Databricks personal access token credential — host + PAT + HTTP path.
+     * Resolved envelope:
+     * `{ authType: 'DATABRICKS_PAT', creds: { host, token, httpPath } }`.
+     */
+    DATABRICKS_PAT = "DATABRICKS_PAT",
+    /**
+     * GitHub App credential — appId + PEM private key + installationId.
+     * The runner-side client uses these to generate short-lived installation
+     * access tokens via JWT. Resolved envelope:
+     * `{ authType: 'GITHUB_APP', creds: { appId, privateKey, installationId } }`.
+     */
+    GITHUB_APP = "GITHUB_APP",
+    /**
+     * GitHub personal access token credential — single token field.
+     * Resolved envelope:
+     * `{ authType: 'GITHUB_PAT', creds: { token } }`.
+     */
+    GITHUB_PAT = "GITHUB_PAT",
+    /**
+     * Google service account credential — projectId + full service account JSON
+     * (including private_key). The JSON contains the key material; the runner
+     * resolves it into a GoogleAuth client. Resolved envelope:
+     * `{ authType: 'GOOGLE_SERVICE_ACCOUNT', creds: { projectId, serviceAccountJson } }`.
+     */
+    GOOGLE_SERVICE_ACCOUNT = "GOOGLE_SERVICE_ACCOUNT",
+    /**
+     * Kafka SASL credential — broker list + SASL mechanism + username + password
+     * + ssl flag + optional CA cert. Resolved envelope:
+     * `{ authType: 'KAFKA_SASL', creds: { brokers, saslMechanism, username, password, ssl, caCert? } }`.
+     */
+    KAFKA_SASL = "KAFKA_SASL",
+    /**
+     * Microsoft OAuth2 credential — tenantId + clientId + clientSecret +
+     * accessToken + refreshToken + optional grantedScopes. Resolved envelope:
+     * `{ authType: 'MICROSOFT_OAUTH2', creds: { tenantId, clientId, clientSecret,
+     *   accessToken, refreshToken, grantedScopes? } }`.
+     */
+    MICROSOFT_OAUTH2 = "MICROSOFT_OAUTH2",
+    /**
+     * Snowflake key-pair credential — account + username + PEM private key +
+     * database + warehouse + schema + optional role. Resolved envelope:
+     * `{ authType: 'SNOWFLAKE_KEYPAIR', creds: { account, username, privateKey,
+     *   database, warehouse, schema, role? } }`.
+     */
+    SNOWFLAKE_KEYPAIR = "SNOWFLAKE_KEYPAIR",
+    /**
+     * Snowflake username/password credential — account + username + password +
+     * database + warehouse + schema + optional role. Resolved envelope:
+     * `{ authType: 'SNOWFLAKE_PASSWORD', creds: { account, username, password,
+     *   database, warehouse, schema, role? } }`.
+     */
+    SNOWFLAKE_PASSWORD = "SNOWFLAKE_PASSWORD"
 }

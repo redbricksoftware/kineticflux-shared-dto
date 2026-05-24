@@ -1,0 +1,40 @@
+import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+
+/**
+ * Credentials for a Databricks personal access token ConnectorInstance
+ * (authType=DATABRICKS_PAT).
+ *
+ * host is the workspace URL (e.g. "https://adb-1234567890123456.7.azuredatabricks.net").
+ * token is the Databricks personal access token generated via User Settings →
+ * Developer → Access tokens. httpPath identifies the SQL warehouse or cluster
+ * endpoint (e.g. "/sql/1.0/warehouses/abc123def456").
+ *
+ * Resolved envelope:
+ * `{ authType: 'DATABRICKS_PAT', creds: { host, token, httpPath } }`.
+ */
+export class DatabricksPatCredentialsDTO {
+  @ApiProperty({
+    description: 'Databricks workspace URL including scheme (https://).',
+    example: 'https://adb-1234567890123456.7.azuredatabricks.net',
+  })
+  @IsString()
+  @Length(1, 512)
+  host: string;
+
+  @ApiProperty({
+    description: 'Databricks personal access token (dapi* format).',
+    example: 'dapi1234567890abcdef1234567890abcdef',
+  })
+  @IsString()
+  @Length(10, 512)
+  token: string;
+
+  @ApiProperty({
+    description: 'HTTP path for the SQL warehouse or cluster endpoint.',
+    example: '/sql/1.0/warehouses/abc123def456',
+  })
+  @IsString()
+  @Length(1, 512)
+  httpPath: string;
+}

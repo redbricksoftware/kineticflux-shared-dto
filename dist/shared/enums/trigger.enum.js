@@ -7,6 +7,7 @@ var TriggerKindENUM;
     TriggerKindENUM["SCHEDULE"] = "SCHEDULE";
     TriggerKindENUM["QUEUE"] = "QUEUE";
     TriggerKindENUM["MANUAL"] = "MANUAL";
+    TriggerKindENUM["POLLING"] = "POLLING";
 })(TriggerKindENUM || (exports.TriggerKindENUM = TriggerKindENUM = {}));
 var SignatureStrategyENUM;
 (function (SignatureStrategyENUM) {
