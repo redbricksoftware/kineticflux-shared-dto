@@ -266,4 +266,24 @@ export enum ConnectorAuthTypeENUM {
    * `{ authType: 'INTERCOM_OAUTH2', creds: { accessToken } }`.
    */
   INTERCOM_OAUTH2 = 'INTERCOM_OAUTH2',
+  /**
+   * Linear personal API key credential — single-field shape (apiKey).
+   * Generated in Linear Settings → API → Personal API keys. The key is
+   * stored entirely in Vault. Authenticated via Bearer token against
+   * `https://api.linear.app/graphql` (GraphQL API, single fixed base URL).
+   * Resolved envelope:
+   * `{ authType: 'LINEAR_API_KEY', creds: { apiKey } }`.
+   */
+  LINEAR_API_KEY = 'LINEAR_API_KEY',
+  /**
+   * Linear OAuth2 credential — two-field Vault shape (accessToken +
+   * refreshToken). Access tokens expire (~10 min default); refresh tokens
+   * are long-lived. Token exchange and refresh at
+   * `POST https://api.linear.app/oauth/token` with client_id + client_secret
+   * in the request body. GraphQL API base is the same fixed URL for all
+   * tenants — no per-tenant subdomain or SSRF surface.
+   * Resolved envelope:
+   * `{ authType: 'LINEAR_OAUTH2', creds: { accessToken, refreshToken } }`.
+   */
+  LINEAR_OAUTH2 = 'LINEAR_OAUTH2',
 }

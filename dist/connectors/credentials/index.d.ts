@@ -43,3 +43,5 @@ export * from './shopify-access-token-credentials.dto';
 export * from './shopify-oauth2-credentials.dto';
 export * from './intercom-access-token-credentials.dto';
 export * from './intercom-oauth2-credentials.dto';
+export * from './linear-api-key-credentials.dto';
+export * from './linear-oauth2-credentials.dto';

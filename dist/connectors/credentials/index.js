@@ -59,3 +59,5 @@ __exportStar(require("./shopify-access-token-credentials.dto"), exports);
 __exportStar(require("./shopify-oauth2-credentials.dto"), exports);
 __exportStar(require("./intercom-access-token-credentials.dto"), exports);
 __exportStar(require("./intercom-oauth2-credentials.dto"), exports);
+__exportStar(require("./linear-api-key-credentials.dto"), exports);
+__exportStar(require("./linear-oauth2-credentials.dto"), exports);
