@@ -130,6 +130,21 @@ export type ValidationError = {
     inputName: string;
     message: string;
 } | {
+    code: 'TEMPLATE_LOOP_REF_OUTSIDE_BODY';
+    nodeId: string;
+    inputName: string;
+} | {
+    code: 'TEMPLATE_LOOP_PARENT_OVERFLOW';
+    nodeId: string;
+    inputName: string;
+    parentCount: number;
+    nestingDepth: number;
+} | {
+    code: 'TEMPLATE_LOOP_UNKNOWN_FIELD';
+    nodeId: string;
+    inputName: string;
+    fieldName: string;
+} | {
     code: 'EMPTY_GRAPH';
     reason: 'SOURCE_EMPTY';
 };

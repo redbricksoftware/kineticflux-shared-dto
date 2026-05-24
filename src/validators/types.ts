@@ -34,6 +34,10 @@ export type ValidationError =
   | { code: 'TEMPLATE_PATH_UNRESOLVED';        nodeId: string; inputName: string; referencedNodeId: string; path: string }
   | { code: 'TEMPLATE_OBJECT_IN_STRING';       nodeId: string; inputName: string; referencedNodeId: string; path: string; actualType: string }
   | { code: 'TEMPLATE_JSON_PARSE_AFTER_RESOLVE'; nodeId: string; inputName: string; message: string }
+  // $loop virtual variable validation
+  | { code: 'TEMPLATE_LOOP_REF_OUTSIDE_BODY';   nodeId: string; inputName: string }
+  | { code: 'TEMPLATE_LOOP_PARENT_OVERFLOW';    nodeId: string; inputName: string; parentCount: number; nestingDepth: number }
+  | { code: 'TEMPLATE_LOOP_UNKNOWN_FIELD';      nodeId: string; inputName: string; fieldName: string }
   // Runner fail-fast for zero-vertex preparations (bug #12). The FlowRun's
   // flowSnapshot had no nodes — e.g. a Test Run that resolved against an
   // empty version, or a save→queue race. Without this gate the executor
