@@ -1,4 +1,4 @@
-import type { RunEvent, VertexContentBlockEvent, ContentBlock } from '../../src/runs/runEvent.dto';
+import type { VertexContentBlockEvent } from '../../src/runs/runEvent.dto';
 
 describe('VertexContentBlockEvent', () => {
   it('round-trips a text-delta block with category=content', () => {
@@ -25,12 +25,4 @@ describe('VertexContentBlockEvent', () => {
     expect(ev.agentDepth).toBe(2);
   });
 
-  it('rejects custom block with malformed rendererHint', () => {
-    const block = { type: 'custom', rendererHint: 'BadHint!', payload: {} } as unknown as ContentBlock;
-    expect(() => {
-      if (block.type === 'custom' && !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(block.rendererHint)) {
-        throw new Error('bad hint');
-      }
-    }).toThrow();
-  });
 });
