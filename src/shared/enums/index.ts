@@ -43,4 +43,5 @@ export * from './connectorEnvironment.enum';
 export * from './credentialTestStatus.enum';
 export * from './nodeType.enum';
 export * from './edgeKind.enum';
+export * from './flowEdgeKind.enum';
 export * from './usageBreakdownDimension.enum';

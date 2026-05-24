@@ -5,6 +5,7 @@ import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-d
 import type { JsonSchemaInputDTO } from './llm-extract/json-schema-input.dto';
 import type { ComponentCostContractDTO } from '../cost/component-cost-contract.dto';
 import type { ComponentChangelogEntry } from './component-changelog.dto';
+export declare const ERROR_OUTPUT_HANDLE = "__error__";
 export interface ConnectorAuthInputMetadataDTO {
     scope: 'connector';
     fieldKey: string;
