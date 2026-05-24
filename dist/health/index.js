@@ -17,3 +17,4 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./processHeartbeat.dto"), exports);
 __exportStar(require("./queueHealth.dto"), exports);
 __exportStar(require("./webhookDeliverability.dto"), exports);
+__exportStar(require("./connectorVendorHealth.dto"), exports);
