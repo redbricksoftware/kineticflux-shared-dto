@@ -51,5 +51,6 @@ __decorate([
 __decorate([
     (0, swagger_1.ApiProperty)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsIn)(['runs-default', 'runs-high', 'runs-low']),
     __metadata("design:type", String)
 ], ProcessHeartbeatPayload.prototype, "queue", void 0);

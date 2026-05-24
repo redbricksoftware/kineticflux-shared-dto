@@ -26,6 +26,7 @@ exports.QueueDepthDTO = QueueDepthDTO;
 __decorate([
     (0, swagger_1.ApiProperty)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsIn)(['runs-default', 'runs-high', 'runs-low']),
     __metadata("design:type", String)
 ], QueueDepthDTO.prototype, "name", void 0);
 __decorate([

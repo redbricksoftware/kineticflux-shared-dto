@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsArray, IsBoolean, IsInt, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsIn, IsInt, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export type WorkerLivenessStateValue = 'online' | 'idle' | 'wedged';
@@ -11,7 +11,7 @@ export type QueueHealthEventTypeValue =
   | 'wedgedDelta';
 
 export class QueueDepthDTO {
-  @ApiProperty() @IsString() name!: 'runs-default' | 'runs-high' | 'runs-low';
+  @ApiProperty() @IsString() @IsIn(['runs-default', 'runs-high', 'runs-low']) name!: 'runs-default' | 'runs-high' | 'runs-low';
   @ApiProperty() @IsInt() wait!: number;
   @ApiProperty() @IsInt() active!: number;
   @ApiProperty() @IsInt() delayed!: number;

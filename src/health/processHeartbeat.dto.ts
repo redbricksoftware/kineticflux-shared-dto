@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsInt, IsString } from 'class-validator';
+import { IsIn, IsInt, IsString } from 'class-validator';
 
 /**
  * Process-level heartbeat payload — runner workers SETEX one of these into
@@ -19,5 +19,5 @@ export class ProcessHeartbeatPayload {
    * (`runs-default` | `runs-high` | `runs-low`).
    * Added 2026-05-23 for the Queue & Worker Health surface.
    */
-  @ApiProperty() @IsString() queue!: string;
+  @ApiProperty() @IsString() @IsIn(['runs-default', 'runs-high', 'runs-low']) queue!: string;
 }
