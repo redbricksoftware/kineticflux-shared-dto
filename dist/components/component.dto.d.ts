@@ -255,4 +255,9 @@ export interface ComponentManifestDTO {
     /** Lucide icon name or vendor logo identifier rendered next to the vendor
      *  parent row. Required when `vendorDisplayName` is set; ignored otherwise. */
     vendorIcon?: string;
+    /** When true, this component is hidden from the palette catalog. Used for
+     *  components that must exist in the manifest (e.g. for runner resolution)
+     *  but should not be draggable by the user (e.g. LoopEnd, which is auto-
+     *  placed by the Loop paired-drop). */
+    paletteHidden?: boolean;
 }

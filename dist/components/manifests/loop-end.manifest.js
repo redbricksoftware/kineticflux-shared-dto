@@ -44,4 +44,5 @@ exports.loopEndManifest = {
         },
     ],
     outputs: [],
+    paletteHidden: true,
 };

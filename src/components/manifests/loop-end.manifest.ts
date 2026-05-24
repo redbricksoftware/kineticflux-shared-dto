@@ -44,4 +44,5 @@ export const loopEndManifest: ComponentManifestDTO = {
     },
   ],
   outputs: [],
+  paletteHidden: true,
 };
