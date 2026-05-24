@@ -34,6 +34,10 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     // Graph vertex id from flow.data — NOT a uuid. Vertex ids are author-assigned
     // strings in the flow's JSON DAG. Stored as text to match the source.
     vertexId;
+    // Loop support — null for non-loop vertices.
+    loopVertexId;
+    iterationIndex;
+    iterationTotal;
     // Manifest componentId at run time, e.g. 'slack.postMessage'. Captured here
     // (not joined live) because the manifest may evolve after the run completes.
     componentId;
@@ -116,6 +120,18 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "vertexId", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "loopVertexId", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'int', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "iterationIndex", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'int', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "iterationTotal", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: false }),
     __metadata("design:type", String)
@@ -221,5 +237,5 @@ exports.FlowRunVertexResult = FlowRunVertexResult = __decorate([
     (0, typeorm_1.Index)(['flowRunId', 'eventSeq']),
     (0, typeorm_1.Index)(['organizationId', 'createdAt']),
     (0, typeorm_1.Index)(['componentId', 'status', 'createdAt']),
-    (0, typeorm_1.Unique)('uq_flow_run_vertex_result_run_vertex', ['flowRunId', 'vertexId'])
+    (0, typeorm_1.Unique)('uq_flow_run_vertex_result_run_vertex_iter', ['flowRunId', 'vertexId', 'iterationIndex'])
 ], FlowRunVertexResult);

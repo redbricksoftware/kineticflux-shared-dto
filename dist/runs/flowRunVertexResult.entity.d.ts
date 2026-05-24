@@ -47,6 +47,9 @@ export declare class FlowRunVertexResult {
     flowRunId: string;
     flowRun: Relation<FlowRun>;
     vertexId: string;
+    loopVertexId: string | null;
+    iterationIndex: number | null;
+    iterationTotal: number | null;
     componentId: string;
     vendor: string | null;
     status: VertexResultStatusENUM;

@@ -21,6 +21,9 @@ class FlowRunVertexResultDTO {
     organizationId;
     flowRunId;
     vertexId;
+    loopVertexId;
+    iterationIndex;
+    iterationTotal;
     componentId;
     vendor;
     status;
@@ -62,6 +65,18 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Author-assigned vertex id from the flow DAG' }),
     __metadata("design:type", String)
 ], FlowRunVertexResultDTO.prototype, "vertexId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Loop vertex that owns this iteration; null for non-loop vertices', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResultDTO.prototype, "loopVertexId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Zero-based iteration index within the loop; null for non-loop vertices', nullable: true, type: Number }),
+    __metadata("design:type", Object)
+], FlowRunVertexResultDTO.prototype, "iterationIndex", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Total iterations in the loop run; null for non-loop vertices', nullable: true, type: Number }),
+    __metadata("design:type", Object)
+], FlowRunVertexResultDTO.prototype, "iterationTotal", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Manifest componentId at run time, e.g. "slack.postMessage"' }),
     __metadata("design:type", String)

@@ -23,6 +23,15 @@ export class FlowRunVertexResultDTO {
   @ApiProperty({ description: 'Author-assigned vertex id from the flow DAG' })
   vertexId: string;
 
+  @ApiPropertyOptional({ description: 'Loop vertex that owns this iteration; null for non-loop vertices', nullable: true })
+  loopVertexId: string | null;
+
+  @ApiPropertyOptional({ description: 'Zero-based iteration index within the loop; null for non-loop vertices', nullable: true, type: Number })
+  iterationIndex: number | null;
+
+  @ApiPropertyOptional({ description: 'Total iterations in the loop run; null for non-loop vertices', nullable: true, type: Number })
+  iterationTotal: number | null;
+
   @ApiProperty({ description: 'Manifest componentId at run time, e.g. "slack.postMessage"' })
   componentId: string;
 

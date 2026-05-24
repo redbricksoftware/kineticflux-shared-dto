@@ -9,6 +9,9 @@ export declare class FlowRunVertexResultDTO {
     organizationId: string;
     flowRunId: string;
     vertexId: string;
+    loopVertexId: string | null;
+    iterationIndex: number | null;
+    iterationTotal: number | null;
     componentId: string;
     vendor: string | null;
     status: VertexResultStatusENUM;

@@ -61,7 +61,7 @@ export type VertexSkipReason =
 @Index(['flowRunId', 'eventSeq'])
 @Index(['organizationId', 'createdAt'])
 @Index(['componentId', 'status', 'createdAt'])
-@Unique('uq_flow_run_vertex_result_run_vertex', ['flowRunId', 'vertexId'])
+@Unique('uq_flow_run_vertex_result_run_vertex_iter', ['flowRunId', 'vertexId', 'iterationIndex'])
 export class FlowRunVertexResult {
   @PrimaryUuidV7Column()
   flowRunVertexResultId: string;
@@ -84,6 +84,16 @@ export class FlowRunVertexResult {
   // strings in the flow's JSON DAG. Stored as text to match the source.
   @Column({ type: 'text', nullable: false })
   vertexId: string;
+
+  // Loop support — null for non-loop vertices.
+  @Column({ type: 'text', nullable: true })
+  loopVertexId: string | null;
+
+  @Column({ type: 'int', nullable: true })
+  iterationIndex: number | null;
+
+  @Column({ type: 'int', nullable: true })
+  iterationTotal: number | null;
 
   // Manifest componentId at run time, e.g. 'slack.postMessage'. Captured here
   // (not joined live) because the manifest may evolve after the run completes.
