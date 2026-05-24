@@ -85,6 +85,51 @@ export type ValidationError = {
     inputName: string;
     secretRefId: string;
 } | {
+    code: 'TEMPLATE_PARSE_ERROR';
+    nodeId: string;
+    inputName: string;
+    message: string;
+    offset: number;
+} | {
+    code: 'TEMPLATE_UNKNOWN_NODE_REF';
+    nodeId: string;
+    inputName: string;
+    referencedNodeId: string;
+} | {
+    code: 'TEMPLATE_UNREACHABLE_NODE';
+    nodeId: string;
+    inputName: string;
+    referencedNodeId: string;
+} | {
+    code: 'TEMPLATE_UNKNOWN_PATH';
+    nodeId: string;
+    inputName: string;
+    referencedNodeId: string;
+    path: string;
+} | {
+    code: 'TEMPLATE_DATA_JSON_INVALID';
+    nodeId: string;
+    inputName: string;
+    message: string;
+} | {
+    code: 'TEMPLATE_PATH_UNRESOLVED';
+    nodeId: string;
+    inputName: string;
+    referencedNodeId: string;
+    path: string;
+} | {
+    code: 'TEMPLATE_OBJECT_IN_STRING';
+    nodeId: string;
+    inputName: string;
+    referencedNodeId: string;
+    path: string;
+    actualType: string;
+} | {
+    code: 'TEMPLATE_JSON_PARSE_AFTER_RESOLVE';
+    nodeId: string;
+    inputName: string;
+    message: string;
+} | {
     code: 'EMPTY_GRAPH';
     reason: 'SOURCE_EMPTY';
 };

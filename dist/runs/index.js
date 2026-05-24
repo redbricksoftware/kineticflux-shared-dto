@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TERMINAL_STATUS_VALUES = exports.PostRunTerminalDTO = exports.REUSE_STRATEGY_VALUES = exports.PartialRunPreviewResponseDTO = exports.PartialRunPreviewRequestDTO = exports.computeVertexConfigHash = exports.RUN_EVENT_TYPES = exports.LatestVertexOutputDTO = exports.FlowRunVertexResultDTO = exports.FlowRunVertexResult = exports.FlowRun = exports.CreateFlowRunDTO = exports.CreatePartialRunDTO = exports.FlowVersionDetailDTO = exports.FlowVersionRowDTO = exports.FlowVersion = exports.UpdateFlowDTO = exports.FlowRowDTO = exports.Flow = exports.CreateFlowDTO = void 0;
+exports.LastRunVertexOutputDTO = exports.TERMINAL_STATUS_VALUES = exports.PostRunTerminalDTO = exports.REUSE_STRATEGY_VALUES = exports.PartialRunPreviewResponseDTO = exports.PartialRunPreviewRequestDTO = exports.computeVertexConfigHash = exports.RUN_EVENT_TYPES = exports.LatestVertexOutputDTO = exports.FlowRunVertexResultDTO = exports.FlowRunVertexResult = exports.FlowRun = exports.CreateFlowRunDTO = exports.CreatePartialRunDTO = exports.FlowVersionDetailDTO = exports.FlowVersionRowDTO = exports.FlowVersion = exports.UpdateFlowDTO = exports.FlowRowDTO = exports.Flow = exports.CreateFlowDTO = void 0;
 var flow_entity_1 = require("./flow.entity");
 Object.defineProperty(exports, "CreateFlowDTO", { enumerable: true, get: function () { return flow_entity_1.CreateFlowDTO; } });
 Object.defineProperty(exports, "Flow", { enumerable: true, get: function () { return flow_entity_1.Flow; } });
@@ -33,3 +33,5 @@ Object.defineProperty(exports, "REUSE_STRATEGY_VALUES", { enumerable: true, get:
 var postRunTerminal_dto_1 = require("./postRunTerminal.dto");
 Object.defineProperty(exports, "PostRunTerminalDTO", { enumerable: true, get: function () { return postRunTerminal_dto_1.PostRunTerminalDTO; } });
 Object.defineProperty(exports, "TERMINAL_STATUS_VALUES", { enumerable: true, get: function () { return postRunTerminal_dto_1.TERMINAL_STATUS_VALUES; } });
+var last_run_vertex_output_dto_1 = require("./last-run-vertex-output.dto");
+Object.defineProperty(exports, "LastRunVertexOutputDTO", { enumerable: true, get: function () { return last_run_vertex_output_dto_1.LastRunVertexOutputDTO; } });
