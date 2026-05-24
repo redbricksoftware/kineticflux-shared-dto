@@ -210,5 +210,60 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'NOTION_OAUTH2', creds: { accessToken } }`.
      */
-    NOTION_OAUTH2 = "NOTION_OAUTH2"
+    NOTION_OAUTH2 = "NOTION_OAUTH2",
+    /**
+     * Jira API token credential — three-field shape (domain, email, apiToken).
+     * domain and email are metadata; apiToken is Vault. Authenticated via HTTP
+     * Basic with `email:apiToken` against `https://{domain}/rest/api/3/`.
+     * Resolved envelope:
+     * `{ authType: 'JIRA_API_TOKEN', creds: { domain, email, apiToken } }`.
+     */
+    JIRA_API_TOKEN = "JIRA_API_TOKEN",
+    /**
+     * Jira OAuth2 (Atlassian 3LO) credential — two-field Vault shape
+     * (accessToken + refreshToken). cloudId is derived from the
+     * accessible-resources API post-auth and stored in metadata. Refresh
+     * tokens rotate on each use (single-use with rotation). API base:
+     * `https://api.atlassian.com/ex/jira/{cloudId}/rest/api/3/`.
+     * Resolved envelope:
+     * `{ authType: 'JIRA_OAUTH2', creds: { cloudId, accessToken, refreshToken } }`.
+     */
+    JIRA_OAUTH2 = "JIRA_OAUTH2",
+    /**
+     * Shopify custom-app access token credential — two-field shape (shop,
+     * accessToken). shop is the `*.myshopify.com` domain stored in metadata;
+     * accessToken is Vault. Authenticated via `X-Shopify-Access-Token` header
+     * against `https://{shop}/admin/api/2024-01/`.
+     * Resolved envelope:
+     * `{ authType: 'SHOPIFY_ACCESS_TOKEN', creds: { shop, accessToken } }`.
+     */
+    SHOPIFY_ACCESS_TOKEN = "SHOPIFY_ACCESS_TOKEN",
+    /**
+     * Shopify OAuth2 credential — single-field Vault shape (accessToken).
+     * shop is stored in metadata (written at OAuth callback time). Shopify
+     * access tokens are permanent — no refresh token, no expiry. Distinct
+     * from SHOPIFY_ACCESS_TOKEN to distinguish OAuth-minted instances from
+     * manual custom-app token entry.
+     * Resolved envelope:
+     * `{ authType: 'SHOPIFY_OAUTH2', creds: { shop, accessToken } }`.
+     */
+    SHOPIFY_OAUTH2 = "SHOPIFY_OAUTH2",
+    /**
+     * Intercom personal access token credential — single-field shape
+     * (accessToken). The token is generated in the Intercom Developer Hub
+     * and stored entirely in Vault. Authenticated via Bearer token against
+     * `https://api.intercom.io/`.
+     * Resolved envelope:
+     * `{ authType: 'INTERCOM_ACCESS_TOKEN', creds: { accessToken } }`.
+     */
+    INTERCOM_ACCESS_TOKEN = "INTERCOM_ACCESS_TOKEN",
+    /**
+     * Intercom OAuth2 credential — single-field Vault shape (accessToken).
+     * Intercom access tokens are permanent — no refresh token, no expiry.
+     * Token exchange uses HTTP Basic auth (client_id:client_secret). Same
+     * permanent-token model as Notion.
+     * Resolved envelope:
+     * `{ authType: 'INTERCOM_OAUTH2', creds: { accessToken } }`.
+     */
+    INTERCOM_OAUTH2 = "INTERCOM_OAUTH2"
 }
