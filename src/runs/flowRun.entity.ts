@@ -189,6 +189,15 @@ export class FlowRun {
   @Column({ type: 'smallint', nullable: false, default: 0 })
   rescueAttempt: number;
 
+  @Column({ type: 'uuid', nullable: true })
+  @Index()
+  @ApiPropertyOptional()
+  executionTargetAgentId?: string | null;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  @ApiPropertyOptional({ description: 'On-prem retry timing. NULL = immediately dispatchable.' })
+  retryAvailableAt?: Date | null;
+
   @ApiProperty({ description: 'Sum of costMicros across all vertex rows for this run.', example: '4231', type: String })
   @Column({ type: 'bigint', nullable: false, default: 0 })
   totalCostMicros: string;

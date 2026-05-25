@@ -225,6 +225,11 @@ export class Flow {
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
 
+  @Column({ type: 'uuid', nullable: true })
+  @Index()
+  @ApiPropertyOptional({ description: 'NULL = run in cloud. Non-NULL = run on the named agent.' })
+  executionTargetAgentId?: string | null;
+
   @ApiProperty({ description: 'True when there is an active open/in-progress pro-service quote for this flow', example: false, type: Boolean })
   @Column({ type: 'boolean', default: false, nullable: false })
   proServiceQuoteActive!: boolean;
