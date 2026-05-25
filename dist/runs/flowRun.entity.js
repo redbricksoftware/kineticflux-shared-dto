@@ -63,6 +63,8 @@ let FlowRun = class FlowRun {
      */
     enqueueNonce;
     rescueAttempt;
+    executionTargetAgentId;
+    retryAvailableAt;
     totalCostMicros;
     standardFields;
 };
@@ -253,6 +255,17 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'smallint', nullable: false, default: 0 }),
     __metadata("design:type", Number)
 ], FlowRun.prototype, "rescueAttempt", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    (0, typeorm_1.Index)(),
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "executionTargetAgentId", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'On-prem retry timing. NULL = immediately dispatchable.' }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "retryAvailableAt", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Sum of costMicros across all vertex rows for this run.', example: '4231', type: String }),
     (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),

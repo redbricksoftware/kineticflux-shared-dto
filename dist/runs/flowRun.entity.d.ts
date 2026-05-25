@@ -50,6 +50,8 @@ export declare class FlowRun {
      */
     enqueueNonce: string | null;
     rescueAttempt: number;
+    executionTargetAgentId?: string | null;
+    retryAvailableAt?: Date | null;
     totalCostMicros: string;
     standardFields: StandardFields;
 }

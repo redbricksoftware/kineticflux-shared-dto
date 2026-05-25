@@ -95,6 +95,7 @@ let Flow = class Flow {
     deletedByUser;
     // ─── Standard audit fields ───────────────────────────────────────────────
     standardFields;
+    executionTargetAgentId;
     proServiceQuoteActive;
 };
 exports.Flow = Flow;
@@ -263,6 +264,12 @@ __decorate([
     (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
     __metadata("design:type", standardField_entity_1.StandardFields)
 ], Flow.prototype, "standardFields", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    (0, typeorm_1.Index)(),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'NULL = run in cloud. Non-NULL = run on the named agent.' }),
+    __metadata("design:type", Object)
+], Flow.prototype, "executionTargetAgentId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'True when there is an active open/in-progress pro-service quote for this flow', example: false, type: Boolean }),
     (0, typeorm_1.Column)({ type: 'boolean', default: false, nullable: false }),

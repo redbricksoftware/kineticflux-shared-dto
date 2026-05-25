@@ -46,6 +46,7 @@ export declare class Flow {
     deletedByUserId: string | null;
     deletedByUser: Relation<User> | null;
     standardFields: StandardFields;
+    executionTargetAgentId?: string | null;
     proServiceQuoteActive: boolean;
 }
 export declare class CreateFlowDTO {

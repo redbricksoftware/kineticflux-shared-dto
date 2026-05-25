@@ -38,4 +38,9 @@ var PermissionENUM;
     PermissionENUM["ORG_DEPENDENCY_GRAPH_ADMIN"] = "ORG_DEPENDENCY_GRAPH_ADMIN";
     // Budget management
     PermissionENUM["ORG_BUDGET_MANAGE"] = "ORG_BUDGET_MANAGE";
+    // On-prem agents
+    PermissionENUM["AGENT_CREATE"] = "AGENT_CREATE";
+    PermissionENUM["AGENT_READ"] = "AGENT_READ";
+    PermissionENUM["AGENT_UPDATE"] = "AGENT_UPDATE";
+    PermissionENUM["AGENT_DELETE"] = "AGENT_DELETE";
 })(PermissionENUM || (exports.PermissionENUM = PermissionENUM = {}));

@@ -48,3 +48,4 @@ export * from './usageBreakdownDimension.enum';
 export * from './engineErrorCode.enum';
 export * from './httpErrorCode.enum';
 export * from './connectorErrorCode.enum';
+export * from './agent-status.enum';

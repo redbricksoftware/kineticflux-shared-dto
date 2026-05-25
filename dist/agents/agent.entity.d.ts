@@ -1,0 +1,20 @@
+import { Relation } from 'typeorm';
+import { Organization } from '../auth/organization.entity';
+import { StandardFields } from '../shared/models/standardField.entity';
+import { AgentStatusENUM } from '../shared/enums/agent-status.enum';
+export declare class Agent extends StandardFields {
+    agentId: string;
+    organizationId: string;
+    organization?: Relation<Organization>;
+    name: string;
+    description?: string | null;
+    status: AgentStatusENUM;
+    registrationTokenHash?: string | null;
+    registrationTokenExpiresAt?: Date | null;
+    sessionTokenHash?: string | null;
+    lastConnectedAt?: Date | null;
+    lastConnectedFromIp?: string | null;
+    lastDisconnectedAt?: Date | null;
+    runsMaxConcurrent: number;
+    egressIpAllowlist?: string[] | null;
+}
