@@ -12,7 +12,7 @@ import { PrimaryUuidV7Column } from '../shared/decorators';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { AgentStatusENUM } from '../shared/enums/agent-status.enum';
 
-@Entity({ name: 'Agents' })
+@Entity('agents')
 @Index(['organizationId', 'status'])
 @Index(['status'])
 export class Agent extends StandardFields {

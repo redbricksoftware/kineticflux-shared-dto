@@ -101,7 +101,7 @@ __decorate([
     __metadata("design:type", Object)
 ], Agent.prototype, "egressIpAllowlist", void 0);
 exports.Agent = Agent = __decorate([
-    (0, typeorm_1.Entity)({ name: 'Agents' }),
+    (0, typeorm_1.Entity)('agents'),
     (0, typeorm_1.Index)(['organizationId', 'status']),
     (0, typeorm_1.Index)(['status'])
 ], Agent);
