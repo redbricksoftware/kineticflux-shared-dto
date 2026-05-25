@@ -16,12 +16,18 @@ const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const user_entity_1 = require("../auth/user.entity");
 const decorators_1 = require("../shared/decorators");
+const uuid_1 = require("../shared/uuid");
 const flowRun_enum_1 = require("../shared/enums/flowRun.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const flow_entity_1 = require("./flow.entity");
 const flowVersion_entity_1 = require("./flowVersion.entity");
 let FlowRun = class FlowRun {
     flowRunId;
+    ensureFlowRunId() {
+        if (!this.flowRunId) {
+            this.flowRunId = (0, uuid_1.uuidv7)();
+        }
+    }
     organizationId;
     organization;
     flowId;
@@ -74,6 +80,12 @@ __decorate([
     (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], FlowRun.prototype, "flowRunId", void 0);
+__decorate([
+    (0, typeorm_1.BeforeInsert)(),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], FlowRun.prototype, "ensureFlowRunId", null);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' }),
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),

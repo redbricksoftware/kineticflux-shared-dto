@@ -9,6 +9,7 @@ import type { Trigger } from '../triggers/trigger.entity';
 import { FlowVersion } from './flowVersion.entity';
 export declare class FlowRun {
     flowRunId: string;
+    ensureFlowRunId(): void;
     organizationId: string;
     organization: Relation<Organization>;
     flowId: string;
