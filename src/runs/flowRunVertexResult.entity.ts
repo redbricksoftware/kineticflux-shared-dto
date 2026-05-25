@@ -1,4 +1,5 @@
 import {
+  BeforeInsert,
   Column,
   CreateDateColumn,
   Entity,
@@ -8,6 +9,7 @@ import {
   Relation,
   Unique,
 } from 'typeorm';
+import { randomUUID } from 'crypto';
 import { Organization } from '../auth/organization.entity';
 import { PrimaryUuidV7Column } from '../shared/decorators';
 import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
@@ -70,6 +72,13 @@ export type VertexSkipReason =
 export class FlowRunVertexResult {
   @PrimaryUuidV7Column()
   flowRunVertexResultId: string;
+
+  @BeforeInsert()
+  ensureId() {
+    if (!this.flowRunVertexResultId) {
+      this.flowRunVertexResultId = randomUUID();
+    }
+  }
 
   @Column({ type: 'uuid', nullable: false })
   organizationId: string;
