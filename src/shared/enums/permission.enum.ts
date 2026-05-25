@@ -38,4 +38,10 @@ export enum PermissionENUM {
 
   // Budget management
   ORG_BUDGET_MANAGE = 'ORG_BUDGET_MANAGE',
+
+  // On-prem agents
+  AGENT_CREATE = 'AGENT_CREATE',
+  AGENT_READ = 'AGENT_READ',
+  AGENT_UPDATE = 'AGENT_UPDATE',
+  AGENT_DELETE = 'AGENT_DELETE',
 }
