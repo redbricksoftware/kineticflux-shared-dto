@@ -1,0 +1,80 @@
+// shared-dto/src/cost/platformCostUsage.dto.ts
+import { ApiProperty } from '@nestjs/swagger';
+import { IsArray, IsInt, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+
+/**
+ * token-svc → svc wire shape. One row per org with at least one usage_event
+ * in the rolling 7d window. Cost numbers travel as pg-bigint strings.
+ */
+export class CrossOrgCostRowDTO {
+  @ApiProperty() @IsString() orgId!: string;
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() spend24hCents!: string;
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() spend7dCents!: string;
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() eventCount24h!: string;
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() eventCount7d!: string;
+  @ApiProperty({ description: 'ISO timestamp of the latest event in window (non-null for token-svc rows).' })
+  @IsString()
+  lastEventAt!: string;
+}
+
+/** token-svc envelope. */
+export class CrossOrgCostSummaryDTO {
+  @ApiProperty({ type: [CrossOrgCostRowDTO] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => CrossOrgCostRowDTO)
+  rows!: CrossOrgCostRowDTO[];
+
+  @ApiProperty({ description: 'Echoes the request asOf (defaulted to "now" when omitted).' })
+  @IsString()
+  asOf!: string;
+}
+
+/** svc → web KPI region. */
+export class PlatformCostUsageKpiDTO {
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() totalSpend24hCents!: string;
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() totalComputeMs24h!: string;
+  @ApiProperty() @IsInt() activeOrgs24h!: number;
+}
+
+/** svc → web per-org row. lastEventAt is null for compute-only orgs (no LLM events). */
+export class PlatformCostUsageOrgRowDTO {
+  @ApiProperty() @IsString() organizationId!: string;
+  @ApiProperty({ nullable: true, description: 'null when org row missing in svc Organization.' })
+  @IsOptional()
+  @IsString()
+  organizationName!: string | null;
+
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() spend24hCents!: string;
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() spend7dCents!: string;
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() eventCount7d!: string;
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() computeMs24h!: string;
+  @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() computeMs7d!: string;
+  @ApiProperty({ nullable: true })
+  @IsOptional()
+  @IsString()
+  lastEventAt!: string | null;
+}
+
+/** svc → web envelope. */
+export class PlatformCostUsageSnapshotDTO {
+  @ApiProperty({ type: PlatformCostUsageKpiDTO })
+  @ValidateNested()
+  @Type(() => PlatformCostUsageKpiDTO)
+  kpi!: PlatformCostUsageKpiDTO;
+
+  @ApiProperty({ type: [PlatformCostUsageOrgRowDTO] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => PlatformCostUsageOrgRowDTO)
+  orgs!: PlatformCostUsageOrgRowDTO[];
+
+  @ApiProperty({ type: [PlatformCostUsageOrgRowDTO] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => PlatformCostUsageOrgRowDTO)
+  topSpenders!: PlatformCostUsageOrgRowDTO[];
+
+  @ApiProperty() @IsString() snapshotAt!: string;
+}

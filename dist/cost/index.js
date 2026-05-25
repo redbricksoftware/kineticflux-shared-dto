@@ -19,3 +19,4 @@ __exportStar(require("./cost-estimate.dto"), exports);
 __exportStar(require("./usageRollup.dto"), exports);
 __exportStar(require("./usageBreakdown.dto"), exports);
 __exportStar(require("./topFlows.dto"), exports);
+__exportStar(require("./platformCostUsage.dto"), exports);
