@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FlowRunVertexResult = void 0;
 const typeorm_1 = require("typeorm");
+const crypto_1 = require("crypto");
 const organization_entity_1 = require("../auth/organization.entity");
 const decorators_1 = require("../shared/decorators");
 const flowRunVertexResult_enum_1 = require("../shared/enums/flowRunVertexResult.enum");
@@ -27,6 +28,11 @@ const flowRun_entity_1 = require("./flowRun.entity");
  */
 let FlowRunVertexResult = class FlowRunVertexResult {
     flowRunVertexResultId;
+    ensureId() {
+        if (!this.flowRunVertexResultId) {
+            this.flowRunVertexResultId = (0, crypto_1.randomUUID)();
+        }
+    }
     organizationId;
     organization;
     flowRunId;
@@ -106,6 +112,12 @@ __decorate([
     (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "flowRunVertexResultId", void 0);
+__decorate([
+    (0, typeorm_1.BeforeInsert)(),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], FlowRunVertexResult.prototype, "ensureId", null);
 __decorate([
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)

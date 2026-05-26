@@ -44,6 +44,7 @@ export type VertexSkipReason = 'upstream-failed' | 'upstream-cancelled' | 'reuse
  */
 export declare class FlowRunVertexResult {
     flowRunVertexResultId: string;
+    ensureId(): void;
     organizationId: string;
     organization: Relation<Organization>;
     flowRunId: string;
