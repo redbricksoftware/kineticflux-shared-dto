@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Column, CreateDateColumn, Entity, Index } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators';
 
-export type PlatformAuditActorRole = 'PLATFORM_ADMIN' | 'SUPER_ADMIN';
+export type PlatformAuditActorRole = 'PLATFORM_ADMIN' | 'SUPER_ADMIN' | 'ORG_ADMIN';
 
 @Entity('platform_audit_logs')
 @Index('idx_platform_audit_created_at', ['createdAt'])
@@ -21,7 +21,7 @@ export class PlatformAuditLog {
   @Column({ type: 'uuid' })
   actorUserId: string;
 
-  @ApiProperty({ description: 'Platform-level role the actor was using at the time.', enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN'] })
+  @ApiProperty({ description: 'Platform-level role the actor was using at the time.', enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN', 'ORG_ADMIN'] })
   @Column({ type: 'varchar', length: 32 })
   actorRole: PlatformAuditActorRole;
 

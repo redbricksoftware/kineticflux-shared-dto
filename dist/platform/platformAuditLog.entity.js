@@ -42,7 +42,7 @@ __decorate([
     __metadata("design:type", String)
 ], PlatformAuditLog.prototype, "actorUserId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Platform-level role the actor was using at the time.', enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN'] }),
+    (0, swagger_1.ApiProperty)({ description: 'Platform-level role the actor was using at the time.', enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN', 'ORG_ADMIN'] }),
     (0, typeorm_1.Column)({ type: 'varchar', length: 32 }),
     __metadata("design:type", String)
 ], PlatformAuditLog.prototype, "actorRole", void 0);

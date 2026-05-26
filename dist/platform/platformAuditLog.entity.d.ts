@@ -1,4 +1,4 @@
-export type PlatformAuditActorRole = 'PLATFORM_ADMIN' | 'SUPER_ADMIN';
+export type PlatformAuditActorRole = 'PLATFORM_ADMIN' | 'SUPER_ADMIN' | 'ORG_ADMIN';
 export declare class PlatformAuditLog {
     id: string;
     createdAt: Date;
