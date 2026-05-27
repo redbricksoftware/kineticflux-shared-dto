@@ -108,7 +108,7 @@ export class CreateCatalogConnectorDTO {
     description: 'Catalog grouping for the connector picker.',
     enum: ConnectorCategoryENUM,
     enumName: 'ConnectorCategoryENUM',
-    example: ConnectorCategoryENUM.HR_PAYROLL,
+    example: ConnectorCategoryENUM.HRIS,
   })
   @IsEnum(ConnectorCategoryENUM)
   category: ConnectorCategoryENUM;

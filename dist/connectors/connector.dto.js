@@ -153,7 +153,7 @@ __decorate([
         description: 'Catalog grouping for the connector picker.',
         enum: connectorCategory_enum_1.ConnectorCategoryENUM,
         enumName: 'ConnectorCategoryENUM',
-        example: connectorCategory_enum_1.ConnectorCategoryENUM.HR_PAYROLL,
+        example: connectorCategory_enum_1.ConnectorCategoryENUM.HRIS,
     }),
     (0, class_validator_1.IsEnum)(connectorCategory_enum_1.ConnectorCategoryENUM),
     __metadata("design:type", String)

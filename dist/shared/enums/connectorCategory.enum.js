@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ConnectorCategoryENUM = void 0;
 var ConnectorCategoryENUM;
 (function (ConnectorCategoryENUM) {
-    ConnectorCategoryENUM["HR_PAYROLL"] = "HR_PAYROLL";
+    ConnectorCategoryENUM["HRIS"] = "HRIS";
     ConnectorCategoryENUM["COMMUNICATIONS"] = "COMMUNICATIONS";
     ConnectorCategoryENUM["FINANCE"] = "FINANCE";
     ConnectorCategoryENUM["LLM"] = "LLM";
@@ -12,9 +12,9 @@ var ConnectorCategoryENUM;
     ConnectorCategoryENUM["OTHER"] = "OTHER";
     ConnectorCategoryENUM["STORAGE"] = "STORAGE";
     ConnectorCategoryENUM["SUPPORT"] = "SUPPORT";
-    // Cloud-giant categories (Phase 7). Cross-cut storage/comms/llm/etc. with a
-    // vendor-family grouping so the catalog browses by "Google" / "Microsoft" /
-    // "Amazon" first, then by individual service.
+    ConnectorCategoryENUM["CRM_SALES"] = "CRM_SALES";
+    ConnectorCategoryENUM["ECOMMERCE"] = "ECOMMERCE";
+    ConnectorCategoryENUM["PROJECT_MANAGEMENT"] = "PROJECT_MANAGEMENT";
     ConnectorCategoryENUM["GOOGLE"] = "GOOGLE";
     ConnectorCategoryENUM["MICROSOFT"] = "MICROSOFT";
     ConnectorCategoryENUM["AMAZON"] = "AMAZON";
