@@ -49,7 +49,8 @@ export class Trigger {
     type: String,
     format: 'uuid',
   })
-  @Index()
+  // No standalone @Index here: the composite IX_triggers_org_kind
+  // (organizationId, kind) covers org-only lookups via its leftmost prefix.
   @Column({ type: 'uuid', nullable: false })
   organizationId: string;
 

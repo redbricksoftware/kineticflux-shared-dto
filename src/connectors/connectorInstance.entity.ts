@@ -28,7 +28,8 @@ export class ConnectorInstance {
     type: String,
     format: 'uuid',
   })
-  @Index()
+  // No standalone @Index here: the composite IX_connector_instances_org_connector
+  // (organizationId, connectorId) covers org-only lookups via its leftmost prefix.
   @Column({ type: 'uuid', nullable: false })
   organizationId: string;
 

@@ -50,7 +50,8 @@ export class SecretRef {
     type: String,
     format: 'uuid',
   })
-  @Index()
+  // No standalone @Index here: the unique index UQ_secret_refs_org_name
+  // (organizationId, name) covers org-only lookups via its leftmost prefix.
   @Column({ type: 'uuid', nullable: false })
   organizationId: string;
 
