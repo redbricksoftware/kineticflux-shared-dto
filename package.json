@@ -9,9 +9,21 @@
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json",
+    "./agents/*": {
+      "types": "./dist/agents/*.d.ts",
+      "default": "./dist/agents/*.js"
+    },
+    "./alerts/*": {
+      "types": "./dist/alerts/*.d.ts",
+      "default": "./dist/alerts/*.js"
+    },
     "./assist/*": {
       "types": "./dist/assist/*.d.ts",
       "default": "./dist/assist/*.js"
+    },
+    "./auth/*": {
+      "types": "./dist/auth/*.d.ts",
+      "default": "./dist/auth/*.js"
     },
     "./budget/*": {
       "types": "./dist/budget/*.d.ts",
@@ -53,6 +65,10 @@
       "types": "./dist/eval/*.d.ts",
       "default": "./dist/eval/*.js"
     },
+    "./file-handle/*": {
+      "types": "./dist/file-handle/*.d.ts",
+      "default": "./dist/file-handle/*.js"
+    },
     "./health/*": {
       "types": "./dist/health/*.d.ts",
       "default": "./dist/health/*.js"
@@ -70,6 +86,10 @@
     "./platform/*": {
       "types": "./dist/platform/*.d.ts",
       "default": "./dist/platform/*.js"
+    },
+    "./platform-settings/*": {
+      "types": "./dist/platform-settings/*.d.ts",
+      "default": "./dist/platform-settings/*.js"
     },
     "./pro-service-quote/*": {
       "types": "./dist/pro-service-quote/*.d.ts",
@@ -94,6 +114,10 @@
     "./secrets/*": {
       "types": "./dist/secrets/*.d.ts",
       "default": "./dist/secrets/*.js"
+    },
+    "./shared/*": {
+      "types": "./dist/shared/*.d.ts",
+      "default": "./dist/shared/*.js"
     },
     "./template-expressions/*": {
       "types": "./dist/template-expressions/*.d.ts",
