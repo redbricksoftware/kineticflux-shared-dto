@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsEnum, IsInt, IsObject, IsOptional, IsString, Length, Max, Min, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsEnum, IsInt, IsObject, IsOptional, IsString, Length, Max, Min, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum';
 
@@ -76,6 +76,16 @@ export class WebhookTriggerConfigDTO {
   @IsString()
   @Length(1, 32)
   vendor?: string;
+
+  @ApiPropertyOptional({
+    description: 'Phase-2 ADP event-type filter (friendly labels, e.g. "New Hire"). Ignored when vendor !== "adp".',
+    type: [String],
+    example: ['New Hire'],
+  })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  eventTypes?: string[];
 
   @ApiPropertyOptional({
     description: 'Capture parsed body into the audit row (Phase 3 feature flag).',

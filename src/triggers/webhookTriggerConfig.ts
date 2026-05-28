@@ -7,6 +7,17 @@ import { SignatureStrategyENUM } from '../shared/enums/trigger.enum';
  *
  * Phase 2 (ADP) extensions: `vendor === 'adp'` and an optional `eventTypes`
  * field for ADP event-type filtering will piggyback on this same JSON column.
+ *
+ * RELATIONSHIP TO `WebhookTriggerConfigDTO` (triggers/triggerCreate.dto.ts):
+ * this interface is the **fully-resolved, persisted** shape — every field is
+ * required because svc materialises it by spreading `DEFAULT_WEBHOOK_TRIGGER_CONFIG`
+ * before storing (see svc TriggerSyncService). The DTO is the **request** shape
+ * where every field is optional (create/patch semantics). They are intentionally
+ * NOT aliased (`type WebhookTriggerConfig = WebhookTriggerConfigDTO`) — doing so
+ * would erase the required-ness that svc's `Pick<WebhookTriggerConfig, ...>` and
+ * exhaustive-default code relies on. The only true gap (the DTO not validating
+ * `eventTypes`) has been closed by adding `@IsArray() @IsString({ each: true })`
+ * to the DTO; keep the two shapes in sync field-for-field when either changes.
  */
 export interface WebhookTriggerConfig {
   /** Verification strategy used for incoming requests. */
