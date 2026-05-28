@@ -52,3 +52,4 @@ export * from './xero-oauth2-credentials.dto';
 export * from './zoom-oauth2-credentials.dto';
 export * from './linkedin-oauth2-credentials.dto';
 export * from './paypal-oauth2-credentials.dto';
+export * from './marketo-oauth2-credentials.dto';

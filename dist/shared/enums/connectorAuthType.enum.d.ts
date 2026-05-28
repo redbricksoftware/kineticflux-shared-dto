@@ -370,5 +370,26 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'PAYPAL_OAUTH2', creds: { environment, clientId, clientSecret, accessToken } }`.
      */
-    PAYPAL_OAUTH2 = "PAYPAL_OAUTH2"
+    PAYPAL_OAUTH2 = "PAYPAL_OAUTH2",
+    /**
+     * Marketo Engage server-to-server OAuth2 (client_credentials grant). Unlike
+     * browser-based OAuth2 flows, there is no authorization-code handshake — the
+     * user provides munchkinId + clientId + clientSecret via the credential modal.
+     *
+     * Per-customer base URL: every Marketo customer has a unique "Munchkin ID"
+     * (format: `123-ABC-456`) that determines both the identity endpoint and the
+     * REST API base URL: `https://{munchkin}.mktorest.com/`.
+     *
+     * Token endpoint (GET, credentials as query params — Marketo spec):
+     *   `GET https://{munchkin}.mktorest.com/identity/oauth/token
+     *        ?grant_type=client_credentials&client_id={clientId}&client_secret={clientSecret}`
+     * Response: `{ access_token, token_type: 'bearer', expires_in: 3600, scope }`.
+     * Tokens are 1-hour lived and are minted JIT by the runner on each flow run —
+     * NOT persisted in Vault. Vault stores only `{ clientSecret }`.
+     * Instance metadata stores `{ munchkinId, clientId }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'MARKETO_OAUTH2', creds: { munchkinId, clientId, clientSecret, accessToken } }`.
+     */
+    MARKETO_OAUTH2 = "MARKETO_OAUTH2"
 }

@@ -68,3 +68,4 @@ __exportStar(require("./xero-oauth2-credentials.dto"), exports);
 __exportStar(require("./zoom-oauth2-credentials.dto"), exports);
 __exportStar(require("./linkedin-oauth2-credentials.dto"), exports);
 __exportStar(require("./paypal-oauth2-credentials.dto"), exports);
+__exportStar(require("./marketo-oauth2-credentials.dto"), exports);
