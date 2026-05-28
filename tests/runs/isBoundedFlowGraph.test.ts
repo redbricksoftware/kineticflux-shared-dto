@@ -56,4 +56,21 @@ describe('IsBoundedFlowGraph per-node payload + shape', () => {
     expect(v.length).toBeGreaterThan(0);
     expect(v[0]?.property).toBe('data');
   });
+
+  it('rejects when edges is not an array', async () => {
+    const data = { nodes: [], edges: {} };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('accepts a node with ~200 KB data (just under the per-node cap)', async () => {
+    const blob = 'x'.repeat(200 * 1024);
+    const data = {
+      nodes: [{ id: 'n1', data: { blob } }],
+      edges: [],
+      viewport: { x: 0, y: 0, zoom: 1 },
+    };
+    expect(await violations({ name: 'Flow', data })).toEqual([]);
+  });
 });
