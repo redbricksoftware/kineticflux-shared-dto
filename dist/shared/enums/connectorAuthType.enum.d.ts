@@ -410,5 +410,22 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'RINGCENTRAL_OAUTH2', creds: { environment, accountId, extensionId, accessToken, refreshToken } }`.
      */
-    RINGCENTRAL_OAUTH2 = "RINGCENTRAL_OAUTH2"
+    RINGCENTRAL_OAUTH2 = "RINGCENTRAL_OAUTH2",
+    /**
+     * Pinterest OAuth2 authorization-code credential. The user grants access via
+     * the browser OAuth flow (confidential server-side flow with HTTP Basic client
+     * auth on token exchange). username is discovered via
+     * GET https://api.pinterest.com/v5/user_account post-exchange and stored in
+     * instance.metadata. accessToken and refreshToken live in Vault via SecretRef.
+     *
+     * QUIRK: Pinterest does not expose a stable numeric user id. username is the
+     * only identifier and can change if the user renames their account.
+     *
+     * Token lifetimes: access ~30 days, refresh ~1 year (rolling) when
+     * `continuous_refresh=true` is sent on initial exchange.
+     *
+     * Resolved envelope:
+     * `{ authType: 'PINTEREST_OAUTH2', creds: { username, accessToken, refreshToken } }`.
+     */
+    PINTEREST_OAUTH2 = "PINTEREST_OAUTH2"
 }

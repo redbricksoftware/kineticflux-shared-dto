@@ -1,0 +1,41 @@
+import { IsString, Length } from 'class-validator';
+
+/**
+ * Pinterest OAuth2 credential DTO — three-field Vault shape.
+ *
+ * accessToken and refreshToken are written to Vault via SecretRef by the svc
+ * OAuth callback after the authorization-code exchange. username is discovered
+ * from `GET https://api.pinterest.com/v5/user_account` immediately after the
+ * token exchange and stored in ConnectorInstance.metadata (non-secret).
+ *
+ * QUIRK: Pinterest's `/v5/user_account` does NOT return a stable numeric user
+ * id. `username` is the only identifier available and CAN CHANGE if the user
+ * renames their Pinterest account. If the username changes after the connector
+ * instance is created, the stored username becomes stale but the tokens remain
+ * valid. Operators should treat username as a display hint only, not a stable
+ * foreign-key. Document this when surfacing the identifier in the UI.
+ *
+ * Token lifetimes: access token ~30 days. refresh token ~1 year (rolling) when
+ * `continuous_refresh=true` is sent on the initial token exchange — the refresh
+ * token rolls forward on each use so it stays valid indefinitely while in use.
+ *
+ * v1 deferred-refresh policy: the runner re-resolves credentials from svc on
+ * each run. Stale access tokens force re-connect through the OAuth modal. Token
+ * refresh is a v2 concern.
+ *
+ * Resolved envelope:
+ * `{ authType: 'PINTEREST_OAUTH2', creds: { username, accessToken, refreshToken } }`.
+ */
+export class PinterestOAuth2CredentialsDTO {
+  @IsString()
+  @Length(1, 100)
+  username: string;
+
+  @IsString()
+  @Length(10, 4000)
+  accessToken: string;
+
+  @IsString()
+  @Length(10, 4000)
+  refreshToken: string;
+}

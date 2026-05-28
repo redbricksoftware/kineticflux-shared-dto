@@ -70,3 +70,4 @@ __exportStar(require("./linkedin-oauth2-credentials.dto"), exports);
 __exportStar(require("./paypal-oauth2-credentials.dto"), exports);
 __exportStar(require("./marketo-oauth2-credentials.dto"), exports);
 __exportStar(require("./ringcentral-oauth2-credentials.dto"), exports);
+__exportStar(require("./pinterest-oauth2-credentials.dto"), exports);
