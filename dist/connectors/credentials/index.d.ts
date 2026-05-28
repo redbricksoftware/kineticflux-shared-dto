@@ -49,3 +49,4 @@ export * from './redis-connection-credentials.dto';
 export * from './rabbitmq-userpass-credentials.dto';
 export * from './quickbooks-oauth2-credentials.dto';
 export * from './xero-oauth2-credentials.dto';
+export * from './zoom-oauth2-credentials.dto';

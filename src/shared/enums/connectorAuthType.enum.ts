@@ -327,4 +327,29 @@ export enum ConnectorAuthTypeENUM {
    * `{ authType: 'XERO_OAUTH2', creds: { tenantId, accessToken, refreshToken } }`.
    */
   XERO_OAUTH2 = 'XERO_OAUTH2',
+  /**
+   * Zoom OAuth2 credential — four-field shape (userId + accountId + accessToken +
+   * refreshToken). userId (Zoom user UUID, ~22 chars) and accountId are
+   * discovered via `GET https://api.zoom.us/v2/users/me` immediately after
+   * token exchange. Both non-secret identifiers live on instance.metadata;
+   * accessToken and refreshToken (OAuth2 handshake tokens) live in Vault via
+   * SecretRef. Access tokens are short-lived (1 hour); refresh tokens are
+   * 90-day rolling and rotate on each refresh.
+   * Resolved envelope:
+   * `{ authType: 'ZOOM_OAUTH2', creds: { userId, accountId, accessToken, refreshToken } }`.
+   */
+  ZOOM_OAUTH2 = 'ZOOM_OAUTH2',
+  /**
+   * LinkedIn OAuth2 credential — three-field shape (personId + accessToken +
+   * optional refreshToken). personId is the LinkedIn member URN identifier
+   * (the `sub` value from GET /v2/userinfo, with `urn:li:person:` prefix stripped),
+   * discovered immediately after token exchange. It lives on instance.metadata;
+   * accessToken (and optionally refreshToken) live in Vault via SecretRef.
+   * Access tokens are long-lived (~60 days) for standard sign-in OAuth2.
+   * Standard sign-in OAuth2 does NOT issue refresh tokens; Marketing Developer
+   * Platform partners may receive them. refreshToken is therefore optional.
+   * Resolved envelope:
+   * `{ authType: 'LINKEDIN_OAUTH2', creds: { personId, accessToken, refreshToken? } }`.
+   */
+  LINKEDIN_OAUTH2 = 'LINKEDIN_OAUTH2',
 }

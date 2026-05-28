@@ -331,4 +331,16 @@ var ConnectorAuthTypeENUM;
      * `{ authType: 'XERO_OAUTH2', creds: { tenantId, accessToken, refreshToken } }`.
      */
     ConnectorAuthTypeENUM["XERO_OAUTH2"] = "XERO_OAUTH2";
+    /**
+     * Zoom OAuth2 credential — four-field shape (userId + accountId + accessToken +
+     * refreshToken). userId (Zoom user UUID, ~22 chars) and accountId are
+     * discovered via `GET https://api.zoom.us/v2/users/me` immediately after
+     * token exchange. Both non-secret identifiers live on instance.metadata;
+     * accessToken and refreshToken (OAuth2 handshake tokens) live in Vault via
+     * SecretRef. Access tokens are short-lived (1 hour); refresh tokens are
+     * 90-day rolling and rotate on each refresh.
+     * Resolved envelope:
+     * `{ authType: 'ZOOM_OAUTH2', creds: { userId, accountId, accessToken, refreshToken } }`.
+     */
+    ConnectorAuthTypeENUM["ZOOM_OAUTH2"] = "ZOOM_OAUTH2";
 })(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));
