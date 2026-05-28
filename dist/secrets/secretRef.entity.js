@@ -146,7 +146,14 @@ exports.SecretRef = SecretRef = __decorate([
     (0, typeorm_1.Index)('UQ_secret_refs_org_name', ['organizationId', 'name'], {
         unique: true,
         where: '"isActive" = true',
-    }),
+    })
+    // A PHASE2 (fully envelope-encrypted) ref MUST carry both the wrapped DEK and
+    // the KEK version it was wrapped under; a PHASE2 row with either NULL is a
+    // corrupt/unresolvable secret. Enforced at the DB layer so no code path can
+    // land such a row. Runtime enforcement (constraint creation) is owned by
+    // Lane S (MIG — secret_refs table) and validated in its migration rehearsal.
+    ,
+    (0, typeorm_1.Check)('CK_secret_refs_phase2_envelope', `"migrationState" != 'PHASE2' OR ("wrappedDek" IS NOT NULL AND "kekVersion" IS NOT NULL)`),
     (0, typeorm_1.Entity)('secret_refs')
 ], SecretRef);
 class CreateSecretRefDTO {
