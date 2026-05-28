@@ -8,6 +8,7 @@ import { PrimaryUuidV7Column } from '../shared/decorators';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
 import { Category, CategoryRowDTO } from './category.entity';
 import { GraphPayloadDTO } from './graphPayload.dto';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
 
 @Entity('templates')
 @Check(
@@ -348,6 +349,7 @@ export class UpdateTemplateDTO {
   @ValidateIf((o) => !o.sourceFlowId)
   @ValidateNested()
   @Type(() => GraphPayloadDTO)
+  @MaxJsonSize(2 * 1024 * 1024)
   @IsOptional()
   graph?: GraphPayloadDTO;
 

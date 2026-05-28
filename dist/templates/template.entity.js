@@ -19,6 +19,7 @@ const decorators_1 = require("../shared/decorators");
 const templateScope_enum_1 = require("../shared/enums/templateScope.enum");
 const category_entity_1 = require("./category.entity");
 const graphPayload_dto_1 = require("./graphPayload.dto");
+const maxJsonSize_validator_1 = require("../shared/validators/maxJsonSize.validator");
 let Template = class Template {
     templateId;
     scope;
@@ -440,6 +441,7 @@ __decorate([
     (0, class_validator_1.ValidateIf)((o) => !o.sourceFlowId),
     (0, class_validator_1.ValidateNested)(),
     (0, class_transformer_1.Type)(() => graphPayload_dto_1.GraphPayloadDTO),
+    (0, maxJsonSize_validator_1.MaxJsonSize)(2 * 1024 * 1024),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", graphPayload_dto_1.GraphPayloadDTO)
 ], UpdateTemplateDTO.prototype, "graph", void 0);
