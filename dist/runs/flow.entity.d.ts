@@ -9,6 +9,7 @@ export type FlowNodeData = Record<string, unknown>;
 export type FlowNode = RFNode<FlowNodeData>;
 export type FlowEdge = RFEdge;
 export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
+export declare const GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES: number;
 export declare function IsBoundedFlowGraph(opts?: ValidationOptions): PropertyDecorator;
 export declare class Flow {
     flowId: string;

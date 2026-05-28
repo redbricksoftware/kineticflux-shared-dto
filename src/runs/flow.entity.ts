@@ -36,6 +36,11 @@ export type FlowEdge = RFEdge;
 
 export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
 
+// Per-node serialized-data ceiling. A node's `data` blob holds component config;
+// a single node should never carry hundreds of KB. Bounds the cost of a graph that
+// stays under node/edge counts but smuggles a huge payload in one node.
+export const GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES = 256 * 1024;
+
 @ValidatorConstraint({ name: 'IsBoundedFlowGraph', async: false })
 class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
   validate(value: unknown): boolean {
@@ -45,6 +50,24 @@ class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
     if (v.nodes !== undefined) {
       if (!Array.isArray(v.nodes)) return false;
       if (v.nodes.length > GRAPH_PAYLOAD_MAX_NODES) return false;
+      for (const node of v.nodes) {
+        // Basic shape: each node must be an object carrying a string id.
+        if (node === null || typeof node !== 'object' || Array.isArray(node)) return false;
+        const id = (node as { id?: unknown }).id;
+        if (typeof id !== 'string' || id.length === 0) return false;
+        // Per-node payload size guard.
+        const data = (node as { data?: unknown }).data;
+        if (data !== undefined) {
+          let serialized: string;
+          try {
+            serialized = JSON.stringify(data);
+          } catch {
+            return false;
+          }
+          if (typeof serialized !== 'string') return false;
+          if (Buffer.byteLength(serialized, 'utf8') > GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES) return false;
+        }
+      }
     }
     if (v.edges !== undefined) {
       if (!Array.isArray(v.edges)) return false;
@@ -53,7 +76,7 @@ class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
     return true;
   }
   defaultMessage(): string {
-    return `data must be { nodes?: array (<= ${GRAPH_PAYLOAD_MAX_NODES}), edges?: array (<= ${GRAPH_PAYLOAD_MAX_EDGES}) }`;
+    return `data must be { nodes?: array (<= ${GRAPH_PAYLOAD_MAX_NODES}, each with a string id and <= ${GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES}-byte data), edges?: array (<= ${GRAPH_PAYLOAD_MAX_EDGES}) }`;
   }
 }
 

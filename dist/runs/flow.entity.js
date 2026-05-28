@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.FlowRowDTO = exports.UpdateFlowDTO = exports.CreateFlowDTO = exports.Flow = void 0;
+exports.FlowRowDTO = exports.UpdateFlowDTO = exports.CreateFlowDTO = exports.Flow = exports.GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES = void 0;
 exports.IsBoundedFlowGraph = IsBoundedFlowGraph;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
@@ -21,6 +21,10 @@ const user_entity_1 = require("../auth/user.entity");
 const decorators_1 = require("../shared/decorators");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const template_entity_1 = require("../templates/template.entity");
+// Per-node serialized-data ceiling. A node's `data` blob holds component config;
+// a single node should never carry hundreds of KB. Bounds the cost of a graph that
+// stays under node/edge counts but smuggles a huge payload in one node.
+exports.GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES = 256 * 1024;
 let IsBoundedFlowGraphConstraint = class IsBoundedFlowGraphConstraint {
     validate(value) {
         if (value === null || value === undefined)
@@ -33,6 +37,29 @@ let IsBoundedFlowGraphConstraint = class IsBoundedFlowGraphConstraint {
                 return false;
             if (v.nodes.length > graphPayload_dto_1.GRAPH_PAYLOAD_MAX_NODES)
                 return false;
+            for (const node of v.nodes) {
+                // Basic shape: each node must be an object carrying a string id.
+                if (node === null || typeof node !== 'object' || Array.isArray(node))
+                    return false;
+                const id = node.id;
+                if (typeof id !== 'string' || id.length === 0)
+                    return false;
+                // Per-node payload size guard.
+                const data = node.data;
+                if (data !== undefined) {
+                    let serialized;
+                    try {
+                        serialized = JSON.stringify(data);
+                    }
+                    catch {
+                        return false;
+                    }
+                    if (typeof serialized !== 'string')
+                        return false;
+                    if (Buffer.byteLength(serialized, 'utf8') > exports.GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES)
+                        return false;
+                }
+            }
         }
         if (v.edges !== undefined) {
             if (!Array.isArray(v.edges))
@@ -43,7 +70,7 @@ let IsBoundedFlowGraphConstraint = class IsBoundedFlowGraphConstraint {
         return true;
     }
     defaultMessage() {
-        return `data must be { nodes?: array (<= ${graphPayload_dto_1.GRAPH_PAYLOAD_MAX_NODES}), edges?: array (<= ${graphPayload_dto_1.GRAPH_PAYLOAD_MAX_EDGES}) }`;
+        return `data must be { nodes?: array (<= ${graphPayload_dto_1.GRAPH_PAYLOAD_MAX_NODES}, each with a string id and <= ${exports.GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES}-byte data), edges?: array (<= ${graphPayload_dto_1.GRAPH_PAYLOAD_MAX_EDGES}) }`;
     }
 };
 IsBoundedFlowGraphConstraint = __decorate([
