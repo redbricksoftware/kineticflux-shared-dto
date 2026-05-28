@@ -1,6 +1,6 @@
 import { validate, validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CredentialFieldDTO, CredentialSchemaDTO, discriminatorFieldKeys } from '../../src/connectors/credential-schema.dto';
+import { CredentialFieldDTO, CredentialFieldRequiredWhenDTO, CredentialSchemaDTO, discriminatorFieldKeys } from '../../src/connectors/credential-schema.dto';
 
 describe('CredentialSchemaDTO', () => {
   it('accepts a well-formed ADP schema', () => {
@@ -245,5 +245,36 @@ describe('discriminatorFieldKeys', () => {
       ],
     };
     expect(discriminatorFieldKeys(schema)).toEqual(new Set(['authMode']));
+  });
+});
+
+describe('CredentialFieldRequiredWhenDTO.equals (string | string[])', () => {
+  function validateEquals(equals: unknown) {
+    const dto = plainToInstance(CredentialFieldRequiredWhenDTO, { fieldKey: 'authMode', equals });
+    return validateSync(dto);
+  }
+
+  it('accepts a single string', () => {
+    expect(validateEquals('password')).toHaveLength(0);
+  });
+
+  it('accepts an array of strings', () => {
+    expect(validateEquals(['ssh_key', 'ssh_key_with_passphrase'])).toHaveLength(0);
+  });
+
+  it('accepts an empty array', () => {
+    expect(validateEquals([])).toHaveLength(0);
+  });
+
+  it('rejects a number', () => {
+    const errors = validateEquals(42);
+    expect(errors.length).toBeGreaterThan(0);
+    expect(errors[0].constraints).toHaveProperty('isStringOrStringArray');
+  });
+
+  it('rejects an array containing a non-string', () => {
+    const errors = validateEquals(['ok', 7]);
+    expect(errors.length).toBeGreaterThan(0);
+    expect(errors[0].constraints).toHaveProperty('isStringOrStringArray');
   });
 });
