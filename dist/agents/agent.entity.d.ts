@@ -17,4 +17,5 @@ export declare class Agent extends StandardFields {
     lastDisconnectedAt?: Date | null;
     runsMaxConcurrent: number;
     egressIpAllowlist?: string[] | null;
+    tokenLookupKey?: string | null;
 }

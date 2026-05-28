@@ -32,6 +32,14 @@ let Agent = class Agent extends standardField_entity_1.StandardFields {
     lastDisconnectedAt;
     runsMaxConcurrent;
     egressIpAllowlist;
+    // Non-secret bearer-token lookup index. Populated at token issuance by svc
+    // (Lane S `deriveLookupKey`) so the auth path can find the matching agent
+    // row by an indexed equality predicate instead of an O(N) argon2 scan over
+    // every active agent. This is a token *prefix* / HMAC index, NOT the token
+    // hash, so it carries no @Exclude — but @ApiHideProperty keeps it out of the
+    // Swagger surface. Migration owner: Lane S MIG-5
+    // (CREATE INDEX CONCURRENTLY ix_agents_token_lookup ... WHERE "isActive"=true).
+    tokenLookupKey;
 };
 exports.Agent = Agent;
 __decorate([
@@ -105,6 +113,12 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ type: [String] }),
     __metadata("design:type", Object)
 ], Agent.prototype, "egressIpAllowlist", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    (0, typeorm_1.Index)(),
+    (0, swagger_1.ApiHideProperty)(),
+    __metadata("design:type", Object)
+], Agent.prototype, "tokenLookupKey", void 0);
 exports.Agent = Agent = __decorate([
     (0, typeorm_1.Entity)('agents'),
     (0, typeorm_1.Index)(['organizationId', 'status']),
