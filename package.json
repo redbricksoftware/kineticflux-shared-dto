@@ -3,6 +3,113 @@
   "version": "0.0.3",
   "description": "",
   "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./assist/*": {
+      "types": "./dist/assist/*.d.ts",
+      "default": "./dist/assist/*.js"
+    },
+    "./budget/*": {
+      "types": "./dist/budget/*.d.ts",
+      "default": "./dist/budget/*.js"
+    },
+    "./component-ai-metadata/*": {
+      "types": "./dist/component-ai-metadata/*.d.ts",
+      "default": "./dist/component-ai-metadata/*.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
+    "./connectors/*": {
+      "types": "./dist/connectors/*.d.ts",
+      "default": "./dist/connectors/*.js"
+    },
+    "./cost/*": {
+      "types": "./dist/cost/*.d.ts",
+      "default": "./dist/cost/*.js"
+    },
+    "./dashboard/*": {
+      "types": "./dist/dashboard/*.d.ts",
+      "default": "./dist/dashboard/*.js"
+    },
+    "./dependency-graph/*": {
+      "types": "./dist/dependency-graph/*.d.ts",
+      "default": "./dist/dependency-graph/*.js"
+    },
+    "./enums/*": {
+      "types": "./dist/shared/enums/*.d.ts",
+      "default": "./dist/shared/enums/*.js"
+    },
+    "./errors/*": {
+      "types": "./dist/shared/errors/*.d.ts",
+      "default": "./dist/shared/errors/*.js"
+    },
+    "./eval/*": {
+      "types": "./dist/eval/*.d.ts",
+      "default": "./dist/eval/*.js"
+    },
+    "./health/*": {
+      "types": "./dist/health/*.d.ts",
+      "default": "./dist/health/*.js"
+    },
+    "./platform/*": {
+      "types": "./dist/platform/*.d.ts",
+      "default": "./dist/platform/*.js"
+    },
+    "./pro-service-quote/*": {
+      "types": "./dist/pro-service-quote/*.d.ts",
+      "default": "./dist/pro-service-quote/*.js"
+    },
+    "./rateLimits/*": {
+      "types": "./dist/rateLimits/*.d.ts",
+      "default": "./dist/rateLimits/*.js"
+    },
+    "./run-artifact/*": {
+      "types": "./dist/run-artifact/*.d.ts",
+      "default": "./dist/run-artifact/*.js"
+    },
+    "./runners/*": {
+      "types": "./dist/runners/*.d.ts",
+      "default": "./dist/runners/*.js"
+    },
+    "./runs/*": {
+      "types": "./dist/runs/*.d.ts",
+      "default": "./dist/runs/*.js"
+    },
+    "./secrets/*": {
+      "types": "./dist/secrets/*.d.ts",
+      "default": "./dist/secrets/*.js"
+    },
+    "./template-expressions/*": {
+      "types": "./dist/template-expressions/*.d.ts",
+      "default": "./dist/template-expressions/*.js"
+    },
+    "./templates/*": {
+      "types": "./dist/templates/*.d.ts",
+      "default": "./dist/templates/*.js"
+    },
+    "./token-svc/*": {
+      "types": "./dist/token-svc/*.d.ts",
+      "default": "./dist/token-svc/*.js"
+    },
+    "./triggers/*": {
+      "types": "./dist/triggers/*.d.ts",
+      "default": "./dist/triggers/*.js"
+    },
+    "./utils/*": {
+      "types": "./dist/shared/utils/*.d.ts",
+      "default": "./dist/shared/utils/*.js"
+    },
+    "./validators/*": {
+      "types": "./dist/validators/*.d.ts",
+      "default": "./dist/validators/*.js"
+    }
+  },
   "scripts": {
     "test": "jest",
     "build": "tsc -p tsconfig.json",
