@@ -139,6 +139,7 @@
     "@types/node": "^24.0.0",
     "@typescript-eslint/eslint-plugin": "^8.59.1",
     "@typescript-eslint/parser": "^8.59.1",
+    "@xyflow/react": "^12.10.2",
     "eslint": "^10.3.0",
     "jest": "^30.3.0",
     "ts-jest": "^29.4.9",
@@ -147,7 +148,6 @@
   },
   "dependencies": {
     "@nestjs/swagger": "^11.4.2",
-    "@xyflow/react": "^12.10.2",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "ipaddr.js": "^2.4.0",

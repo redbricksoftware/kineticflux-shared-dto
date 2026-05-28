@@ -14,6 +14,7 @@ exports.IsBoundedFlowGraph = IsBoundedFlowGraph;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const graphPayload_dto_1 = require("../templates/graphPayload.dto");
+const maxJsonSize_validator_1 = require("../shared/validators/maxJsonSize.validator");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const user_entity_1 = require("../auth/user.entity");
@@ -329,6 +330,7 @@ __decorate([
     }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
+    (0, maxJsonSize_validator_1.MaxJsonSize)(2 * 1024 * 1024),
     IsBoundedFlowGraph(),
     __metadata("design:type", Object)
 ], CreateFlowDTO.prototype, "data", void 0);
@@ -403,6 +405,7 @@ __decorate([
     }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
+    (0, maxJsonSize_validator_1.MaxJsonSize)(2 * 1024 * 1024),
     IsBoundedFlowGraph(),
     __metadata("design:type", Object)
 ], UpdateFlowDTO.prototype, "data", void 0);

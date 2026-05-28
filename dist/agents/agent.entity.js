@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Agent = void 0;
 const typeorm_1 = require("typeorm");
 const swagger_1 = require("@nestjs/swagger");
+const class_transformer_1 = require("class-transformer");
 const organization_entity_1 = require("../auth/organization.entity");
 const decorators_1 = require("../shared/decorators");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
@@ -65,6 +66,8 @@ __decorate([
 ], Agent.prototype, "status", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    (0, class_transformer_1.Exclude)({ toPlainOnly: true }),
+    (0, swagger_1.ApiHideProperty)(),
     __metadata("design:type", Object)
 ], Agent.prototype, "registrationTokenHash", void 0);
 __decorate([
@@ -73,6 +76,8 @@ __decorate([
 ], Agent.prototype, "registrationTokenExpiresAt", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    (0, class_transformer_1.Exclude)({ toPlainOnly: true }),
+    (0, swagger_1.ApiHideProperty)(),
     __metadata("design:type", Object)
 ], Agent.prototype, "sessionTokenHash", void 0);
 __decorate([

@@ -40,19 +40,22 @@ __decorate([
     __metadata("design:type", String)
 ], CreateProServiceQuoteDTO.prototype, "headlineSummary", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    (0, swagger_1.ApiProperty)({ maxLength: 10000 }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(10000),
     __metadata("design:type", String)
 ], CreateProServiceQuoteDTO.prototype, "narrative", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
+    (0, swagger_1.ApiProperty)({ required: false, maxLength: 10000 }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(10000),
     __metadata("design:type", String)
 ], CreateProServiceQuoteDTO.prototype, "conversationSummary", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
+    (0, swagger_1.ApiProperty)({ required: false, maxLength: 10000 }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(10000),
     __metadata("design:type", String)
 ], CreateProServiceQuoteDTO.prototype, "orgNotes", void 0);

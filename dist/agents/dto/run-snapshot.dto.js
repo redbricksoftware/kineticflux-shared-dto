@@ -84,6 +84,9 @@ class RunSnapshotDto {
     flowRun;
     flow;
     actorContext;
+    // Serializes to the agent over the wire but is hidden from Swagger to avoid
+    // disclosing the resolved-secrets shape in public API docs. Do NOT add @Exclude
+    // here — the agent depends on this payload at run time.
     resolvedSecrets;
 }
 exports.RunSnapshotDto = RunSnapshotDto;
@@ -100,6 +103,6 @@ __decorate([
     __metadata("design:type", RunSnapshotActorContextDto)
 ], RunSnapshotDto.prototype, "actorContext", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: 'object', additionalProperties: { type: 'string' } }),
+    (0, swagger_1.ApiHideProperty)(),
     __metadata("design:type", Object)
 ], RunSnapshotDto.prototype, "resolvedSecrets", void 0);

@@ -37,6 +37,28 @@ __decorate([
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.ArrayMaxSize)(20),
     (0, class_validator_1.IsString)({ each: true }),
+    (0, class_validator_1.ValidateBy)({
+        name: 'isCidrList',
+        validator: {
+            validate: (value) => {
+                if (!Array.isArray(value))
+                    return false;
+                const ipaddr = require('ipaddr.js');
+                return value.every((v) => {
+                    if (typeof v !== 'string')
+                        return false;
+                    try {
+                        ipaddr.parseCIDR(v);
+                        return true;
+                    }
+                    catch {
+                        return false;
+                    }
+                });
+            },
+            defaultMessage: () => 'each entry must be a CIDR (e.g., 10.0.0.0/8)',
+        },
+    }),
     (0, swagger_1.ApiPropertyOptional)({ type: [String], description: 'CIDR list. Empty/omitted = any IP.' }),
     __metadata("design:type", Array)
 ], CreateAgentDto.prototype, "egressIpAllowlist", void 0);

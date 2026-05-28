@@ -14,6 +14,7 @@ const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 const graphPayload_dto_1 = require("./graphPayload.dto");
+const maxJsonSize_validator_1 = require("../shared/validators/maxJsonSize.validator");
 class TestRunRequestDTO {
     templateId;
     graph;
@@ -28,6 +29,7 @@ __decorate([
     (0, swagger_1.ApiProperty)({ type: () => graphPayload_dto_1.GraphPayloadDTO }),
     (0, class_validator_1.ValidateNested)(),
     (0, class_transformer_1.Type)(() => graphPayload_dto_1.GraphPayloadDTO),
+    (0, maxJsonSize_validator_1.MaxJsonSize)(2 * 1024 * 1024),
     __metadata("design:type", graphPayload_dto_1.GraphPayloadDTO)
 ], TestRunRequestDTO.prototype, "graph", void 0);
 class TestRunResponseDTO {

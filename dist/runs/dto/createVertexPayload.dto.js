@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateVertexPayloadDTO = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+const maxJsonSize_validator_1 = require("../../shared/validators/maxJsonSize.validator");
 class CreateVertexPayloadDTO {
     vertexId;
     iterationIndex;
@@ -35,11 +36,13 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Resolved inputs passed to component.build(), post-Layer-3 redaction', type: Object }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsObject)(),
+    (0, maxJsonSize_validator_1.MaxJsonSize)(512 * 1024),
     __metadata("design:type", Object)
 ], CreateVertexPayloadDTO.prototype, "inputPayload", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Outputs returned by component.build(), post-stripHandleOutputs', type: Object }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsObject)(),
+    (0, maxJsonSize_validator_1.MaxJsonSize)(512 * 1024),
     __metadata("design:type", Object)
 ], CreateVertexPayloadDTO.prototype, "outputPayload", void 0);

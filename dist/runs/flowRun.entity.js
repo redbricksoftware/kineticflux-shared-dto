@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateFlowRunDTO = exports.FlowRun = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+const maxJsonSize_validator_1 = require("../shared/validators/maxJsonSize.validator");
 const typeorm_1 = require("typeorm");
 const organization_entity_1 = require("../auth/organization.entity");
 const user_entity_1 = require("../auth/user.entity");
@@ -339,6 +340,7 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Input payload for the run', example: {}, type: 'object', additionalProperties: true }),
     (0, class_validator_1.IsObject)(),
     (0, class_validator_1.IsOptional)(),
+    (0, maxJsonSize_validator_1.MaxJsonSize)(512 * 1024),
     __metadata("design:type", Object)
 ], CreateFlowRunDTO.prototype, "inputs", void 0);
 __decorate([
