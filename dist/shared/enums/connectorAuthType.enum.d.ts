@@ -338,5 +338,18 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'ZOOM_OAUTH2', creds: { userId, accountId, accessToken, refreshToken } }`.
      */
-    ZOOM_OAUTH2 = "ZOOM_OAUTH2"
+    ZOOM_OAUTH2 = "ZOOM_OAUTH2",
+    /**
+     * LinkedIn OAuth2 credential — three-field shape (personId + accessToken +
+     * optional refreshToken). personId is the LinkedIn member URN identifier
+     * (the `sub` value from GET /v2/userinfo, with `urn:li:person:` prefix stripped),
+     * discovered immediately after token exchange. It lives on instance.metadata;
+     * accessToken (and optionally refreshToken) live in Vault via SecretRef.
+     * Access tokens are long-lived (~60 days) for standard sign-in OAuth2.
+     * Standard sign-in OAuth2 does NOT issue refresh tokens; Marketing Developer
+     * Platform partners may receive them. refreshToken is therefore optional.
+     * Resolved envelope:
+     * `{ authType: 'LINKEDIN_OAUTH2', creds: { personId, accessToken, refreshToken? } }`.
+     */
+    LINKEDIN_OAUTH2 = "LINKEDIN_OAUTH2"
 }

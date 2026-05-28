@@ -66,3 +66,4 @@ __exportStar(require("./rabbitmq-userpass-credentials.dto"), exports);
 __exportStar(require("./quickbooks-oauth2-credentials.dto"), exports);
 __exportStar(require("./xero-oauth2-credentials.dto"), exports);
 __exportStar(require("./zoom-oauth2-credentials.dto"), exports);
+__exportStar(require("./linkedin-oauth2-credentials.dto"), exports);
