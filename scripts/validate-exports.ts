@@ -11,12 +11,14 @@ const pkgRoot = resolve(__dirname, '..');
 const workspaceRoot = resolve(pkgRoot, '..');
 
 const pkg = JSON.parse(readFileSync(join(pkgRoot, 'package.json'), 'utf8'));
-const exportsMap: ExportsMap | undefined = pkg.exports;
-
-if (!exportsMap) {
-  console.error('FAIL: shared-dto/package.json has no "exports" field');
-  process.exit(1);
-}
+const exportsMap: ExportsMap = (() => {
+  const v: ExportsMap | undefined = pkg.exports;
+  if (!v) {
+    console.error('FAIL: shared-dto/package.json has no "exports" field');
+    process.exit(1);
+  }
+  return v;
+})();
 
 const CONSUMER_DIRS = [
   'runner/src',
