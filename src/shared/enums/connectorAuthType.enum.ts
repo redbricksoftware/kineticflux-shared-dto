@@ -352,4 +352,23 @@ export enum ConnectorAuthTypeENUM {
    * `{ authType: 'LINKEDIN_OAUTH2', creds: { personId, accessToken, refreshToken? } }`.
    */
   LINKEDIN_OAUTH2 = 'LINKEDIN_OAUTH2',
+  /**
+   * PayPal client-credentials OAuth2 — pure server-to-server, no browser flow.
+   * The user supplies clientId + clientSecret + environment (sandbox|live) in the
+   * connector modal. svc validates by minting a test token at save time; the runner
+   * re-mints a fresh accessToken on every flow run via HTTP Basic against the PayPal
+   * OAuth2 token endpoint. The accessToken is NOT persisted — it is minted JIT during
+   * credential resolution. Vault stores only clientSecret; instance.metadata stores
+   * environment and clientId.
+   *
+   * Token endpoint:
+   *   sandbox: https://api-m.sandbox.paypal.com/v1/oauth2/token
+   *   live:    https://api-m.paypal.com/v1/oauth2/token
+   * Grant: client_credentials (HTTP Basic: clientId:clientSecret, body: grant_type=client_credentials)
+   * Token lifetime: ~9 hours (expires_in: 32400)
+   *
+   * Resolved envelope:
+   * `{ authType: 'PAYPAL_OAUTH2', creds: { environment, clientId, clientSecret, accessToken } }`.
+   */
+  PAYPAL_OAUTH2 = 'PAYPAL_OAUTH2',
 }
