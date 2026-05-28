@@ -1,0 +1,113 @@
+// shared-dto/scripts/validate-exports.ts
+import { existsSync, readFileSync } from 'fs';
+import { dirname, join, resolve } from 'path';
+import { execSync } from 'child_process';
+import { translateSpecifier } from './translate-specifier';
+
+type ExportsValue = string | { types?: string; default?: string; import?: string };
+type ExportsMap = Record<string, ExportsValue>;
+
+const pkgRoot = resolve(__dirname, '..');
+const workspaceRoot = resolve(pkgRoot, '..');
+
+const pkg = JSON.parse(readFileSync(join(pkgRoot, 'package.json'), 'utf8'));
+const exportsMap: ExportsMap | undefined = pkg.exports;
+
+if (!exportsMap) {
+  console.error('FAIL: shared-dto/package.json has no "exports" field');
+  process.exit(1);
+}
+
+const CONSUMER_DIRS = [
+  'runner/src',
+  'svc/src',
+  'svc/test',
+  'web/src',
+  'token-svc/src',
+  'token-svc-ui/src',
+  'eval-svc/src',
+  'eval-svc-ui/src',
+];
+
+function collectConsumerSpecifiers(): Set<string> {
+  const found = new Set<string>();
+  for (const rel of CONSUMER_DIRS) {
+    const full = join(workspaceRoot, rel);
+    if (!existsSync(full)) continue;
+    let out: string;
+    try {
+      out = execSync(
+        `grep -rhoE "@kineticflux/shared-dto[^'\\"]*" "${full}" 2>/dev/null || true`,
+        { encoding: 'utf8', maxBuffer: 100 * 1024 * 1024 }
+      );
+    } catch {
+      continue;
+    }
+    for (const line of out.split('\n')) {
+      const trimmed = line.trim();
+      if (trimmed.startsWith('@kineticflux/shared-dto')) found.add(trimmed);
+    }
+  }
+  return found;
+}
+
+function resolveAgainstExports(spec: string): { ok: true; file: string } | { ok: false; reason: string } {
+  const ROOT = '@kineticflux/shared-dto';
+  if (!spec.startsWith(ROOT)) return { ok: false, reason: 'not a shared-dto specifier' };
+  const subpath = spec === ROOT ? '.' : '.' + spec.slice(ROOT.length);
+
+  // Exact match
+  if (exportsMap[subpath]) {
+    const v = exportsMap[subpath];
+    const target = typeof v === 'string' ? v : (v.default ?? v.import);
+    if (!target) return { ok: false, reason: `exact entry "${subpath}" has no default/import` };
+    const file = join(pkgRoot, target);
+    return existsSync(file)
+      ? { ok: true, file }
+      : { ok: false, reason: `exact entry maps to missing file ${target}` };
+  }
+
+  // Pattern match
+  for (const [pattern, value] of Object.entries(exportsMap)) {
+    if (!pattern.endsWith('/*')) continue;
+    const prefix = pattern.slice(0, -1); // "./enums/"
+    if (!subpath.startsWith(prefix)) continue;
+    const rest = subpath.slice(prefix.length);
+    const target = typeof value === 'string' ? value : (value.default ?? value.import);
+    if (!target) return { ok: false, reason: `pattern "${pattern}" has no default/import` };
+    const filled = target.replace('*', rest);
+    const file = join(pkgRoot, filled);
+    if (!existsSync(file)) {
+      return { ok: false, reason: `pattern "${pattern}" maps to missing file ${filled}` };
+    }
+    return { ok: true, file };
+  }
+  return { ok: false, reason: 'no exports entry covers this specifier' };
+}
+
+const raw = [...collectConsumerSpecifiers()].sort();
+const failures: Array<{ raw: string; translated: string; reason: string }> = [];
+const ok: Array<{ raw: string; translated: string; file: string }> = [];
+
+for (const r of raw) {
+  const t = translateSpecifier(r);
+  const result = resolveAgainstExports(t);
+  if (result.ok) {
+    ok.push({ raw: r, translated: t, file: result.file });
+  } else {
+    failures.push({ raw: r, translated: t, reason: result.reason });
+  }
+}
+
+if (process.argv.includes('--json')) {
+  console.log(JSON.stringify({ ok, failures }, null, 2));
+} else {
+  console.log(`Checked ${raw.length} unique specifiers across ${CONSUMER_DIRS.length} consumer dirs.`);
+  for (const f of failures) {
+    console.error(`FAIL: ${f.raw}`);
+    console.error(`      → translated: ${f.translated}`);
+    console.error(`      → ${f.reason}`);
+  }
+  console.log(`PASS: ${ok.length}  FAIL: ${failures.length}`);
+}
+process.exit(failures.length === 0 ? 0 : 1);
