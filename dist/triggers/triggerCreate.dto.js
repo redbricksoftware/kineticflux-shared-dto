@@ -26,6 +26,7 @@ class WebhookTriggerConfigDTO {
     replayWindowSeconds;
     maxBodyBytes;
     vendor;
+    eventTypes;
     captureBody;
 }
 exports.WebhookTriggerConfigDTO = WebhookTriggerConfigDTO;
@@ -103,6 +104,17 @@ __decorate([
     (0, class_validator_1.Length)(1, 32),
     __metadata("design:type", String)
 ], WebhookTriggerConfigDTO.prototype, "vendor", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Phase-2 ADP event-type filter (friendly labels, e.g. "New Hire"). Ignored when vendor !== "adp".',
+        type: [String],
+        example: ['New Hire'],
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], WebhookTriggerConfigDTO.prototype, "eventTypes", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'Capture parsed body into the audit row (Phase 3 feature flag).',

@@ -55,8 +55,10 @@ __decorate([
         example: '11111111-2222-3333-4444-555555555555',
         type: String,
         format: 'uuid',
-    }),
-    (0, typeorm_1.Index)(),
+    })
+    // No standalone @Index here: the composite IX_connector_instances_org_connector
+    // (organizationId, connectorId) covers org-only lookups via its leftmost prefix.
+    ,
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], ConnectorInstance.prototype, "organizationId", void 0);

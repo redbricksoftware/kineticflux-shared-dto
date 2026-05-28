@@ -14,6 +14,7 @@ exports.discriminatorFieldKeys = discriminatorFieldKeys;
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const swagger_1 = require("@nestjs/swagger");
+const isStringOrStringArray_validator_1 = require("../shared/validators/isStringOrStringArray.validator");
 /**
  * A single option in a `select` field.
  */
@@ -46,11 +47,12 @@ class CredentialFieldRequiredWhenDTO {
     /**
      * The value (or values) the sibling field must equal for this field to become
      * visible and required. Accepts either a single string or an array of strings;
-     * field is shown when the sibling matches any value in the array.
+     * field is shown when the sibling matches any value in the array. The modal
+     * normalises a plain string to `[string]` before comparing, so both shapes
+     * work at runtime.
      *
-     * NOTE: class-validator cannot easily enforce "string OR string[]" in a
-     * single decorator. We accept the array form here — the modal normalises a
-     * plain string to `[string]` before comparing, so both shapes work at runtime.
+     * Validated by `@IsStringOrStringArray()` — `@IsString({ each: true })` alone
+     * only validates the array branch and silently rejects a bare string.
      */
     equals;
 }
@@ -62,7 +64,7 @@ __decorate([
 ], CredentialFieldRequiredWhenDTO.prototype, "fieldKey", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] }),
-    (0, class_validator_1.IsString)({ each: true }),
+    (0, isStringOrStringArray_validator_1.IsStringOrStringArray)(),
     __metadata("design:type", Object)
 ], CredentialFieldRequiredWhenDTO.prototype, "equals", void 0);
 class CredentialFieldDTO {

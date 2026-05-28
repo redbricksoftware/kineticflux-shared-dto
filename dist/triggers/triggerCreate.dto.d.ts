@@ -11,6 +11,7 @@ export declare class WebhookTriggerConfigDTO {
     replayWindowSeconds?: number;
     maxBodyBytes?: number;
     vendor?: string;
+    eventTypes?: string[];
     captureBody?: boolean;
 }
 export declare class CreateTriggerDTO {

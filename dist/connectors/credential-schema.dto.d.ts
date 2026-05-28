@@ -20,11 +20,12 @@ export declare class CredentialFieldRequiredWhenDTO {
     /**
      * The value (or values) the sibling field must equal for this field to become
      * visible and required. Accepts either a single string or an array of strings;
-     * field is shown when the sibling matches any value in the array.
+     * field is shown when the sibling matches any value in the array. The modal
+     * normalises a plain string to `[string]` before comparing, so both shapes
+     * work at runtime.
      *
-     * NOTE: class-validator cannot easily enforce "string OR string[]" in a
-     * single decorator. We accept the array form here — the modal normalises a
-     * plain string to `[string]` before comparing, so both shapes work at runtime.
+     * Validated by `@IsStringOrStringArray()` — `@IsString({ each: true })` alone
+     * only validates the array branch and silently rejects a bare string.
      */
     equals: string | string[];
 }

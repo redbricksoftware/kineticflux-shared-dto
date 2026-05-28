@@ -40,8 +40,7 @@ __decorate([
 ], TransformStepBuiltinDTO.prototype, "kind", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ enum: builtin_op_enum_1.BuiltinOpENUM, enumName: 'BuiltinOpENUM' }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(64),
+    (0, class_validator_1.IsEnum)(builtin_op_enum_1.BuiltinOpENUM),
     __metadata("design:type", String)
 ], TransformStepBuiltinDTO.prototype, "op", void 0);
 __decorate([

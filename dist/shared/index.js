@@ -23,4 +23,5 @@ __exportStar(require("./utils/index"), exports);
 __exportStar(require("./uuid"), exports);
 __exportStar(require("./decorators"), exports);
 __exportStar(require("./validators/maxJsonSize.validator"), exports);
+__exportStar(require("./validators/isStringOrStringArray.validator"), exports);
 __exportStar(require("./cursor-page.dto"), exports);

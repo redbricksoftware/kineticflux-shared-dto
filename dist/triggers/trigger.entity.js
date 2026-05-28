@@ -90,8 +90,10 @@ __decorate([
         example: '11111111-1111-1111-1111-111111111111',
         type: String,
         format: 'uuid',
-    }),
-    (0, typeorm_1.Index)(),
+    })
+    // No standalone @Index here: the composite IX_triggers_org_kind
+    // (organizationId, kind) covers org-only lookups via its leftmost prefix.
+    ,
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], Trigger.prototype, "organizationId", void 0);

@@ -53,8 +53,10 @@ __decorate([
         example: '11111111-2222-3333-4444-555555555555',
         type: String,
         format: 'uuid',
-    }),
-    (0, typeorm_1.Index)(),
+    })
+    // No standalone @Index here: the unique index UQ_secret_refs_org_name
+    // (organizationId, name) covers org-only lookups via its leftmost prefix.
+    ,
     (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], SecretRef.prototype, "organizationId", void 0);
