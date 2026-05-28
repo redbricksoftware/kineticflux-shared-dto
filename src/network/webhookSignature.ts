@@ -7,11 +7,8 @@ export function signWebhookBody(body: string, secret: string): string {
 }
 
 export function verifyWebhookSignature(body: string, header: string, secret: string): boolean {
-  if (!secret || !header) return false; // fail closed
-  const expected = (() => {
-    try { return signWebhookBody(body, secret); } catch { return ''; }
-  })();
-  if (!expected) return false;
+  if (!secret || !header) return false; // fail closed — empty secret already guarded here
+  const expected = signWebhookBody(body, secret);
   const a = Buffer.from(header);
   const b = Buffer.from(expected);
   if (a.length !== b.length) return false;

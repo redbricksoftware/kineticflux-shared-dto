@@ -68,6 +68,18 @@ function normalizeNumericHost(hostname) {
         nums.push(n);
     }
     // Fold per the classic inet_aton rules: the LAST part absorbs all remaining low bytes.
+    // Range-guard every part: each NON-final part must be a single byte (< 256), and the
+    // FINAL part must fit the remaining byte-width. Out-of-range garbage (e.g.
+    // '256.256.256.256', '999999999999') is left UNCHANGED so it falls through to DNS /
+    // rejection rather than being folded into a plausible (and possibly public) IP.
+    const last = nums.length - 1;
+    for (let i = 0; i < last; i++) {
+        if (nums[i] > 0xff)
+            return hostname;
+    }
+    const finalMax = [0xffffffff, 0xffffff, 0xffff, 0xff][last]; // by part count: 1→2^32, 2→2^24, 3→2^16, 4→2^8
+    if (nums[last] > finalMax)
+        return hostname;
     let value;
     switch (nums.length) {
         case 1:

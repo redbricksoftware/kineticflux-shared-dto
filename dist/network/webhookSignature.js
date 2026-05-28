@@ -12,17 +12,8 @@ function signWebhookBody(body, secret) {
 }
 function verifyWebhookSignature(body, header, secret) {
     if (!secret || !header)
-        return false; // fail closed
-    const expected = (() => {
-        try {
-            return signWebhookBody(body, secret);
-        }
-        catch {
-            return '';
-        }
-    })();
-    if (!expected)
-        return false;
+        return false; // fail closed — empty secret already guarded here
+    const expected = signWebhookBody(body, secret);
     const a = Buffer.from(header);
     const b = Buffer.from(expected);
     if (a.length !== b.length)

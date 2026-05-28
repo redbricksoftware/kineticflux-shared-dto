@@ -106,7 +106,15 @@ async function assertPublicUrlAsync(rawUrl, field, options = {}) {
         return;
     }
     // DNS name: resolve ALL addresses and reject if ANY is blocked (rebinding / mixed records).
-    const results = await dnsPromises.lookup(hostname, { all: true });
+    let results;
+    try {
+        results = await dnsPromises.lookup(hostname, { all: true });
+    }
+    catch {
+        // Fail closed: an unresolvable host (ENOTFOUND, etc.) is rejected in the same
+        // `${field}: ...` shape as every other rejection, not surfaced as a raw Node error.
+        throw new Error(`${field}: could not resolve hostname '${hostname}'`);
+    }
     for (const { address } of results) {
         if ((0, isBlockedIp_1.isBlockedIp)(address)) {
             throw new Error(`${field}: hostname '${hostname}' resolves to blocked IP '${address}'`);

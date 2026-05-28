@@ -10,6 +10,19 @@ const BLOCKED_RANGES_V6 = [
   '::/128', '::1/128', '::ffff:0:0/96', 'fe80::/10', 'fc00::/7', 'ff00::/8',
 ];
 
+type ParsedCidr = readonly [base: ipaddr.IPv4 | ipaddr.IPv6, prefix: number];
+
+/** Parse the CIDR strings once at module load — fails loudly here if a range is mistyped. */
+function parseCidrs(cidrs: readonly string[]): ParsedCidr[] {
+  return cidrs.map((cidr) => {
+    const [base, prefix] = cidr.split('/');
+    return [ipaddr.parse(base), Number(prefix)] as const;
+  });
+}
+
+const PARSED_RANGES_V4 = parseCidrs(BLOCKED_RANGES_V4);
+const PARSED_RANGES_V6 = parseCidrs(BLOCKED_RANGES_V6);
+
 export function isBlockedIp(addressLiteral: string): boolean {
   let parsed: ipaddr.IPv4 | ipaddr.IPv6;
   try {
@@ -21,12 +34,10 @@ export function isBlockedIp(addressLiteral: string): boolean {
   if (parsed.kind() === 'ipv6' && (parsed as ipaddr.IPv6).isIPv4MappedAddress()) {
     parsed = (parsed as ipaddr.IPv6).toIPv4Address();
   }
-  const ranges = parsed.kind() === 'ipv4' ? BLOCKED_RANGES_V4 : BLOCKED_RANGES_V6;
-  for (const cidr of ranges) {
-    const [base, prefix] = cidr.split('/');
-    const baseParsed = ipaddr.parse(base);
+  const ranges = parsed.kind() === 'ipv4' ? PARSED_RANGES_V4 : PARSED_RANGES_V6;
+  for (const [baseParsed, prefix] of ranges) {
     if (baseParsed.kind() !== parsed.kind()) continue;
-    if (parsed.match(baseParsed as never, Number(prefix))) return true;
+    if (parsed.match(baseParsed as never, prefix)) return true;
   }
   return false;
 }
