@@ -471,5 +471,22 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'SFMC_OAUTH2', creds: { subdomain, clientId, clientSecret, accessToken, restInstanceUrl } }`.
      */
-    SFMC_OAUTH2 = "SFMC_OAUTH2"
+    SFMC_OAUTH2 = "SFMC_OAUTH2",
+    /**
+     * Cvent event-management platform OAuth2 (client_credentials grant).
+     * Unlike browser-based OAuth2 flows, there is no authorization-code handshake — the user
+     * provides clientId + clientSecret via the credential modal.
+     *
+     * Fixed token endpoint (same for all customers — NO per-tenant subdomain):
+     *   `POST https://api-platform.cvent.com/ea/oauth2/token`
+     *   Authorization: Basic base64(clientId:clientSecret)
+     *   Body: `grant_type=client_credentials&scope=read_event_basic read_attendee_basic`
+     *
+     * Tokens are minted JIT on every flow run — NOT persisted in Vault.
+     * Vault stores only `{ clientSecret }`. Instance metadata stores `{ clientId }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'CVENT_OAUTH2', creds: { clientId, clientSecret, accessToken } }`.
+     */
+    CVENT_OAUTH2 = "CVENT_OAUTH2"
 }
