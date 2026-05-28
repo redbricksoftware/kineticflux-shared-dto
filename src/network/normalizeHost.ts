@@ -1,0 +1,42 @@
+import * as ipaddr from 'ipaddr.js';
+
+/**
+ * Node's `new URL()` does NOT canonicalize numeric IPv4 forms the way browsers do:
+ * `http://2130706433/` keeps hostname '2130706433'. dns.lookup() of that string is
+ * undefined behavior. Normalize decimal / hex / octal / dotted-mixed numeric hosts to
+ * canonical dotted-quad here so the IP blocklist can see them. Returns the original
+ * hostname unchanged if it is not a numeric IPv4 form.
+ */
+export function normalizeNumericHost(hostname: string): string {
+  // Already a valid textual IP (incl. dotted-quad, IPv6) — leave it.
+  if (ipaddr.isValid(hostname)) return hostname;
+
+  const parts = hostname.split('.');
+  // Each part may be decimal, 0x-hex, or 0-prefixed octal. 1..4 parts allowed (a, a.b, a.b.c, a.b.c.d).
+  if (parts.length < 1 || parts.length > 4) return hostname;
+
+  const nums: number[] = [];
+  for (const p of parts) {
+    if (p === '') return hostname;
+    let n: number;
+    if (/^0x[0-9a-f]+$/i.test(p)) n = parseInt(p, 16);
+    else if (/^0[0-7]+$/.test(p)) n = parseInt(p, 8);
+    else if (/^[0-9]+$/.test(p)) n = parseInt(p, 10);
+    else return hostname; // contains a letter → real DNS name
+    if (!Number.isFinite(n) || n < 0) return hostname;
+    nums.push(n);
+  }
+
+  // Fold per the classic inet_aton rules: the LAST part absorbs all remaining low bytes.
+  let value: number;
+  switch (nums.length) {
+    case 1: value = nums[0]; break;
+    case 2: value = (nums[0] << 24) | nums[1]; break;
+    case 3: value = (nums[0] << 24) | (nums[1] << 16) | nums[2]; break;
+    case 4: value = (nums[0] << 24) | (nums[1] << 16) | (nums[2] << 8) | nums[3]; break;
+    default: return hostname;
+  }
+  const u = value >>> 0;
+  const dotted = `${(u >>> 24) & 0xff}.${(u >>> 16) & 0xff}.${(u >>> 8) & 0xff}.${u & 0xff}`;
+  return ipaddr.isValid(dotted) ? dotted : hostname;
+}

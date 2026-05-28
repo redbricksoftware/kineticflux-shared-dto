@@ -57,6 +57,16 @@
       "types": "./dist/health/*.d.ts",
       "default": "./dist/health/*.js"
     },
+    "./network": {
+      "types": "./dist/network/index.d.ts",
+      "require": "./dist/network/index.js",
+      "default": "./dist/network/index.js"
+    },
+    "./network/*": {
+      "types": "./dist/network/*.d.ts",
+      "require": "./dist/network/*.js",
+      "default": "./dist/network/*.js"
+    },
     "./platform/*": {
       "types": "./dist/platform/*.d.ts",
       "default": "./dist/platform/*.js"
@@ -140,6 +150,7 @@
     "@xyflow/react": "^12.10.2",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
+    "ipaddr.js": "^2.4.0",
     "reflect-metadata": "^0.2.2",
     "typeorm": "^0.3.28",
     "uuid": "^11.1.1"
