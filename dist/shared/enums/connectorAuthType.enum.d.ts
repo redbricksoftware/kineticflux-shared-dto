@@ -427,5 +427,28 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'PINTEREST_OAUTH2', creds: { username, accessToken, refreshToken } }`.
      */
-    PINTEREST_OAUTH2 = "PINTEREST_OAUTH2"
+    PINTEREST_OAUTH2 = "PINTEREST_OAUTH2",
+    /**
+     * Salesforce Marketing Cloud (SFMC) server-to-server OAuth2 (client_credentials grant).
+     * Unlike browser-based OAuth2 flows, there is no authorization-code handshake — the user
+     * provides subdomain (TSSD) + clientId + clientSecret via the credential modal.
+     *
+     * Per-customer authentication endpoint: every SFMC tenant has a unique Tenant-Specific
+     * Subdomain (TSSD, format: `mc[a-z0-9]+`, e.g. `mc0123456789`). Auth URL:
+     *   `POST https://{subdomain}.auth.marketingcloudapis.com/v2/token`
+     * Body: `grant_type=client_credentials&client_id={clientId}&client_secret={clientSecret}`
+     *
+     * Token response includes:
+     *   - `access_token`      — Bearer token (lifetime varies, typically 20 min–1 hour)
+     *   - `rest_instance_url` — per-tenant REST API base URL (MUST be used for all API calls;
+     *                           NOT derived from subdomain — comes from the token response)
+     *
+     * Tokens are minted JIT by the runner on each flow run — NOT persisted in Vault.
+     * Vault stores only `{ clientSecret }`. Instance metadata stores `{ subdomain, clientId }`.
+     * `restInstanceUrl` is NOT stored — it is re-fetched on each resolve (JIT mint).
+     *
+     * Resolved envelope:
+     * `{ authType: 'SFMC_OAUTH2', creds: { subdomain, clientId, clientSecret, accessToken, restInstanceUrl } }`.
+     */
+    SFMC_OAUTH2 = "SFMC_OAUTH2"
 }

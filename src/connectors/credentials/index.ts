@@ -55,3 +55,4 @@ export * from './paypal-oauth2-credentials.dto';
 export * from './marketo-oauth2-credentials.dto';
 export * from './ringcentral-oauth2-credentials.dto';
 export * from './pinterest-oauth2-credentials.dto';
+export * from './sfmc-oauth2-credentials.dto';
