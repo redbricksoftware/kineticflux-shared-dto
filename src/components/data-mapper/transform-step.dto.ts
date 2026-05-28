@@ -1,7 +1,7 @@
 // shared-dto/src/components/data-mapper/transform-step.dto.ts
 
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Equals, IsObject, IsOptional, IsString, MaxLength } from 'class-validator';
+import { Equals, IsEnum, IsObject, IsOptional, IsString, MaxLength } from 'class-validator';
 import { BuiltinOpENUM } from './builtin-op.enum';
 import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator';
 
@@ -13,8 +13,7 @@ export class TransformStepBuiltinDTO {
   kind!: 'builtin';
 
   @ApiProperty({ enum: BuiltinOpENUM, enumName: 'BuiltinOpENUM' })
-  @IsString()
-  @MaxLength(64)
+  @IsEnum(BuiltinOpENUM)
   op!: BuiltinOpENUM;
 
   /**
