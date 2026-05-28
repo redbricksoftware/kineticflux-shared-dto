@@ -63,3 +63,5 @@ __exportStar(require("./linear-api-key-credentials.dto"), exports);
 __exportStar(require("./linear-oauth2-credentials.dto"), exports);
 __exportStar(require("./redis-connection-credentials.dto"), exports);
 __exportStar(require("./rabbitmq-userpass-credentials.dto"), exports);
+__exportStar(require("./quickbooks-oauth2-credentials.dto"), exports);
+__exportStar(require("./xero-oauth2-credentials.dto"), exports);

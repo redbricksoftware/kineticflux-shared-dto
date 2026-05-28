@@ -308,4 +308,27 @@ var ConnectorAuthTypeENUM;
      *   vhost, ssl, caCert? } }`.
      */
     ConnectorAuthTypeENUM["RABBITMQ_USERPASS"] = "RABBITMQ_USERPASS";
+    /**
+     * QuickBooks Online OAuth2 credential — three-field Vault shape (realmId +
+     * accessToken + refreshToken). realmId is the Intuit company identifier
+     * returned as a query parameter on the OAuth callback; it scopes every API
+     * call (the API base is `https://quickbooks.api.intuit.com/v3/company/{realmId}/`).
+     * Access tokens are short-lived (~1h); refresh tokens are long-lived (~100d)
+     * and rotate on each refresh.
+     * Resolved envelope:
+     * `{ authType: 'QUICKBOOKS_OAUTH2', creds: { realmId, accessToken, refreshToken } }`.
+     */
+    ConnectorAuthTypeENUM["QUICKBOOKS_OAUTH2"] = "QUICKBOOKS_OAUTH2";
+    /**
+     * Xero OAuth2 credential — three-field Vault shape (tenantId + accessToken +
+     * refreshToken). tenantId is the Xero organisation identifier discovered via
+     * `GET https://api.xero.com/connections` immediately after the token
+     * exchange. It must be sent on every API call as the `Xero-tenant-id` header
+     * (the API base is `https://api.xero.com/api.xro/2.0/`). Access tokens are
+     * short-lived (~30 min); refresh tokens are long-lived (~60d) and rotate on
+     * each refresh.
+     * Resolved envelope:
+     * `{ authType: 'XERO_OAUTH2', creds: { tenantId, accessToken, refreshToken } }`.
+     */
+    ConnectorAuthTypeENUM["XERO_OAUTH2"] = "XERO_OAUTH2";
 })(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));
