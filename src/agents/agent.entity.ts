@@ -6,7 +6,8 @@ import {
   ManyToOne,
   Relation,
 } from 'typeorm';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude } from 'class-transformer';
 import { Organization } from '../auth/organization.entity';
 import { PrimaryUuidV7Column } from '../shared/decorators';
 import { StandardFields } from '../shared/models/standardField.entity';
@@ -41,12 +42,16 @@ export class Agent extends StandardFields {
   status!: AgentStatusENUM;
 
   @Column({ type: 'text', nullable: true })
+  @Exclude({ toPlainOnly: true })
+  @ApiHideProperty()
   registrationTokenHash?: string | null;
 
   @Column({ type: 'timestamptz', nullable: true })
   registrationTokenExpiresAt?: Date | null;
 
   @Column({ type: 'text', nullable: true })
+  @Exclude({ toPlainOnly: true })
+  @ApiHideProperty()
   sessionTokenHash?: string | null;
 
   @Column({ type: 'timestamptz', nullable: true })

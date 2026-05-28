@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class RunSnapshotFlowRunDto {
   @ApiProperty() flowRunId!: string;
@@ -25,6 +25,9 @@ export class RunSnapshotDto {
   @ApiProperty({ type: RunSnapshotFlowRunDto }) flowRun!: RunSnapshotFlowRunDto;
   @ApiProperty({ type: RunSnapshotFlowDto }) flow!: RunSnapshotFlowDto;
   @ApiProperty({ type: RunSnapshotActorContextDto }) actorContext!: RunSnapshotActorContextDto;
-  @ApiProperty({ type: 'object', additionalProperties: { type: 'string' } })
+  // Serializes to the agent over the wire but is hidden from Swagger to avoid
+  // disclosing the resolved-secrets shape in public API docs. Do NOT add @Exclude
+  // here — the agent depends on this payload at run time.
+  @ApiHideProperty()
   resolvedSecrets!: Record<string, string>;
 }
