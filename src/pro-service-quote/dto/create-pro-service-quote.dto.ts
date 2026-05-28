@@ -11,12 +11,12 @@ export class CreateProServiceQuoteDTO {
   @ApiProperty({ maxLength: 240 }) @IsString() @MaxLength(240)
   headlineSummary!: string;
 
-  @ApiProperty() @IsString()
+  @ApiProperty({ maxLength: 10000 }) @IsString() @MaxLength(10000)
   narrative!: string;
 
-  @ApiProperty({ required: false }) @IsOptional() @IsString()
+  @ApiProperty({ required: false, maxLength: 10000 }) @IsOptional() @IsString() @MaxLength(10000)
   conversationSummary?: string;
 
-  @ApiProperty({ required: false }) @IsOptional() @IsString()
+  @ApiProperty({ required: false, maxLength: 10000 }) @IsOptional() @IsString() @MaxLength(10000)
   orgNotes?: string;
 }

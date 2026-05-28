@@ -46,9 +46,10 @@ export class CreateEvalTestCaseDTO {
   @MaxLength(200)
   name!: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ maxLength: 2000 })
   @IsOptional()
   @IsString()
+  @MaxLength(2000)
   description?: string;
 
   @ApiProperty({ enum: EvalInputTypeENUM })
@@ -108,9 +109,10 @@ export class UpdateEvalTestCaseDTO {
   @MaxLength(200)
   name?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ maxLength: 2000 })
   @IsOptional()
   @IsString()
+  @MaxLength(2000)
   description?: string;
 
   @ApiPropertyOptional({ enum: EvalInputTypeENUM })
