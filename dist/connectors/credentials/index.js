@@ -72,3 +72,4 @@ __exportStar(require("./marketo-oauth2-credentials.dto"), exports);
 __exportStar(require("./ringcentral-oauth2-credentials.dto"), exports);
 __exportStar(require("./pinterest-oauth2-credentials.dto"), exports);
 __exportStar(require("./sfmc-oauth2-credentials.dto"), exports);
+__exportStar(require("./paylocity-oauth2-credentials.dto"), exports);

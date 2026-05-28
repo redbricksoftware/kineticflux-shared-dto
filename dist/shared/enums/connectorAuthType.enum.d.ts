@@ -429,6 +429,27 @@ export declare enum ConnectorAuthTypeENUM {
      */
     PINTEREST_OAUTH2 = "PINTEREST_OAUTH2",
     /**
+     * Paylocity Web Link API server-to-server OAuth2 (client_credentials grant). Unlike
+     * browser-based OAuth2 flows, there is no authorization-code handshake — the user
+     * provides companyId + clientId + clientSecret via the credential modal.
+     *
+     * Fixed token endpoint (HTTP Basic auth, clientId:clientSecret):
+     *   `POST https://api.paylocity.com/IdentityServer/connect/token`
+     *   Body: `grant_type=client_credentials&scope=WebLinkAPI`
+     *
+     * There is NO per-customer subdomain — the API base is always:
+     *   `https://api.paylocity.com/api/v2/`
+     * The `companyId` is a per-customer identifier that forms path parameters on every
+     * API call (e.g. `/api/v2/companies/{companyId}/employees`).
+     *
+     * Tokens are minted JIT by the runner on each flow run — NOT persisted in Vault.
+     * Vault stores only `{ clientSecret }`. Instance metadata stores `{ companyId, clientId }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'PAYLOCITY_OAUTH2', creds: { companyId, clientId, clientSecret, accessToken } }`.
+     */
+    PAYLOCITY_OAUTH2 = "PAYLOCITY_OAUTH2",
+    /**
      * Salesforce Marketing Cloud (SFMC) server-to-server OAuth2 (client_credentials grant).
      * Unlike browser-based OAuth2 flows, there is no authorization-code handshake — the user
      * provides subdomain (TSSD) + clientId + clientSecret via the credential modal.
