@@ -1,5 +1,10 @@
-import { splitCredsByClassification } from '../../src/connectors/credential-classification.util';
-import type { CredentialSchemaDTO } from '../../src/connectors/credential-schema.dto';
+import {
+  SECRET_FIELD_TYPES,
+  classifyFieldType,
+  isSecretFieldType,
+  splitCredsByClassification,
+} from '../../src/connectors/credential-classification.util';
+import type { CredentialFieldType, CredentialSchemaDTO } from '../../src/connectors/credential-schema.dto';
 
 const schema: CredentialSchemaDTO = {
   vendor: 'adp',
@@ -72,5 +77,32 @@ describe('splitCredsByClassification', () => {
   it('throws when given a field not declared in the schema', () => {
     expect(() => splitCredsByClassification(schema, { bogus: 'nope' } as unknown as Record<string, unknown>))
       .toThrow(/unknown field "bogus"/);
+  });
+});
+
+describe('classifyFieldType exhaustiveness', () => {
+  // Every known CredentialFieldType variant. If CredentialFieldType grows a new
+  // member, this array (and the switch in classifyFieldType) MUST be updated —
+  // the switch fails to compile otherwise (assertNever), and this test asserts
+  // every variant is classified as exactly 'vault' or 'metadata'.
+  const ALL_FIELD_TYPES: CredentialFieldType[] = ['text', 'password', 'url', 'pem', 'file', 'select', 'number'];
+
+  it('classifies every known field type as vault or metadata', () => {
+    for (const t of ALL_FIELD_TYPES) {
+      const result = classifyFieldType(t);
+      expect(result === 'vault' || result === 'metadata').toBe(true);
+    }
+  });
+
+  it('routes exactly the SECRET_FIELD_TYPES to vault and nothing else', () => {
+    for (const t of ALL_FIELD_TYPES) {
+      const isSecret = (SECRET_FIELD_TYPES as readonly string[]).includes(t);
+      expect(classifyFieldType(t)).toBe(isSecret ? 'vault' : 'metadata');
+      expect(isSecretFieldType(t)).toBe(isSecret);
+    }
+  });
+
+  it('SECRET_FIELD_TYPES contains password, file, and pem', () => {
+    expect([...SECRET_FIELD_TYPES].sort()).toEqual(['file', 'password', 'pem']);
   });
 });
