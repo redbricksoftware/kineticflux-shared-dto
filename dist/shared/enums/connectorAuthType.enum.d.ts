@@ -391,5 +391,24 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'MARKETO_OAUTH2', creds: { munchkinId, clientId, clientSecret, accessToken } }`.
      */
-    MARKETO_OAUTH2 = "MARKETO_OAUTH2"
+    MARKETO_OAUTH2 = "MARKETO_OAUTH2",
+    /**
+     * RingCentral OAuth2 authorization-code credential. The user grants access via
+     * the browser OAuth flow (confidential server-side flow with HTTP Basic client auth
+     * on token exchange). Environment toggle (sandbox|production) is persisted in
+     * instance.metadata; accountId and extensionId (discovered via
+     * GET /restapi/v1.0/account/~/extension/~ post-token-exchange) are also metadata.
+     * accessToken and refreshToken live in Vault via SecretRef.
+     *
+     * Token lifetimes: access ~1 hour, refresh ~7 days (rotates).
+     * v1 deferred-refresh: stale token forces re-connect via modal.
+     *
+     * API base:
+     *   sandbox:    https://platform.devtest.ringcentral.com
+     *   production: https://platform.ringcentral.com
+     *
+     * Resolved envelope:
+     * `{ authType: 'RINGCENTRAL_OAUTH2', creds: { environment, accountId, extensionId, accessToken, refreshToken } }`.
+     */
+    RINGCENTRAL_OAUTH2 = "RINGCENTRAL_OAUTH2"
 }
