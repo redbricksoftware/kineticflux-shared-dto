@@ -1,7 +1,7 @@
 // shared-dto/scripts/validate-exports.ts
 import { existsSync, readFileSync } from 'fs';
 import { dirname, join, resolve } from 'path';
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import { translateSpecifier } from './translate-specifier';
 
 type ExportsValue = string | { types?: string; default?: string; import?: string };
@@ -33,20 +33,31 @@ const CONSUMER_DIRS = [
 
 function collectConsumerSpecifiers(): Set<string> {
   const found = new Set<string>();
+  // Stop at any char that cannot legitimately appear in an npm package specifier:
+  // quotes, whitespace, backtick, and prose punctuation. The character class is
+  // passed to grep via the arg-vector (execFileSync), NOT through a shell, so we
+  // don't have to escape backticks or angle brackets for bash. Trailing prose
+  // punctuation is then stripped in JS below so docs like
+  // "from `@kineticflux/shared-dto/foo`." don't masquerade as real imports.
+  const pattern = "@kineticflux/shared-dto[^[:space:]'\"`,;:()<>{}|]*";
   for (const rel of CONSUMER_DIRS) {
     const full = join(workspaceRoot, rel);
     if (!existsSync(full)) continue;
     let out: string;
     try {
-      out = execSync(
-        `grep -rhoE "@kineticflux/shared-dto[^'\\"]*" "${full}" 2>/dev/null || true`,
-        { encoding: 'utf8', maxBuffer: 100 * 1024 * 1024 }
-      );
+      out = execFileSync('grep', ['-rhoE', pattern, full], {
+        encoding: 'utf8',
+        maxBuffer: 100 * 1024 * 1024,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
     } catch {
+      // grep exits 1 when no matches found — treat as empty result.
       continue;
     }
-    for (const line of out.split('\n')) {
-      const trimmed = line.trim();
+    for (const raw of out.split('\n')) {
+      let trimmed = raw.trim();
+      // Strip trailing prose punctuation that can't end an npm specifier.
+      trimmed = trimmed.replace(/[.,;:!?)\]}>/\s]+$/u, '');
       if (trimmed.startsWith('@kineticflux/shared-dto')) found.add(trimmed);
     }
   }
