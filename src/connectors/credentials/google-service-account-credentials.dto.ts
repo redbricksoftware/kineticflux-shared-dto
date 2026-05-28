@@ -1,5 +1,5 @@
-import { IsString, Length } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import { IsOptional, IsString, Length } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /**
  * Credentials for a Google service account ConnectorInstance
@@ -11,7 +11,11 @@ import { ApiProperty } from '@nestjs/swagger';
  * GoogleAuth client scoped to the required API surface.
  *
  * Resolved envelope:
- * `{ authType: 'GOOGLE_SERVICE_ACCOUNT', creds: { projectId, serviceAccountJson } }`.
+ * `{ authType: 'GOOGLE_SERVICE_ACCOUNT', creds: { projectId, serviceAccountJson, location? } }`.
+ *
+ * `location` is the GCP region used by services that need an explicit region
+ * endpoint (e.g., Vertex AI's `aiplatform.googleapis.com`). Optional because
+ * GCS / Pub/Sub / BigQuery do not require it.
  */
 export class GoogleServiceAccountCredentialsDTO {
   @ApiProperty({
@@ -29,4 +33,13 @@ export class GoogleServiceAccountCredentialsDTO {
   @IsString()
   @Length(100, 65536)
   serviceAccountJson: string;
+
+  @ApiPropertyOptional({
+    description: 'GCP region for region-scoped APIs (e.g., Vertex AI). Required for vertex-ai; unused by GCS / BigQuery / Pub/Sub.',
+    example: 'us-central1',
+  })
+  @IsOptional()
+  @IsString()
+  @Length(2, 40)
+  location?: string;
 }

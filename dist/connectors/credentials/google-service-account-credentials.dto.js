@@ -22,11 +22,16 @@ const swagger_1 = require("@nestjs/swagger");
  * GoogleAuth client scoped to the required API surface.
  *
  * Resolved envelope:
- * `{ authType: 'GOOGLE_SERVICE_ACCOUNT', creds: { projectId, serviceAccountJson } }`.
+ * `{ authType: 'GOOGLE_SERVICE_ACCOUNT', creds: { projectId, serviceAccountJson, location? } }`.
+ *
+ * `location` is the GCP region used by services that need an explicit region
+ * endpoint (e.g., Vertex AI's `aiplatform.googleapis.com`). Optional because
+ * GCS / Pub/Sub / BigQuery do not require it.
  */
 class GoogleServiceAccountCredentialsDTO {
     projectId;
     serviceAccountJson;
+    location;
 }
 exports.GoogleServiceAccountCredentialsDTO = GoogleServiceAccountCredentialsDTO;
 __decorate([
@@ -47,3 +52,13 @@ __decorate([
     (0, class_validator_1.Length)(100, 65536),
     __metadata("design:type", String)
 ], GoogleServiceAccountCredentialsDTO.prototype, "serviceAccountJson", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'GCP region for region-scoped APIs (e.g., Vertex AI). Required for vertex-ai; unused by GCS / BigQuery / Pub/Sub.',
+        example: 'us-central1',
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(2, 40),
+    __metadata("design:type", String)
+], GoogleServiceAccountCredentialsDTO.prototype, "location", void 0);

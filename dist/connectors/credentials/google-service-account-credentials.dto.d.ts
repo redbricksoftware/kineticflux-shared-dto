@@ -8,9 +8,14 @@
  * GoogleAuth client scoped to the required API surface.
  *
  * Resolved envelope:
- * `{ authType: 'GOOGLE_SERVICE_ACCOUNT', creds: { projectId, serviceAccountJson } }`.
+ * `{ authType: 'GOOGLE_SERVICE_ACCOUNT', creds: { projectId, serviceAccountJson, location? } }`.
+ *
+ * `location` is the GCP region used by services that need an explicit region
+ * endpoint (e.g., Vertex AI's `aiplatform.googleapis.com`). Optional because
+ * GCS / Pub/Sub / BigQuery do not require it.
  */
 export declare class GoogleServiceAccountCredentialsDTO {
     projectId: string;
     serviceAccountJson: string;
+    location?: string;
 }
