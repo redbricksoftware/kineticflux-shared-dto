@@ -34,6 +34,14 @@ class MicrosoftOAuth2CredentialsDTO {
     accessToken;
     refreshToken;
     grantedScopes;
+    /**
+     * Per-org Dataverse environment URL for Dynamics 365 (vendor='dynamics365').
+     * Not used by m365 or power-bi — those resolve against fixed audiences
+     * (graph.microsoft.com and analysis.windows.net/powerbi/api respectively).
+     * Dynamics tokens are per-environment so the URL controls both the OAuth
+     * scope at refresh time and the Web API base URL at request time.
+     */
+    dataverseUrl;
 }
 exports.MicrosoftOAuth2CredentialsDTO = MicrosoftOAuth2CredentialsDTO;
 __decorate([
@@ -85,3 +93,12 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], MicrosoftOAuth2CredentialsDTO.prototype, "grantedScopes", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Per-org Dataverse environment URL for Dynamics 365 (https://yourorg.crm.dynamics.com).',
+        example: 'https://yourorg.crm.dynamics.com',
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsUrl)({ require_protocol: true, protocols: ['https'] }),
+    __metadata("design:type", String)
+], MicrosoftOAuth2CredentialsDTO.prototype, "dataverseUrl", void 0);

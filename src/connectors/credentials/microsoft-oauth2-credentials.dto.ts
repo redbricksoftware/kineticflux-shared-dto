@@ -1,4 +1,4 @@
-import { IsOptional, IsString, IsUUID, Length } from 'class-validator';
+import { IsOptional, IsString, IsUrl, IsUUID, Length } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /**
@@ -59,4 +59,19 @@ export class MicrosoftOAuth2CredentialsDTO {
   @IsOptional()
   @IsString()
   grantedScopes?: string;
+
+  /**
+   * Per-org Dataverse environment URL for Dynamics 365 (vendor='dynamics365').
+   * Not used by m365 or power-bi — those resolve against fixed audiences
+   * (graph.microsoft.com and analysis.windows.net/powerbi/api respectively).
+   * Dynamics tokens are per-environment so the URL controls both the OAuth
+   * scope at refresh time and the Web API base URL at request time.
+   */
+  @ApiPropertyOptional({
+    description: 'Per-org Dataverse environment URL for Dynamics 365 (https://yourorg.crm.dynamics.com).',
+    example: 'https://yourorg.crm.dynamics.com',
+  })
+  @IsOptional()
+  @IsUrl({ require_protocol: true, protocols: ['https'] })
+  dataverseUrl?: string;
 }
