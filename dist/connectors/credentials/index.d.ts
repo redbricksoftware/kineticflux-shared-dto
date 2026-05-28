@@ -58,3 +58,4 @@ export * from './pinterest-oauth2-credentials.dto';
 export * from './sfmc-oauth2-credentials.dto';
 export * from './paylocity-oauth2-credentials.dto';
 export * from './cvent-oauth2-credentials.dto';
+export * from './coupa-oauth2-credentials.dto';

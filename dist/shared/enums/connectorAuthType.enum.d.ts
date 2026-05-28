@@ -488,5 +488,28 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'CVENT_OAUTH2', creds: { clientId, clientSecret, accessToken } }`.
      */
-    CVENT_OAUTH2 = "CVENT_OAUTH2"
+    CVENT_OAUTH2 = "CVENT_OAUTH2",
+    /**
+     * Coupa spend-management platform OAuth2 (client_credentials grant).
+     * Unlike browser-based OAuth2 flows, there is no authorization-code handshake — the user
+     * provides instanceName + clientId + clientSecret via the credential modal.
+     *
+     * Per-customer authentication endpoint: every Coupa tenant has a unique instance subdomain
+     * (e.g. `acme` for acme.coupahost.com). Token URL:
+     *   `POST https://{instanceName}.coupahost.com/oauth2/token`
+     *   Authorization: Basic base64(clientId:clientSecret)
+     *   Body: `grant_type=client_credentials&scope=core.purchase_order.read core.supplier.read core.invoice.read core.user.read`
+     *
+     * API base URL: `https://{instanceName}.coupahost.com/api/`
+     *
+     * SSRF guard: instanceName is regex-validated (`/^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/i`)
+     * at BOTH the DTO class-validator layer AND inside the runner's URL helpers (defense-in-depth).
+     *
+     * Tokens are minted JIT on every flow run — NOT persisted in Vault.
+     * Vault stores only `{ clientSecret }`. Instance metadata stores `{ instanceName, clientId }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'COUPA_OAUTH2', creds: { instanceName, clientId, clientSecret, accessToken } }`.
+     */
+    COUPA_OAUTH2 = "COUPA_OAUTH2"
 }
