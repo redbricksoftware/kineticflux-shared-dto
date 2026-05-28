@@ -82,6 +82,16 @@ export interface LoopIterationFields {
   iterationTotal?: number;
 }
 
+// WIRE-CONTRACT INCONSISTENCY (2026-05-28 prod-review, shared-dto item I):
+// `ts` is an ISO **string** on every terminal-category variant below, but a
+// **number** (epoch ms) on the content-category `log` / `log_truncated`
+// variants. This is a live SSE contract: svc RunEventsConsumerService emits it
+// and web parsers consume it, so the type CANNOT be standardized here in
+// isolation without creating a transient producer/consumer mismatch on a
+// running stream. The fix (standardize on ISO string across ALL variants) must
+// land atomically across this type (shared-dto) + svc emitter (Lane S) + web
+// parser (Lane W). Re-homed to Lane S+W coordination — do not change `ts`
+// unilaterally here.
 export type RunEvent =
   | ({ type: 'run-started';            runId: string; ts: string } & { category: 'terminal' })
   | (({ type: 'vertex-started';         runId: string; vertexId: string; ts: string } & LoopIterationFields) & { category: 'terminal' })
