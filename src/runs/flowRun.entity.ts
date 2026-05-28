@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsObject, IsOptional, IsUUID, Min } from 'class-validator';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
 import {
   BeforeInsert,
   Check,
@@ -242,6 +243,7 @@ export class CreateFlowRunDTO {
   @ApiPropertyOptional({ description: 'Input payload for the run', example: {}, type: 'object', additionalProperties: true })
   @IsObject()
   @IsOptional()
+  @MaxJsonSize(512 * 1024)
   inputs?: object;
 
   @ApiPropertyOptional({ description: 'Per-run timeout in seconds; clamped to global ceiling', example: 600, type: Number })

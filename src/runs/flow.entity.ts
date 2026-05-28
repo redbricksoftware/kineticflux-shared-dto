@@ -14,6 +14,7 @@ import {
   type ValidatorConstraintInterface,
 } from 'class-validator';
 import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
 import {
   Column,
   Entity,
@@ -272,6 +273,7 @@ export class CreateFlowDTO {
   })
   @IsObject()
   @IsOptional()
+  @MaxJsonSize(2 * 1024 * 1024)
   @IsBoundedFlowGraph()
   data?: FlowGraph;
 
@@ -331,6 +333,7 @@ export class UpdateFlowDTO {
   })
   @IsObject()
   @IsOptional()
+  @MaxJsonSize(2 * 1024 * 1024)
   @IsBoundedFlowGraph()
   data?: FlowGraph;
 
