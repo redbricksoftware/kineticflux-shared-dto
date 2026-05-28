@@ -75,3 +75,4 @@ __exportStar(require("./sfmc-oauth2-credentials.dto"), exports);
 __exportStar(require("./paylocity-oauth2-credentials.dto"), exports);
 __exportStar(require("./cvent-oauth2-credentials.dto"), exports);
 __exportStar(require("./coupa-oauth2-credentials.dto"), exports);
+__exportStar(require("./azure-cosmos-key-credentials.dto"), exports);

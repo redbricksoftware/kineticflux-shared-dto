@@ -511,5 +511,24 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'COUPA_OAUTH2', creds: { instanceName, clientId, clientSecret, accessToken } }`.
      */
-    COUPA_OAUTH2 = "COUPA_OAUTH2"
+    COUPA_OAUTH2 = "COUPA_OAUTH2",
+    /**
+     * Azure Cosmos DB master-key credential — two-field shape (endpoint + key).
+     * `endpoint` is the full Cosmos DB account URL (`https://<account>.documents.azure.com:443/`)
+     * and lives on instance.metadata (non-sensitive). `key` is the account primary master key
+     * (long base64 string, ~88 chars) and lives in Vault.
+     *
+     * The `@azure/cosmos` SDK signs every outbound request locally using HMAC-SHA256
+     * derived from the master key — there is NO JIT token mint and NO browser OAuth flow.
+     *
+     * SSRF guard: endpoint host-suffix is validated against `.documents.azure.com` at BOTH
+     * the DTO layer and inside `makeCosmosClient` in the runner.
+     *
+     * Vault stores: `{ key }` ONLY.
+     * Instance metadata stores: `{ endpoint }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'AZURE_COSMOS_KEY', creds: { endpoint, key } }`.
+     */
+    AZURE_COSMOS_KEY = "AZURE_COSMOS_KEY"
 }
