@@ -11,9 +11,9 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FlowRunVertexResult = void 0;
 const typeorm_1 = require("typeorm");
-const crypto_1 = require("crypto");
 const organization_entity_1 = require("../auth/organization.entity");
 const decorators_1 = require("../shared/decorators");
+const uuid_1 = require("../shared/uuid");
 const flowRunVertexResult_enum_1 = require("../shared/enums/flowRunVertexResult.enum");
 const standardField_entity_1 = require("../shared/models/standardField.entity");
 const flowRun_entity_1 = require("./flowRun.entity");
@@ -28,9 +28,14 @@ const flowRun_entity_1 = require("./flowRun.entity");
  */
 let FlowRunVertexResult = class FlowRunVertexResult {
     flowRunVertexResultId;
+    // PK strategy is uuidv7 to match FlowRun (time-ordered ids, better index
+    // locality). The column's DB-side default is `uuidv7()` via
+    // @PrimaryUuidV7Column; this BeforeInsert is the app-side fallback for the
+    // path where TypeORM pre-assigns the id before INSERT, and MUST stay
+    // consistent with FlowRun (previously diverged: it used randomUUID/uuidv4).
     ensureId() {
         if (!this.flowRunVertexResultId) {
-            this.flowRunVertexResultId = (0, crypto_1.randomUUID)();
+            this.flowRunVertexResultId = (0, uuid_1.uuidv7)();
         }
     }
     organizationId;

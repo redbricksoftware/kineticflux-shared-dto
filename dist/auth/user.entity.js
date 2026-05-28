@@ -90,7 +90,7 @@ __decorate([
         type: String,
         format: 'date-time',
     }),
-    (0, typeorm_1.Column)({ type: 'timestamp', nullable: true }),
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Date)
 ], User.prototype, "verificationCodeExpiry", void 0);
 __decorate([
@@ -152,7 +152,7 @@ __decorate([
         format: 'date-time',
         nullable: true,
     }),
-    (0, typeorm_1.Column)({ type: 'timestamp', nullable: true }),
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], User.prototype, "passwordResetCodeExpiresAt", void 0);
 __decorate([

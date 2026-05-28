@@ -73,7 +73,7 @@ export class RoleMembership {
     format: 'date-time',
     nullable: true,
   })
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'timestamptz', nullable: true })
   deactivatedAt?: Date;
 
   @Column(() => StandardFields, { prefix: false })

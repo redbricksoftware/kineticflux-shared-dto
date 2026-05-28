@@ -52,7 +52,7 @@ export class User {
     type: String,
     format: 'date-time',
   })
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'timestamptz', nullable: true })
   verificationCodeExpiry?: Date;
 
   @ApiProperty({
@@ -108,7 +108,7 @@ export class User {
     format: 'date-time',
     nullable: true,
   })
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'timestamptz', nullable: true })
   passwordResetCodeExpiresAt?: Date | null;
 
   @ApiPropertyOptional({

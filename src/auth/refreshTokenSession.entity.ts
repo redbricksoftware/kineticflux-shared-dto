@@ -48,7 +48,7 @@ export class RefreshTokenSession {
     type: String,
     format: 'date-time',
   })
-  @Column({ type: 'timestamp', nullable: false, default: () => 'CURRENT_TIMESTAMP' })
+  @Column({ type: 'timestamptz', nullable: false, default: () => 'CURRENT_TIMESTAMP' })
   lastUsed: Date;
 
   @ApiProperty({
@@ -57,7 +57,7 @@ export class RefreshTokenSession {
     type: String,
     format: 'date-time',
   })
-  @Column({ type: 'timestamp', nullable: false })
+  @Column({ type: 'timestamptz', nullable: false })
   expiresAt: Date;
 
   @ManyToOne(() => User, { nullable: false, onDelete: 'CASCADE' })

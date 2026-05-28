@@ -11,17 +11,26 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TriggerPollCursor = void 0;
 const typeorm_1 = require("typeorm");
+const decorators_1 = require("../shared/decorators");
 let TriggerPollCursor = class TriggerPollCursor {
+    // PK strategy standardized onto uuidv7 (same as FlowRun / FlowRunVertexResult)
+    // so id generation does not diverge across run-family tables. Previously used
+    // @PrimaryGeneratedColumn('uuid') (uuidv4). The column type stays `uuid`, so
+    // existing v4 rows are untouched; only the DB-side default for new inserts
+    // changes to uuidv7(). Migration owner: Lane S (ALTER COLUMN ... SET DEFAULT
+    // uuidv7() on trigger_poll_cursors.id).
     id;
     triggerId;
     cursorValue;
     organizationId;
+    // timestamptz to match the Agent reference shape; bare @CreateDateColumn
+    // defaults to `timestamp without time zone`. Migration owner: Lane S.
     createdAt;
     updatedAt;
 };
 exports.TriggerPollCursor = TriggerPollCursor;
 __decorate([
-    (0, typeorm_1.PrimaryGeneratedColumn)('uuid'),
+    (0, decorators_1.PrimaryUuidV7Column)(),
     __metadata("design:type", String)
 ], TriggerPollCursor.prototype, "id", void 0);
 __decorate([
@@ -37,11 +46,11 @@ __decorate([
     __metadata("design:type", String)
 ], TriggerPollCursor.prototype, "organizationId", void 0);
 __decorate([
-    (0, typeorm_1.CreateDateColumn)(),
+    (0, typeorm_1.CreateDateColumn)({ type: 'timestamptz' }),
     __metadata("design:type", Date)
 ], TriggerPollCursor.prototype, "createdAt", void 0);
 __decorate([
-    (0, typeorm_1.UpdateDateColumn)(),
+    (0, typeorm_1.UpdateDateColumn)({ type: 'timestamptz' }),
     __metadata("design:type", Date)
 ], TriggerPollCursor.prototype, "updatedAt", void 0);
 exports.TriggerPollCursor = TriggerPollCursor = __decorate([

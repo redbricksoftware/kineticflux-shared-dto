@@ -9,9 +9,9 @@ import {
   Relation,
   Unique,
 } from 'typeorm';
-import { randomUUID } from 'crypto';
 import { Organization } from '../auth/organization.entity';
 import { PrimaryUuidV7Column } from '../shared/decorators';
+import { uuidv7 } from '../shared/uuid';
 import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
 import { StandardFields } from '../shared/models/standardField.entity';
 import { FlowRun } from './flowRun.entity';
@@ -73,10 +73,15 @@ export class FlowRunVertexResult {
   @PrimaryUuidV7Column()
   flowRunVertexResultId: string;
 
+  // PK strategy is uuidv7 to match FlowRun (time-ordered ids, better index
+  // locality). The column's DB-side default is `uuidv7()` via
+  // @PrimaryUuidV7Column; this BeforeInsert is the app-side fallback for the
+  // path where TypeORM pre-assigns the id before INSERT, and MUST stay
+  // consistent with FlowRun (previously diverged: it used randomUUID/uuidv4).
   @BeforeInsert()
   ensureId() {
     if (!this.flowRunVertexResultId) {
-      this.flowRunVertexResultId = randomUUID();
+      this.flowRunVertexResultId = uuidv7();
     }
   }
 

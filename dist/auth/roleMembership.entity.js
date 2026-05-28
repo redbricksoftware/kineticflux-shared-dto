@@ -103,7 +103,7 @@ __decorate([
         format: 'date-time',
         nullable: true,
     }),
-    (0, typeorm_1.Column)({ type: 'timestamp', nullable: true }),
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Date)
 ], RoleMembership.prototype, "deactivatedAt", void 0);
 __decorate([

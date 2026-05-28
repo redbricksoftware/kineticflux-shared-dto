@@ -74,7 +74,7 @@ __decorate([
         type: String,
         format: 'date-time',
     }),
-    (0, typeorm_1.Column)({ type: 'timestamp', nullable: false, default: () => 'CURRENT_TIMESTAMP' }),
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: false, default: () => 'CURRENT_TIMESTAMP' }),
     __metadata("design:type", Date)
 ], RefreshTokenSession.prototype, "lastUsed", void 0);
 __decorate([
@@ -84,7 +84,7 @@ __decorate([
         type: String,
         format: 'date-time',
     }),
-    (0, typeorm_1.Column)({ type: 'timestamp', nullable: false }),
+    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: false }),
     __metadata("design:type", Date)
 ], RefreshTokenSession.prototype, "expiresAt", void 0);
 __decorate([
