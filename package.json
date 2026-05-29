@@ -189,7 +189,7 @@
     "ipaddr.js": "^2.4.0",
     "reflect-metadata": "^0.2.2",
     "typeorm": "^1.0.0",
-    "uuid": "^11.1.1"
+    "uuid": "^14.0.0"
   },
   "type": "module"
 }
