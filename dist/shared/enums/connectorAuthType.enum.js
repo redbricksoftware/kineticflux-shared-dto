@@ -532,4 +532,42 @@ export var ConnectorAuthTypeENUM;
      * `{ authType: 'AZURE_COSMOS_KEY', creds: { endpoint, key } }`.
      */
     ConnectorAuthTypeENUM["AZURE_COSMOS_KEY"] = "AZURE_COSMOS_KEY";
+    /**
+     * MongoDB connection-string credential — a single secret `connectionString`
+     * (full MongoDB URI, e.g. `mongodb+srv://user:pass@cluster.mongodb.net/mydb`)
+     * lives entirely in Vault. An optional `database` override lives in
+     * instance.metadata (non-secret) and overrides the database segment of the
+     * URI at runtime.
+     *
+     * Using a dedicated authType (rather than the generic API_KEY) lets
+     * `materialiseMongoDb` in `connectorInstanceInternal.service.ts` read
+     * `parsed.connectionString` and `instance.metadata.database` without
+     * conflicting with the generic `parsed.apiKey` contract.
+     *
+     * Vault stores: `{ connectionString }`.
+     * Instance metadata stores: `{ database? }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'MONGODB_CONNECTION_STRING', creds: { connectionString, database? } }`.
+     */
+    ConnectorAuthTypeENUM["MONGODB_CONNECTION_STRING"] = "MONGODB_CONNECTION_STRING";
+    /**
+     * WooCommerce REST API credential — consumer key + consumer secret (both
+     * password-typed, both in Vault) + store URL (text, in instance.metadata).
+     *
+     * Using a dedicated authType (rather than the generic API_KEY) lets
+     * `materialiseWoocommerce` in `connectorInstanceInternal.service.ts` read
+     * `parsed.consumerKey`, `parsed.consumerSecret`, and
+     * `instance.metadata.storeUrl` without conflicting with the generic
+     * `parsed.apiKey` contract.
+     *
+     * // TODO(S7): add SSRF guard on storeUrl at svc validate time.
+     *
+     * Vault stores: `{ consumerKey, consumerSecret }`.
+     * Instance metadata stores: `{ storeUrl }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'WOOCOMMERCE_API_KEY', creds: { storeUrl, consumerKey, consumerSecret } }`.
+     */
+    ConnectorAuthTypeENUM["WOOCOMMERCE_API_KEY"] = "WOOCOMMERCE_API_KEY";
 })(ConnectorAuthTypeENUM || (ConnectorAuthTypeENUM = {}));
