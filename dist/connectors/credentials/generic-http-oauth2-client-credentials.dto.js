@@ -7,7 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsOptional, IsString, IsUrl, Length } from 'class-validator';
+import { IsOptional, IsString, Length } from 'class-validator';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 /**
  * Credentials for a generic_http ConnectorInstance with authType=OAUTH2_CLIENT_CREDENTIALS.
@@ -52,7 +53,7 @@ __decorate([
         example: 'https://auth.example.com/oauth/token',
     }),
     IsString(),
-    IsUrl({ require_protocol: true, protocols: ['https'] }),
+    IsPublicUrl({ protocols: ['https'] }),
     __metadata("design:type", String)
 ], GenericHttpOAuth2ClientCredentialsCredentialsDTO.prototype, "tokenUrl", void 0);
 __decorate([

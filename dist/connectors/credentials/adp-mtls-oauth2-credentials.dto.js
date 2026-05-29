@@ -7,7 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsOptional, IsString, IsUrl, Length, Matches } from 'class-validator';
+import { IsOptional, IsString, Length, Matches } from 'class-validator';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 const PEM_CERT_PATTERN = /^-----BEGIN CERTIFICATE-----[\s\S]+-----END CERTIFICATE-----\s*$/;
 const PEM_KEY_PATTERN = /^-----BEGIN (?:RSA |EC |ENCRYPTED )?PRIVATE KEY-----[\s\S]+-----END (?:RSA |EC |ENCRYPTED )?PRIVATE KEY-----\s*$/;
@@ -67,6 +68,6 @@ __decorate([
     }),
     IsOptional(),
     IsString(),
-    IsUrl({ require_protocol: true, protocols: ['https'] }),
+    IsPublicUrl({ protocols: ['https'] }),
     __metadata("design:type", String)
 ], AdpMTLSOAuth2CredentialsDTO.prototype, "tokenUrl", void 0);

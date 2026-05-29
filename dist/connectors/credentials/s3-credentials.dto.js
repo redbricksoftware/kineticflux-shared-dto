@@ -7,7 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsBoolean, IsOptional, IsString, IsUrl, Length, Matches } from 'class-validator';
+import { IsBoolean, IsOptional, IsString, Length, Matches } from 'class-validator';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 /**
  * Credentials for an S3-style ConnectorInstance. Same shape used by the
@@ -57,10 +58,10 @@ __decorate([
 __decorate([
     ApiPropertyOptional({
         description: 'Custom endpoint URL for Minio / Cloudflare R2 / MinIO-compatible storage. SSRF-checked at use.',
-        example: 'https://minio.internal.example.com',
+        example: 'https://minio.example.com',
     }),
     IsOptional(),
-    IsUrl({ require_protocol: true }),
+    IsPublicUrl({ protocols: ['https'] }),
     __metadata("design:type", String)
 ], S3CredentialsDTO.prototype, "endpoint", void 0);
 __decorate([

@@ -7,7 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsOptional, IsString, IsUrl, IsUUID, Length } from 'class-validator';
+import { IsOptional, IsString, IsUUID, Length } from 'class-validator';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 /**
  * Credentials for a Microsoft OAuth2 ConnectorInstance
@@ -95,6 +96,6 @@ __decorate([
         example: 'https://yourorg.crm.dynamics.com',
     }),
     IsOptional(),
-    IsUrl({ require_protocol: true, protocols: ['https'] }),
+    IsPublicUrl({ protocols: ['https'] }),
     __metadata("design:type", String)
 ], MicrosoftOAuth2CredentialsDTO.prototype, "dataverseUrl", void 0);
