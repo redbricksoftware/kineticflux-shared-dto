@@ -215,6 +215,13 @@ export interface DataOutputDTO {
      * (DATA outputs are the user-facing "result" leaves).
      */
     handleType?: string;
+    /**
+     * If true, this DATA output carries secrets (decrypted credentials,
+     * tokens, etc.) and MUST be stripped from FlowRun.result persistence,
+     * mirroring `HandleOutputDTO.secret`. Default false — most DATA outputs
+     * are user-facing result leaves that should appear in the run inspector.
+     */
+    secret?: boolean;
 }
 export type OutputDefinitionDTO = HandleOutputDTO | DataOutputDTO;
 export interface ComponentManifestDTO {
