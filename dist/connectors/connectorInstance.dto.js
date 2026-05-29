@@ -273,6 +273,7 @@ class ConnectorInstanceRowDTO {
     environment;
     lastTestStatus;
     lastTestedAt;
+    metadata;
 }
 exports.ConnectorInstanceRowDTO = ConnectorInstanceRowDTO;
 __decorate([
@@ -449,3 +450,13 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], ConnectorInstanceRowDTO.prototype, "lastTestedAt", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Free-form per-vendor non-secret metadata (workspace ids, region, host/port, etc.). Mirrored from the credential split so the edit wizard can prefill non-secret fields; null if none.',
+        type: 'object',
+        additionalProperties: true,
+        nullable: true,
+        example: { workspaceId: 'T01ABCDEF', region: 'us-east-1' },
+    }),
+    __metadata("design:type", Object)
+], ConnectorInstanceRowDTO.prototype, "metadata", void 0);

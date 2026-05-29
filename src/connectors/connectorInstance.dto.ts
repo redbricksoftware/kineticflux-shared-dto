@@ -358,4 +358,13 @@ export class ConnectorInstanceRowDTO {
     nullable: true,
   })
   lastTestedAt: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Free-form per-vendor non-secret metadata (workspace ids, region, host/port, etc.). Mirrored from the credential split so the edit wizard can prefill non-secret fields; null if none.',
+    type: 'object',
+    additionalProperties: true,
+    nullable: true,
+    example: { workspaceId: 'T01ABCDEF', region: 'us-east-1' },
+  })
+  metadata: Record<string, unknown> | null;
 }

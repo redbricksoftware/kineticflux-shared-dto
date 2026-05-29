@@ -45,4 +45,5 @@ export declare class ConnectorInstanceRowDTO {
     environment: ConnectorEnvironmentENUM;
     lastTestStatus: CredentialTestStatusENUM | null;
     lastTestedAt: string | null;
+    metadata: Record<string, unknown> | null;
 }
