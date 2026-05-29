@@ -31,6 +31,7 @@ import { FlowVersion } from './flowVersion.entity';
 @Check(`("kind" = 'FULL' AND "targetVertexId" IS NULL) OR ("kind" = 'PARTIAL' AND "targetVertexId" IS NOT NULL)`)
 @Index(['organizationId', 'status'])
 @Index(['status', 'heartbeatAt'])
+@Index(['status', 'enqueuedAt'])
 @Index(['parentFlowRunId'])
 @Entity('flow_runs')
 export class FlowRun {

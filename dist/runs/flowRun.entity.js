@@ -293,6 +293,7 @@ exports.FlowRun = FlowRun = __decorate([
     (0, typeorm_1.Check)(`("kind" = 'FULL' AND "targetVertexId" IS NULL) OR ("kind" = 'PARTIAL' AND "targetVertexId" IS NOT NULL)`),
     (0, typeorm_1.Index)(['organizationId', 'status']),
     (0, typeorm_1.Index)(['status', 'heartbeatAt']),
+    (0, typeorm_1.Index)(['status', 'enqueuedAt']),
     (0, typeorm_1.Index)(['parentFlowRunId']),
     (0, typeorm_1.Entity)('flow_runs')
 ], FlowRun);
