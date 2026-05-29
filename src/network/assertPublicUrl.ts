@@ -47,15 +47,15 @@ function preflight(rawUrl: string, field: string, options: PublicUrlOptions): { 
       throw new Error(`${field}: not a valid URL`);
     }
   }
-  if (!allowed.has(parsed.protocol)) throw new Error(`${field}: scheme '${parsed.protocol}' not allowed`);
-  if (parsed.username || parsed.password) throw new Error(`${field}: URL must not contain embedded credentials`);
+  if (!allowed.has(parsed.protocol)) throw new Error(`${field}: host not allowed`);
+  if (parsed.username || parsed.password) throw new Error(`${field}: host not allowed`);
 
   let hostname = parsed.hostname.toLowerCase();
   // strip IPv6 brackets that URL leaves on .hostname for [::1]
   if (hostname.startsWith('[') && hostname.endsWith(']')) hostname = hostname.slice(1, -1);
   if (options.rejectLoopbackHostname !== false) {
     if (hostname === 'localhost' || hostname.endsWith('.localhost') || hostname === 'localhost.localdomain') {
-      throw new Error(`${field}: hostname '${hostname}' is blocked`);
+      throw new Error(`${field}: host not allowed`);
     }
   }
   return { hostname: normalizeNumericHost(hostname) };
@@ -66,7 +66,7 @@ export async function assertPublicUrlAsync(rawUrl: string, field: string, option
 
   // Literal IP (after numeric normalization / IPv6): check directly, no DNS.
   if (ipaddr.isValid(hostname)) {
-    if (isBlockedIp(hostname)) throw new Error(`${field}: host '${hostname}' is a blocked IP`);
+    if (isBlockedIp(hostname)) throw new Error(`${field}: host not allowed`);
     return;
   }
 
@@ -76,12 +76,14 @@ export async function assertPublicUrlAsync(rawUrl: string, field: string, option
     results = await dnsPromises.lookup(hostname, { all: true });
   } catch {
     // Fail closed: an unresolvable host (ENOTFOUND, etc.) is rejected in the same
-    // `${field}: ...` shape as every other rejection, not surfaced as a raw Node error.
-    throw new Error(`${field}: could not resolve hostname '${hostname}'`);
+    // generic shape as every other rejection to avoid leaking whether an internal
+    // hostname exists in DNS.
+    throw new Error(`${field}: host not allowed`);
   }
   for (const { address } of results) {
     if (isBlockedIp(address)) {
-      throw new Error(`${field}: hostname '${hostname}' resolves to blocked IP '${address}'`);
+      // Do NOT include hostname or resolved IP — would be an SSRF oracle.
+      throw new Error(`${field}: host not allowed`);
     }
   }
 }
@@ -90,6 +92,6 @@ export async function assertPublicUrlAsync(rawUrl: string, field: string, option
 export function assertPublicUrlSync(rawUrl: string, field: string, options: PublicUrlOptions = {}): void {
   const { hostname } = preflight(rawUrl, field, options);
   if (ipaddr.isValid(hostname) && isBlockedIp(hostname)) {
-    throw new Error(`${field}: host '${hostname}' is a blocked IP`);
+    throw new Error(`${field}: host not allowed`);
   }
 }
