@@ -10,7 +10,7 @@ import {
   WebhookDeliveryResultENUM,
   WebhookTriggerConfigDTO,
 } from '../../src/index';
-import { DECORATORS } from '@nestjs/swagger/dist/constants';
+import { DECORATORS } from '@nestjs/swagger';
 
 describe('triggers barrel exports', () => {
   it('exposes the entity classes', () => {
