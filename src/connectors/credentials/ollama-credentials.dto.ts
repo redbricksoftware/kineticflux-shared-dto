@@ -1,4 +1,5 @@
-import { IsString, IsUrl, Length } from 'class-validator';
+import { IsString, Length } from 'class-validator';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty } from '@nestjs/swagger';
 
 /**
@@ -26,11 +27,14 @@ import { ApiProperty } from '@nestjs/swagger';
  */
 export class OllamaCredentialsDTO {
   @ApiProperty({
-    description: 'URL of the Ollama server. http:// is permitted for local development; in production reverse-proxy to https://.',
-    example: 'http://localhost:11434',
+    description: 'URL of the Ollama server. http:// is permitted for self-hosted deployments; prefer https:// in production.',
+    example: 'http://ollama.internal.example.com:11434',
   })
   @IsString()
-  @IsUrl({ require_tld: false, require_protocol: true, protocols: ['http', 'https'] })
+  // http is intentionally allowed: Ollama is self-hosted and often runs without TLS on private
+  // networks. Literal private IPs are still rejected by @IsPublicUrl. The runtime assertPublicUrlAsync
+  // adds DNS-based SSRF protection at fetch time.
+  @IsPublicUrl({ protocols: ['http', 'https'] })
   @Length(1, 2048)
   baseUrl: string;
 }

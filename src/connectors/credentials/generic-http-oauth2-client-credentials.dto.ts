@@ -1,4 +1,5 @@
-import { IsOptional, IsString, IsUrl, Length } from 'class-validator';
+import { IsOptional, IsString, Length } from 'class-validator';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /**
@@ -36,7 +37,7 @@ export class GenericHttpOAuth2ClientCredentialsCredentialsDTO {
     example: 'https://auth.example.com/oauth/token',
   })
   @IsString()
-  @IsUrl({ require_protocol: true, protocols: ['https'] })
+  @IsPublicUrl({ protocols: ['https'] })
   tokenUrl: string;
 
   @ApiPropertyOptional({

@@ -1,4 +1,5 @@
-import { IsBoolean, IsOptional, IsString, IsUrl, Length, Matches } from 'class-validator';
+import { IsBoolean, IsOptional, IsString, Length, Matches } from 'class-validator';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /**
@@ -37,10 +38,10 @@ export class S3CredentialsDTO {
 
   @ApiPropertyOptional({
     description: 'Custom endpoint URL for Minio / Cloudflare R2 / MinIO-compatible storage. SSRF-checked at use.',
-    example: 'https://minio.internal.example.com',
+    example: 'https://minio.example.com',
   })
   @IsOptional()
-  @IsUrl({ require_protocol: true })
+  @IsPublicUrl({ protocols: ['https'] })
   endpoint?: string;
 
   @ApiPropertyOptional({

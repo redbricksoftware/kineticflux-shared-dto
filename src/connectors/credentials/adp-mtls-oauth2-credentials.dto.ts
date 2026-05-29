@@ -1,4 +1,5 @@
-import { IsOptional, IsString, IsUrl, Length, Matches } from 'class-validator';
+import { IsOptional, IsString, Length, Matches } from 'class-validator';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 const PEM_CERT_PATTERN =
@@ -52,6 +53,6 @@ export class AdpMTLSOAuth2CredentialsDTO {
   })
   @IsOptional()
   @IsString()
-  @IsUrl({ require_protocol: true, protocols: ['https'] })
+  @IsPublicUrl({ protocols: ['https'] })
   tokenUrl?: string;
 }

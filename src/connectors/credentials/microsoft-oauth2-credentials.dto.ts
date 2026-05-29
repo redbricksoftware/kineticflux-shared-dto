@@ -1,4 +1,5 @@
-import { IsOptional, IsString, IsUrl, IsUUID, Length } from 'class-validator';
+import { IsOptional, IsString, IsUUID, Length } from 'class-validator';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /**
@@ -72,6 +73,6 @@ export class MicrosoftOAuth2CredentialsDTO {
     example: 'https://yourorg.crm.dynamics.com',
   })
   @IsOptional()
-  @IsUrl({ require_protocol: true, protocols: ['https'] })
+  @IsPublicUrl({ protocols: ['https'] })
   dataverseUrl?: string;
 }
