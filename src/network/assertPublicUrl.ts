@@ -1,5 +1,5 @@
 import * as dnsPromises from 'node:dns/promises';
-import * as ipaddr from 'ipaddr.js';
+import ipaddr from 'ipaddr.js';
 import { isBlockedIp } from './isBlockedIp.js';
 import { normalizeNumericHost } from './normalizeHost.js';
 

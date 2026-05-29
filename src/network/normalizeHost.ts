@@ -1,4 +1,4 @@
-import * as ipaddr from 'ipaddr.js';
+import ipaddr from 'ipaddr.js';
 
 /**
  * Node's `new URL()` does NOT canonicalize numeric IPv4 forms the way browsers do:

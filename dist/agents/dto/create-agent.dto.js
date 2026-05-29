@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { IsOptional, IsString, MaxLength, MinLength, IsArray, ArrayMaxSize, ValidateBy } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import * as ipaddr from 'ipaddr.js';
+import ipaddr from 'ipaddr.js';
 export class CreateAgentDto {
     name;
     description;

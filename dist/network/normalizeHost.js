@@ -1,4 +1,4 @@
-import * as ipaddr from 'ipaddr.js';
+import ipaddr from 'ipaddr.js';
 /**
  * Node's `new URL()` does NOT canonicalize numeric IPv4 forms the way browsers do:
  * `http://2130706433/` keeps hostname '2130706433'. dns.lookup() of that string is
