@@ -1,9 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsISO8601, IsNotEmptyObject, IsObject, IsOptional, IsString, IsUUID, Length } from 'class-validator';
-import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
-import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum';
-import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum';
-import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum';
+import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
+import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum.js';
+import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum.js';
+import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum.js';
 
 export class CreateConnectorInstanceDTO {
   @ApiProperty({

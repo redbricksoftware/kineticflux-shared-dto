@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.RunArtifactResponseDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const destination_kind_enum_1 = require("../../shared/enums/destination-kind.enum");
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum.js';
 /**
  * Read-side DTO for a single `RunArtifact` row.
  *
@@ -22,7 +19,7 @@ const destination_kind_enum_1 = require("../../shared/enums/destination-kind.enu
  *
  * See: `meta/docs/superpowers/specs/2026-05-08-artifact-storage-design.md` §6.1, §7
  */
-class RunArtifactResponseDTO {
+export class RunArtifactResponseDTO {
     runArtifactId;
     organizationId;
     flowRunId;
@@ -38,9 +35,8 @@ class RunArtifactResponseDTO {
     metadataJson;
     signedUrl;
 }
-exports.RunArtifactResponseDTO = RunArtifactResponseDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Artifact primary key (UUID v4).',
         example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         type: String,
@@ -49,7 +45,7 @@ __decorate([
     __metadata("design:type", String)
 ], RunArtifactResponseDTO.prototype, "runArtifactId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Owning organization id.',
         example: '11111111-2222-3333-4444-555555555555',
         type: String,
@@ -58,7 +54,7 @@ __decorate([
     __metadata("design:type", String)
 ], RunArtifactResponseDTO.prototype, "organizationId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'FK to the FlowRun that produced this artifact.',
         example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10',
         type: String,
@@ -67,7 +63,7 @@ __decorate([
     __metadata("design:type", String)
 ], RunArtifactResponseDTO.prototype, "flowRunId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Graph vertex id of the producing component.',
         example: 'vertex-record-artifact-1',
         type: String,
@@ -75,16 +71,16 @@ __decorate([
     __metadata("design:type", String)
 ], RunArtifactResponseDTO.prototype, "vertexId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Storage backend kind.',
-        enum: destination_kind_enum_1.DestinationKindENUM,
+        enum: DestinationKindENUM,
         enumName: 'DestinationKindENUM',
-        example: destination_kind_enum_1.DestinationKindENUM.S3,
+        example: DestinationKindENUM.S3,
     }),
     __metadata("design:type", String)
 ], RunArtifactResponseDTO.prototype, "destinationKind", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Denormalized destination snapshot. Shape varies by destinationKind.',
         type: 'object',
         additionalProperties: true,
@@ -92,7 +88,7 @@ __decorate([
     __metadata("design:type", Object)
 ], RunArtifactResponseDTO.prototype, "destinationRef", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'User-facing display name.',
         example: 'orders-2026-05-08.csv',
         type: String,
@@ -100,7 +96,7 @@ __decorate([
     __metadata("design:type", String)
 ], RunArtifactResponseDTO.prototype, "filename", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'MIME type.',
         example: 'text/csv',
         type: String,
@@ -108,7 +104,7 @@ __decorate([
     __metadata("design:type", String)
 ], RunArtifactResponseDTO.prototype, "mimeType", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Total bytes written.',
         example: 204800,
         type: Number,
@@ -116,7 +112,7 @@ __decorate([
     __metadata("design:type", Number)
 ], RunArtifactResponseDTO.prototype, "sizeBytes", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'SHA-256 hex checksum (lowercase, 64 chars).',
         example: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
         type: String,
@@ -124,7 +120,7 @@ __decorate([
     __metadata("design:type", String)
 ], RunArtifactResponseDTO.prototype, "checksum", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'When the artifact row was created.',
         example: '2026-05-08T13:24:00.000Z',
         type: String,
@@ -133,7 +129,7 @@ __decorate([
     __metadata("design:type", Date)
 ], RunArtifactResponseDTO.prototype, "createdAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'When the artifact expires. S3 only; null for SFTP and LOCAL_FS rows. ' +
             'The daily retention sweep deletes the S3 object and this row after this timestamp.',
         example: '2026-05-09T13:24:00.000Z',
@@ -144,7 +140,7 @@ __decorate([
     __metadata("design:type", Object)
 ], RunArtifactResponseDTO.prototype, "expiresAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Component-supplied metadata (row count, page count, etc.).',
         type: 'object',
         additionalProperties: true,
@@ -153,7 +149,7 @@ __decorate([
     __metadata("design:type", Object)
 ], RunArtifactResponseDTO.prototype, "metadataJson", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Pre-signed S3 download URL. Re-minted on every GET with a 15-minute TTL ' +
             '(or min(15 min, time-until-expiresAt) if the row is close to expiry). ' +
             'Null for SFTP and LOCAL_FS destinations — those backends do not support signed URLs.',

@@ -1,7 +1,7 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { EdgeKindENUM } from '../shared/enums/edgeKind.enum';
-import { NodeTypeENUM } from '../shared/enums/nodeType.enum';
+import { Organization } from '../auth/organization.entity.js';
+import { EdgeKindENUM } from '../shared/enums/edgeKind.enum.js';
+import { NodeTypeENUM } from '../shared/enums/nodeType.enum.js';
 export interface FlowDependencyEdgeSourceLocation {
     vertexId: string;
     inputName: string;

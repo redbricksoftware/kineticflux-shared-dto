@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsString, Length } from 'class-validator';
-import { TokenApiKeyScopeENUM } from '../shared/enums/tokenApiKeyScope.enum';
+import { TokenApiKeyScopeENUM } from '../shared/enums/tokenApiKeyScope.enum.js';
 
 export class CreateOrgApiKeyDTO {
   @ApiProperty({ description: 'Human-friendly key label.', example: 'primary', type: String, minLength: 1, maxLength: 200 })

@@ -1,9 +1,9 @@
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { Column, Entity, Generated, Index, OneToMany } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { RoleMembership } from './roleMembership.entity';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { Column, Entity, Generated, Index, OneToMany, Relation } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { RoleMembership } from './roleMembership.entity.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 
 @Entity('users')
 export class User {
@@ -144,7 +144,7 @@ export class User {
   isAccountActive: boolean;
 
   @OneToMany(() => RoleMembership, (entity) => entity.user)
-  roleMemberships: RoleMembership[];
+  roleMemberships: Relation<RoleMembership[]>;
 
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;

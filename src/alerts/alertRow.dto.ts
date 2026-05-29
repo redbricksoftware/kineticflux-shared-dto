@@ -3,7 +3,7 @@ import {
   AlertKindENUM,
   AlertSeverityENUM,
   AlertSourceENUM,
-} from './alert.enum';
+} from './alert.enum.js';
 
 /**
  * Read-side projection of `Alert` for the dashboard widget and list endpoint.

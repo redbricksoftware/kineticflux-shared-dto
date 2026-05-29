@@ -1,5 +1,5 @@
-import { EngineErrorCodeENUM } from '../enums/engineErrorCode.enum';
-import { KFError } from './kf-error';
+import { EngineErrorCodeENUM } from '../enums/engineErrorCode.enum.js';
+import { KFError } from './kf-error.js';
 export interface ValidationIssue {
     path: (string | number)[];
     message: string;

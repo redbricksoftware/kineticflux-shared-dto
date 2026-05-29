@@ -1,7 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
-import { SubmitAssistFormDTO } from './submit-assist-form.dto';
+import { SubmitAssistFormDTO } from './submit-assist-form.dto.js';
 
 /**
  * Body of `POST /organizations/:orgId/flows/:flowId/assist/messages`.

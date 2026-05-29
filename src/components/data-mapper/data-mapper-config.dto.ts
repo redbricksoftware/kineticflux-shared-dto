@@ -3,10 +3,10 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsIn, IsObject, IsOptional, ValidateNested } from 'class-validator';
-import { AiConfigDTO } from './ai-config.dto';
-import { DynamicFieldDTO } from './dynamic-field.dto';
-import { FieldMappingDTO } from './field-mapping.dto';
-import type { SchemaConfigDTO } from './schema-config.dto';
+import { AiConfigDTO } from './ai-config.dto.js';
+import { DynamicFieldDTO } from './dynamic-field.dto.js';
+import { FieldMappingDTO } from './field-mapping.dto.js';
+import type { SchemaConfigDTO } from './schema-config.dto.js';
 
 /**
  * The vertex-saved config object for a Data Mapper instance.

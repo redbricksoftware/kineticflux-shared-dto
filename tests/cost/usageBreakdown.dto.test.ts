@@ -1,8 +1,8 @@
 import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { UsageBreakdownItemDTO, UsageBreakdownResponseDTO } from '../../src/cost/usageBreakdown.dto';
-import { UsageBreakdownDimensionENUM } from '../../src/shared/enums/usageBreakdownDimension.enum';
+import { UsageBreakdownItemDTO, UsageBreakdownResponseDTO } from '../../src/cost/usageBreakdown.dto.js';
+import { UsageBreakdownDimensionENUM } from '../../src/shared/enums/usageBreakdownDimension.enum.js';
 
 describe('UsageBreakdownItemDTO', () => {
   it('label=null is accepted', async () => {

@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.MysqlCredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsIn, IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials for a MySQL ConnectorInstance (authType=MYSQL_USERPASS).
  *
@@ -38,7 +35,7 @@ const swagger_1 = require("@nestjs/swagger");
  *
  * Spec: meta/todo_and_plans/2026-05-19-standalone-component-credential-migration-plan.md §Phase 5
  */
-class MysqlCredentialsDTO {
+export class MysqlCredentialsDTO {
     host;
     port;
     database;
@@ -46,58 +43,57 @@ class MysqlCredentialsDTO {
     password;
     ssl;
 }
-exports.MysqlCredentialsDTO = MysqlCredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'MySQL server hostname.',
         example: 'db.example.com',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 255),
+    IsString(),
+    Length(1, 255),
     __metadata("design:type", String)
 ], MysqlCredentialsDTO.prototype, "host", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'MySQL TCP port (1-65535). Stored as a numeric string in the form.',
         example: '3306',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 5),
+    IsString(),
+    Length(1, 5),
     __metadata("design:type", String)
 ], MysqlCredentialsDTO.prototype, "port", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'MySQL database name.',
         example: 'production',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 128),
+    IsString(),
+    Length(1, 128),
     __metadata("design:type", String)
 ], MysqlCredentialsDTO.prototype, "database", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'MySQL user.',
         example: 'app_user',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 128),
+    IsString(),
+    Length(1, 128),
     __metadata("design:type", String)
 ], MysqlCredentialsDTO.prototype, "username", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'MySQL user password. Stored as a secret.',
         example: 'super-secret-password',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 1024),
+    IsString(),
+    Length(1, 1024),
     __metadata("design:type", String)
 ], MysqlCredentialsDTO.prototype, "password", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'TLS connection mode. "require" enforces TLS; "disable" allows plaintext.',
         example: 'require',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsIn)(['require', 'disable']),
+    IsString(),
+    IsIn(['require', 'disable']),
     __metadata("design:type", String)
 ], MysqlCredentialsDTO.prototype, "ssl", void 0);

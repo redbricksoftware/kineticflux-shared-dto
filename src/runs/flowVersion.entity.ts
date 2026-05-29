@@ -8,11 +8,11 @@ import {
   Relation,
   Unique,
 } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { User } from '../auth/user.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { StandardFields } from '../shared/models/standardField.entity';
-import type { FlowGraph } from './flow.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { User } from '../auth/user.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import type { FlowGraph } from './flow.entity.js';
 
 @Entity('flow_versions')
 @Unique(['flowId', 'versionNumber'])

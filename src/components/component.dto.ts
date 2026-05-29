@@ -1,10 +1,10 @@
-import { ComponentCategoryENUM } from '../shared/enums/componentCategory.enum';
-import { ComponentKindENUM } from '../shared/enums/componentKind.enum';
-import { InputTypeENUM } from '../shared/enums/inputType.enum';
-import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-definition.dto';
-import type { JsonSchemaInputDTO } from './llm-extract/json-schema-input.dto';
-import type { ComponentCostContractDTO } from '../cost/component-cost-contract.dto';
-import type { ComponentChangelogEntry } from './component-changelog.dto';
+import { ComponentCategoryENUM } from '../shared/enums/componentCategory.enum.js';
+import { ComponentKindENUM } from '../shared/enums/componentKind.enum.js';
+import { InputTypeENUM } from '../shared/enums/inputType.enum.js';
+import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-definition.dto.js';
+import type { JsonSchemaInputDTO } from './llm-extract/json-schema-input.dto.js';
+import type { ComponentCostContractDTO } from '../cost/component-cost-contract.dto.js';
+import type { ComponentChangelogEntry } from './component-changelog.dto.js';
 
 export const ERROR_OUTPUT_HANDLE = '__error__';
 

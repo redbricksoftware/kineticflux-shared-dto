@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { PostConnectorUsageDto } from '../../src/token-svc/postConnectorUsage.dto';
+import { PostConnectorUsageDto } from '../../src/token-svc/postConnectorUsage.dto.js';
 
 describe('PostConnectorUsageDto', () => {
   it('accepts a fully-populated body', async () => {

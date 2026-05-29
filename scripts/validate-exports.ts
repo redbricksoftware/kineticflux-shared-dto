@@ -1,13 +1,15 @@
 // shared-dto/scripts/validate-exports.ts
-import { existsSync, readFileSync } from 'fs';
-import { dirname, join, resolve } from 'path';
-import { execFileSync } from 'child_process';
-import { translateSpecifier } from './translate-specifier';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { translateSpecifier } from './translate-specifier.js';
 
 type ExportsValue = string | { types?: string; default?: string; import?: string };
 type ExportsMap = Record<string, ExportsValue>;
 
-const pkgRoot = resolve(__dirname, '..');
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const pkgRoot = resolve(scriptDir, '..');
 const workspaceRoot = resolve(pkgRoot, '..');
 
 const pkg = JSON.parse(readFileSync(join(pkgRoot, 'package.json'), 'utf8'));

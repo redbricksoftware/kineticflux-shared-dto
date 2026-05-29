@@ -1,6 +1,6 @@
-import { RunPriorityTierENUM } from '../shared/enums/flowRun.enum';
-import { AssistModeENUM } from '../shared/enums/assistMode.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { RunPriorityTierENUM } from '../shared/enums/flowRun.enum.js';
+import { AssistModeENUM } from '../shared/enums/assistMode.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 export declare class Organization {
     organizationId: string;
     name: string;

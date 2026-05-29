@@ -1,5 +1,5 @@
 // shared-dto/tests/validate-exports.test.ts
-import { translateSpecifier } from '../scripts/translate-specifier';
+import { translateSpecifier } from '../scripts/translate-specifier.js';
 
 describe('translateSpecifier', () => {
   it('leaves the root barrel unchanged', () => {

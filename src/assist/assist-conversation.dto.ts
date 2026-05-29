@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { AssistMessageDTO } from './assist-message.dto';
+import { AssistMessageDTO } from './assist-message.dto.js';
 
 export class AssistConversationDTO {
   @ApiProperty({

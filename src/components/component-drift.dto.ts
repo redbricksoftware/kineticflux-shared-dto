@@ -1,6 +1,6 @@
 // ../shared-dto/src/components/component-drift.dto.ts
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import type { ComponentChangelogEntry } from './component-changelog.dto';
+import type { ComponentChangelogEntry } from './component-changelog.dto.js';
 
 /**
  * Per-vertex drift info: this vertex's stamped manifest version is older than

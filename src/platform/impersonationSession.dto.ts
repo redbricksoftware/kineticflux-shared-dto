@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsString, IsUUID, Length } from 'class-validator';
-import type { ImpersonationEndReason } from './impersonationSession.entity';
+import type { ImpersonationEndReason } from './impersonationSession.entity.js';
 
 export class StartImpersonationBodyDTO {
   @ApiProperty({ description: 'User to impersonate.', type: String, format: 'uuid' })

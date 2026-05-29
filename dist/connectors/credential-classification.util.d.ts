@@ -1,4 +1,4 @@
-import type { CredentialFieldType, CredentialSchemaDTO } from './credential-schema.dto';
+import type { CredentialFieldType, CredentialSchemaDTO } from './credential-schema.dto.js';
 /**
  * Field types whose values are SECRETS and MUST be routed to encrypted vault
  * storage — never to cleartext metadata. This is the single source of truth for

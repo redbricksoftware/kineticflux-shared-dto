@@ -1,4 +1,4 @@
-import { computeVertexConfigHash } from '../../src/runs/computeVertexConfigHash';
+import { computeVertexConfigHash } from '../../src/runs/computeVertexConfigHash.js';
 
 const baseVertex = {
   componentId: 'http_request',

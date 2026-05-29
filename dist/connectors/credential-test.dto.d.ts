@@ -1,4 +1,4 @@
-import { CredentialTestStatusENUM } from '../shared/enums';
+import { CredentialTestStatusENUM } from '../shared/enums/index.js';
 export declare class CredentialTestRequestDTO {
     fields: Record<string, string>;
 }

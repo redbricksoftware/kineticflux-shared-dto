@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,17 +7,15 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.FlowComponentDriftDTO = exports.FlowComponentDriftRow = void 0;
 // ../shared-dto/src/components/component-drift.dto.ts
-const swagger_1 = require("@nestjs/swagger");
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 /**
  * Per-vertex drift info: this vertex's stamped manifest version is older than
  * the live manifest. Returned as a row in FlowComponentDriftDTO.drift.
  *
  * Spec: docs/superpowers/specs/2026-05-15-component-lifecycle-versioning-and-update-modal-design.md §3.5, §5.1
  */
-class FlowComponentDriftRow {
+export class FlowComponentDriftRow {
     vertexId;
     componentId;
     stampedVersion;
@@ -26,17 +23,16 @@ class FlowComponentDriftRow {
     hasBreaking;
     entries;
 }
-exports.FlowComponentDriftRow = FlowComponentDriftRow;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'xyflow node.id of the vertex with drift.', type: String }),
+    ApiProperty({ description: 'xyflow node.id of the vertex with drift.', type: String }),
     __metadata("design:type", String)
 ], FlowComponentDriftRow.prototype, "vertexId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'componentId from the vertex node.data.', type: String, example: 'http.request' }),
+    ApiProperty({ description: 'componentId from the vertex node.data.', type: String, example: 'http.request' }),
     __metadata("design:type", String)
 ], FlowComponentDriftRow.prototype, "componentId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Version stamped on the vertex (treat-as-1 if absent on the row).',
         type: Number,
         example: 1,
@@ -44,7 +40,7 @@ __decorate([
     __metadata("design:type", Number)
 ], FlowComponentDriftRow.prototype, "stampedVersion", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Current manifest version of that component in the registry.',
         type: Number,
         example: 3,
@@ -52,14 +48,14 @@ __decorate([
     __metadata("design:type", Number)
 ], FlowComponentDriftRow.prototype, "liveVersion", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'True iff any changelog entry strictly after stampedVersion and ≤ liveVersion has breaking=true.',
         type: Boolean,
     }),
     __metadata("design:type", Boolean)
 ], FlowComponentDriftRow.prototype, "hasBreaking", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'All changelog entries strictly between stampedVersion (exclusive) and liveVersion (inclusive). Ascending by version.',
         type: 'array',
         items: { type: 'object', additionalProperties: true },
@@ -69,14 +65,13 @@ __decorate([
 /**
  * Response payload for GET /organizations/:orgId/flows/:flowId/component-drift.
  */
-class FlowComponentDriftDTO {
+export class FlowComponentDriftDTO {
     flowVersionId;
     computedAt;
     drift;
 }
-exports.FlowComponentDriftDTO = FlowComponentDriftDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'flowVersionId the drift was computed against — COALESCE(publishedVersionId, draftVersionId). Null if the flow has no versions yet.',
         type: String,
         format: 'uuid',
@@ -85,7 +80,7 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowComponentDriftDTO.prototype, "flowVersionId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'When the drift snapshot was computed; clients use this to cache-bust.',
         type: String,
         format: 'date-time',
@@ -93,7 +88,7 @@ __decorate([
     __metadata("design:type", String)
 ], FlowComponentDriftDTO.prototype, "computedAt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Empty array iff the flow is fully up-to-date.',
         type: () => [FlowComponentDriftRow],
     }),

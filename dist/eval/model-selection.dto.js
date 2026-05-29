@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,24 +7,21 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ModelSelectionDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-const enums_1 = require("../shared/enums");
-class ModelSelectionDTO {
+import { ApiProperty } from '@nestjs/swagger';
+import { IsEnum, IsString, Length } from 'class-validator';
+import { EvalProviderENUM } from '../shared/enums/index.js';
+export class ModelSelectionDTO {
     provider;
     modelId;
 }
-exports.ModelSelectionDTO = ModelSelectionDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: enums_1.EvalProviderENUM }),
-    (0, class_validator_1.IsEnum)(enums_1.EvalProviderENUM),
+    ApiProperty({ enum: EvalProviderENUM }),
+    IsEnum(EvalProviderENUM),
     __metadata("design:type", String)
 ], ModelSelectionDTO.prototype, "provider", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 200),
+    ApiProperty(),
+    IsString(),
+    Length(1, 200),
     __metadata("design:type", String)
 ], ModelSelectionDTO.prototype, "modelId", void 0);

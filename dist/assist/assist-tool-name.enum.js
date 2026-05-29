@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AssistToolNameENUM = void 0;
-var AssistToolNameENUM;
+export var AssistToolNameENUM;
 (function (AssistToolNameENUM) {
     AssistToolNameENUM["LIST_CATEGORIES"] = "list_categories";
     AssistToolNameENUM["SEARCH_COMPONENTS"] = "search_components";
@@ -22,4 +19,4 @@ var AssistToolNameENUM;
     AssistToolNameENUM["TEST_CREDENTIALS"] = "test_credentials";
     AssistToolNameENUM["UPDATE_CONNECTOR_INSTANCE"] = "update_connector_instance";
     AssistToolNameENUM["DELETE_CONNECTOR_INSTANCE"] = "delete_connector_instance";
-})(AssistToolNameENUM || (exports.AssistToolNameENUM = AssistToolNameENUM = {}));
+})(AssistToolNameENUM || (AssistToolNameENUM = {}));

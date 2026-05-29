@@ -1,10 +1,10 @@
-export { User } from './user.entity';
-export { Organization } from './organization.entity';
-export { BulkSetRolePermissionsDTO, CreateRoleDTO, Role, UpdateRoleDTO } from './role.entity';
-export { Permission } from './permission.entity';
-export { RolePermission } from './rolePermission.entity';
-export { RoleMembership } from './roleMembership.entity';
-export { RefreshTokenSession } from './refreshTokenSession.entity';
+export { User } from './user.entity.js';
+export { Organization } from './organization.entity.js';
+export { BulkSetRolePermissionsDTO, CreateRoleDTO, Role, UpdateRoleDTO } from './role.entity.js';
+export { Permission } from './permission.entity.js';
+export { RolePermission } from './rolePermission.entity.js';
+export { RoleMembership } from './roleMembership.entity.js';
+export { RefreshTokenSession } from './refreshTokenSession.entity.js';
 export {
   ChangePasswordDTO,
   LoginDTO,
@@ -18,7 +18,7 @@ export {
   UserAccessResponseDTO,
   UserPermissionEntryDTO,
   UserSummaryDTO,
-} from './auth.dto';
+} from './auth.dto.js';
 export {
   AdminUserDetailDTO,
   AdminUserMembershipDTO,
@@ -30,12 +30,12 @@ export {
   PlatformRoleFilter,
   UpdateUserDTO,
   UserStatusFilter,
-} from './adminUser.dto';
+} from './adminUser.dto.js';
 export {
   CreateOrganizationDTO,
   ListOrgsQueryDTO,
   ListOrgsResponseDTO,
   OrganizationSummaryDTO,
   UpdateOrganizationDTO,
-} from './organization.dto';
-export { CreateMembershipDTO, UpdateMembershipDTO } from './membership.dto';
+} from './organization.dto.js';
+export { CreateMembershipDTO, UpdateMembershipDTO } from './membership.dto.js';

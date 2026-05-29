@@ -1,4 +1,4 @@
-import { TokenBillingExportStatusENUM } from '../shared/enums/tokenBillingExportStatus.enum';
+import { TokenBillingExportStatusENUM } from '../shared/enums/tokenBillingExportStatus.enum.js';
 export declare class TriggerBillingExportDTO {
     period: string;
 }

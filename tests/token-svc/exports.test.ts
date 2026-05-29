@@ -1,6 +1,6 @@
 describe('shared-dto token-svc surface', () => {
   it('exports every DTO class and enum from the root barrel', async () => {
-    const mod = await import('../../src/index');
+    const mod = await import('../../src/index.js');
     // enums
     expect(mod.TokenPeriodTypeENUM).toBeDefined();
     expect(mod.TokenApiKeyScopeENUM).toBeDefined();

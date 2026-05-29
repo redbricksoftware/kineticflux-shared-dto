@@ -1,4 +1,4 @@
-import { EvalProviderENUM, EvalRunCellStatusENUM } from '../shared/enums';
+import { EvalProviderENUM, EvalRunCellStatusENUM } from '../shared/enums/index.js';
 export declare class RunCellDTO {
     id: string;
     runId: string;

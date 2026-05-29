@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import type { PlatformAuditActorRole } from './platformAuditLog.entity';
+import type { PlatformAuditActorRole } from './platformAuditLog.entity.js';
 
 export class PlatformAuditLogDTO {
   @ApiProperty({ type: String, format: 'uuid' })

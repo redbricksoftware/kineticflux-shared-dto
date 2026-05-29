@@ -1,9 +1,9 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import type { FlowEdge, FlowNode } from '../runs/flow.entity';
-import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
-import { Category, CategoryRowDTO } from './category.entity';
-import { GraphPayloadDTO } from './graphPayload.dto';
+import { Organization } from '../auth/organization.entity.js';
+import type { FlowEdge, FlowNode } from '../runs/flow.entity.js';
+import { TemplateScopeENUM } from '../shared/enums/templateScope.enum.js';
+import { Category, CategoryRowDTO } from './category.entity.js';
+import { GraphPayloadDTO } from './graphPayload.dto.js';
 export declare class Template {
     templateId: string;
     scope: TemplateScopeENUM;
@@ -21,7 +21,7 @@ export declare class Template {
     deletedAt: Date | null;
     aiSummary: string | null;
     aiUsageNotes: string | null;
-    categories: Category[];
+    categories: Relation<Category[]>;
     lockVersion: number;
     createdAt: Date;
     updatedAt: Date;

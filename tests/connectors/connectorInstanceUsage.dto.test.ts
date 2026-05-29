@@ -1,7 +1,7 @@
 import {
   ConnectorInstanceUsageDTO,
   ConnectorInstanceUsageFlowDTO,
-} from '../../src/connectors';
+} from '../../src/connectors/index.js';
 
 describe('ConnectorInstanceUsageFlowDTO', () => {
   it('is shape-compatible with a single flow usage entry', () => {

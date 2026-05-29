@@ -8,9 +8,9 @@ import {
   Relation,
   Unique,
 } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { OrgVaultStatusENUM } from '../shared/enums/orgVaultStatus.enum';
+import { Organization } from '../auth/organization.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { OrgVaultStatusENUM } from '../shared/enums/orgVaultStatus.enum.js';
 
 @Unique('UQ_organization_vaults_org', ['organizationId'])
 @Entity('organization_vaults')

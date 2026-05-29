@@ -1,9 +1,9 @@
 import {
   ConnectorError,
   CONNECTOR_DEFAULT_RETRYABLE,
-} from '../../../src/shared/errors/connector-error';
-import { ConnectorErrorCodeENUM } from '../../../src/shared/enums/connectorErrorCode.enum';
-import { isKFError, KFError } from '../../../src/shared/errors/kf-error';
+} from '../../../src/shared/errors/connector-error.js';
+import { ConnectorErrorCodeENUM } from '../../../src/shared/enums/connectorErrorCode.enum.js';
+import { isKFError, KFError } from '../../../src/shared/errors/kf-error.js';
 
 describe('ConnectorErrorCodeENUM', () => {
   it('covers every expected key', () => {

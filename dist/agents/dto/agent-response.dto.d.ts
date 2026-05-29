@@ -1,4 +1,4 @@
-import { AgentStatusENUM } from '../../shared/enums/agent-status.enum';
+import { AgentStatusENUM } from '../../shared/enums/agent-status.enum.js';
 export declare class AgentResponseDto {
     agentId: string;
     organizationId: string;

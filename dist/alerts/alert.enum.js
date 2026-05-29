@@ -1,12 +1,9 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AlertSourceENUM = exports.AlertSeverityENUM = exports.AlertKindENUM = void 0;
 /**
  * Alert kinds. Producers in different modules emit into the same enum so the
  * read-side widget can render them uniformly. New kinds are added here, but the
  * producer logic lives in the owning module's spec (see Alert spec §4.1).
  */
-var AlertKindENUM;
+export var AlertKindENUM;
 (function (AlertKindENUM) {
     // Auth (producer: connectors module — separate spec)
     AlertKindENUM["AUTH_EXPIRED"] = "AUTH_EXPIRED";
@@ -25,8 +22,8 @@ var AlertKindENUM;
     // Budget (producer: token-svc webhook ingress)
     AlertKindENUM["BUDGET_THRESHOLD_WARNING"] = "BUDGET_THRESHOLD_WARNING";
     AlertKindENUM["BUDGET_THRESHOLD_CUTOFF"] = "BUDGET_THRESHOLD_CUTOFF";
-})(AlertKindENUM || (exports.AlertKindENUM = AlertKindENUM = {}));
-var AlertSeverityENUM;
+})(AlertKindENUM || (AlertKindENUM = {}));
+export var AlertSeverityENUM;
 (function (AlertSeverityENUM) {
     AlertSeverityENUM["CRITICAL"] = "CRITICAL";
     AlertSeverityENUM["ERROR"] = "ERROR";
@@ -34,8 +31,8 @@ var AlertSeverityENUM;
     AlertSeverityENUM["INFO"] = "INFO";
     /** Used by recovery alerts (RUN_RECOVERED, AUTH_RECOVERED). */
     AlertSeverityENUM["SUCCESS"] = "SUCCESS";
-})(AlertSeverityENUM || (exports.AlertSeverityENUM = AlertSeverityENUM = {}));
-var AlertSourceENUM;
+})(AlertSeverityENUM || (AlertSeverityENUM = {}));
+export var AlertSourceENUM;
 (function (AlertSourceENUM) {
     /** Platform job (cron, DLQ monitor, etc.). */
     AlertSourceENUM["SYSTEM"] = "SYSTEM";
@@ -47,4 +44,4 @@ var AlertSourceENUM;
     AlertSourceENUM["RUN"] = "RUN";
     /** sourceId = userId. */
     AlertSourceENUM["USER"] = "USER";
-})(AlertSourceENUM || (exports.AlertSourceENUM = AlertSourceENUM = {}));
+})(AlertSourceENUM || (AlertSourceENUM = {}));

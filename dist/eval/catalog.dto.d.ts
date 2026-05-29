@@ -1,4 +1,4 @@
-import { EvalProviderENUM } from '../shared/enums';
+import { EvalProviderENUM } from '../shared/enums/index.js';
 export declare class CatalogModelDTO {
     modelId: string;
     label: string;

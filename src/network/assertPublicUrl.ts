@@ -1,7 +1,7 @@
 import * as dnsPromises from 'node:dns/promises';
 import * as ipaddr from 'ipaddr.js';
-import { isBlockedIp } from './isBlockedIp';
-import { normalizeNumericHost } from './normalizeHost';
+import { isBlockedIp } from './isBlockedIp.js';
+import { normalizeNumericHost } from './normalizeHost.js';
 
 const ALLOWED_SCHEMES = new Set(['http:', 'https:']);
 

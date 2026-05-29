@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,131 +7,123 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.DependentFlowDTO = exports.ReconcileResultDTO = exports.AtlasPageDTO = exports.GraphEdgeDTO = exports.EdgesWithNamesDTO = exports.GraphNodeDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const edgeKind_enum_1 = require("../shared/enums/edgeKind.enum");
-const nodeType_enum_1 = require("../shared/enums/nodeType.enum");
-const flowDependencyEdge_entity_1 = require("./flowDependencyEdge.entity");
-class GraphNodeDTO {
+import { ApiProperty } from '@nestjs/swagger';
+import { EdgeKindENUM } from '../shared/enums/edgeKind.enum.js';
+import { NodeTypeENUM } from '../shared/enums/nodeType.enum.js';
+import { FlowDependencyEdge } from './flowDependencyEdge.entity.js';
+export class GraphNodeDTO {
     id;
     type;
     name;
 }
-exports.GraphNodeDTO = GraphNodeDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: String }),
+    ApiProperty({ type: String }),
     __metadata("design:type", String)
 ], GraphNodeDTO.prototype, "id", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: nodeType_enum_1.NodeTypeENUM, enumName: 'NodeTypeENUM' }),
+    ApiProperty({ enum: NodeTypeENUM, enumName: 'NodeTypeENUM' }),
     __metadata("design:type", String)
 ], GraphNodeDTO.prototype, "type", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: String, nullable: true, description: 'Display name resolved from the source entity table (Flow.name, ConnectorInstance.name, SecretRef.name). Null if the entity was deleted but edges still exist.' }),
+    ApiProperty({ type: String, nullable: true, description: 'Display name resolved from the source entity table (Flow.name, ConnectorInstance.name, SecretRef.name). Null if the entity was deleted but edges still exist.' }),
     __metadata("design:type", Object)
 ], GraphNodeDTO.prototype, "name", void 0);
-class EdgesWithNamesDTO {
+export class EdgesWithNamesDTO {
     edges;
     nodeNames;
 }
-exports.EdgesWithNamesDTO = EdgesWithNamesDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [flowDependencyEdge_entity_1.FlowDependencyEdge] }),
+    ApiProperty({ type: [FlowDependencyEdge] }),
     __metadata("design:type", Array)
 ], EdgesWithNamesDTO.prototype, "edges", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         type: 'object',
         additionalProperties: { type: 'string', nullable: true },
         description: 'Map of node id → display name covering every distinct source/target id in `edges`. Null when the entity was deleted but edges still exist.',
     }),
     __metadata("design:type", Object)
 ], EdgesWithNamesDTO.prototype, "nodeNames", void 0);
-class GraphEdgeDTO {
+export class GraphEdgeDTO {
     id;
     source;
     target;
     kind;
 }
-exports.GraphEdgeDTO = GraphEdgeDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: String }),
+    ApiProperty({ type: String }),
     __metadata("design:type", String)
 ], GraphEdgeDTO.prototype, "id", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: String }),
+    ApiProperty({ type: String }),
     __metadata("design:type", String)
 ], GraphEdgeDTO.prototype, "source", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: String }),
+    ApiProperty({ type: String }),
     __metadata("design:type", String)
 ], GraphEdgeDTO.prototype, "target", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: edgeKind_enum_1.EdgeKindENUM, enumName: 'EdgeKindENUM' }),
+    ApiProperty({ enum: EdgeKindENUM, enumName: 'EdgeKindENUM' }),
     __metadata("design:type", String)
 ], GraphEdgeDTO.prototype, "kind", void 0);
-class AtlasPageDTO {
+export class AtlasPageDTO {
     nodes;
     edges;
     nextCursor;
 }
-exports.AtlasPageDTO = AtlasPageDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [GraphNodeDTO] }),
+    ApiProperty({ type: [GraphNodeDTO] }),
     __metadata("design:type", Array)
 ], AtlasPageDTO.prototype, "nodes", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [GraphEdgeDTO] }),
+    ApiProperty({ type: [GraphEdgeDTO] }),
     __metadata("design:type", Array)
 ], AtlasPageDTO.prototype, "edges", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: String, nullable: true }),
+    ApiProperty({ type: String, nullable: true }),
     __metadata("design:type", Object)
 ], AtlasPageDTO.prototype, "nextCursor", void 0);
-class ReconcileResultDTO {
+export class ReconcileResultDTO {
     flowsScanned;
     edgesAdded;
     edgesRemoved;
     driftDetected;
 }
-exports.ReconcileResultDTO = ReconcileResultDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Number)
 ], ReconcileResultDTO.prototype, "flowsScanned", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Number)
 ], ReconcileResultDTO.prototype, "edgesAdded", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Number)
 ], ReconcileResultDTO.prototype, "edgesRemoved", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Boolean)
 ], ReconcileResultDTO.prototype, "driftDetected", void 0);
-class DependentFlowDTO {
+export class DependentFlowDTO {
     flowId;
     vertexId;
     componentName;
     inputName;
 }
-exports.DependentFlowDTO = DependentFlowDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: String, format: 'uuid' }),
+    ApiProperty({ type: String, format: 'uuid' }),
     __metadata("design:type", String)
 ], DependentFlowDTO.prototype, "flowId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: String }),
+    ApiProperty({ type: String }),
     __metadata("design:type", String)
 ], DependentFlowDTO.prototype, "vertexId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: String }),
+    ApiProperty({ type: String }),
     __metadata("design:type", String)
 ], DependentFlowDTO.prototype, "componentName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: String }),
+    ApiProperty({ type: String }),
     __metadata("design:type", String)
 ], DependentFlowDTO.prototype, "inputName", void 0);

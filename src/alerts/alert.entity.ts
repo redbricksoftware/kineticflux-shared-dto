@@ -9,15 +9,15 @@ import {
   ManyToOne,
   Relation,
 } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { User } from '../auth/user.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { User } from '../auth/user.entity.js';
 import {
   AlertKindENUM,
   AlertSeverityENUM,
   AlertSourceENUM,
-} from './alert.enum';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { StandardFields } from '../shared/models/standardField.entity';
+} from './alert.enum.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 
 /**
  * Persistent alert primitive — one row per distinct surfaced incident.

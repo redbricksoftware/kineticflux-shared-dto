@@ -1,9 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Column, Entity, Index, JoinColumn, ManyToOne, Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { EdgeKindENUM } from '../shared/enums/edgeKind.enum';
-import { NodeTypeENUM } from '../shared/enums/nodeType.enum';
+import { Organization } from '../auth/organization.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { EdgeKindENUM } from '../shared/enums/edgeKind.enum.js';
+import { NodeTypeENUM } from '../shared/enums/nodeType.enum.js';
 
 export interface FlowDependencyEdgeSourceLocation {
   vertexId: string;

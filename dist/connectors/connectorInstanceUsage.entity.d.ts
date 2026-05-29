@@ -1,9 +1,9 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { Flow } from '../runs/flow.entity';
-import { FlowVersion } from '../runs/flowVersion.entity';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { ConnectorInstance } from './connectorInstance.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { Flow } from '../runs/flow.entity.js';
+import { FlowVersion } from '../runs/flowVersion.entity.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { ConnectorInstance } from './connectorInstance.entity.js';
 export declare class ConnectorInstanceUsage {
     connectorInstanceUsageId: string;
     organizationId: string;

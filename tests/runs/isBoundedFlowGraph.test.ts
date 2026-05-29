@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CreateFlowDTO } from '../../src/runs/flow.entity';
+import { CreateFlowDTO } from '../../src/runs/flow.entity.js';
 
 async function violations(payload: unknown) {
   const dto = plainToInstance(CreateFlowDTO, payload);

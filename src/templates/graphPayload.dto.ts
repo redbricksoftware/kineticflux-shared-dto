@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { ArrayMaxSize, IsArray } from 'class-validator';
-import type { FlowEdge, FlowNode } from '../runs/flow.entity';
+import type { FlowEdge, FlowNode } from '../runs/flow.entity.js';
 
 export const GRAPH_PAYLOAD_MAX_NODES = 500;
 export const GRAPH_PAYLOAD_MAX_EDGES = 1000;

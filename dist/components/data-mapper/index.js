@@ -1,25 +1,9 @@
-"use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __exportStar = (this && this.__exportStar) || function(m, exports) {
-    for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-__exportStar(require("./builtin-op.enum"), exports);
-__exportStar(require("./schema-tree.dto"), exports);
-__exportStar(require("./schema-config.dto"), exports);
-__exportStar(require("./transform-step.dto"), exports);
-__exportStar(require("./field-mapping.dto"), exports);
-__exportStar(require("./dynamic-field.dto"), exports);
-__exportStar(require("./ai-config.dto"), exports);
-__exportStar(require("./data-mapper-config.dto"), exports);
-__exportStar(require("./data-mapper-input-definition.dto"), exports);
+export * from './builtin-op.enum.js';
+export * from './schema-tree.dto.js';
+export * from './schema-config.dto.js';
+export * from './transform-step.dto.js';
+export * from './field-mapping.dto.js';
+export * from './dynamic-field.dto.js';
+export * from './ai-config.dto.js';
+export * from './data-mapper-config.dto.js';
+export * from './data-mapper-input-definition.dto.js';

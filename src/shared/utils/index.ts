@@ -1,1 +1,1 @@
-export * from './formatCost';
+export * from './formatCost.js';

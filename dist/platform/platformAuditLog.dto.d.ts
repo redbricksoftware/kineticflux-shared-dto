@@ -1,4 +1,4 @@
-import type { PlatformAuditActorRole } from './platformAuditLog.entity';
+import type { PlatformAuditActorRole } from './platformAuditLog.entity.js';
 export declare class PlatformAuditLogDTO {
     id: string;
     createdAt: string;

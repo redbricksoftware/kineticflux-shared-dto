@@ -1,8 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.KFError = void 0;
-exports.isKFError = isKFError;
-class KFError extends Error {
+export class KFError extends Error {
     retryable;
     userMessage;
     constructor(message, opts) {
@@ -21,8 +17,7 @@ class KFError extends Error {
         };
     }
 }
-exports.KFError = KFError;
-function isKFError(e) {
+export function isKFError(e) {
     return (e instanceof Error &&
         typeof e.code === 'string' &&
         typeof e.retryable === 'boolean' &&

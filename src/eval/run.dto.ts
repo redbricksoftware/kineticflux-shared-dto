@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { EvalRunKindENUM, EvalRunStatusENUM } from '../shared/enums';
+import { EvalRunKindENUM, EvalRunStatusENUM } from '../shared/enums/index.js';
 
 export class RunDTO {
   @ApiProperty({ format: 'uuid' })

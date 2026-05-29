@@ -1,8 +1,8 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { FlowRun } from './flowRun.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { FlowRun } from './flowRun.entity.js';
 /**
  * Single-line, sanitized error summary persisted on a per-vertex result row.
  * `errorType` is the engine's classification ('ComponentExecutionError',

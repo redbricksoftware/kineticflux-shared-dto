@@ -1,4 +1,4 @@
-import type { VertexContentBlockEvent } from '../../src/runs/runEvent.dto';
+import type { VertexContentBlockEvent } from '../../src/runs/runEvent.dto.js';
 
 describe('VertexContentBlockEvent', () => {
   it('round-trips a text-delta block with category=content', () => {

@@ -1,8 +1,8 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { Flow } from '../runs/flow.entity';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { SecretRef } from './secretRef.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { Flow } from '../runs/flow.entity.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { SecretRef } from './secretRef.entity.js';
 export declare class FlowSecretBinding {
     flowSecretBindingId: string;
     organizationId: string;

@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,16 +7,14 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Agent = void 0;
-const typeorm_1 = require("typeorm");
-const swagger_1 = require("@nestjs/swagger");
-const class_transformer_1 = require("class-transformer");
-const organization_entity_1 = require("../auth/organization.entity");
-const decorators_1 = require("../shared/decorators");
-const standardField_entity_1 = require("../shared/models/standardField.entity");
-const agent_status_enum_1 = require("../shared/enums/agent-status.enum");
-let Agent = class Agent extends standardField_entity_1.StandardFields {
+import { Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude } from 'class-transformer';
+import { Organization } from '../auth/organization.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { AgentStatusENUM } from '../shared/enums/agent-status.enum.js';
+let Agent = class Agent extends StandardFields {
     agentId;
     organizationId;
     organization;
@@ -41,86 +38,86 @@ let Agent = class Agent extends standardField_entity_1.StandardFields {
     // (CREATE INDEX CONCURRENTLY ix_agents_token_lookup ... WHERE "isActive"=true).
     tokenLookupKey;
 };
-exports.Agent = Agent;
 __decorate([
-    (0, decorators_1.PrimaryUuidV7Column)(),
-    (0, swagger_1.ApiProperty)(),
+    PrimaryUuidV7Column(),
+    ApiProperty(),
     __metadata("design:type", String)
 ], Agent.prototype, "agentId", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'uuid' }),
-    (0, swagger_1.ApiProperty)(),
+    Column({ type: 'uuid' }),
+    ApiProperty(),
     __metadata("design:type", String)
 ], Agent.prototype, "organizationId", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { onDelete: 'CASCADE' }),
-    (0, typeorm_1.JoinColumn)({ name: 'organizationId' }),
+    ManyToOne(() => Organization, { onDelete: 'CASCADE' }),
+    JoinColumn({ name: 'organizationId' }),
     __metadata("design:type", Object)
 ], Agent.prototype, "organization", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text' }),
-    (0, swagger_1.ApiProperty)(),
+    Column({ type: 'text' }),
+    ApiProperty(),
     __metadata("design:type", String)
 ], Agent.prototype, "name", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
-    (0, swagger_1.ApiPropertyOptional)(),
+    Column({ type: 'text', nullable: true }),
+    ApiPropertyOptional(),
     __metadata("design:type", Object)
 ], Agent.prototype, "description", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'enum', enum: agent_status_enum_1.AgentStatusENUM }),
-    (0, swagger_1.ApiProperty)({ enum: agent_status_enum_1.AgentStatusENUM }),
+    Column({ type: 'enum', enum: AgentStatusENUM }),
+    ApiProperty({ enum: AgentStatusENUM }),
     __metadata("design:type", String)
 ], Agent.prototype, "status", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
-    (0, class_transformer_1.Exclude)({ toPlainOnly: true }),
-    (0, swagger_1.ApiHideProperty)(),
+    Column({ type: 'text', nullable: true }),
+    Exclude({ toPlainOnly: true }),
+    ApiHideProperty(),
     __metadata("design:type", Object)
 ], Agent.prototype, "registrationTokenHash", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], Agent.prototype, "registrationTokenExpiresAt", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
-    (0, class_transformer_1.Exclude)({ toPlainOnly: true }),
-    (0, swagger_1.ApiHideProperty)(),
+    Column({ type: 'text', nullable: true }),
+    Exclude({ toPlainOnly: true }),
+    ApiHideProperty(),
     __metadata("design:type", Object)
 ], Agent.prototype, "sessionTokenHash", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
-    (0, swagger_1.ApiPropertyOptional)(),
+    Column({ type: 'timestamptz', nullable: true }),
+    ApiPropertyOptional(),
     __metadata("design:type", Object)
 ], Agent.prototype, "lastConnectedAt", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
-    (0, swagger_1.ApiPropertyOptional)(),
+    Column({ type: 'text', nullable: true }),
+    ApiPropertyOptional(),
     __metadata("design:type", Object)
 ], Agent.prototype, "lastConnectedFromIp", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
-    (0, swagger_1.ApiPropertyOptional)(),
+    Column({ type: 'timestamptz', nullable: true }),
+    ApiPropertyOptional(),
     __metadata("design:type", Object)
 ], Agent.prototype, "lastDisconnectedAt", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'int', default: 5 }),
-    (0, swagger_1.ApiProperty)(),
+    Column({ type: 'int', default: 5 }),
+    ApiProperty(),
     __metadata("design:type", Number)
 ], Agent.prototype, "runsMaxConcurrent", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', array: true, nullable: true }),
-    (0, swagger_1.ApiPropertyOptional)({ type: [String] }),
+    Column({ type: 'text', array: true, nullable: true }),
+    ApiPropertyOptional({ type: [String] }),
     __metadata("design:type", Object)
 ], Agent.prototype, "egressIpAllowlist", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
-    (0, typeorm_1.Index)(),
-    (0, swagger_1.ApiHideProperty)(),
+    Column({ type: 'text', nullable: true }),
+    Index(),
+    ApiHideProperty(),
     __metadata("design:type", Object)
 ], Agent.prototype, "tokenLookupKey", void 0);
-exports.Agent = Agent = __decorate([
-    (0, typeorm_1.Entity)('agents'),
-    (0, typeorm_1.Index)(['organizationId', 'status']),
-    (0, typeorm_1.Index)(['status'])
+Agent = __decorate([
+    Entity('agents'),
+    Index(['organizationId', 'status']),
+    Index(['status'])
 ], Agent);
+export { Agent };

@@ -1,5 +1,5 @@
-import { EvalMatcherENUM } from '../shared/enums/eval-matcher.enum';
-import { EvalPresenceENUM } from '../shared/enums/eval-presence.enum';
+import { EvalMatcherENUM } from '../shared/enums/eval-matcher.enum.js';
+import { EvalPresenceENUM } from '../shared/enums/eval-presence.enum.js';
 export declare class EvalFieldValidationResultDTO {
     path: string;
     presence: EvalPresenceENUM;

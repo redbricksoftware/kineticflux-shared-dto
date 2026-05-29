@@ -1,5 +1,5 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
+import { Organization } from '../auth/organization.entity.js';
 export declare class OrgVaultRecoveryShare {
     shareId: string;
     organizationId: string;

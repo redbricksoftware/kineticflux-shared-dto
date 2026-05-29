@@ -155,12 +155,12 @@
     }
   },
   "scripts": {
-    "test": "jest",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
     "build": "tsc -p tsconfig.json",
     "buildProd": "rm -rf dist && tsc -p tsconfig.json",
     "lint": "eslint src tests --ext .ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "validate:exports": "ts-node scripts/validate-exports.ts",
+    "validate:exports": "tsx scripts/validate-exports.ts",
     "prepublishOnly": "npm run validate:exports"
   },
   "keywords": [],
@@ -169,6 +169,7 @@
   "types": "dist/index.d.ts",
   "private": true,
   "devDependencies": {
+    "@jest/globals": "^30.4.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.9.1",
     "@typescript-eslint/eslint-plugin": "^8.59.1",
@@ -178,6 +179,7 @@
     "jest": "^30.3.0",
     "ts-jest": "^29.4.9",
     "ts-node": "^10.9.2",
+    "tsx": "^4.22.3",
     "typescript": "^6.0.3"
   },
   "dependencies": {
@@ -188,5 +190,6 @@
     "reflect-metadata": "^0.2.2",
     "typeorm": "^1.0.0",
     "uuid": "^11.1.1"
-  }
+  },
+  "type": "module"
 }

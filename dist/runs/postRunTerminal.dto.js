@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,11 +7,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.PostRunTerminalDTO = exports.TERMINAL_STATUS_VALUES = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-exports.TERMINAL_STATUS_VALUES = [
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsIn, IsISO8601, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, } from 'class-validator';
+export const TERMINAL_STATUS_VALUES = [
     'FAILED',
     'SUCCEEDED',
     'TIMED_OUT',
@@ -31,7 +28,7 @@ exports.TERMINAL_STATUS_VALUES = [
  *
  * See: meta/docs/superpowers/specs/2026-05-10-runner-terminal-events-bridge-design.md §5
  */
-class PostRunTerminalDTO {
+export class PostRunTerminalDTO {
     organizationId;
     flowId;
     flowName;
@@ -40,66 +37,65 @@ class PostRunTerminalDTO {
     errorMessage;
     finishedAt;
 }
-exports.PostRunTerminalDTO = PostRunTerminalDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Org of the FlowRun. Cross-checked server-side.' }),
-    (0, class_validator_1.IsUUID)(),
+    ApiProperty({ description: 'Org of the FlowRun. Cross-checked server-side.' }),
+    IsUUID(),
     __metadata("design:type", String)
 ], PostRunTerminalDTO.prototype, "organizationId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Flow the run belongs to.' }),
-    (0, class_validator_1.IsUUID)(),
+    ApiProperty({ description: 'Flow the run belongs to.' }),
+    IsUUID(),
     __metadata("design:type", String)
 ], PostRunTerminalDTO.prototype, "flowId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Denormalised flow name for human-readable alert titles.',
         type: String,
         nullable: true,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.ValidateIf)((_, v) => v !== null),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(255),
+    IsOptional(),
+    ValidateIf((_, v) => v !== null),
+    IsString(),
+    MaxLength(255),
     __metadata("design:type", Object)
 ], PostRunTerminalDTO.prototype, "flowName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Terminal status of the run.',
         enum: ['FAILED', 'SUCCEEDED', 'TIMED_OUT', 'CANCELLED'],
     }),
-    (0, class_validator_1.IsIn)(exports.TERMINAL_STATUS_VALUES),
+    IsIn(TERMINAL_STATUS_VALUES),
     __metadata("design:type", String)
 ], PostRunTerminalDTO.prototype, "status", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Coarse error category, already redacted by stackRedactor.',
         type: String,
         nullable: true,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.ValidateIf)((_, v) => v !== null),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(64),
+    IsOptional(),
+    ValidateIf((_, v) => v !== null),
+    IsString(),
+    MaxLength(64),
     __metadata("design:type", Object)
 ], PostRunTerminalDTO.prototype, "errorType", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Top-level error message (already redacted).',
         type: String,
         nullable: true,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.ValidateIf)((_, v) => v !== null),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(2000),
+    IsOptional(),
+    ValidateIf((_, v) => v !== null),
+    IsString(),
+    MaxLength(2000),
     __metadata("design:type", Object)
 ], PostRunTerminalDTO.prototype, "errorMessage", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'ISO timestamp the runner wrote the terminal status.',
         example: '2026-05-10T12:34:56.000Z',
     }),
-    (0, class_validator_1.IsISO8601)(),
+    IsISO8601(),
     __metadata("design:type", String)
 ], PostRunTerminalDTO.prototype, "finishedAt", void 0);

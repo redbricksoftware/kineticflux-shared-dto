@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { AgentStatusENUM } from '../../shared/enums/agent-status.enum';
+import { AgentStatusENUM } from '../../shared/enums/agent-status.enum.js';
 
 export class AgentResponseDto {
   @ApiProperty() agentId!: string;

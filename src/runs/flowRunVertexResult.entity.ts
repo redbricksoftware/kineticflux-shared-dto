@@ -9,12 +9,12 @@ import {
   Relation,
   Unique,
 } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { uuidv7 } from '../shared/uuid';
-import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { FlowRun } from './flowRun.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { uuidv7 } from '../shared/uuid.js';
+import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { FlowRun } from './flowRun.entity.js';
 
 /**
  * Single-line, sanitized error summary persisted on a per-vertex result row.

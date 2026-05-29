@@ -1,6 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.SLIDING_WINDOW_READ_LUA_SCRIPT = exports.SLIDING_WINDOW_LUA_SCRIPT = void 0;
 /**
  * Lua script for the sliding-window rate-limit algorithm.
  *
@@ -38,7 +35,7 @@ exports.SLIDING_WINDOW_READ_LUA_SCRIPT = exports.SLIDING_WINDOW_LUA_SCRIPT = voi
  *
  * Read-only variant (no ZADD): omit steps 2 and 4; used by `RateLimiter.read()`.
  */
-exports.SLIDING_WINDOW_LUA_SCRIPT = `
+export const SLIDING_WINDOW_LUA_SCRIPT = `
 redis.call('ZREMRANGEBYSCORE', KEYS[1], 0, tonumber(ARGV[1]) - tonumber(ARGV[2]))
 redis.call('ZADD', KEYS[1], ARGV[1], ARGV[3])
 local count = redis.call('ZCARD', KEYS[1])
@@ -55,7 +52,7 @@ return count
  *
  * Returns: integer — ZCARD after pruning stale members.
  */
-exports.SLIDING_WINDOW_READ_LUA_SCRIPT = `
+export const SLIDING_WINDOW_READ_LUA_SCRIPT = `
 redis.call('ZREMRANGEBYSCORE', KEYS[1], 0, tonumber(ARGV[1]) - tonumber(ARGV[2]))
 local count = redis.call('ZCARD', KEYS[1])
 return count

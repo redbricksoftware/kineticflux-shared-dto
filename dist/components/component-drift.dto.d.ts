@@ -1,4 +1,4 @@
-import type { ComponentChangelogEntry } from './component-changelog.dto';
+import type { ComponentChangelogEntry } from './component-changelog.dto.js';
 /**
  * Per-vertex drift info: this vertex's stamped manifest version is older than
  * the live manifest. Returned as a row in FlowComponentDriftDTO.drift.

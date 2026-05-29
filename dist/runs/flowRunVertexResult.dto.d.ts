@@ -1,5 +1,5 @@
-import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
-import type { VertexErrorPayload, VertexIOSummary, VertexSkipReason } from './flowRunVertexResult.entity';
+import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum.js';
+import type { VertexErrorPayload, VertexIOSummary, VertexSkipReason } from './flowRunVertexResult.entity.js';
 /**
  * Wire DTO for `GET /organizations/:orgId/runs/:flowRunId/vertex-results`.
  * Mirrors the entity field-for-field with timestamps serialized as ISO strings.

@@ -1,4 +1,4 @@
-import type { ConnectorApiCallWireDTO } from './connectorApiCallWire.dto';
+import type { ConnectorApiCallWireDTO } from './connectorApiCallWire.dto.js';
 export type RunEventCategory = 'terminal' | 'content';
 export type ContentBlockErrorReason = 'cancelled' | 'parsing-error' | 'tool-error' | 'unknown';
 export type ContentBlock = {

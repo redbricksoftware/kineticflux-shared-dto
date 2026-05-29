@@ -3,7 +3,7 @@ import { plainToInstance } from 'class-transformer';
 import {
   OrgBudgetConfigDTO,
   UpdateOrgBudgetConfigDTO,
-} from '../../src/token-svc/budgetConfig.dto';
+} from '../../src/token-svc/budgetConfig.dto.js';
 
 describe('Budget config DTOs', () => {
   it('UpdateOrgBudgetConfigDTO accepts yearly-only payload', () => {

@@ -1,4 +1,4 @@
-import { formatCostCeil2 } from '../../src/shared/utils/formatCost';
+import { formatCostCeil2 } from '../../src/shared/utils/formatCost.js';
 
 describe('formatCostCeil2', () => {
   it('renders zero as $0.00', () => {

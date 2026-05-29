@@ -1,9 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Column, Entity, Index } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { RunPriorityTierENUM } from '../shared/enums/flowRun.enum';
-import { AssistModeENUM } from '../shared/enums/assistMode.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { RunPriorityTierENUM } from '../shared/enums/flowRun.enum.js';
+import { AssistModeENUM } from '../shared/enums/assistMode.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 
 @Entity('organizations')
 export class Organization {

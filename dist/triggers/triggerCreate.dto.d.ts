@@ -1,4 +1,4 @@
-import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum';
+import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 /**
  * Create-time DTO. The signing secret is generated server-side (32 random
  * bytes hex), persisted to a SecretRef, and returned plaintext **once** in

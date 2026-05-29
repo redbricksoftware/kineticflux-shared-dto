@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import type { ImpersonationElevationOutcome } from './impersonationElevation.entity';
+import type { ImpersonationElevationOutcome } from './impersonationElevation.entity.js';
 
 export class ImpersonationElevationDTO {
   @ApiProperty({ type: String, format: 'uuid' }) id: string;

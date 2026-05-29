@@ -1,4 +1,4 @@
-import type { ComponentManifestDTO } from '../component.dto';
+import type { ComponentManifestDTO } from '../component.dto.js';
 /**
  * Manifest snapshot for the Loop component (`core.loop`). Hand-authored to
  * mirror the runtime-derived manifest produced by `runner/src/engine/manifest.ts`

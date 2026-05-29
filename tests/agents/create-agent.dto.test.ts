@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CreateAgentDto } from '../../src/agents/dto/create-agent.dto';
+import { CreateAgentDto } from '../../src/agents/dto/create-agent.dto.js';
 
 async function violations(payload: unknown) {
   const dto = plainToInstance(CreateAgentDto, payload);

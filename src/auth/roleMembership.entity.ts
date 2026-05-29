@@ -1,10 +1,10 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Column, Entity, Index, JoinColumn, ManyToOne, Relation } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { Organization } from './organization.entity';
-import { Role } from './role.entity';
-import { User } from './user.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { Organization } from './organization.entity.js';
+import { Role } from './role.entity.js';
+import { User } from './user.entity.js';
 
 @Entity('role_memberships')
 @Index(['userId', 'organizationId'])

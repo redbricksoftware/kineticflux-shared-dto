@@ -4,9 +4,9 @@ import {
   CreateConnectorInstanceDTO,
   UpdateConnectorInstanceDTO,
   ConnectorInstanceRowDTO,
-} from '../../src/connectors/connectorInstance.dto';
-import { ConnectorEnvironmentENUM } from '../../src/shared/enums/connectorEnvironment.enum';
-import { CredentialTestStatusENUM } from '../../src/shared/enums/credentialTestStatus.enum';
+} from '../../src/connectors/connectorInstance.dto.js';
+import { ConnectorEnvironmentENUM } from '../../src/shared/enums/connectorEnvironment.enum.js';
+import { CredentialTestStatusENUM } from '../../src/shared/enums/credentialTestStatus.enum.js';
 
 describe('CreateConnectorInstanceDTO', () => {
   it('validates with environment field required', () => {

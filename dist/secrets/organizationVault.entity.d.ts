@@ -1,6 +1,6 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { OrgVaultStatusENUM } from '../shared/enums/orgVaultStatus.enum';
+import { Organization } from '../auth/organization.entity.js';
+import { OrgVaultStatusENUM } from '../shared/enums/orgVaultStatus.enum.js';
 export declare class OrganizationVault {
     orgVaultId: string;
     organizationId: string;

@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ConnectorAuthTypeENUM = void 0;
-var ConnectorAuthTypeENUM;
+export var ConnectorAuthTypeENUM;
 (function (ConnectorAuthTypeENUM) {
     ConnectorAuthTypeENUM["OAUTH2"] = "OAUTH2";
     ConnectorAuthTypeENUM["API_KEY"] = "API_KEY";
@@ -535,4 +532,4 @@ var ConnectorAuthTypeENUM;
      * `{ authType: 'AZURE_COSMOS_KEY', creds: { endpoint, key } }`.
      */
     ConnectorAuthTypeENUM["AZURE_COSMOS_KEY"] = "AZURE_COSMOS_KEY";
-})(ConnectorAuthTypeENUM || (exports.ConnectorAuthTypeENUM = ConnectorAuthTypeENUM = {}));
+})(ConnectorAuthTypeENUM || (ConnectorAuthTypeENUM = {}));

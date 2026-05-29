@@ -1,4 +1,4 @@
-import { FlowRowDTO } from '../../src/runs/flow.entity';
+import { FlowRowDTO } from '../../src/runs/flow.entity.js';
 
 describe('FlowRowDTO', () => {
   it('exposes the slim row shape and excludes data jsonb', () => {

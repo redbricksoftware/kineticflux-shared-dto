@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Column, Entity, Index } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 
 export type ImpersonationEndReason = 'user' | 'idle' | 'hard_cap' | 'revoked';
 

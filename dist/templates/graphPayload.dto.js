@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,26 +7,23 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.GraphPayloadDTO = exports.GRAPH_PAYLOAD_MAX_EDGES = exports.GRAPH_PAYLOAD_MAX_NODES = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-exports.GRAPH_PAYLOAD_MAX_NODES = 500;
-exports.GRAPH_PAYLOAD_MAX_EDGES = 1000;
-class GraphPayloadDTO {
+import { ApiProperty } from '@nestjs/swagger';
+import { ArrayMaxSize, IsArray } from 'class-validator';
+export const GRAPH_PAYLOAD_MAX_NODES = 500;
+export const GRAPH_PAYLOAD_MAX_EDGES = 1000;
+export class GraphPayloadDTO {
     nodes;
     edges;
 }
-exports.GraphPayloadDTO = GraphPayloadDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: 'array', items: { type: 'object' }, maxItems: exports.GRAPH_PAYLOAD_MAX_NODES }),
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ArrayMaxSize)(exports.GRAPH_PAYLOAD_MAX_NODES),
+    ApiProperty({ type: 'array', items: { type: 'object' }, maxItems: GRAPH_PAYLOAD_MAX_NODES }),
+    IsArray(),
+    ArrayMaxSize(GRAPH_PAYLOAD_MAX_NODES),
     __metadata("design:type", Array)
 ], GraphPayloadDTO.prototype, "nodes", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: 'array', items: { type: 'object' }, maxItems: exports.GRAPH_PAYLOAD_MAX_EDGES }),
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ArrayMaxSize)(exports.GRAPH_PAYLOAD_MAX_EDGES),
+    ApiProperty({ type: 'array', items: { type: 'object' }, maxItems: GRAPH_PAYLOAD_MAX_EDGES }),
+    IsArray(),
+    ArrayMaxSize(GRAPH_PAYLOAD_MAX_EDGES),
     __metadata("design:type", Array)
 ], GraphPayloadDTO.prototype, "edges", void 0);

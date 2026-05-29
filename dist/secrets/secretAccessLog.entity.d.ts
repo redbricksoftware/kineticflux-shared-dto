@@ -1,6 +1,6 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { SecretRef } from './secretRef.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { SecretRef } from './secretRef.entity.js';
 export declare enum SecretAccessActorTypeENUM {
     USER = "USER",
     WORKER = "WORKER",

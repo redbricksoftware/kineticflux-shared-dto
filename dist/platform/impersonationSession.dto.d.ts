@@ -1,4 +1,4 @@
-import type { ImpersonationEndReason } from './impersonationSession.entity';
+import type { ImpersonationEndReason } from './impersonationSession.entity.js';
 export declare class StartImpersonationBodyDTO {
     targetUserId: string;
     targetOrgId: string;

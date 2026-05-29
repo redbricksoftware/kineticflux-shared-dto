@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,11 +7,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.SftpCredentialsDTO = exports.SFTP_AUTH_MODES = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
-exports.SFTP_AUTH_MODES = [
+import { IsEnum, IsInt, IsOptional, IsString, Length, Matches, Max, Min, ValidateIf, } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+export const SFTP_AUTH_MODES = [
     'password',
     'ssh_key',
     'ssh_key_with_passphrase',
@@ -25,7 +22,7 @@ exports.SFTP_AUTH_MODES = [
  *
  * Spec: docs/superpowers/specs/2026-05-11-sftp-connector-design.md §3.3
  */
-class SftpCredentialsDTO {
+export class SftpCredentialsDTO {
     host;
     port;
     username;
@@ -35,67 +32,66 @@ class SftpCredentialsDTO {
     privateKey;
     passphrase;
 }
-exports.SftpCredentialsDTO = SftpCredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Hostname or IPv4 address of the SFTP server.', example: 'sftp.partner.example.com' }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Matches)(/^[A-Za-z0-9.-]{1,253}$/, { message: 'host must be a valid hostname or IPv4 (max 253 chars)' }),
+    ApiProperty({ description: 'Hostname or IPv4 address of the SFTP server.', example: 'sftp.partner.example.com' }),
+    IsString(),
+    Matches(/^[A-Za-z0-9.-]{1,253}$/, { message: 'host must be a valid hostname or IPv4 (max 253 chars)' }),
     __metadata("design:type", String)
 ], SftpCredentialsDTO.prototype, "host", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'TCP port. Default 22.', example: 22 }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsInt)(),
-    (0, class_validator_1.Min)(1),
-    (0, class_validator_1.Max)(65535),
+    ApiPropertyOptional({ description: 'TCP port. Default 22.', example: 22 }),
+    IsOptional(),
+    IsInt(),
+    Min(1),
+    Max(65535),
     __metadata("design:type", Number)
 ], SftpCredentialsDTO.prototype, "port", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'SFTP username.', example: 'svc_kineticflux' }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 128),
+    ApiProperty({ description: 'SFTP username.', example: 'svc_kineticflux' }),
+    IsString(),
+    Length(1, 128),
     __metadata("design:type", String)
 ], SftpCredentialsDTO.prototype, "username", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Pinned SHA256 fingerprint of the server host key. When null/omitted, the runner connects without host verification and logs an audit line. Strongly recommended in production.',
         example: 'SHA256:abc...',
         nullable: true,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.Matches)(/^SHA256:[A-Za-z0-9+/=]{32,128}$/, {
+    IsOptional(),
+    Matches(/^SHA256:[A-Za-z0-9+/=]{32,128}$/, {
         message: 'hostKeyFingerprint must look like "SHA256:<base64>"',
     }),
     __metadata("design:type", Object)
 ], SftpCredentialsDTO.prototype, "hostKeyFingerprint", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Auth mode discriminator.', enum: exports.SFTP_AUTH_MODES }),
-    (0, class_validator_1.IsEnum)(['password', 'ssh_key', 'ssh_key_with_passphrase']),
+    ApiProperty({ description: 'Auth mode discriminator.', enum: SFTP_AUTH_MODES }),
+    IsEnum(['password', 'ssh_key', 'ssh_key_with_passphrase']),
     __metadata("design:type", String)
 ], SftpCredentialsDTO.prototype, "authMode", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: "Password. Required when authMode='password'." }),
-    (0, class_validator_1.ValidateIf)((o) => o.authMode === 'password'),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 1024),
+    ApiPropertyOptional({ description: "Password. Required when authMode='password'." }),
+    ValidateIf((o) => o.authMode === 'password'),
+    IsString(),
+    Length(1, 1024),
     __metadata("design:type", String)
 ], SftpCredentialsDTO.prototype, "password", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: "PEM-encoded private key. Required when authMode includes 'ssh_key'.",
     }),
-    (0, class_validator_1.ValidateIf)((o) => o.authMode === 'ssh_key' || o.authMode === 'ssh_key_with_passphrase'),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Matches)(/^-----BEGIN /m, { message: 'privateKey must be a PEM-encoded key' }),
-    (0, class_validator_1.Length)(1, 16 * 1024),
+    ValidateIf((o) => o.authMode === 'ssh_key' || o.authMode === 'ssh_key_with_passphrase'),
+    IsString(),
+    Matches(/^-----BEGIN /m, { message: 'privateKey must be a PEM-encoded key' }),
+    Length(1, 16 * 1024),
     __metadata("design:type", String)
 ], SftpCredentialsDTO.prototype, "privateKey", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: "Passphrase for the private key. Required when authMode='ssh_key_with_passphrase'.",
     }),
-    (0, class_validator_1.ValidateIf)((o) => o.authMode === 'ssh_key_with_passphrase'),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 256),
+    ValidateIf((o) => o.authMode === 'ssh_key_with_passphrase'),
+    IsString(),
+    Length(1, 256),
     __metadata("design:type", String)
 ], SftpCredentialsDTO.prototype, "passphrase", void 0);

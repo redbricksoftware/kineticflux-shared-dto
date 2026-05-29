@@ -1,6 +1,6 @@
 // shared-dto/src/components/data-mapper/schema-config.dto.ts
 
-import type { SchemaTreeDTO } from './schema-tree.dto';
+import type { SchemaTreeDTO } from './schema-tree.dto.js';
 
 export type SchemaConfigDTO =
   | SchemaConfigSampleDTO

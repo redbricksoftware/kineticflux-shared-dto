@@ -9,8 +9,8 @@ import {
   IsString,
   ValidateNested,
 } from 'class-validator';
-import { EvalMatcherENUM } from '../shared/enums/eval-matcher.enum';
-import { EvalPresenceENUM } from '../shared/enums/eval-presence.enum';
+import { EvalMatcherENUM } from '../shared/enums/eval-matcher.enum.js';
+import { EvalPresenceENUM } from '../shared/enums/eval-presence.enum.js';
 
 export class EvalValidationRuleDTO {
   @ApiProperty({ description: 'JSONPath into expectedArgs, e.g. "$.customer.email"' })

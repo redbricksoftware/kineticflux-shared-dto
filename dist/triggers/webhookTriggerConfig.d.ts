@@ -1,4 +1,4 @@
-import { SignatureStrategyENUM } from '../shared/enums/trigger.enum';
+import { SignatureStrategyENUM } from '../shared/enums/trigger.enum.js';
 /**
  * Shape stored in `Trigger.config` (jsonb) when `kind === WEBHOOK`. Future
  * trigger kinds (SCHEDULE, QUEUE, MANUAL) will define their own config shapes

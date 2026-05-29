@@ -13,7 +13,7 @@ import {
   registerDecorator,
   ValidationOptions,
 } from 'class-validator';
-import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum';
+import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum.js';
 
 // ---------------------------------------------------------------------------
 // Discriminated sub-DTOs

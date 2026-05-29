@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEmail, IsObject, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
-import { PermissionENUM } from '../shared/enums/permission.enum';
-import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
+import { PermissionENUM } from '../shared/enums/permission.enum.js';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 
 export class LoginDTO {
   @ApiProperty({

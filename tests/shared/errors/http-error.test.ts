@@ -1,7 +1,7 @@
 import { HttpException } from '@nestjs/common';
-import { KFHttpError, HTTP_STATUS_MAP } from '../../../src/shared/errors/http-error';
-import { HttpErrorCodeENUM } from '../../../src/shared/enums/httpErrorCode.enum';
-import { isKFError } from '../../../src/shared/errors/kf-error';
+import { KFHttpError, HTTP_STATUS_MAP } from '../../../src/shared/errors/http-error.js';
+import { HttpErrorCodeENUM } from '../../../src/shared/enums/httpErrorCode.enum.js';
+import { isKFError } from '../../../src/shared/errors/kf-error.js';
 
 describe('HttpErrorCodeENUM', () => {
   it('HTTP_STATUS_MAP covers every HttpErrorCodeENUM value', () => {

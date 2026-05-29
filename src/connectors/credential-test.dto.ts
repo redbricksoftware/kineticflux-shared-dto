@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsObject, IsOptional, IsString, Min } from 'class-validator';
-import { CredentialTestStatusENUM } from '../shared/enums';
+import { CredentialTestStatusENUM } from '../shared/enums/index.js';
 
 export class CredentialTestRequestDTO {
   @ApiProperty({ description: 'Field values keyed by CredentialFieldDTO.key. SECRET-typed fields travel over TLS only.' })

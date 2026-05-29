@@ -1,7 +1,7 @@
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 
-import { FieldMappingDTO } from '../../../src/components/data-mapper/field-mapping.dto';
+import { FieldMappingDTO } from '../../../src/components/data-mapper/field-mapping.dto.js';
 
 function asDto(plain: object) {
   return plainToInstance(FieldMappingDTO, {

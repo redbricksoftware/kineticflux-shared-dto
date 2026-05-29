@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsBoolean, IsEmail, IsEnum, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
-import { RoleENUM } from '../shared/enums/role.enum';
+import { RoleENUM } from '../shared/enums/role.enum.js';
 
 export class CreateUserDTO {
   @ApiProperty({

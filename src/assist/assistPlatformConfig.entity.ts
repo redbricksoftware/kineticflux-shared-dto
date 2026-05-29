@@ -1,9 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsOptional, IsString, Length, MaxLength } from 'class-validator';
 import { Column, Entity } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { AssistProviderENUM } from '../shared/enums/assistProvider.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { AssistProviderENUM } from '../shared/enums/assistProvider.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 
 @Entity('assist_platform_configs')
 export class AssistPlatformConfig {

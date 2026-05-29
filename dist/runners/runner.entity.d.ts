@@ -1,4 +1,4 @@
-import { RunnerCapabilityENUM } from '../shared/enums/runner-capability.enum';
+import { RunnerCapabilityENUM } from '../shared/enums/runner-capability.enum.js';
 /**
  * Runner / agent registration row.
  *

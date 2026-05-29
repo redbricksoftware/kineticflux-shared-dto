@@ -1,1 +1,1 @@
-export * from './budgetExceededError.dto';
+export * from './budgetExceededError.dto.js';

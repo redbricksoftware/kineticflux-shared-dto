@@ -1,8 +1,8 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { User } from '../auth/user.entity';
-import { AlertKindENUM, AlertSeverityENUM, AlertSourceENUM } from './alert.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { User } from '../auth/user.entity.js';
+import { AlertKindENUM, AlertSeverityENUM, AlertSourceENUM } from './alert.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 /**
  * Persistent alert primitive — one row per distinct surfaced incident.
  *

@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,12 +7,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.EvalValidationResultDTO = exports.EvalFieldValidationResultDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const eval_matcher_enum_1 = require("../shared/enums/eval-matcher.enum");
-const eval_presence_enum_1 = require("../shared/enums/eval-presence.enum");
-class EvalFieldValidationResultDTO {
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { EvalMatcherENUM } from '../shared/enums/eval-matcher.enum.js';
+import { EvalPresenceENUM } from '../shared/enums/eval-presence.enum.js';
+export class EvalFieldValidationResultDTO {
     path;
     presence;
     matcher;
@@ -23,40 +20,39 @@ class EvalFieldValidationResultDTO {
     reason;
     judgeReasoning;
 }
-exports.EvalFieldValidationResultDTO = EvalFieldValidationResultDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'JSONPath into expectedArgs' }),
+    ApiProperty({ description: 'JSONPath into expectedArgs' }),
     __metadata("design:type", String)
 ], EvalFieldValidationResultDTO.prototype, "path", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_presence_enum_1.EvalPresenceENUM }),
+    ApiProperty({ enum: EvalPresenceENUM }),
     __metadata("design:type", String)
 ], EvalFieldValidationResultDTO.prototype, "presence", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_matcher_enum_1.EvalMatcherENUM }),
+    ApiProperty({ enum: EvalMatcherENUM }),
     __metadata("design:type", String)
 ], EvalFieldValidationResultDTO.prototype, "matcher", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    ApiPropertyOptional(),
     __metadata("design:type", Object)
 ], EvalFieldValidationResultDTO.prototype, "expected", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Actual value at path, or undefined if absent' }),
+    ApiPropertyOptional({ description: 'Actual value at path, or undefined if absent' }),
     __metadata("design:type", Object)
 ], EvalFieldValidationResultDTO.prototype, "actual", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Boolean)
 ], EvalFieldValidationResultDTO.prototype, "passed", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Why the rule failed (or judge reasoning if matcher=LLM_JUDGE)' }),
+    ApiPropertyOptional({ description: 'Why the rule failed (or judge reasoning if matcher=LLM_JUDGE)' }),
     __metadata("design:type", String)
 ], EvalFieldValidationResultDTO.prototype, "reason", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Free-text judge reasoning when matcher=LLM_JUDGE' }),
+    ApiPropertyOptional({ description: 'Free-text judge reasoning when matcher=LLM_JUDGE' }),
     __metadata("design:type", String)
 ], EvalFieldValidationResultDTO.prototype, "judgeReasoning", void 0);
-class EvalValidationResultDTO {
+export class EvalValidationResultDTO {
     passed;
     toolNamePassed;
     fields;
@@ -64,28 +60,27 @@ class EvalValidationResultDTO {
     payloadJudgeReasoning;
     payloadJudgeOverridden;
 }
-exports.EvalValidationResultDTO = EvalValidationResultDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'true when toolName matched + every field rule passed (after optional judge override)' }),
+    ApiProperty({ description: 'true when toolName matched + every field rule passed (after optional judge override)' }),
     __metadata("design:type", Boolean)
 ], EvalValidationResultDTO.prototype, "passed", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Whether the captured tool name matched the expected (or expected ONE_OF list)' }),
+    ApiProperty({ description: 'Whether the captured tool name matched the expected (or expected ONE_OF list)' }),
     __metadata("design:type", Boolean)
 ], EvalValidationResultDTO.prototype, "toolNamePassed", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [EvalFieldValidationResultDTO] }),
+    ApiProperty({ type: [EvalFieldValidationResultDTO] }),
     __metadata("design:type", Array)
 ], EvalValidationResultDTO.prototype, "fields", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'true if any field judge OR payload judge ran' }),
+    ApiProperty({ description: 'true if any field judge OR payload judge ran' }),
     __metadata("design:type", Boolean)
 ], EvalValidationResultDTO.prototype, "judgeUsed", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Aggregated payload-judge reasoning, if invoked' }),
+    ApiPropertyOptional({ description: 'Aggregated payload-judge reasoning, if invoked' }),
     __metadata("design:type", String)
 ], EvalValidationResultDTO.prototype, "payloadJudgeReasoning", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Whether payload judge flipped a strict-fail to pass' }),
+    ApiPropertyOptional({ description: 'Whether payload judge flipped a strict-fail to pass' }),
     __metadata("design:type", Boolean)
 ], EvalValidationResultDTO.prototype, "payloadJudgeOverridden", void 0);

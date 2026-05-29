@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,9 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.LatestVertexOutputDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
+import { ApiPropertyOptional } from '@nestjs/swagger';
 /**
  * Wire DTO for
  * `GET /organizations/:orgId/flows/:flowId/vertices/:vertexId/latest-output`.
@@ -24,14 +21,13 @@ const swagger_1 = require("@nestjs/swagger");
  * All three fields are null when no run for this (flowId, vertexId) has
  * ever produced output — the caller renders the no-run-yet state.
  */
-class LatestVertexOutputDTO {
+export class LatestVertexOutputDTO {
     flowRunId;
     output;
     capturedAt;
 }
-exports.LatestVertexOutputDTO = LatestVertexOutputDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         type: String,
         nullable: true,
         format: 'uuid',
@@ -40,7 +36,7 @@ __decorate([
     __metadata("design:type", Object)
 ], LatestVertexOutputDTO.prototype, "flowRunId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         type: Object,
         nullable: true,
         description: "The vertex's serializable output object, keyed by output handle name. " +
@@ -49,7 +45,7 @@ __decorate([
     __metadata("design:type", Object)
 ], LatestVertexOutputDTO.prototype, "output", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         type: String,
         nullable: true,
         format: 'date-time',

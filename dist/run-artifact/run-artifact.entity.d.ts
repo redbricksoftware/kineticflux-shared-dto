@@ -1,8 +1,8 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { FlowRun } from '../runs/flowRun.entity';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { DestinationKindENUM } from '../shared/enums/destination-kind.enum';
+import { Organization } from '../auth/organization.entity.js';
+import { FlowRun } from '../runs/flowRun.entity.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { DestinationKindENUM } from '../shared/enums/destination-kind.enum.js';
 /**
  * Durable metadata row created after the runner writes artifact bytes to a
  * destination. One row per file produced by a component vertex in a single run.

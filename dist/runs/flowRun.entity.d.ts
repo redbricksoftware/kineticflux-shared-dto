@@ -1,12 +1,12 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { User } from '../auth/user.entity';
-import { FlowRunKindENUM, RunPriorityTierENUM, RunStatusENUM, RunTriggerENUM } from '../shared/enums/flowRun.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
-import type { FlowGraph } from './flow.entity';
-import { Flow } from './flow.entity';
-import type { Trigger } from '../triggers/trigger.entity';
-import { FlowVersion } from './flowVersion.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { User } from '../auth/user.entity.js';
+import { FlowRunKindENUM, RunPriorityTierENUM, RunStatusENUM, RunTriggerENUM } from '../shared/enums/flowRun.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import type { FlowGraph } from './flow.entity.js';
+import { Flow } from './flow.entity.js';
+import type { Trigger } from '../triggers/trigger.entity.js';
+import { FlowVersion } from './flowVersion.entity.js';
 export declare class FlowRun {
     flowRunId: string;
     ensureFlowRunId(): void;

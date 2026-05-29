@@ -1,5 +1,6 @@
-import { RoleMembership } from './roleMembership.entity';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { Relation } from 'typeorm';
+import { RoleMembership } from './roleMembership.entity.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 export declare class User {
     userId: string;
     emailOrUserName: string;
@@ -18,6 +19,6 @@ export declare class User {
     preferredTheme?: string;
     notificationPreferences?: Record<string, unknown>;
     isAccountActive: boolean;
-    roleMemberships: RoleMembership[];
+    roleMemberships: Relation<RoleMembership[]>;
     standardFields: StandardFields;
 }

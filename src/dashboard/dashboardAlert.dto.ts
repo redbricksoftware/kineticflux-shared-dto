@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { AlertSeverityENUM } from '../alerts/alert.enum';
+import { AlertSeverityENUM } from '../alerts/alert.enum.js';
 
 /**
  * Thin per-alert row for the dashboard "Recent alerts" widget. Mapped from

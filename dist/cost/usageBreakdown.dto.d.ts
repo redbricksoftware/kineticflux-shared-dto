@@ -1,4 +1,4 @@
-import { UsageBreakdownDimensionENUM } from '../shared/enums/usageBreakdownDimension.enum';
+import { UsageBreakdownDimensionENUM } from '../shared/enums/usageBreakdownDimension.enum.js';
 export declare class UsageBreakdownItemDTO {
     key: string;
     label: string | null;

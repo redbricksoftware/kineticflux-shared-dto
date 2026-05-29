@@ -1,9 +1,9 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { Flow } from '../runs/flow.entity';
-import { FlowRun } from '../runs/flowRun.entity';
-import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum';
-import { Trigger } from './trigger.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { Flow } from '../runs/flow.entity.js';
+import { FlowRun } from '../runs/flowRun.entity.js';
+import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum.js';
+import { Trigger } from './trigger.entity.js';
 /**
  * Append-only audit row for every webhook ingress hit — accept OR reject.
  * Pruned by retention cron (Phase 3); Phase 1 just writes them.

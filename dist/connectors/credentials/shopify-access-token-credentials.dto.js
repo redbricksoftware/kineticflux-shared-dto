@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,24 +7,21 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ShopifyAccessTokenCredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-class ShopifyAccessTokenCredentialsDTO {
+import { IsString, Length, Matches } from 'class-validator';
+export class ShopifyAccessTokenCredentialsDTO {
     shop;
     accessToken;
 }
-exports.ShopifyAccessTokenCredentialsDTO = ShopifyAccessTokenCredentialsDTO;
 __decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Matches)(/^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]\.myshopify\.com$/, {
+    IsString(),
+    Matches(/^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]\.myshopify\.com$/, {
         message: 'shop must be a valid *.myshopify.com domain',
     }),
-    (0, class_validator_1.Length)(1, 128),
+    Length(1, 128),
     __metadata("design:type", String)
 ], ShopifyAccessTokenCredentialsDTO.prototype, "shop", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(10, 4096),
+    IsString(),
+    Length(10, 4096),
     __metadata("design:type", String)
 ], ShopifyAccessTokenCredentialsDTO.prototype, "accessToken", void 0);

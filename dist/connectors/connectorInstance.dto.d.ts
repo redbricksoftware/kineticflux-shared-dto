@@ -1,7 +1,7 @@
-import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
-import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum';
-import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum';
-import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum';
+import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
+import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum.js';
+import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum.js';
+import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum.js';
 export declare class CreateConnectorInstanceDTO {
     connectorId: string;
     name: string;

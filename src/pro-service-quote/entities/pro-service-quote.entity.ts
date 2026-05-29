@@ -5,14 +5,15 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
+  Relation,
   UpdateDateColumn,
 } from 'typeorm';
-import { Organization } from '../../auth/organization.entity';
-import { User } from '../../auth/user.entity';
-import { Flow } from '../../runs/flow.entity';
-import { PrimaryUuidV7Column } from '../../shared/decorators';
-import { QuoteStatusENUM } from '../../shared/enums/quote-status.enum';
-import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum';
+import { Organization } from '../../auth/organization.entity.js';
+import { User } from '../../auth/user.entity.js';
+import { Flow } from '../../runs/flow.entity.js';
+import { PrimaryUuidV7Column } from '../../shared/decorators/index.js';
+import { QuoteStatusENUM } from '../../shared/enums/quote-status.enum.js';
+import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum.js';
 
 @Entity({ name: 'pro_service_quotes' })
 @Index('ix_pro_service_quotes_org_status_created', ['organizationId', 'status', 'createdAt'])
@@ -27,21 +28,21 @@ export class ProServiceQuote {
 
   @ManyToOne(() => Organization, { onDelete: 'CASCADE', nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization!: Organization;
+  organization!: Relation<Organization>;
 
   @Column({ type: 'uuid', nullable: true })
   flowId!: string | null;
 
   @ManyToOne(() => Flow, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'flowId', referencedColumnName: 'flowId' })
-  flow!: Flow | null;
+  flow!: Relation<Flow> | null;
 
   @Column({ type: 'uuid', nullable: false })
   requesterUserId!: string;
 
   @ManyToOne(() => User, { onDelete: 'RESTRICT', nullable: false })
   @JoinColumn({ name: 'requesterUserId', referencedColumnName: 'userId' })
-  requester!: User;
+  requester!: Relation<User>;
 
   @Column({ type: 'enum', enum: QuoteStatusENUM, enumName: 'quote_status_enum', default: QuoteStatusENUM.OPEN })
   status!: QuoteStatusENUM;
@@ -51,7 +52,7 @@ export class ProServiceQuote {
 
   @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'assignedAdminUserId', referencedColumnName: 'userId' })
-  assignedAdmin!: User | null;
+  assignedAdmin!: Relation<User> | null;
 
   @Column({ type: 'integer', nullable: false })
   estimatedMinutesLow!: number;
@@ -94,7 +95,7 @@ export class ProServiceQuote {
 
   @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'closedByUserId', referencedColumnName: 'userId' })
-  closedBy!: User | null;
+  closedBy!: Relation<User> | null;
 
   @Column({ type: 'enum', enum: QuoteCloseReasonENUM, enumName: 'quote_close_reason_enum', nullable: true })
   closeReason!: QuoteCloseReasonENUM | null;

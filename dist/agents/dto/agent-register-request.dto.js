@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,24 +7,21 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AgentRegisterRequestDto = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
-class AgentRegisterRequestDto {
+import { IsString, IsUUID, MinLength, MaxLength } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+export class AgentRegisterRequestDto {
     agentId;
     registrationToken;
 }
-exports.AgentRegisterRequestDto = AgentRegisterRequestDto;
 __decorate([
-    (0, class_validator_1.IsUUID)(),
-    (0, swagger_1.ApiProperty)(),
+    IsUUID(),
+    ApiProperty(),
     __metadata("design:type", String)
 ], AgentRegisterRequestDto.prototype, "agentId", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MinLength)(64),
-    (0, class_validator_1.MaxLength)(64),
-    (0, swagger_1.ApiProperty)(),
+    IsString(),
+    MinLength(64),
+    MaxLength(64),
+    ApiProperty(),
     __metadata("design:type", String)
 ], AgentRegisterRequestDto.prototype, "registrationToken", void 0);

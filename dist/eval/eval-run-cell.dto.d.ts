@@ -1,7 +1,7 @@
-import { EvalProviderENUM } from '../shared/enums/eval-provider.enum';
-import { EvalRunCellStatusENUM } from '../shared/enums/eval-run-cell-status.enum';
-import { EvalDriverResultDTO } from './eval-driver.dto';
-import { EvalValidationResultDTO } from './eval-validation-result.dto';
+import { EvalProviderENUM } from '../shared/enums/eval-provider.enum.js';
+import { EvalRunCellStatusENUM } from '../shared/enums/eval-run-cell-status.enum.js';
+import { EvalDriverResultDTO } from './eval-driver.dto.js';
+import { EvalValidationResultDTO } from './eval-validation-result.dto.js';
 /**
  * Per-cell capture (one (test_case, model) pair, one execution attempt).
  *

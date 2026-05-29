@@ -1,6 +1,6 @@
-import { KFError, isKFError } from '../../../src/shared/errors/kf-error';
-import { EngineError, EngineValidationError, ValidationIssue } from '../../../src/shared/errors/engine-error';
-import { EngineErrorCodeENUM } from '../../../src/shared/enums/engineErrorCode.enum';
+import { KFError, isKFError } from '../../../src/shared/errors/kf-error.js';
+import { EngineError, EngineValidationError, ValidationIssue } from '../../../src/shared/errors/engine-error.js';
+import { EngineErrorCodeENUM } from '../../../src/shared/enums/engineErrorCode.enum.js';
 
 describe('EngineErrorCodeENUM', () => {
   it('has all 6 values', () => {

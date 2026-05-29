@@ -1,4 +1,4 @@
-import { KFError, isKFError, IKFError, KFErrorJSON } from '../../../src/shared/errors/kf-error';
+import { KFError, isKFError, IKFError, KFErrorJSON } from '../../../src/shared/errors/kf-error.js';
 
 class ConcreteKFError extends KFError {
   readonly code = 'TEST_CODE';

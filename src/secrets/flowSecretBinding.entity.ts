@@ -8,11 +8,11 @@ import {
   Relation,
   Unique,
 } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { Flow } from '../runs/flow.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { SecretRef } from './secretRef.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { Flow } from '../runs/flow.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { SecretRef } from './secretRef.entity.js';
 
 @Index('IX_flow_secret_bindings_secretRef_flow', ['secretRefId', 'flowId'])
 @Unique('UQ_flow_secret_bindings_flow_node_field', ['flowId', 'nodeId', 'fieldPath'])

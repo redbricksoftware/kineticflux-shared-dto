@@ -1,4 +1,4 @@
-import type { SchemaTreeDTO } from './schema-tree.dto';
+import type { SchemaTreeDTO } from './schema-tree.dto.js';
 export type SchemaConfigDTO = SchemaConfigSampleDTO | SchemaConfigSwaggerDTO | SchemaConfigManualDTO | SchemaConfigUpstreamDTO;
 /** Source side: user pasted a sample JSON (single record OR array of records). */
 export interface SchemaConfigSampleDTO {

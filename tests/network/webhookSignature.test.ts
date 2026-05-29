@@ -1,4 +1,4 @@
-import { signWebhookBody, verifyWebhookSignature, parseWebhookTimestamp } from '../../src/network/webhookSignature';
+import { signWebhookBody, verifyWebhookSignature, parseWebhookTimestamp } from '../../src/network/webhookSignature.js';
 
 describe('webhook signature', () => {
   const secret = 'whsec_test';

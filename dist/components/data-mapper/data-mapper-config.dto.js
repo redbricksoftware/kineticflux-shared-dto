@@ -1,4 +1,3 @@
-"use strict";
 // shared-dto/src/components/data-mapper/data-mapper-config.dto.ts
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -9,14 +8,12 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.DataMapperConfigDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_transformer_1 = require("class-transformer");
-const class_validator_1 = require("class-validator");
-const ai_config_dto_1 = require("./ai-config.dto");
-const dynamic_field_dto_1 = require("./dynamic-field.dto");
-const field_mapping_dto_1 = require("./field-mapping.dto");
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { IsArray, IsIn, IsObject, IsOptional, ValidateNested } from 'class-validator';
+import { AiConfigDTO } from './ai-config.dto.js';
+import { DynamicFieldDTO } from './dynamic-field.dto.js';
+import { FieldMappingDTO } from './field-mapping.dto.js';
 /**
  * The vertex-saved config object for a Data Mapper instance.
  * Persisted on `node.data.config` of the saved flow graph.
@@ -31,7 +28,7 @@ const field_mapping_dto_1 = require("./field-mapping.dto");
  * UpdateFlowDTO.data is @IsObject() and class-validator does not recurse
  * into the FlowGraph.
  */
-class DataMapperConfigDTO {
+export class DataMapperConfigDTO {
     /** Phase 1: only 'manual'. Phase 2 adds 'ai'. */
     mode;
     /**
@@ -59,51 +56,50 @@ class DataMapperConfigDTO {
     /** When 'byHash', the runtime caches output keyed by hash(input + config). Phase 1 implements. */
     cacheMode;
 }
-exports.DataMapperConfigDTO = DataMapperConfigDTO;
 __decorate([
-    (0, class_validator_1.IsIn)(['manual', 'ai']),
+    IsIn(['manual', 'ai']),
     __metadata("design:type", String)
 ], DataMapperConfigDTO.prototype, "mode", void 0);
 __decorate([
-    (0, class_validator_1.IsObject)(),
+    IsObject(),
     __metadata("design:type", Object)
 ], DataMapperConfigDTO.prototype, "source", void 0);
 __decorate([
-    (0, class_validator_1.IsObject)(),
+    IsObject(),
     __metadata("design:type", Object)
 ], DataMapperConfigDTO.prototype, "target", void 0);
 __decorate([
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ValidateNested)({ each: true }),
-    (0, class_transformer_1.Type)(() => field_mapping_dto_1.FieldMappingDTO),
+    IsArray(),
+    ValidateNested({ each: true }),
+    Type(() => FieldMappingDTO),
     __metadata("design:type", Array)
 ], DataMapperConfigDTO.prototype, "mappings", void 0);
 __decorate([
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ValidateNested)({ each: true }),
-    (0, class_transformer_1.Type)(() => dynamic_field_dto_1.DynamicFieldDTO),
+    IsArray(),
+    ValidateNested({ each: true }),
+    Type(() => DynamicFieldDTO),
     __metadata("design:type", Array)
 ], DataMapperConfigDTO.prototype, "dynamicFields", void 0);
 __decorate([
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.ValidateNested)(),
-    (0, class_transformer_1.Type)(() => ai_config_dto_1.AiConfigDTO),
-    (0, swagger_1.ApiPropertyOptional)({ type: () => ai_config_dto_1.AiConfigDTO }),
-    __metadata("design:type", ai_config_dto_1.AiConfigDTO)
+    IsOptional(),
+    ValidateNested(),
+    Type(() => AiConfigDTO),
+    ApiPropertyOptional({ type: () => AiConfigDTO }),
+    __metadata("design:type", AiConfigDTO)
 ], DataMapperConfigDTO.prototype, "ai", void 0);
 __decorate([
-    (0, class_validator_1.IsIn)(['single', 'wrapInArray']),
+    IsIn(['single', 'wrapInArray']),
     __metadata("design:type", String)
 ], DataMapperConfigDTO.prototype, "outputMode", void 0);
 __decorate([
-    (0, class_validator_1.IsIn)(['fail', 'emitEmpty', 'fallback']),
+    IsIn(['fail', 'emitEmpty', 'fallback']),
     __metadata("design:type", String)
 ], DataMapperConfigDTO.prototype, "errorMode", void 0);
 __decorate([
-    (0, class_validator_1.IsOptional)(),
+    IsOptional(),
     __metadata("design:type", Object)
 ], DataMapperConfigDTO.prototype, "fallbackPayload", void 0);
 __decorate([
-    (0, class_validator_1.IsIn)(['always', 'byHash']),
+    IsIn(['always', 'byHash']),
     __metadata("design:type", String)
 ], DataMapperConfigDTO.prototype, "cacheMode", void 0);

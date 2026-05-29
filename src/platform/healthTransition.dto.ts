@@ -1,6 +1,6 @@
 // shared-dto/src/platform/healthTransition.dto.ts
 import { ApiProperty } from '@nestjs/swagger';
-import type { HealthStatus } from './platformHealthTransition.entity';
+import type { HealthStatus } from './platformHealthTransition.entity.js';
 
 export class HealthTransitionDTO {
   @ApiProperty({ type: String, format: 'uuid' }) id: string;

@@ -1,4 +1,4 @@
-import type { FlowGraph } from '../runs/flow.entity';
+import type { FlowGraph } from '../runs/flow.entity.js';
 export declare class CostEstimateRequestDTO {
     flowData: FlowGraph;
     sampleSizesByVertexId: Record<string, number>;

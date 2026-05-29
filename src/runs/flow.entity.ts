@@ -13,8 +13,8 @@ import {
   type ValidationOptions,
   type ValidatorConstraintInterface,
 } from 'class-validator';
-import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto';
-import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
+import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto.js';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 import {
   Column,
   Entity,
@@ -24,11 +24,11 @@ import {
   Relation,
 } from 'typeorm';
 import type { Edge as RFEdge, Node as RFNode, ReactFlowJsonObject } from '@xyflow/react';
-import { Organization } from '../auth/organization.entity';
-import { User } from '../auth/user.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { Template } from '../templates/template.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { User } from '../auth/user.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { Template } from '../templates/template.entity.js';
 
 export type FlowNodeData = Record<string, unknown>;
 export type FlowNode = RFNode<FlowNodeData>;

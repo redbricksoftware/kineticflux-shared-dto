@@ -1,4 +1,4 @@
-import { TokenApiKeyScopeENUM } from '../shared/enums/tokenApiKeyScope.enum';
+import { TokenApiKeyScopeENUM } from '../shared/enums/tokenApiKeyScope.enum.js';
 export declare class CreateOrgApiKeyDTO {
     name: string;
 }

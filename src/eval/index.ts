@@ -7,18 +7,18 @@
 // break eval-svc's build. Consolidation onto a single family is owned by Lane E
 // (eval-svc call-site migration first, then prune the dead exports here). Do not
 // remove exports from this barrel without that coordinated change.
-export * from './eval-test-case.entity';
-export * from './eval-test-case-tool.entity';
-export * from './eval-validation-rule.dto';
-export * from './eval-test-case.dto';
-export * from './eval-driver.dto';
-export * from './eval-validation-result.dto';
-export * from './eval-dry-run.dto';
-export * from './eval-run-cell.dto';
-export * from './model-selection.dto';
-export * from './test-case.dto';
-export * from './run.dto';
-export * from './run-cell.dto';
-export * from './catalog.dto';
-export * from './eval-settings.dto';
-export * from './create-cell-on-run.dto';
+export * from './eval-test-case.entity.js';
+export * from './eval-test-case-tool.entity.js';
+export * from './eval-validation-rule.dto.js';
+export * from './eval-test-case.dto.js';
+export * from './eval-driver.dto.js';
+export * from './eval-validation-result.dto.js';
+export * from './eval-dry-run.dto.js';
+export * from './eval-run-cell.dto.js';
+export * from './model-selection.dto.js';
+export * from './test-case.dto.js';
+export * from './run.dto.js';
+export * from './run-cell.dto.js';
+export * from './catalog.dto.js';
+export * from './eval-settings.dto.js';
+export * from './create-cell-on-run.dto.js';

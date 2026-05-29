@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { PostRunTerminalDTO } from '../../src/runs/postRunTerminal.dto';
+import { PostRunTerminalDTO } from '../../src/runs/postRunTerminal.dto.js';
 
 async function violations(payload: unknown) {
   const dto = plainToInstance(PostRunTerminalDTO, payload);

@@ -4,8 +4,8 @@ import {
   BudgetCheckDTO,
   BudgetVerdictDTO,
   EstimateDTO,
-} from '../../src/token-svc/budgetCheck.dto';
-import { TokenBudgetBlockerENUM } from '../../src/shared/enums/tokenBudgetBlocker.enum';
+} from '../../src/token-svc/budgetCheck.dto.js';
+import { TokenBudgetBlockerENUM } from '../../src/shared/enums/tokenBudgetBlocker.enum.js';
 
 describe('Budget check DTOs', () => {
   it('BudgetCheckDTO accepts a payload without an estimate', () => {

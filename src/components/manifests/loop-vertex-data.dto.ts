@@ -1,4 +1,4 @@
-import type { FlowNodeData } from '../../runs/flow.entity';
+import type { FlowNodeData } from '../../runs/flow.entity.js';
 
 /**
  * Typed sub-shape for the `data` field on a Loop vertex (componentId

@@ -8,12 +8,12 @@ import {
   Relation,
   Unique,
 } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { Flow } from '../runs/flow.entity';
-import { SecretRef } from '../secrets/secretRef.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { TriggerKindENUM } from '../shared/enums/trigger.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { Flow } from '../runs/flow.entity.js';
+import { SecretRef } from '../secrets/secretRef.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { TriggerKindENUM } from '../shared/enums/trigger.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 
 /**
  * A Trigger initiates a flow run from outside the executor. Each row maps

@@ -3,7 +3,7 @@ import { plainToInstance } from 'class-transformer';
 import {
   OrgWebhooksDTO,
   UpdateOrgWebhooksDTO,
-} from '../../src/token-svc/webhookConfig.dto';
+} from '../../src/token-svc/webhookConfig.dto.js';
 
 describe('Webhook config DTOs', () => {
   it('UpdateOrgWebhooksDTO accepts a full payload', () => {

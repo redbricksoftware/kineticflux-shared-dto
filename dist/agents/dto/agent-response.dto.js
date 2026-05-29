@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,11 +7,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AgentResponseDto = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const agent_status_enum_1 = require("../../shared/enums/agent-status.enum");
-class AgentResponseDto {
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { AgentStatusENUM } from '../../shared/enums/agent-status.enum.js';
+export class AgentResponseDto {
     agentId;
     organizationId;
     name;
@@ -26,52 +23,51 @@ class AgentResponseDto {
     createdDate;
     updatedDate;
 }
-exports.AgentResponseDto = AgentResponseDto;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", String)
 ], AgentResponseDto.prototype, "agentId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", String)
 ], AgentResponseDto.prototype, "organizationId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", String)
 ], AgentResponseDto.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    ApiPropertyOptional(),
     __metadata("design:type", Object)
 ], AgentResponseDto.prototype, "description", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: agent_status_enum_1.AgentStatusENUM }),
+    ApiProperty({ enum: AgentStatusENUM }),
     __metadata("design:type", String)
 ], AgentResponseDto.prototype, "status", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    ApiPropertyOptional(),
     __metadata("design:type", Object)
 ], AgentResponseDto.prototype, "lastConnectedAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    ApiPropertyOptional(),
     __metadata("design:type", Object)
 ], AgentResponseDto.prototype, "lastConnectedFromIp", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    ApiPropertyOptional(),
     __metadata("design:type", Object)
 ], AgentResponseDto.prototype, "lastDisconnectedAt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Number)
 ], AgentResponseDto.prototype, "runsMaxConcurrent", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ type: [String] }),
+    ApiPropertyOptional({ type: [String] }),
     __metadata("design:type", Object)
 ], AgentResponseDto.prototype, "egressIpAllowlist", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Date)
 ], AgentResponseDto.prototype, "createdDate", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Date)
 ], AgentResponseDto.prototype, "updatedDate", void 0);

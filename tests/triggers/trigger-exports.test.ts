@@ -9,7 +9,7 @@ import {
   WebhookDelivery,
   WebhookDeliveryResultENUM,
   WebhookTriggerConfigDTO,
-} from '../../src/index';
+} from '../../src/index.js';
 import { DECORATORS } from '@nestjs/swagger';
 
 describe('triggers barrel exports', () => {

@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.SfmcOAuth2CredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsString, Length, Matches } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials supplied by the user in the Salesforce Marketing Cloud (SFMC)
  * connector modal.
@@ -47,44 +44,43 @@ const swagger_1 = require("@nestjs/swagger");
  *
  * Docs: https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/access-token-s2s.html
  */
-class SfmcOAuth2CredentialsDTO {
+export class SfmcOAuth2CredentialsDTO {
     subdomain;
     clientId;
     clientSecret;
 }
-exports.SfmcOAuth2CredentialsDTO = SfmcOAuth2CredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'SFMC Tenant-Specific Subdomain (TSSD) — the per-tenant identifier that forms the auth endpoint URL. ' +
             'Starts with "mc" followed by alphanumeric characters (e.g. mc0123456789). ' +
             'Found in Setup → Company Settings → Account Details under "Tenant Specific Mid" or ' +
             '"Authentication Base URI" (strip the leading "https://" and trailing ".auth.marketingcloudapis.com").',
         example: 'mc0123456789',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 30),
-    (0, class_validator_1.Matches)(/^mc[a-z0-9]+$/i, {
+    IsString(),
+    Length(1, 30),
+    Matches(/^mc[a-z0-9]+$/i, {
         message: 'subdomain must start with "mc" followed by alphanumeric characters only (e.g. mc0123456789)',
     }),
     __metadata("design:type", String)
 ], SfmcOAuth2CredentialsDTO.prototype, "subdomain", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Client ID for the SFMC installed package. ' +
             'Found in Setup → Apps → Installed Packages → your package → API Integration.',
         example: 'a1b2c3d4e5f6g7h8i9j0klmno',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 200),
+    IsString(),
+    Length(1, 200),
     __metadata("design:type", String)
 ], SfmcOAuth2CredentialsDTO.prototype, "clientId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Client Secret for the SFMC installed package (sensitive — stored in Vault). ' +
             'Found alongside the Client ID in Setup → Apps → Installed Packages → your package.',
         example: 'AbCdEfGhIjKlMnOpQrStUvWxYz0123456789',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 300),
+    IsString(),
+    Length(1, 300),
     __metadata("design:type", String)
 ], SfmcOAuth2CredentialsDTO.prototype, "clientSecret", void 0);

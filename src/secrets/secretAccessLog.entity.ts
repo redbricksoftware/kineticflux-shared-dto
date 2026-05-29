@@ -7,9 +7,9 @@ import {
   ManyToOne,
   Relation,
 } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { SecretRef } from './secretRef.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { SecretRef } from './secretRef.entity.js';
 
 export enum SecretAccessActorTypeENUM {
   USER = 'USER',

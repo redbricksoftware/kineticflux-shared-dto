@@ -1,4 +1,4 @@
-import { AssistToolNameENUM } from './assist-tool-name.enum';
+import { AssistToolNameENUM } from './assist-tool-name.enum.js';
 export type AssistFormFieldKind = 'text' | 'secret' | 'select' | 'connectorInstance';
 export interface AssistFormSelectOption {
     value: string;

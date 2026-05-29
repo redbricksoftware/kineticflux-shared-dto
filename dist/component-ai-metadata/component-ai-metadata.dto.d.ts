@@ -1,4 +1,4 @@
-import { ComponentAIMetadataSourceENUM } from './component-ai-metadata-source.enum';
+import { ComponentAIMetadataSourceENUM } from './component-ai-metadata-source.enum.js';
 export declare class ComponentAIMetadataRowDTO {
     componentId: string;
     /** null when isOrphan === true (manifest no longer registers this componentId). */

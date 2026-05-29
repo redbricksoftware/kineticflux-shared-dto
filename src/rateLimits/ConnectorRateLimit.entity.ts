@@ -8,9 +8,9 @@ import {
   Relation,
   Unique,
 } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { Connector } from '../connectors/connector.entity';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { Connector } from '../connectors/connector.entity.js';
 
 /**
  * Catalog of vendor-published rate limits.

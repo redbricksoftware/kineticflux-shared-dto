@@ -1,4 +1,4 @@
-import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum';
+import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
 export declare class EstimateDTO {
     inputTokens: string;
     outputTokens: string;

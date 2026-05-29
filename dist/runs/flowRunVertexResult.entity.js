@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,15 +7,13 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.FlowRunVertexResult = void 0;
-const typeorm_1 = require("typeorm");
-const organization_entity_1 = require("../auth/organization.entity");
-const decorators_1 = require("../shared/decorators");
-const uuid_1 = require("../shared/uuid");
-const flowRunVertexResult_enum_1 = require("../shared/enums/flowRunVertexResult.enum");
-const standardField_entity_1 = require("../shared/models/standardField.entity");
-const flowRun_entity_1 = require("./flowRun.entity");
+import { BeforeInsert, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
+import { Organization } from '../auth/organization.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { uuidv7 } from '../shared/uuid.js';
+import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { FlowRun } from './flowRun.entity.js';
 /**
  * Durable per-vertex execution metadata for a single FlowRun. Populated by
  * the svc-side XREADGROUP consumer (`RunEventsConsumerService`) reading the
@@ -35,7 +32,7 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     // consistent with FlowRun (previously diverged: it used randomUUID/uuidv4).
     ensureId() {
         if (!this.flowRunVertexResultId) {
-            this.flowRunVertexResultId = (0, uuid_1.uuidv7)();
+            this.flowRunVertexResultId = uuidv7();
         }
     }
     organizationId;
@@ -112,171 +109,171 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     updatedAt;
     standardFields;
 };
-exports.FlowRunVertexResult = FlowRunVertexResult;
 __decorate([
-    (0, decorators_1.PrimaryUuidV7Column)(),
+    PrimaryUuidV7Column(),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "flowRunVertexResultId", void 0);
 __decorate([
-    (0, typeorm_1.BeforeInsert)(),
+    BeforeInsert(),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], FlowRunVertexResult.prototype, "ensureId", null);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
+    Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "organizationId", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => organization_entity_1.Organization, { nullable: false, onDelete: 'CASCADE' }),
-    (0, typeorm_1.JoinColumn)({ name: 'organizationId', referencedColumnName: 'organizationId' }),
+    ManyToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' }),
+    JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "organization", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'uuid', nullable: false }),
+    Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "flowRunId", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => flowRun_entity_1.FlowRun, { nullable: false, onDelete: 'CASCADE' }),
-    (0, typeorm_1.JoinColumn)({ name: 'flowRunId', referencedColumnName: 'flowRunId' }),
+    ManyToOne(() => FlowRun, { nullable: false, onDelete: 'CASCADE' }),
+    JoinColumn({ name: 'flowRunId', referencedColumnName: 'flowRunId' }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "flowRun", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: false }),
+    Column({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "vertexId", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "loopVertexId", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'int', nullable: true }),
+    Column({ type: 'int', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "iterationIndex", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'int', nullable: true }),
+    Column({ type: 'int', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "iterationTotal", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: false }),
+    Column({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "componentId", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "vendor", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'enum', enum: flowRunVertexResult_enum_1.VertexResultStatusENUM, nullable: false }),
+    Column({ type: 'enum', enum: VertexResultStatusENUM, nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "status", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "startedAt", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "finishedAt", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'int', nullable: true }),
+    Column({ type: 'int', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "durationMs", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
+    Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "inputSummary", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
+    Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "outputSummary", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true, select: false }),
+    Column({ type: 'jsonb', nullable: true, select: false }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "inputPayload", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true, select: false }),
+    Column({ type: 'jsonb', nullable: true, select: false }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "outputPayload", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "payloadPurgedAt", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
+    Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "error", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "skipReason", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "reusedFromRunId", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'bigint', nullable: false }),
+    Column({ type: 'bigint', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "eventSeq", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "inputTokens", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "outputTokens", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "cacheCreationTokens", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "cacheReadTokens", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'bigint', nullable: false, default: 0 }),
+    Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "costMicros", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "usageEventId", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "modelSlug", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "providerSlug", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "usageOccurredAt", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'bigint', array: true, nullable: false, default: () => "'{}'::bigint[]" }),
+    Column({ type: 'bigint', array: true, nullable: false, default: () => "'{}'::bigint[]" }),
     __metadata("design:type", Array)
 ], FlowRunVertexResult.prototype, "appliedEventSeqs", void 0);
 __decorate([
-    (0, typeorm_1.CreateDateColumn)({ type: 'timestamptz', name: 'createdAt' }),
+    CreateDateColumn({ type: 'timestamptz', name: 'createdAt' }),
     __metadata("design:type", Date)
 ], FlowRunVertexResult.prototype, "createdAt", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "updatedAt", void 0);
 __decorate([
-    (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
-    __metadata("design:type", standardField_entity_1.StandardFields)
+    Column(() => StandardFields, { prefix: false }),
+    __metadata("design:type", StandardFields)
 ], FlowRunVertexResult.prototype, "standardFields", void 0);
-exports.FlowRunVertexResult = FlowRunVertexResult = __decorate([
-    (0, typeorm_1.Entity)('flow_run_vertex_results'),
-    (0, typeorm_1.Index)(['flowRunId', 'eventSeq']),
-    (0, typeorm_1.Index)(['organizationId', 'createdAt']),
-    (0, typeorm_1.Index)(['componentId', 'status', 'createdAt'])
+FlowRunVertexResult = __decorate([
+    Entity('flow_run_vertex_results'),
+    Index(['flowRunId', 'eventSeq']),
+    Index(['organizationId', 'createdAt']),
+    Index(['componentId', 'status', 'createdAt'])
     // Note: The unique constraint on (flowRunId, vertexId, iterationIndex) is created in a raw migration
     // using NULLS NOT DISTINCT so that NULL iterationIndex values (non-loop vertices) are treated
     // as equal for deduplication purposes.
     ,
-    (0, typeorm_1.Index)('idx_flow_run_vertex_result_run_vertex_iter', ['flowRunId', 'vertexId', 'iterationIndex'])
+    Index('idx_flow_run_vertex_result_run_vertex_iter', ['flowRunId', 'vertexId', 'iterationIndex'])
 ], FlowRunVertexResult);
+export { FlowRunVertexResult };

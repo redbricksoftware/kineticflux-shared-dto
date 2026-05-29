@@ -1,6 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.EvalMatcherENUM = void 0;
 /**
  * Field-value matcher for eval validation (spec §6.1).
  * EQUALS — strict deep-equal of value at path.
@@ -10,7 +7,7 @@ exports.EvalMatcherENUM = void 0;
  * JSONPATH_EQUALS — run a JSONPath query in actual and compare to expected.
  * LLM_JUDGE — semantic equivalence via judge model.
  */
-var EvalMatcherENUM;
+export var EvalMatcherENUM;
 (function (EvalMatcherENUM) {
     EvalMatcherENUM["EQUALS"] = "EQUALS";
     EvalMatcherENUM["CONTAINS"] = "CONTAINS";
@@ -18,4 +15,4 @@ var EvalMatcherENUM;
     EvalMatcherENUM["ONE_OF"] = "ONE_OF";
     EvalMatcherENUM["JSONPATH_EQUALS"] = "JSONPATH_EQUALS";
     EvalMatcherENUM["LLM_JUDGE"] = "LLM_JUDGE";
-})(EvalMatcherENUM || (exports.EvalMatcherENUM = EvalMatcherENUM = {}));
+})(EvalMatcherENUM || (EvalMatcherENUM = {}));

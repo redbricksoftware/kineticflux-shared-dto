@@ -1,4 +1,4 @@
-import type { ImpersonationElevationOutcome } from './impersonationElevation.entity';
+import type { ImpersonationElevationOutcome } from './impersonationElevation.entity.js';
 export declare class ImpersonationElevationDTO {
     id: string;
     sessionId: string;

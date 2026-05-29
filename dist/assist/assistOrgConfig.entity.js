@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,15 +7,13 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AssistOrgConfigViewDTO = exports.UpdateAssistOrgConfigDTO = exports.AssistOrgConfig = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-const typeorm_1 = require("typeorm");
-const organization_entity_1 = require("../auth/organization.entity");
-const assistMode_enum_1 = require("../shared/enums/assistMode.enum");
-const assistProvider_enum_1 = require("../shared/enums/assistProvider.enum");
-const standardField_entity_1 = require("../shared/models/standardField.entity");
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsEnum, IsOptional, IsString, IsUrl, Length, MaxLength } from 'class-validator';
+import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
+import { Organization } from '../auth/organization.entity.js';
+import { AssistModeENUM } from '../shared/enums/assistMode.enum.js';
+import { AssistProviderENUM } from '../shared/enums/assistProvider.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 let AssistOrgConfig = class AssistOrgConfig {
     organizationId;
     organization;
@@ -27,149 +24,148 @@ let AssistOrgConfig = class AssistOrgConfig {
     updatedByUserId;
     standardFields;
 };
-exports.AssistOrgConfig = AssistOrgConfig;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Organization that owns this Assist config row (1:1 with Organization).',
         example: 'a0a0a0a0-1111-2222-3333-444444444444',
         type: String,
         format: 'uuid',
     }),
-    (0, typeorm_1.PrimaryColumn)({ type: 'uuid' }),
+    PrimaryColumn({ type: 'uuid' }),
     __metadata("design:type", String)
 ], AssistOrgConfig.prototype, "organizationId", void 0);
 __decorate([
-    (0, typeorm_1.OneToOne)(() => organization_entity_1.Organization, { nullable: false, onDelete: 'CASCADE' }),
-    (0, typeorm_1.JoinColumn)({ name: 'organizationId', referencedColumnName: 'organizationId' }),
+    OneToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' }),
+    JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' }),
     __metadata("design:type", Object)
 ], AssistOrgConfig.prototype, "organization", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'LLM provider for this org-scoped Assist configuration.',
-        enum: assistProvider_enum_1.AssistProviderENUM,
+        enum: AssistProviderENUM,
         enumName: 'AssistProviderENUM',
-        example: assistProvider_enum_1.AssistProviderENUM.ANTHROPIC,
+        example: AssistProviderENUM.ANTHROPIC,
     }),
-    (0, typeorm_1.Column)({ type: 'enum', enum: assistProvider_enum_1.AssistProviderENUM, nullable: false }),
+    Column({ type: 'enum', enum: AssistProviderENUM, nullable: false }),
     __metadata("design:type", String)
 ], AssistOrgConfig.prototype, "provider", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Curated provider-specific model id.',
         example: 'claude-opus-4-7',
         type: String,
     }),
-    (0, typeorm_1.Column)({ type: 'text', nullable: false }),
+    Column({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], AssistOrgConfig.prototype, "modelId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'SecretRef id pointing at the encrypted API key in Vault. Null when mode=PLATFORM_KEY.',
         example: 'b1b1b1b1-2222-3333-4444-555555555555',
         type: String,
         format: 'uuid',
         nullable: true,
     }),
-    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], AssistOrgConfig.prototype, "apiKeySecretRefId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Provider base URL override (used by Ollama). Null falls back to provider default.',
         example: 'http://localhost:11434',
         type: String,
         nullable: true,
     }),
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], AssistOrgConfig.prototype, "baseUrl", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'User who last updated this config.',
         example: 'c1c1c1c1-2222-3333-4444-555555555555',
         type: String,
         format: 'uuid',
         nullable: true,
     }),
-    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], AssistOrgConfig.prototype, "updatedByUserId", void 0);
 __decorate([
-    (0, typeorm_1.Column)(() => standardField_entity_1.StandardFields, { prefix: false }),
-    __metadata("design:type", standardField_entity_1.StandardFields)
+    Column(() => StandardFields, { prefix: false }),
+    __metadata("design:type", StandardFields)
 ], AssistOrgConfig.prototype, "standardFields", void 0);
-exports.AssistOrgConfig = AssistOrgConfig = __decorate([
-    (0, typeorm_1.Entity)('assist_org_configs')
+AssistOrgConfig = __decorate([
+    Entity('assist_org_configs')
 ], AssistOrgConfig);
-class UpdateAssistOrgConfigDTO {
+export { AssistOrgConfig };
+export class UpdateAssistOrgConfigDTO {
     mode;
     provider;
     modelId;
     apiKey;
     baseUrl;
 }
-exports.UpdateAssistOrgConfigDTO = UpdateAssistOrgConfigDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Mode transition; validated server-side per the transition matrix.',
-        enum: assistMode_enum_1.AssistModeENUM,
+        enum: AssistModeENUM,
         enumName: 'AssistModeENUM',
-        example: assistMode_enum_1.AssistModeENUM.ORG_KEY,
+        example: AssistModeENUM.ORG_KEY,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsEnum)(assistMode_enum_1.AssistModeENUM),
+    IsOptional(),
+    IsEnum(AssistModeENUM),
     __metadata("design:type", String)
 ], UpdateAssistOrgConfigDTO.prototype, "mode", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Honored only when target mode is ORG_KEY.',
-        enum: assistProvider_enum_1.AssistProviderENUM,
+        enum: AssistProviderENUM,
         enumName: 'AssistProviderENUM',
-        example: assistProvider_enum_1.AssistProviderENUM.ANTHROPIC,
+        example: AssistProviderENUM.ANTHROPIC,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsEnum)(assistProvider_enum_1.AssistProviderENUM),
+    IsOptional(),
+    IsEnum(AssistProviderENUM),
     __metadata("design:type", String)
 ], UpdateAssistOrgConfigDTO.prototype, "provider", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Curated model id; honored only when target mode is ORG_KEY.',
         example: 'claude-opus-4-7',
         type: String,
         maxLength: 100,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(100),
+    IsOptional(),
+    IsString(),
+    MaxLength(100),
     __metadata("design:type", String)
 ], UpdateAssistOrgConfigDTO.prototype, "modelId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Plaintext API key. Honored only when target mode is ORG_KEY. Encrypted at rest.',
         example: '<api-key-placeholder>',
         type: String,
         minLength: 1,
         maxLength: 1024,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 1024),
+    IsOptional(),
+    IsString(),
+    Length(1, 1024),
     __metadata("design:type", String)
 ], UpdateAssistOrgConfigDTO.prototype, "apiKey", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Base URL for Ollama. Defaults to http://localhost:11434 at resolve time.',
         example: 'http://localhost:11434',
         type: String,
         maxLength: 500,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(500),
-    (0, class_validator_1.IsUrl)({ require_protocol: true, protocols: ['http', 'https'], require_tld: false }),
+    IsOptional(),
+    IsString(),
+    MaxLength(500),
+    IsUrl({ require_protocol: true, protocols: ['http', 'https'], require_tld: false }),
     __metadata("design:type", String)
 ], UpdateAssistOrgConfigDTO.prototype, "baseUrl", void 0);
-class AssistOrgConfigViewDTO {
+export class AssistOrgConfigViewDTO {
     mode;
     provider;
     modelId;
@@ -177,28 +173,27 @@ class AssistOrgConfigViewDTO {
     updatedAt;
     baseUrl;
 }
-exports.AssistOrgConfigViewDTO = AssistOrgConfigViewDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Effective Assist mode for this organization.',
-        enum: assistMode_enum_1.AssistModeENUM,
+        enum: AssistModeENUM,
         enumName: 'AssistModeENUM',
-        example: assistMode_enum_1.AssistModeENUM.PLATFORM_KEY,
+        example: AssistModeENUM.PLATFORM_KEY,
     }),
     __metadata("design:type", String)
 ], AssistOrgConfigViewDTO.prototype, "mode", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Resolved provider (null when mode=DISABLED or no row exists).',
-        enum: assistProvider_enum_1.AssistProviderENUM,
+        enum: AssistProviderENUM,
         enumName: 'AssistProviderENUM',
-        example: assistProvider_enum_1.AssistProviderENUM.ANTHROPIC,
+        example: AssistProviderENUM.ANTHROPIC,
         nullable: true,
     }),
     __metadata("design:type", Object)
 ], AssistOrgConfigViewDTO.prototype, "provider", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Resolved curated model id (null when mode=DISABLED).',
         example: 'claude-opus-4-7',
         type: String,
@@ -207,7 +202,7 @@ __decorate([
     __metadata("design:type", Object)
 ], AssistOrgConfigViewDTO.prototype, "modelId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'True when an org-level API key is configured. The key itself is never returned.',
         example: false,
         type: Boolean,
@@ -215,7 +210,7 @@ __decorate([
     __metadata("design:type", Boolean)
 ], AssistOrgConfigViewDTO.prototype, "hasApiKey", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'ISO-8601 timestamp of the last config update.',
         example: '2026-05-09T12:00:00.000Z',
         type: String,
@@ -225,7 +220,7 @@ __decorate([
     __metadata("design:type", Object)
 ], AssistOrgConfigViewDTO.prototype, "updatedAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Resolved base URL (Ollama). Null when not applicable.',
         example: 'http://localhost:11434',
         type: String,

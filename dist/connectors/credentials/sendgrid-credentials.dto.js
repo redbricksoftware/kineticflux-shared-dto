@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.SendgridCredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsString, Length, Matches } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials for a SendGrid ConnectorInstance.
  *
@@ -31,18 +28,17 @@ const swagger_1 = require("@nestjs/swagger");
  *
  * Spec: meta/todo_and_plans/2026-05-19-standalone-component-credential-migration-plan.md §Phase 4
  */
-class SendgridCredentialsDTO {
+export class SendgridCredentialsDTO {
     apiKey;
 }
-exports.SendgridCredentialsDTO = SendgridCredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'SendGrid API key (starts with SG.). Stored as a secret.',
         example: 'SG.xxxxxxxxxxxxxxxxxxxxxx.yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(20, 256),
-    (0, class_validator_1.Matches)(/^SG\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/, {
+    IsString(),
+    Length(20, 256),
+    Matches(/^SG\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/, {
         message: 'apiKey must be a SendGrid API key in the form SG.<id>.<secret>',
     }),
     __metadata("design:type", String)

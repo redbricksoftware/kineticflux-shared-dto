@@ -1,5 +1,5 @@
-import type { CommonInputFields } from '../component.dto';
-import { InputTypeENUM } from '../../shared/enums/inputType.enum';
+import type { CommonInputFields } from '../component.dto.js';
+import { InputTypeENUM } from '../../shared/enums/inputType.enum.js';
 /**
  * Input variant for the Data Mapper component's saved configuration.
  *

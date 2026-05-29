@@ -1,5 +1,5 @@
-import { AssistProviderENUM } from '../shared/enums/assistProvider.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { AssistProviderENUM } from '../shared/enums/assistProvider.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 export declare class AssistPlatformConfig {
     assistPlatformConfigId: string;
     provider: AssistProviderENUM;

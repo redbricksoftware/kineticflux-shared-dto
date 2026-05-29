@@ -1,4 +1,4 @@
-import { SubmitAssistFormDTO } from './submit-assist-form.dto';
+import { SubmitAssistFormDTO } from './submit-assist-form.dto.js';
 /**
  * Body of `POST /organizations/:orgId/flows/:flowId/assist/messages`.
  *

@@ -1,4 +1,4 @@
-import { BuiltinOpENUM } from './builtin-op.enum';
+import { BuiltinOpENUM } from './builtin-op.enum.js';
 export type TransformStepDTO = TransformStepBuiltinDTO | TransformStepJsDTO;
 export declare class TransformStepBuiltinDTO {
     kind: 'builtin';

@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,89 +7,84 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.WebhookDeliverabilitySnapshotDTO = exports.OutboundDlqRowDTO = exports.VendorRowDTO = exports.InboundKpiDTO = exports.InboundRollupBucketDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-const class_transformer_1 = require("class-transformer");
-const trigger_enum_1 = require("../shared/enums/trigger.enum");
-class InboundRollupBucketDTO {
+import { ApiProperty } from '@nestjs/swagger';
+import { IsArray, IsIn, IsInt, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum.js';
+export class InboundRollupBucketDTO {
     hourStart;
     accepted;
     rejected;
 }
-exports.InboundRollupBucketDTO = InboundRollupBucketDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], InboundRollupBucketDTO.prototype, "hourStart", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsInt)(),
+    ApiProperty(),
+    IsInt(),
     __metadata("design:type", Number)
 ], InboundRollupBucketDTO.prototype, "accepted", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsInt)(),
+    ApiProperty(),
+    IsInt(),
     __metadata("design:type", Number)
 ], InboundRollupBucketDTO.prototype, "rejected", void 0);
-class InboundKpiDTO {
+export class InboundKpiDTO {
     total;
     accepted;
     rejected;
 }
-exports.InboundKpiDTO = InboundKpiDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsInt)(),
+    ApiProperty(),
+    IsInt(),
     __metadata("design:type", Number)
 ], InboundKpiDTO.prototype, "total", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsInt)(),
+    ApiProperty(),
+    IsInt(),
     __metadata("design:type", Number)
 ], InboundKpiDTO.prototype, "accepted", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsInt)(),
+    ApiProperty(),
+    IsInt(),
     __metadata("design:type", Number)
 ], InboundKpiDTO.prototype, "rejected", void 0);
-class VendorRowDTO {
+export class VendorRowDTO {
     vendor;
     total;
     accepted;
     rejected;
     topRejectReason;
 }
-exports.VendorRowDTO = VendorRowDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], VendorRowDTO.prototype, "vendor", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsInt)(),
+    ApiProperty(),
+    IsInt(),
     __metadata("design:type", Number)
 ], VendorRowDTO.prototype, "total", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsInt)(),
+    ApiProperty(),
+    IsInt(),
     __metadata("design:type", Number)
 ], VendorRowDTO.prototype, "accepted", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsInt)(),
+    ApiProperty(),
+    IsInt(),
     __metadata("design:type", Number)
 ], VendorRowDTO.prototype, "rejected", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: trigger_enum_1.WebhookDeliveryResultENUM, nullable: true }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsIn)(Object.values(trigger_enum_1.WebhookDeliveryResultENUM)),
+    ApiProperty({ enum: WebhookDeliveryResultENUM, nullable: true }),
+    IsOptional(),
+    IsIn(Object.values(WebhookDeliveryResultENUM)),
     __metadata("design:type", Object)
 ], VendorRowDTO.prototype, "topRejectReason", void 0);
-class OutboundDlqRowDTO {
+export class OutboundDlqRowDTO {
     webhookDeliveryId;
     organizationId;
     organizationName;
@@ -102,99 +96,97 @@ class OutboundDlqRowDTO {
     errorMessage;
     receivedAt;
 }
-exports.OutboundDlqRowDTO = OutboundDlqRowDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], OutboundDlqRowDTO.prototype, "webhookDeliveryId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], OutboundDlqRowDTO.prototype, "organizationId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ nullable: true }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", Object)
 ], OutboundDlqRowDTO.prototype, "organizationName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ nullable: true }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", Object)
 ], OutboundDlqRowDTO.prototype, "flowId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ nullable: true }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", Object)
 ], OutboundDlqRowDTO.prototype, "flowName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ nullable: true }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", Object)
 ], OutboundDlqRowDTO.prototype, "flowRunId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsInt)(),
+    ApiProperty(),
+    IsInt(),
     __metadata("design:type", Number)
 ], OutboundDlqRowDTO.prototype, "status", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: trigger_enum_1.WebhookDeliveryResultENUM }),
-    (0, class_validator_1.IsIn)(Object.values(trigger_enum_1.WebhookDeliveryResultENUM)),
+    ApiProperty({ enum: WebhookDeliveryResultENUM }),
+    IsIn(Object.values(WebhookDeliveryResultENUM)),
     __metadata("design:type", String)
 ], OutboundDlqRowDTO.prototype, "result", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ nullable: true }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", Object)
 ], OutboundDlqRowDTO.prototype, "errorMessage", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], OutboundDlqRowDTO.prototype, "receivedAt", void 0);
-class WebhookDeliverabilitySnapshotDTO {
+export class WebhookDeliverabilitySnapshotDTO {
     inboundKpi;
     inboundHourly;
     vendors;
     outboundDlq;
     snapshotAt;
 }
-exports.WebhookDeliverabilitySnapshotDTO = WebhookDeliverabilitySnapshotDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: InboundKpiDTO }),
-    (0, class_validator_1.ValidateNested)(),
-    (0, class_transformer_1.Type)(() => InboundKpiDTO),
+    ApiProperty({ type: InboundKpiDTO }),
+    ValidateNested(),
+    Type(() => InboundKpiDTO),
     __metadata("design:type", InboundKpiDTO)
 ], WebhookDeliverabilitySnapshotDTO.prototype, "inboundKpi", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [InboundRollupBucketDTO] }),
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ValidateNested)({ each: true }),
-    (0, class_transformer_1.Type)(() => InboundRollupBucketDTO),
+    ApiProperty({ type: [InboundRollupBucketDTO] }),
+    IsArray(),
+    ValidateNested({ each: true }),
+    Type(() => InboundRollupBucketDTO),
     __metadata("design:type", Array)
 ], WebhookDeliverabilitySnapshotDTO.prototype, "inboundHourly", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [VendorRowDTO] }),
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ValidateNested)({ each: true }),
-    (0, class_transformer_1.Type)(() => VendorRowDTO),
+    ApiProperty({ type: [VendorRowDTO] }),
+    IsArray(),
+    ValidateNested({ each: true }),
+    Type(() => VendorRowDTO),
     __metadata("design:type", Array)
 ], WebhookDeliverabilitySnapshotDTO.prototype, "vendors", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [OutboundDlqRowDTO] }),
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ValidateNested)({ each: true }),
-    (0, class_transformer_1.Type)(() => OutboundDlqRowDTO),
+    ApiProperty({ type: [OutboundDlqRowDTO] }),
+    IsArray(),
+    ValidateNested({ each: true }),
+    Type(() => OutboundDlqRowDTO),
     __metadata("design:type", Array)
 ], WebhookDeliverabilitySnapshotDTO.prototype, "outboundDlq", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], WebhookDeliverabilitySnapshotDTO.prototype, "snapshotAt", void 0);

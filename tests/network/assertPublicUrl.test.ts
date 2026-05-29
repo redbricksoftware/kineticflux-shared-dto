@@ -1,5 +1,22 @@
-import { assertPublicUrlAsync, assertPublicUrlSync } from '../../src/network/assertPublicUrl';
-import { normalizeNumericHost } from '../../src/network/normalizeHost';
+import { jest } from '@jest/globals';
+import { normalizeNumericHost } from '../../src/network/normalizeHost.js';
+
+// Under native ESM, `node:dns/promises` is a frozen module namespace, so the
+// CJS `jest.spyOn(dns, 'lookup')` approach throws. Mock the whole module before
+// importing the SUT, then drive resolution via `lookupMock` per test.
+const lookupMock = jest.fn<() => Promise<Array<{ address: string; family: number }>>>();
+
+jest.unstable_mockModule('node:dns/promises', () => ({
+  __esModule: true,
+  lookup: lookupMock,
+  default: { lookup: lookupMock },
+}));
+
+const { assertPublicUrlAsync, assertPublicUrlSync } = await import('../../src/network/assertPublicUrl.js');
+
+afterEach(() => {
+  lookupMock.mockReset();
+});
 
 describe('normalizeNumericHost range guard', () => {
   it('leaves out-of-range numeric hosts UNCHANGED instead of fabricating an IP', () => {
@@ -47,27 +64,21 @@ describe('assertPublicUrlAsync', () => {
   });
 
   it('rejects public DNS name that resolves to private IP (DNS rebinding)', async () => {
-    const dns = await import('node:dns/promises');
-    const spy = jest.spyOn(dns, 'lookup').mockResolvedValue([{ address: '10.0.0.1', family: 4 }] as any);
+    lookupMock.mockResolvedValue([{ address: '10.0.0.1', family: 4 }]);
     await expect(assertPublicUrlAsync('http://rebind.example.test/', 'url')).rejects.toThrow(/blocked/i);
-    spy.mockRestore();
   });
 
   it('rejects when ANY resolved address is private (multi-A record)', async () => {
-    const dns = await import('node:dns/promises');
-    const spy = jest.spyOn(dns, 'lookup').mockResolvedValue([
+    lookupMock.mockResolvedValue([
       { address: '93.184.216.34', family: 4 },
       { address: '127.0.0.1', family: 4 },
-    ] as any);
+    ]);
     await expect(assertPublicUrlAsync('http://mixed.example.test/', 'url')).rejects.toThrow(/blocked/i);
-    spy.mockRestore();
   });
 
   it('accepts a regular https URL with a public IP', async () => {
-    const dns = await import('node:dns/promises');
-    const spy = jest.spyOn(dns, 'lookup').mockResolvedValue([{ address: '93.184.216.34', family: 4 }] as any);
+    lookupMock.mockResolvedValue([{ address: '93.184.216.34', family: 4 }]);
     await expect(assertPublicUrlAsync('https://example.com/', 'url')).resolves.toBeUndefined();
-    spy.mockRestore();
   });
 
   it('rejects unknown schemes', async () => {
@@ -89,40 +100,32 @@ describe('assertPublicUrlAsync', () => {
   });
 
   it('does NOT fabricate an IP from out-of-range numeric garbage (rejected, never accepted as public)', async () => {
-    const dns = await import('node:dns/promises');
     // 4462739457 (> 2^32) and 256.256.256.256 have out-of-range parts. The range-guarded fold
     // leaves them UNCHANGED so they are never synthesized into a plausible (possibly public) IP.
     // They fail closed: either `new URL()` rejects them outright, or they fall through to DNS,
     // which also rejects. Force ENOTFOUND so any DNS-reaching case is hermetic. The contract is
     // simply: REJECT, never resolve to undefined (which would mean "accepted as public").
-    const spy = jest.spyOn(dns, 'lookup').mockRejectedValue(Object.assign(new Error('ENOTFOUND'), { code: 'ENOTFOUND' }) as never);
+    lookupMock.mockRejectedValue(Object.assign(new Error('ENOTFOUND'), { code: 'ENOTFOUND' }));
     await expect(assertPublicUrlAsync('http://4462739457/', 'url')).rejects.toThrow();
     await expect(assertPublicUrlAsync('http://256.256.256.256/', 'url')).rejects.toThrow();
-    spy.mockRestore();
   });
 
   it('rethrows DNS resolution failure in the field-scoped shape', async () => {
-    const dns = await import('node:dns/promises');
-    const spy = jest.spyOn(dns, 'lookup').mockRejectedValue(Object.assign(new Error('ENOTFOUND'), { code: 'ENOTFOUND' }) as never);
+    lookupMock.mockRejectedValue(Object.assign(new Error('ENOTFOUND'), { code: 'ENOTFOUND' }));
     await expect(assertPublicUrlAsync('http://no-such-host.example.test/', 'url')).rejects.toThrow(/url: could not resolve hostname/i);
-    spy.mockRestore();
   });
 
   it('honors a custom allowedSchemes set (permits ftp, still gates http)', async () => {
-    const dns = await import('node:dns/promises');
-    const spy = jest.spyOn(dns, 'lookup').mockResolvedValue([{ address: '93.184.216.34', family: 4 }] as any);
+    lookupMock.mockResolvedValue([{ address: '93.184.216.34', family: 4 }]);
     const onlyFtp = new Set(['ftp:']);
     await expect(assertPublicUrlAsync('ftp://example.com/', 'url', { allowedSchemes: onlyFtp })).resolves.toBeUndefined();
     await expect(assertPublicUrlAsync('http://example.com/', 'url', { allowedSchemes: onlyFtp })).rejects.toThrow(/scheme/i);
-    spy.mockRestore();
   });
 
   it('allows localhost through preflight when rejectLoopbackHostname is false', async () => {
-    const dns = await import('node:dns/promises');
     // Opting out of the loopback-name guard means resolution decides; force a public IP.
-    const spy = jest.spyOn(dns, 'lookup').mockResolvedValue([{ address: '93.184.216.34', family: 4 }] as any);
+    lookupMock.mockResolvedValue([{ address: '93.184.216.34', family: 4 }]);
     await expect(assertPublicUrlAsync('http://localhost/', 'url', { rejectLoopbackHostname: false })).resolves.toBeUndefined();
-    spy.mockRestore();
   });
 });
 

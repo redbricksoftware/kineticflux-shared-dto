@@ -1,4 +1,4 @@
-import { RunArtifactResponseDTO } from './run-artifact.response.dto';
+import { RunArtifactResponseDTO } from './run-artifact.response.dto.js';
 /**
  * Response DTO for `GET /organizations/:orgId/runs/:flowRunId/artifacts`.
  *

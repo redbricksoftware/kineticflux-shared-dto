@@ -1,1 +1,1 @@
-export { Runner } from './runner.entity';
+export { Runner } from './runner.entity.js';

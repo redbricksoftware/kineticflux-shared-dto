@@ -2,13 +2,13 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { ArrayUnique, IsArray, IsEnum, IsInt, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, ValidateNested } from 'class-validator';
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, Relation, UpdateDateColumn, VersionColumn } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import type { FlowEdge, FlowNode } from '../runs/flow.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { TemplateScopeENUM } from '../shared/enums/templateScope.enum';
-import { Category, CategoryRowDTO } from './category.entity';
-import { GraphPayloadDTO } from './graphPayload.dto';
-import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
+import { Organization } from '../auth/organization.entity.js';
+import type { FlowEdge, FlowNode } from '../runs/flow.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { TemplateScopeENUM } from '../shared/enums/templateScope.enum.js';
+import { Category, CategoryRowDTO } from './category.entity.js';
+import { GraphPayloadDTO } from './graphPayload.dto.js';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 
 @Entity('templates')
 @Check(
@@ -169,7 +169,7 @@ export class Template {
     joinColumn: { name: 'templateId', referencedColumnName: 'templateId' },
     inverseJoinColumn: { name: 'categoryId', referencedColumnName: 'categoryId' },
   })
-  categories: Category[];
+  categories: Relation<Category[]>;
 
   @ApiProperty({
     description: 'Optimistic-lock version. Pass this back in UpdateTemplateDTO.lockVersion to prevent concurrent edit conflicts.',

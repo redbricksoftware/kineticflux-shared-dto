@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Min } from 'class-validator';
-import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator';
+import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
 
 export class CreateVertexPayloadDTO {
   @ApiProperty({ description: 'Author-assigned vertex ID from flow DAG', example: 'slack-post-1' })

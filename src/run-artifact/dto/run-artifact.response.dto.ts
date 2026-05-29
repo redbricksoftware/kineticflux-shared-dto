@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum';
+import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum.js';
 
 /**
  * Read-side DTO for a single `RunArtifact` row.

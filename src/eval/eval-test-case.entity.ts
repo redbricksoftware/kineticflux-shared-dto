@@ -6,10 +6,11 @@ import {
   Index,
   OneToMany,
   PrimaryColumn,
+  Relation,
   UpdateDateColumn,
 } from 'typeorm';
-import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum';
-import { EvalTestCaseTool } from './eval-test-case-tool.entity';
+import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum.js';
+import { EvalTestCaseTool } from './eval-test-case-tool.entity.js';
 
 @Entity('test_cases')
 @Index('IDX_test_cases_name', ['name'], { unique: true })
@@ -76,5 +77,5 @@ export class EvalTestCase {
   updatedAt!: Date;
 
   @OneToMany(() => EvalTestCaseTool, (tool) => tool.testCase, { cascade: ['insert', 'update'] })
-  tools!: EvalTestCaseTool[];
+  tools!: Relation<EvalTestCaseTool[]>;
 }

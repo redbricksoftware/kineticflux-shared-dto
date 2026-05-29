@@ -1,6 +1,6 @@
 import { IsEnum, IsObject, IsOptional } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { RunStatusENUM } from '../../shared/enums/flowRun.enum';
+import { RunStatusENUM } from '../../shared/enums/flowRun.enum.js';
 
 const TERMINAL_STATUSES = [
   RunStatusENUM.SUCCEEDED,

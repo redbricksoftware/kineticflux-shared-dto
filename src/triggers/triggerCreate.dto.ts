@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsArray, IsBoolean, IsEnum, IsInt, IsObject, IsOptional, IsString, Length, Max, Min, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
-import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum';
+import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 
 /**
  * Create-time DTO. The signing secret is generated server-side (32 random

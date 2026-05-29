@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { EvalMatcherENUM } from '../shared/enums/eval-matcher.enum';
-import { EvalPresenceENUM } from '../shared/enums/eval-presence.enum';
+import { EvalMatcherENUM } from '../shared/enums/eval-matcher.enum.js';
+import { EvalPresenceENUM } from '../shared/enums/eval-presence.enum.js';
 
 export class EvalFieldValidationResultDTO {
   @ApiProperty({ description: 'JSONPath into expectedArgs' })

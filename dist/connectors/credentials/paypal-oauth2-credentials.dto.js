@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.PaypalOAuth2CredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsEnum, IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials for a PayPal ConnectorInstance with authType=PAYPAL_OAUTH2.
  * Pure server-to-server client_credentials grant — no browser flow.
@@ -24,36 +21,35 @@ const swagger_1 = require("@nestjs/swagger");
  * Resolved at runtime into { authType: 'PAYPAL_OAUTH2', creds: {
  *   environment, clientId, clientSecret, accessToken } }.
  */
-class PaypalOAuth2CredentialsDTO {
+export class PaypalOAuth2CredentialsDTO {
     environment;
     clientId;
     clientSecret;
 }
-exports.PaypalOAuth2CredentialsDTO = PaypalOAuth2CredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'PayPal API environment. Use "sandbox" for testing, "live" for production.',
         enum: ['sandbox', 'live'],
         example: 'sandbox',
     }),
-    (0, class_validator_1.IsEnum)(['sandbox', 'live']),
+    IsEnum(['sandbox', 'live']),
     __metadata("design:type", String)
 ], PaypalOAuth2CredentialsDTO.prototype, "environment", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'PayPal application client ID.',
         example: 'AaBbCcDdEeFfGgHhIiJjKk1234567890_abcdefgh',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(20, 200),
+    IsString(),
+    Length(20, 200),
     __metadata("design:type", String)
 ], PaypalOAuth2CredentialsDTO.prototype, "clientId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'PayPal application client secret.',
         example: 'EeLLfFgGhHiIjJkKlLmMnN1234567890_abcde',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(20, 200),
+    IsString(),
+    Length(20, 200),
     __metadata("design:type", String)
 ], PaypalOAuth2CredentialsDTO.prototype, "clientSecret", void 0);

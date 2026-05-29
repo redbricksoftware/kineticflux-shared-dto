@@ -3,8 +3,8 @@ import {
   classifyFieldType,
   isSecretFieldType,
   splitCredsByClassification,
-} from '../../src/connectors/credential-classification.util';
-import type { CredentialFieldType, CredentialSchemaDTO } from '../../src/connectors/credential-schema.dto';
+} from '../../src/connectors/credential-classification.util.js';
+import type { CredentialFieldType, CredentialSchemaDTO } from '../../src/connectors/credential-schema.dto.js';
 
 const schema: CredentialSchemaDTO = {
   vendor: 'adp',

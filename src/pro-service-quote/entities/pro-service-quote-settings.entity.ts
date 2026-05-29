@@ -1,5 +1,5 @@
-import { Check, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn } from 'typeorm';
-import { User } from '../../auth/user.entity';
+import { Check, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, Relation, UpdateDateColumn } from 'typeorm';
+import { User } from '../../auth/user.entity.js';
 
 @Entity({ name: 'pro_service_quote_settings' })
 @Check(`"id" = 'singleton'`)
@@ -24,7 +24,7 @@ export class ProServiceQuoteSettings {
 
   @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'updatedByUserId', referencedColumnName: 'userId' })
-  updatedBy!: User | null;
+  updatedBy!: Relation<User> | null;
 
   @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt!: Date;

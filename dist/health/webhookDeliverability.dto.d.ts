@@ -1,4 +1,4 @@
-import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum';
+import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum.js';
 export declare class InboundRollupBucketDTO {
     hourStart: string;
     accepted: number;

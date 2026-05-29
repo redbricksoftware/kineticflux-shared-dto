@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import type { ComponentCostContractDTO } from '../../src/cost/component-cost-contract.dto';
+import type { ComponentCostContractDTO } from '../../src/cost/component-cost-contract.dto.js';
 
 describe('ComponentCostContractDTO — loop arm', () => {
   it('round-trips a loop contract with all required fields', () => {

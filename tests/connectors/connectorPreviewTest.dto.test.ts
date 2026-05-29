@@ -3,7 +3,7 @@ import { plainToInstance } from 'class-transformer';
 import {
   PreviewConnectorTestDTO,
   PreviewConnectorTestResultDTO,
-} from '../../src/connectors';
+} from '../../src/connectors/index.js';
 
 describe('PreviewConnectorTestDTO', () => {
   it('accepts a minimal payload with just connectorId', () => {

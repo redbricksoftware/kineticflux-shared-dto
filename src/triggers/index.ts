@@ -1,14 +1,14 @@
-export { Trigger } from './trigger.entity';
-export { TriggerPollCursor } from './trigger-poll-cursor.entity';
-export { WebhookDelivery } from './webhookDelivery.entity';
+export { Trigger } from './trigger.entity.js';
+export { TriggerPollCursor } from './trigger-poll-cursor.entity.js';
+export { WebhookDelivery } from './webhookDelivery.entity.js';
 export {
   CreateTriggerDTO,
   TriggerWithSecretDTO,
   UpdateTriggerDTO,
   WebhookTriggerConfigDTO,
-} from './triggerCreate.dto';
+} from './triggerCreate.dto.js';
 export {
   DEFAULT_WEBHOOK_TRIGGER_CONFIG,
-} from './webhookTriggerConfig';
-export type { WebhookTriggerConfig } from './webhookTriggerConfig';
-export { WebhookRunStatusLinksDTO, WebhookRunStatusResponseDTO } from './webhookRunStatus.response';
+} from './webhookTriggerConfig.js';
+export type { WebhookTriggerConfig } from './webhookTriggerConfig.js';
+export { WebhookRunStatusLinksDTO, WebhookRunStatusResponseDTO } from './webhookRunStatus.response.js';

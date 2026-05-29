@@ -1,7 +1,7 @@
 import { Type } from 'class-transformer';
 import { ArrayMinSize, IsArray, IsBoolean, IsIn, IsOptional, IsString, ValidateIf, ValidateNested } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsStringOrStringArray } from '../shared/validators/isStringOrStringArray.validator';
+import { IsStringOrStringArray } from '../shared/validators/isStringOrStringArray.validator.js';
 
 export type CredentialFieldType = 'text' | 'password' | 'url' | 'pem' | 'file' | 'select' | 'number';
 

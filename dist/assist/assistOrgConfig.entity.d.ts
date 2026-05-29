@@ -1,8 +1,8 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { AssistModeENUM } from '../shared/enums/assistMode.enum';
-import { AssistProviderENUM } from '../shared/enums/assistProvider.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { AssistModeENUM } from '../shared/enums/assistMode.enum.js';
+import { AssistProviderENUM } from '../shared/enums/assistProvider.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 export declare class AssistOrgConfig {
     organizationId: string;
     organization: Relation<Organization>;

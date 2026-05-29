@@ -1,10 +1,10 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
+import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum.js';
 import type {
   VertexErrorPayload,
   VertexIOSummary,
   VertexSkipReason,
-} from './flowRunVertexResult.entity';
+} from './flowRunVertexResult.entity.js';
 
 /**
  * Wire DTO for `GET /organizations/:orgId/runs/:flowRunId/vertex-results`.

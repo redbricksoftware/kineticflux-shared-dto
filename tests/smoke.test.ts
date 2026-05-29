@@ -1,6 +1,6 @@
 describe('shared-dto smoke', () => {
   it('module loads and exports the auth surface', async () => {
-    const mod = await import('../src/index');
+    const mod = await import('../src/index.js');
     expect(mod).toBeDefined();
     // entities
     expect(mod.User).toBeDefined();

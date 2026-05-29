@@ -1,7 +1,7 @@
 // shared-dto/src/components/data-mapper/field-mapping.dto.ts
 
 import { IsArray, IsString, Matches } from 'class-validator';
-import type { TransformStepDTO } from './transform-step.dto';
+import type { TransformStepDTO } from './transform-step.dto.js';
 
 /**
  * One drag-line mapping: source path → target path with an optional ordered

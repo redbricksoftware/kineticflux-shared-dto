@@ -1,5 +1,5 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn } from 'typeorm';
-import { User } from '../../auth/user.entity';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, Relation, UpdateDateColumn } from 'typeorm';
+import { User } from '../../auth/user.entity.js';
 
 @Entity({ name: 'component_integration_minutes' })
 export class ComponentIntegrationMinutes {
@@ -17,7 +17,7 @@ export class ComponentIntegrationMinutes {
 
   @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'updatedByUserId', referencedColumnName: 'userId' })
-  updatedBy!: User | null;
+  updatedBy!: Relation<User> | null;
 
   @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt!: Date;

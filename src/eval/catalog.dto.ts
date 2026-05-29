@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { EvalProviderENUM } from '../shared/enums';
+import { EvalProviderENUM } from '../shared/enums/index.js';
 
 export class CatalogModelDTO {
   @ApiProperty()

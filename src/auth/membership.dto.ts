@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsOptional, IsUUID } from 'class-validator';
-import { RoleENUM } from '../shared/enums/role.enum';
+import { RoleENUM } from '../shared/enums/role.enum.js';
 
 export class CreateMembershipDTO {
   @ApiProperty({

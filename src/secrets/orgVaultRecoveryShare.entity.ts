@@ -7,8 +7,8 @@ import {
   ManyToOne,
   Relation,
 } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
+import { Organization } from '../auth/organization.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 
 @Entity('org_vault_recovery_shares')
 @Index(['organizationId', 'shareIndex'])

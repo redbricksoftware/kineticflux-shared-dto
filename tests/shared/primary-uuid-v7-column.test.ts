@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { Entity, getMetadataArgsStorage } from 'typeorm';
-import { PrimaryUuidV7Column } from '../../src/shared/decorators/primary-uuid-v7-column';
+import { PrimaryUuidV7Column } from '../../src/shared/decorators/primary-uuid-v7-column.js';
 
 @Entity('test_pk_entity')
 class TestPkEntity {

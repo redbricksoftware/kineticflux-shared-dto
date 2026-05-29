@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsObject, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
-import { EvalProviderENUM } from '../shared/enums/eval-provider.enum';
+import { EvalProviderENUM } from '../shared/enums/eval-provider.enum.js';
 
 export class EvalDryRunRequestDTO {
   @ApiProperty({ enum: EvalProviderENUM })

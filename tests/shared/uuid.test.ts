@@ -1,4 +1,4 @@
-import { uuidv7 } from '../../src/shared/uuid';
+import { uuidv7 } from '../../src/shared/uuid.js';
 
 describe('uuidv7', () => {
   it('returns a string with version nibble = 7', () => {

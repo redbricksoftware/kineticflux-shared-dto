@@ -1,4 +1,3 @@
-"use strict";
 // shared-dto/src/components/data-mapper/field-mapping.dto.ts
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -9,9 +8,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.FieldMappingDTO = void 0;
-const class_validator_1 = require("class-validator");
+import { IsArray, IsString, Matches } from 'class-validator';
 /**
  * One drag-line mapping: source path → target path with an optional ordered
  * chain of transforms. Phase 1 only uses scope === '$' (root). Phase 2's
@@ -35,7 +32,7 @@ const class_validator_1 = require("class-validator");
 // Bracketed indices ([0], [42]) are always safe.
 const PATH_REGEX = /^\$(\.(?!__proto__\b|constructor\b|prototype\b)[A-Za-z_$][A-Za-z0-9_$]*|\[\d+\])*$/;
 const PATH_REGEX_MESSAGE = "must be a valid JSONPath like '$' or '$.foo.bar[0]'; segments '__proto__', 'constructor', 'prototype' are forbidden";
-class FieldMappingDTO {
+export class FieldMappingDTO {
     /** Stable client-generated id used by the canvas to anchor the line. */
     id;
     /** JSONPath relative to which sourcePath/targetPath are resolved. Phase 1: '$'. */
@@ -45,27 +42,26 @@ class FieldMappingDTO {
     /** Run in declared order. [] = direct copy. */
     transforms;
 }
-exports.FieldMappingDTO = FieldMappingDTO;
 __decorate([
-    (0, class_validator_1.IsString)(),
+    IsString(),
     __metadata("design:type", String)
 ], FieldMappingDTO.prototype, "id", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Matches)(PATH_REGEX, { message: `scope ${PATH_REGEX_MESSAGE}` }),
+    IsString(),
+    Matches(PATH_REGEX, { message: `scope ${PATH_REGEX_MESSAGE}` }),
     __metadata("design:type", String)
 ], FieldMappingDTO.prototype, "scope", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Matches)(PATH_REGEX, { message: `sourcePath ${PATH_REGEX_MESSAGE}` }),
+    IsString(),
+    Matches(PATH_REGEX, { message: `sourcePath ${PATH_REGEX_MESSAGE}` }),
     __metadata("design:type", String)
 ], FieldMappingDTO.prototype, "sourcePath", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Matches)(PATH_REGEX, { message: `targetPath ${PATH_REGEX_MESSAGE}` }),
+    IsString(),
+    Matches(PATH_REGEX, { message: `targetPath ${PATH_REGEX_MESSAGE}` }),
     __metadata("design:type", String)
 ], FieldMappingDTO.prototype, "targetPath", void 0);
 __decorate([
-    (0, class_validator_1.IsArray)(),
+    IsArray(),
     __metadata("design:type", Array)
 ], FieldMappingDTO.prototype, "transforms", void 0);

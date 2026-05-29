@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { ComponentAIMetadataSourceENUM } from './component-ai-metadata-source.enum';
+import { ComponentAIMetadataSourceENUM } from './component-ai-metadata-source.enum.js';
 
 export class ComponentAIMetadataRowDTO {
   @ApiProperty({

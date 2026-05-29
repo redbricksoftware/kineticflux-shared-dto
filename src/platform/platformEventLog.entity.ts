@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Column, Entity, Index } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 
 export type PlatformEventLogRedactionStatus = 'redacted' | 'unredacted_safe' | 'dropped';
 

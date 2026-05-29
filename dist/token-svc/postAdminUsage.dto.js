@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,27 +7,24 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.PostAdminUsageDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-const usageEvent_dto_1 = require("./usageEvent.dto");
+import { ApiProperty } from '@nestjs/swagger';
+import { IsUUID } from 'class-validator';
+import { PostUsageDTO } from './usageEvent.dto.js';
 /**
  * Admin-scoped usage POST. Used by internal services that authenticate as
  * admin and pass the target org as a body parameter.
  *
  * See: meta/docs/superpowers/specs/2026-05-21-agent-runtime-cache-tokens-and-post-run-cost-design.md §6.9
  */
-class PostAdminUsageDTO extends usageEvent_dto_1.PostUsageDTO {
+export class PostAdminUsageDTO extends PostUsageDTO {
     orgId;
 }
-exports.PostAdminUsageDTO = PostAdminUsageDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Target organization id; required because admin auth has no implicit org.',
         type: String,
         format: 'uuid',
     }),
-    (0, class_validator_1.IsUUID)(),
+    IsUUID(),
     __metadata("design:type", String)
 ], PostAdminUsageDTO.prototype, "orgId", void 0);

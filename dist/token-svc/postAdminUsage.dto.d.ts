@@ -1,4 +1,4 @@
-import { PostUsageDTO } from './usageEvent.dto';
+import { PostUsageDTO } from './usageEvent.dto.js';
 /**
  * Admin-scoped usage POST. Used by internal services that authenticate as
  * admin and pass the target org as a body parameter.

@@ -1,4 +1,4 @@
-import { ConnectorEnvironmentENUM, CredentialTestStatusENUM } from '../../src/shared/enums';
+import { ConnectorEnvironmentENUM, CredentialTestStatusENUM } from '../../src/shared/enums/index.js';
 
 describe('connector enums', () => {
   it('ConnectorEnvironmentENUM has SANDBOX and PRODUCTION', () => {

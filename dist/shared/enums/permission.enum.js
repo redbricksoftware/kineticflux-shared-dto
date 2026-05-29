@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.PermissionENUM = void 0;
-var PermissionENUM;
+export var PermissionENUM;
 (function (PermissionENUM) {
     // Platform-level (cross-org)
     PermissionENUM["SUPER_ADMIN_SUPER_ADMIN"] = "SUPER_ADMIN_SUPER_ADMIN";
@@ -43,4 +40,4 @@ var PermissionENUM;
     PermissionENUM["AGENT_READ"] = "AGENT_READ";
     PermissionENUM["AGENT_UPDATE"] = "AGENT_UPDATE";
     PermissionENUM["AGENT_DELETE"] = "AGENT_DELETE";
-})(PermissionENUM || (exports.PermissionENUM = PermissionENUM = {}));
+})(PermissionENUM || (PermissionENUM = {}));

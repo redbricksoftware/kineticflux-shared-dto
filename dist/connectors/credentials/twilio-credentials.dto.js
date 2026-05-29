@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.TwilioCredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsString, Length, Matches } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials for a Twilio ConnectorInstance.
  *
@@ -33,27 +30,26 @@ const swagger_1 = require("@nestjs/swagger");
  *
  * Spec: meta/docs/superpowers/specs/2026-05-19-standalone-component-credential-ux-design.md
  */
-class TwilioCredentialsDTO {
+export class TwilioCredentialsDTO {
     accountSid;
     authToken;
 }
-exports.TwilioCredentialsDTO = TwilioCredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Twilio Account SID (starts with AC, followed by 32 hex chars). Public identifier — not secret.',
         example: 'AC0123456789abcdef0123456789abcdef',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(34, 34),
-    (0, class_validator_1.Matches)(/^AC[0-9a-fA-F]{32}$/, { message: 'accountSid must be the literal "AC" prefix followed by 32 hex chars' }),
+    IsString(),
+    Length(34, 34),
+    Matches(/^AC[0-9a-fA-F]{32}$/, { message: 'accountSid must be the literal "AC" prefix followed by 32 hex chars' }),
     __metadata("design:type", String)
 ], TwilioCredentialsDTO.prototype, "accountSid", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Twilio Auth Token (32 hex chars). Stored as a secret.',
         example: '0123456789abcdef0123456789abcdef',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(32, 64),
+    IsString(),
+    Length(32, 64),
     __metadata("design:type", String)
 ], TwilioCredentialsDTO.prototype, "authToken", void 0);

@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.computeVertexConfigHash = computeVertexConfigHash;
-const crypto_1 = require("crypto");
+import { createHash } from 'crypto';
 const UI_ONLY_FIELDS = new Set(['position', 'selected', 'width', 'height', 'dragging', 'positionAbsolute']);
 /**
  * Stable, locally-scoped hash for a vertex's configuration. Used by the
@@ -20,7 +17,7 @@ const UI_ONLY_FIELDS = new Set(['position', 'selected', 'width', 'height', 'drag
  *
  * Pure. No IO. Identical input → identical output across processes.
  */
-function computeVertexConfigHash(vertex, incomingEdges) {
+export function computeVertexConfigHash(vertex, incomingEdges) {
     const cleanData = stripUiFields(vertex.data);
     const sortedEdges = [...incomingEdges].sort((a, b) => {
         if (a.toInputName !== b.toInputName)
@@ -35,7 +32,7 @@ function computeVertexConfigHash(vertex, incomingEdges) {
         data: cleanData,
         incomingEdges: sortedEdges,
     });
-    return (0, crypto_1.createHash)('sha256').update(payload).digest('hex');
+    return createHash('sha256').update(payload).digest('hex');
 }
 function stripUiFields(data) {
     const out = {};

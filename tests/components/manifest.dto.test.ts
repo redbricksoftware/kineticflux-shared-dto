@@ -2,12 +2,12 @@ import {
   ComponentCategoryENUM,
   ComponentKindENUM,
   InputTypeENUM,
-} from '../../src/shared/enums';
+} from '../../src/shared/enums/index.js';
 import type {
   ComponentManifestDTO,
   InputDefinitionDTO,
   OutputDefinitionDTO,
-} from '../../src/components';
+} from '../../src/components/index.js';
 
 describe('component DTOs', () => {
   it('typechecks a representative ComponentManifestDTO instance', () => {

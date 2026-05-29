@@ -1,7 +1,7 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { AgentStatusENUM } from '../shared/enums/agent-status.enum';
+import { Organization } from '../auth/organization.entity.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { AgentStatusENUM } from '../shared/enums/agent-status.enum.js';
 export declare class Agent extends StandardFields {
     agentId: string;
     organizationId: string;

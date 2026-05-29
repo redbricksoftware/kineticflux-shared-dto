@@ -1,1 +1,1 @@
-export * from './json-schema-input.dto';
+export * from './json-schema-input.dto.js';

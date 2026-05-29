@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,29 +7,25 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.CredentialSchemaDTO = exports.CredentialFieldDTO = exports.CredentialFieldRequiredWhenDTO = exports.CredentialFieldOptionDTO = void 0;
-exports.discriminatorFieldKeys = discriminatorFieldKeys;
-const class_transformer_1 = require("class-transformer");
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
-const isStringOrStringArray_validator_1 = require("../shared/validators/isStringOrStringArray.validator");
+import { Type } from 'class-transformer';
+import { ArrayMinSize, IsArray, IsBoolean, IsIn, IsOptional, IsString, ValidateIf, ValidateNested } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsStringOrStringArray } from '../shared/validators/isStringOrStringArray.validator.js';
 /**
  * A single option in a `select` field.
  */
-class CredentialFieldOptionDTO {
+export class CredentialFieldOptionDTO {
     value;
     label;
 }
-exports.CredentialFieldOptionDTO = CredentialFieldOptionDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], CredentialFieldOptionDTO.prototype, "value", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], CredentialFieldOptionDTO.prototype, "label", void 0);
 /**
@@ -42,7 +37,7 @@ __decorate([
  *
  * `equals` may be a single string or an array of strings (any-match).
  */
-class CredentialFieldRequiredWhenDTO {
+export class CredentialFieldRequiredWhenDTO {
     fieldKey;
     /**
      * The value (or values) the sibling field must equal for this field to become
@@ -56,18 +51,17 @@ class CredentialFieldRequiredWhenDTO {
      */
     equals;
 }
-exports.CredentialFieldRequiredWhenDTO = CredentialFieldRequiredWhenDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'The key of the sibling field whose value drives visibility.' }),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ description: 'The key of the sibling field whose value drives visibility.' }),
+    IsString(),
     __metadata("design:type", String)
 ], CredentialFieldRequiredWhenDTO.prototype, "fieldKey", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] }),
-    (0, isStringOrStringArray_validator_1.IsStringOrStringArray)(),
+    ApiProperty({ oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] }),
+    IsStringOrStringArray(),
     __metadata("design:type", Object)
 ], CredentialFieldRequiredWhenDTO.prototype, "equals", void 0);
-class CredentialFieldDTO {
+export class CredentialFieldDTO {
     key;
     displayName;
     info;
@@ -134,60 +128,59 @@ class CredentialFieldDTO {
      */
     requiredWhen;
 }
-exports.CredentialFieldDTO = CredentialFieldDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], CredentialFieldDTO.prototype, "key", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], CredentialFieldDTO.prototype, "displayName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ required: false }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", String)
 ], CredentialFieldDTO.prototype, "info", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: ['text', 'password', 'url', 'pem', 'file', 'select', 'number'] }),
-    (0, class_validator_1.IsIn)(['text', 'password', 'url', 'pem', 'file', 'select', 'number']),
+    ApiProperty({ enum: ['text', 'password', 'url', 'pem', 'file', 'select', 'number'] }),
+    IsIn(['text', 'password', 'url', 'pem', 'file', 'select', 'number']),
     __metadata("design:type", String)
 ], CredentialFieldDTO.prototype, "type", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsBoolean)(),
+    ApiProperty(),
+    IsBoolean(),
     __metadata("design:type", Boolean)
 ], CredentialFieldDTO.prototype, "required", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false, type: [String], description: 'Values passed directly to the HTML <input accept="..."> attribute. May include MIME types (e.g. "application/x-pem-file") and/or file extensions (e.g. ".pem", ".key").' }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.IsString)({ each: true }),
+    ApiProperty({ required: false, type: [String], description: 'Values passed directly to the HTML <input accept="..."> attribute. May include MIME types (e.g. "application/x-pem-file") and/or file extensions (e.g. ".pem", ".key").' }),
+    IsOptional(),
+    IsArray(),
+    IsString({ each: true }),
     __metadata("design:type", Array)
 ], CredentialFieldDTO.prototype, "accept", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false, type: () => [CredentialFieldOptionDTO] }),
-    (0, class_validator_1.ValidateIf)((o) => o.type === 'select'),
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ArrayMinSize)(1),
-    (0, class_validator_1.ValidateNested)({ each: true }),
-    (0, class_transformer_1.Type)(() => CredentialFieldOptionDTO),
+    ApiProperty({ required: false, type: () => [CredentialFieldOptionDTO] }),
+    ValidateIf((o) => o.type === 'select'),
+    IsArray(),
+    ArrayMinSize(1),
+    ValidateNested({ each: true }),
+    Type(() => CredentialFieldOptionDTO),
     __metadata("design:type", Array)
 ], CredentialFieldDTO.prototype, "options", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         type: () => CredentialFieldRequiredWhenDTO,
         description: 'Conditional-visibility rule. Field is hidden AND its value excluded from submit when the condition is not met.',
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.ValidateNested)(),
-    (0, class_transformer_1.Type)(() => CredentialFieldRequiredWhenDTO),
+    IsOptional(),
+    ValidateNested(),
+    Type(() => CredentialFieldRequiredWhenDTO),
     __metadata("design:type", CredentialFieldRequiredWhenDTO)
 ], CredentialFieldDTO.prototype, "requiredWhen", void 0);
-class CredentialSchemaDTO {
+export class CredentialSchemaDTO {
     vendor;
     testable;
     /**
@@ -200,31 +193,30 @@ class CredentialSchemaDTO {
     helpUrl;
     fields;
 }
-exports.CredentialSchemaDTO = CredentialSchemaDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], CredentialSchemaDTO.prototype, "vendor", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsBoolean)(),
+    ApiProperty(),
+    IsBoolean(),
     __metadata("design:type", Boolean)
 ], CredentialSchemaDTO.prototype, "testable", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Optional URL to a help page for credentials of this vendor. If set, the credential modal renders an info icon next to the title that opens this URL in a new tab.',
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", String)
 ], CredentialSchemaDTO.prototype, "helpUrl", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [CredentialFieldDTO] }),
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ArrayMinSize)(1),
-    (0, class_validator_1.ValidateNested)({ each: true }),
-    (0, class_transformer_1.Type)(() => CredentialFieldDTO),
+    ApiProperty({ type: [CredentialFieldDTO] }),
+    IsArray(),
+    ArrayMinSize(1),
+    ValidateNested({ each: true }),
+    Type(() => CredentialFieldDTO),
     __metadata("design:type", Array)
 ], CredentialSchemaDTO.prototype, "fields", void 0);
 /**
@@ -242,7 +234,7 @@ __decorate([
  * Lives next to the DTO definition so an evolution of `CredentialFieldDTO`'s
  * conditional-shape surface area updates the helper atomically.
  */
-function discriminatorFieldKeys(schema) {
+export function discriminatorFieldKeys(schema) {
     const keys = new Set();
     for (const field of schema.fields) {
         if (field.requiredWhen?.fieldKey)

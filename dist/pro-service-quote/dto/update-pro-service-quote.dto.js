@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,47 +7,44 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateProServiceQuoteDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-const quote_status_enum_1 = require("../../shared/enums/quote-status.enum");
-const quote_close_reason_enum_1 = require("../../shared/enums/quote-close-reason.enum");
-class UpdateProServiceQuoteDTO {
+import { ApiProperty } from '@nestjs/swagger';
+import { IsEnum, IsOptional, IsString, IsUUID } from 'class-validator';
+import { QuoteStatusENUM } from '../../shared/enums/quote-status.enum.js';
+import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum.js';
+export class UpdateProServiceQuoteDTO {
     status;
     assignedAdminUserId;
     adminNotes;
     orgNotes;
     closeReason;
 }
-exports.UpdateProServiceQuoteDTO = UpdateProServiceQuoteDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false, enum: quote_status_enum_1.QuoteStatusENUM }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsEnum)(quote_status_enum_1.QuoteStatusENUM),
+    ApiProperty({ required: false, enum: QuoteStatusENUM }),
+    IsOptional(),
+    IsEnum(QuoteStatusENUM),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteDTO.prototype, "status", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsUUID)(),
+    ApiProperty({ required: false }),
+    IsOptional(),
+    IsUUID(),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteDTO.prototype, "assignedAdminUserId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ required: false }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteDTO.prototype, "adminNotes", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ required: false }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteDTO.prototype, "orgNotes", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false, enum: quote_close_reason_enum_1.QuoteCloseReasonENUM }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsEnum)(quote_close_reason_enum_1.QuoteCloseReasonENUM),
+    ApiProperty({ required: false, enum: QuoteCloseReasonENUM }),
+    IsOptional(),
+    IsEnum(QuoteCloseReasonENUM),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteDTO.prototype, "closeReason", void 0);

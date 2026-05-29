@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { TopFlowItemDTO, TopFlowsResponseDTO } from '../../src/cost/topFlows.dto';
+import { TopFlowItemDTO, TopFlowsResponseDTO } from '../../src/cost/topFlows.dto.js';
 
 describe('TopFlowItemDTO', () => {
   it('flowName=null is accepted', async () => {

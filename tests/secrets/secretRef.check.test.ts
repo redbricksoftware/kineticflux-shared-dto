@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { getMetadataArgsStorage } from 'typeorm';
-import { SecretRef } from '../../src/secrets/secretRef.entity';
+import { SecretRef } from '../../src/secrets/secretRef.entity.js';
 
 // We assert the @Check metadata is present on the SecretRef entity. shared-dto
 // is a DTO/entity package with no DB-backed test harness, so the *runtime*

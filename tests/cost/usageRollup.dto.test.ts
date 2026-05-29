@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { DailyUsageRollupDTO, DailyUsageRollupResponseDTO } from '../../src/cost/usageRollup.dto';
+import { DailyUsageRollupDTO, DailyUsageRollupResponseDTO } from '../../src/cost/usageRollup.dto.js';
 
 describe('DailyUsageRollupDTO', () => {
   it('well-formed item passes validation', async () => {

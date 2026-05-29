@@ -1,4 +1,4 @@
-import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
+import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum.js';
 export declare class VendorKpiDTO {
     totalCalls: number;
     totalErrors: number;

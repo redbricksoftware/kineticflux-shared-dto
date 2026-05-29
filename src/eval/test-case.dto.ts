@@ -10,8 +10,8 @@ import {
   MaxLength,
   ValidateNested,
 } from 'class-validator';
-import { EvalTypeENUM } from '../shared/enums';
-import { ModelSelectionDTO } from './model-selection.dto';
+import { EvalTypeENUM } from '../shared/enums/index.js';
+import { ModelSelectionDTO } from './model-selection.dto.js';
 
 export class TestCaseDTO {
   @ApiProperty({ format: 'uuid' })

@@ -1,2 +1,2 @@
-export * from './grammar';
-export { parseTemplate } from './parser';
+export * from './grammar.js';
+export { parseTemplate } from './parser.js';

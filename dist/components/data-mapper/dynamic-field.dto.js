@@ -1,4 +1,3 @@
-"use strict";
 // shared-dto/src/components/data-mapper/dynamic-field.dto.ts
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -9,108 +8,101 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.DynamicFieldDTO = exports.DynamicFieldJsConfigDTO = exports.DynamicFieldTemplateConfigDTO = exports.LlmFieldConfigDTO = exports.TemplateTokenFieldRefDTO = exports.TemplateTokenLiteralDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_transformer_1 = require("class-transformer");
-const class_validator_1 = require("class-validator");
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { Equals, IsArray, IsIn, IsNumber, IsOptional, IsString, Max, MaxLength, Min, ValidateNested, } from 'class-validator';
 // ---------------------------------------------------------------------------
 // Template token types
 // ---------------------------------------------------------------------------
-class TemplateTokenLiteralDTO {
+export class TemplateTokenLiteralDTO {
     kind;
     value;
 }
-exports.TemplateTokenLiteralDTO = TemplateTokenLiteralDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: ['literal'] }),
-    (0, class_validator_1.Equals)('literal'),
+    ApiProperty({ enum: ['literal'] }),
+    Equals('literal'),
     __metadata("design:type", String)
 ], TemplateTokenLiteralDTO.prototype, "kind", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ maxLength: 4096 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(4096),
+    ApiProperty({ maxLength: 4096 }),
+    IsString(),
+    MaxLength(4096),
     __metadata("design:type", String)
 ], TemplateTokenLiteralDTO.prototype, "value", void 0);
-class TemplateTokenFieldRefDTO {
+export class TemplateTokenFieldRefDTO {
     kind;
     path;
 }
-exports.TemplateTokenFieldRefDTO = TemplateTokenFieldRefDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: ['fieldRef'] }),
-    (0, class_validator_1.Equals)('fieldRef'),
+    ApiProperty({ enum: ['fieldRef'] }),
+    Equals('fieldRef'),
     __metadata("design:type", String)
 ], TemplateTokenFieldRefDTO.prototype, "kind", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ maxLength: 512 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(512),
+    ApiProperty({ maxLength: 512 }),
+    IsString(),
+    MaxLength(512),
     __metadata("design:type", String)
 ], TemplateTokenFieldRefDTO.prototype, "path", void 0);
 // ---------------------------------------------------------------------------
 // LLM field config
 // ---------------------------------------------------------------------------
-class LlmFieldConfigDTO {
+export class LlmFieldConfigDTO {
     prompt;
     bindings;
     model;
     temperature;
 }
-exports.LlmFieldConfigDTO = LlmFieldConfigDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ maxLength: 8192 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(8192),
+    ApiProperty({ maxLength: 8192 }),
+    IsString(),
+    MaxLength(8192),
     __metadata("design:type", String)
 ], LlmFieldConfigDTO.prototype, "prompt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [String] }),
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.IsString)({ each: true }),
+    ApiProperty({ type: [String] }),
+    IsArray(),
+    IsString({ each: true }),
     __metadata("design:type", Array)
 ], LlmFieldConfigDTO.prototype, "bindings", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ maxLength: 128 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(128),
+    ApiProperty({ maxLength: 128 }),
+    IsString(),
+    MaxLength(128),
     __metadata("design:type", String)
 ], LlmFieldConfigDTO.prototype, "model", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ minimum: 0, maximum: 1 }),
-    (0, class_validator_1.IsNumber)(),
-    (0, class_validator_1.Min)(0),
-    (0, class_validator_1.Max)(1),
+    ApiProperty({ minimum: 0, maximum: 1 }),
+    IsNumber(),
+    Min(0),
+    Max(1),
     __metadata("design:type", Number)
 ], LlmFieldConfigDTO.prototype, "temperature", void 0);
 // ---------------------------------------------------------------------------
 // Dynamic field sub-configs
 // ---------------------------------------------------------------------------
-class DynamicFieldTemplateConfigDTO {
+export class DynamicFieldTemplateConfigDTO {
     tokens;
 }
-exports.DynamicFieldTemplateConfigDTO = DynamicFieldTemplateConfigDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: () => [Object], description: 'Ordered token list (literals + field refs)' }),
-    (0, class_validator_1.IsArray)(),
-    (0, class_validator_1.ValidateNested)({ each: true }),
+    ApiProperty({ type: () => [Object], description: 'Ordered token list (literals + field refs)' }),
+    IsArray(),
+    ValidateNested({ each: true }),
     __metadata("design:type", Array)
 ], DynamicFieldTemplateConfigDTO.prototype, "tokens", void 0);
-class DynamicFieldJsConfigDTO {
+export class DynamicFieldJsConfigDTO {
     source;
 }
-exports.DynamicFieldJsConfigDTO = DynamicFieldJsConfigDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ maxLength: 4096, description: 'Single-expression JS body. Bindings: $source, $fields.' }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(4096),
+    ApiProperty({ maxLength: 4096, description: 'Single-expression JS body. Bindings: $source, $fields.' }),
+    IsString(),
+    MaxLength(4096),
     __metadata("design:type", String)
 ], DynamicFieldJsConfigDTO.prototype, "source", void 0);
 // ---------------------------------------------------------------------------
 // DynamicFieldDTO
 // ---------------------------------------------------------------------------
-class DynamicFieldDTO {
+export class DynamicFieldDTO {
     /** Stable client-generated identifier. */
     id;
     name;
@@ -122,52 +114,51 @@ class DynamicFieldDTO {
     js;
     llm;
 }
-exports.DynamicFieldDTO = DynamicFieldDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty(),
+    IsString(),
     __metadata("design:type", String)
 ], DynamicFieldDTO.prototype, "id", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ maxLength: 128 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(128),
+    ApiProperty({ maxLength: 128 }),
+    IsString(),
+    MaxLength(128),
     __metadata("design:type", String)
 ], DynamicFieldDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ maxLength: 256 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(256),
+    ApiProperty({ maxLength: 256 }),
+    IsString(),
+    MaxLength(256),
     __metadata("design:type", String)
 ], DynamicFieldDTO.prototype, "scope", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: ['string', 'number', 'boolean'] }),
-    (0, class_validator_1.IsIn)(['string', 'number', 'boolean']),
+    ApiProperty({ enum: ['string', 'number', 'boolean'] }),
+    IsIn(['string', 'number', 'boolean']),
     __metadata("design:type", String)
 ], DynamicFieldDTO.prototype, "outputType", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: ['template', 'js', 'llm'] }),
-    (0, class_validator_1.IsIn)(['template', 'js', 'llm']),
+    ApiProperty({ enum: ['template', 'js', 'llm'] }),
+    IsIn(['template', 'js', 'llm']),
     __metadata("design:type", String)
 ], DynamicFieldDTO.prototype, "kind", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ type: () => DynamicFieldTemplateConfigDTO }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.ValidateNested)(),
-    (0, class_transformer_1.Type)(() => DynamicFieldTemplateConfigDTO),
+    ApiPropertyOptional({ type: () => DynamicFieldTemplateConfigDTO }),
+    IsOptional(),
+    ValidateNested(),
+    Type(() => DynamicFieldTemplateConfigDTO),
     __metadata("design:type", DynamicFieldTemplateConfigDTO)
 ], DynamicFieldDTO.prototype, "template", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ type: () => DynamicFieldJsConfigDTO }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.ValidateNested)(),
-    (0, class_transformer_1.Type)(() => DynamicFieldJsConfigDTO),
+    ApiPropertyOptional({ type: () => DynamicFieldJsConfigDTO }),
+    IsOptional(),
+    ValidateNested(),
+    Type(() => DynamicFieldJsConfigDTO),
     __metadata("design:type", DynamicFieldJsConfigDTO)
 ], DynamicFieldDTO.prototype, "js", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ type: () => LlmFieldConfigDTO }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.ValidateNested)(),
-    (0, class_transformer_1.Type)(() => LlmFieldConfigDTO),
+    ApiPropertyOptional({ type: () => LlmFieldConfigDTO }),
+    IsOptional(),
+    ValidateNested(),
+    Type(() => LlmFieldConfigDTO),
     __metadata("design:type", LlmFieldConfigDTO)
 ], DynamicFieldDTO.prototype, "llm", void 0);

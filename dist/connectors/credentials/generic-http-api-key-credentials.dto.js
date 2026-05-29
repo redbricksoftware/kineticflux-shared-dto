@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.GenericHttpApiKeyCredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsString, Length, Matches } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * RFC-7230 token char set, used for HTTP header names.
  * Disallows spaces, colons, and control chars; permits alphanumerics plus
@@ -27,29 +24,28 @@ const HEADER_NAME_PATTERN = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
  *
  * Spec: docs/superpowers/specs/2026-05-17-connectors-phase-4-http-request-design.md §2.4
  */
-class GenericHttpApiKeyCredentialsDTO {
+export class GenericHttpApiKeyCredentialsDTO {
     headerName;
     value;
 }
-exports.GenericHttpApiKeyCredentialsDTO = GenericHttpApiKeyCredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'HTTP header name carrying the API key, e.g. "X-API-Key" or "Authorization".',
         example: 'X-API-Key',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 256),
-    (0, class_validator_1.Matches)(HEADER_NAME_PATTERN, {
+    IsString(),
+    Length(1, 256),
+    Matches(HEADER_NAME_PATTERN, {
         message: 'headerName must be a valid HTTP header field-name (RFC 7230 token).',
     }),
     __metadata("design:type", String)
 ], GenericHttpApiKeyCredentialsDTO.prototype, "headerName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'API key value sent verbatim as the header value.',
         example: 'sk_live_abc123...',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 8192),
+    IsString(),
+    Length(1, 8192),
     __metadata("design:type", String)
 ], GenericHttpApiKeyCredentialsDTO.prototype, "value", void 0);

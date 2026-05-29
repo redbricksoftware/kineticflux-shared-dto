@@ -1,10 +1,10 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsOptional, IsString, IsUrl, Length, MaxLength } from 'class-validator';
 import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn, Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { AssistModeENUM } from '../shared/enums/assistMode.enum';
-import { AssistProviderENUM } from '../shared/enums/assistProvider.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { AssistModeENUM } from '../shared/enums/assistMode.enum.js';
+import { AssistProviderENUM } from '../shared/enums/assistProvider.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 
 @Entity('assist_org_configs')
 export class AssistOrgConfig {

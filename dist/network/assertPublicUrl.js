@@ -1,44 +1,7 @@
-"use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || (function () {
-    var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function (o) {
-            var ar = [];
-            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
-            return ar;
-        };
-        return ownKeys(o);
-    };
-    return function (mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        __setModuleDefault(result, mod);
-        return result;
-    };
-})();
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.assertPublicUrlAsync = assertPublicUrlAsync;
-exports.assertPublicUrlSync = assertPublicUrlSync;
-const dnsPromises = __importStar(require("node:dns/promises"));
-const ipaddr = __importStar(require("ipaddr.js"));
-const isBlockedIp_1 = require("./isBlockedIp");
-const normalizeHost_1 = require("./normalizeHost");
+import * as dnsPromises from 'node:dns/promises';
+import * as ipaddr from 'ipaddr.js';
+import { isBlockedIp } from './isBlockedIp.js';
+import { normalizeNumericHost } from './normalizeHost.js';
 const ALLOWED_SCHEMES = new Set(['http:', 'https:']);
 /**
  * If `rawUrl` has a bare IPv6 authority (e.g. `http://::1/path`) that `new URL()`
@@ -95,13 +58,13 @@ function preflight(rawUrl, field, options) {
             throw new Error(`${field}: hostname '${hostname}' is blocked`);
         }
     }
-    return { hostname: (0, normalizeHost_1.normalizeNumericHost)(hostname) };
+    return { hostname: normalizeNumericHost(hostname) };
 }
-async function assertPublicUrlAsync(rawUrl, field, options = {}) {
+export async function assertPublicUrlAsync(rawUrl, field, options = {}) {
     const { hostname } = preflight(rawUrl, field, options);
     // Literal IP (after numeric normalization / IPv6): check directly, no DNS.
     if (ipaddr.isValid(hostname)) {
-        if ((0, isBlockedIp_1.isBlockedIp)(hostname))
+        if (isBlockedIp(hostname))
             throw new Error(`${field}: host '${hostname}' is a blocked IP`);
         return;
     }
@@ -116,15 +79,15 @@ async function assertPublicUrlAsync(rawUrl, field, options = {}) {
         throw new Error(`${field}: could not resolve hostname '${hostname}'`);
     }
     for (const { address } of results) {
-        if ((0, isBlockedIp_1.isBlockedIp)(address)) {
+        if (isBlockedIp(address)) {
             throw new Error(`${field}: hostname '${hostname}' resolves to blocked IP '${address}'`);
         }
     }
 }
 /** Sync variant — catches literal/numeric IPs and loopback names but cannot resolve DNS (misses rebinding). Use only where async is impossible. */
-function assertPublicUrlSync(rawUrl, field, options = {}) {
+export function assertPublicUrlSync(rawUrl, field, options = {}) {
     const { hostname } = preflight(rawUrl, field, options);
-    if (ipaddr.isValid(hostname) && (0, isBlockedIp_1.isBlockedIp)(hostname)) {
+    if (ipaddr.isValid(hostname) && isBlockedIp(hostname)) {
         throw new Error(`${field}: host '${hostname}' is a blocked IP`);
     }
 }

@@ -1,9 +1,6 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.loopManifest = void 0;
-const componentCategory_enum_1 = require("../../shared/enums/componentCategory.enum");
-const componentKind_enum_1 = require("../../shared/enums/componentKind.enum");
-const inputType_enum_1 = require("../../shared/enums/inputType.enum");
+import { ComponentCategoryENUM } from '../../shared/enums/componentCategory.enum.js';
+import { ComponentKindENUM } from '../../shared/enums/componentKind.enum.js';
+import { InputTypeENUM } from '../../shared/enums/inputType.enum.js';
 /**
  * Manifest snapshot for the Loop component (`core.loop`). Hand-authored to
  * mirror the runtime-derived manifest produced by `runner/src/engine/manifest.ts`
@@ -14,20 +11,20 @@ const inputType_enum_1 = require("../../shared/enums/inputType.enum");
  *
  * See: meta/docs/superpowers/specs/2026-05-08-loop-component-design.md §4.1
  */
-exports.loopManifest = {
+export const loopManifest = {
     componentId: 'core.loop',
     vendor: 'core',
     name: 'loop',
     displayName: 'Loop',
     description: 'Iterate over an array, running the paired body once per item. Aggregates results 1:1.',
     icon: 'repeat',
-    category: componentCategory_enum_1.ComponentCategoryENUM.LOGIC,
-    kind: componentKind_enum_1.ComponentKindENUM.ACTION,
+    category: ComponentCategoryENUM.LOGIC,
+    kind: ComponentKindENUM.ACTION,
     version: 1,
     changelog: [],
     inputs: [
         {
-            type: inputType_enum_1.InputTypeENUM.HANDLE,
+            type: InputTypeENUM.HANDLE,
             name: 'items',
             displayName: 'Items',
             required: true,
@@ -35,7 +32,7 @@ exports.loopManifest = {
             accepts: 'json',
         },
         {
-            type: inputType_enum_1.InputTypeENUM.STRING,
+            type: InputTypeENUM.STRING,
             name: 'itemsPath',
             displayName: 'Items Path',
             required: false,
@@ -43,7 +40,7 @@ exports.loopManifest = {
             value: '',
         },
         {
-            type: inputType_enum_1.InputTypeENUM.INTEGER,
+            type: InputTypeENUM.INTEGER,
             name: 'concurrency',
             displayName: 'Concurrency',
             required: false,
@@ -51,7 +48,7 @@ exports.loopManifest = {
             value: 1,
         },
         {
-            type: inputType_enum_1.InputTypeENUM.DROPDOWN,
+            type: InputTypeENUM.DROPDOWN,
             name: 'errorMode',
             displayName: 'Error Mode',
             required: false,
@@ -60,7 +57,7 @@ exports.loopManifest = {
             value: 'fail-fast',
         },
         {
-            type: inputType_enum_1.InputTypeENUM.STRING,
+            type: InputTypeENUM.STRING,
             name: 'endVertexId',
             displayName: 'End Vertex Id',
             required: true,

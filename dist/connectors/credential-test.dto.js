@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,40 +7,36 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.CredentialTestResponseDTO = exports.CredentialTestRequestDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-const enums_1 = require("../shared/enums");
-class CredentialTestRequestDTO {
+import { ApiProperty } from '@nestjs/swagger';
+import { IsEnum, IsInt, IsObject, IsOptional, IsString, Min } from 'class-validator';
+import { CredentialTestStatusENUM } from '../shared/enums/index.js';
+export class CredentialTestRequestDTO {
     fields;
 }
-exports.CredentialTestRequestDTO = CredentialTestRequestDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Field values keyed by CredentialFieldDTO.key. SECRET-typed fields travel over TLS only.' }),
-    (0, class_validator_1.IsObject)(),
+    ApiProperty({ description: 'Field values keyed by CredentialFieldDTO.key. SECRET-typed fields travel over TLS only.' }),
+    IsObject(),
     __metadata("design:type", Object)
 ], CredentialTestRequestDTO.prototype, "fields", void 0);
-class CredentialTestResponseDTO {
+export class CredentialTestResponseDTO {
     status;
     durationMs;
     reason;
 }
-exports.CredentialTestResponseDTO = CredentialTestResponseDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: enums_1.CredentialTestStatusENUM }),
-    (0, class_validator_1.IsEnum)(enums_1.CredentialTestStatusENUM),
+    ApiProperty({ enum: CredentialTestStatusENUM }),
+    IsEnum(CredentialTestStatusENUM),
     __metadata("design:type", String)
 ], CredentialTestResponseDTO.prototype, "status", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
-    (0, class_validator_1.IsInt)(),
-    (0, class_validator_1.Min)(0),
+    ApiProperty(),
+    IsInt(),
+    Min(0),
     __metadata("design:type", Number)
 ], CredentialTestResponseDTO.prototype, "durationMs", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ required: false }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", String)
 ], CredentialTestResponseDTO.prototype, "reason", void 0);

@@ -1,6 +1,6 @@
 import { Relation } from 'typeorm';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { Connector } from '../connectors/connector.entity';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { Connector } from '../connectors/connector.entity.js';
 /**
  * Catalog of vendor-published rate limits.
  *

@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,75 +7,70 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.NodeValidationFailedResponseDTO = exports.ZodIssueDTO = exports.TemplateStaleResponseDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-class TemplateStaleResponseDTO {
+import { ApiProperty } from '@nestjs/swagger';
+export class TemplateStaleResponseDTO {
     code;
     currentLockVersion;
     yourLockVersion;
     latestUpdatedAt;
     lastUpdatedByUserId;
 }
-exports.TemplateStaleResponseDTO = TemplateStaleResponseDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: ['TEMPLATE_STALE'] }),
+    ApiProperty({ enum: ['TEMPLATE_STALE'] }),
     __metadata("design:type", String)
 ], TemplateStaleResponseDTO.prototype, "code", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Number)
 ], TemplateStaleResponseDTO.prototype, "currentLockVersion", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Number)
 ], TemplateStaleResponseDTO.prototype, "yourLockVersion", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: 'string', format: 'date-time' }),
+    ApiProperty({ type: 'string', format: 'date-time' }),
     __metadata("design:type", String)
 ], TemplateStaleResponseDTO.prototype, "latestUpdatedAt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true }),
+    ApiProperty({ nullable: true }),
     __metadata("design:type", Object)
 ], TemplateStaleResponseDTO.prototype, "lastUpdatedByUserId", void 0);
-class ZodIssueDTO {
+export class ZodIssueDTO {
     path;
     message;
     code;
 }
-exports.ZodIssueDTO = ZodIssueDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Array)
 ], ZodIssueDTO.prototype, "path", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", String)
 ], ZodIssueDTO.prototype, "message", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", String)
 ], ZodIssueDTO.prototype, "code", void 0);
-class NodeValidationFailedResponseDTO {
+export class NodeValidationFailedResponseDTO {
     code;
     nodeId;
     fieldName;
     zodIssues;
 }
-exports.NodeValidationFailedResponseDTO = NodeValidationFailedResponseDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: ['NODE_VALIDATION_FAILED'] }),
+    ApiProperty({ enum: ['NODE_VALIDATION_FAILED'] }),
     __metadata("design:type", String)
 ], NodeValidationFailedResponseDTO.prototype, "code", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", String)
 ], NodeValidationFailedResponseDTO.prototype, "nodeId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true }),
+    ApiProperty({ nullable: true }),
     __metadata("design:type", Object)
 ], NodeValidationFailedResponseDTO.prototype, "fieldName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: () => [ZodIssueDTO] }),
+    ApiProperty({ type: () => [ZodIssueDTO] }),
     __metadata("design:type", Array)
 ], NodeValidationFailedResponseDTO.prototype, "zodIssues", void 0);

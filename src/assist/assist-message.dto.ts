@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { AssistMessageBlock } from './assist-message-block.dto';
-import { AssistMessageRoleENUM } from './assist-message-role.enum';
+import { AssistMessageBlock } from './assist-message-block.dto.js';
+import { AssistMessageRoleENUM } from './assist-message-role.enum.js';
 
 export class AssistMessageDTO {
   @ApiProperty({

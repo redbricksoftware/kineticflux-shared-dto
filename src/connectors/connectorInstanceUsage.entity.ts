@@ -1,11 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Column, Entity, Index, JoinColumn, ManyToOne, Relation, Unique } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { Flow } from '../runs/flow.entity';
-import { FlowVersion } from '../runs/flowVersion.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { ConnectorInstance } from './connectorInstance.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { Flow } from '../runs/flow.entity.js';
+import { FlowVersion } from '../runs/flowVersion.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { ConnectorInstance } from './connectorInstance.entity.js';
 
 @Index('IX_connector_instance_usages_org_instance', ['organizationId', 'connectorInstanceId'])
 @Index('IX_connector_instance_usages_flowVersion', ['flowVersionId'])

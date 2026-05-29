@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.OllamaCredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsString, IsUrl, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials for an Ollama ConnectorInstance.
  *
@@ -35,17 +32,16 @@ const swagger_1 = require("@nestjs/swagger");
  *
  * Spec: meta/docs/superpowers/specs/2026-05-19-standalone-component-credential-ux-design.md
  */
-class OllamaCredentialsDTO {
+export class OllamaCredentialsDTO {
     baseUrl;
 }
-exports.OllamaCredentialsDTO = OllamaCredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'URL of the Ollama server. http:// is permitted for local development; in production reverse-proxy to https://.',
         example: 'http://localhost:11434',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsUrl)({ require_tld: false, require_protocol: true, protocols: ['http', 'https'] }),
-    (0, class_validator_1.Length)(1, 2048),
+    IsString(),
+    IsUrl({ require_tld: false, require_protocol: true, protocols: ['http', 'https'] }),
+    Length(1, 2048),
     __metadata("design:type", String)
 ], OllamaCredentialsDTO.prototype, "baseUrl", void 0);

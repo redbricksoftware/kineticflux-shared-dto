@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsString, Length } from 'class-validator';
-import { EvalProviderENUM } from '../shared/enums';
+import { EvalProviderENUM } from '../shared/enums/index.js';
 
 export class ModelSelectionDTO {
   @ApiProperty({ enum: EvalProviderENUM })

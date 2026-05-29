@@ -1,4 +1,4 @@
-import { AssistMessageDTO } from './assist-message.dto';
+import { AssistMessageDTO } from './assist-message.dto.js';
 export declare class AssistConversationDTO {
     id: string;
     organizationId: string;

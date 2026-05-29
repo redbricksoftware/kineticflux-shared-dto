@@ -1,5 +1,13 @@
 import { CreateDateColumn, DeleteDateColumn, JoinColumn, ManyToOne, Relation, UpdateDateColumn } from 'typeorm';
-import { User } from '../../auth';
+// `StandardFields` is embedded into nearly every entity, so it must be a leaf
+// with no runtime entity imports. A thunk (`() => User`) would force ESM to
+// eagerly evaluate user.entity, and user.entity eagerly embeds StandardFields
+// back (`@Column(() => StandardFields)` design:type metadata) — a TDZ cycle
+// under native ESM that CommonJS papered over by yielding `undefined`. The
+// string relation target + type-only import keeps this module import-free of
+// user.entity, breaking the cycle deterministically (TypeORM's documented
+// circular-dependency pattern).
+import type { User } from '../../auth/user.entity.js';
 
 export abstract class StandardFields {
   // All audit timestamps are timestamptz (UTC instant), matching the Agent
@@ -21,7 +29,7 @@ export abstract class StandardFields {
   @UpdateDateColumn({ name: 'updatedDate', type: 'timestamptz' })
   updatedDate?: Date;
 
-  @ManyToOne(() => User, (entity) => entity.userId)
+  @ManyToOne('User', (entity: User) => entity.userId)
   @JoinColumn({ name: 'modifiedByUserId', referencedColumnName: 'userId' })
   modifiedByUser: Relation<User>;
 }

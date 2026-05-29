@@ -2,8 +2,8 @@
 
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Equals, IsEnum, IsObject, IsOptional, IsString, MaxLength } from 'class-validator';
-import { BuiltinOpENUM } from './builtin-op.enum';
-import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator';
+import { BuiltinOpENUM } from './builtin-op.enum.js';
+import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
 
 export type TransformStepDTO = TransformStepBuiltinDTO | TransformStepJsDTO;
 

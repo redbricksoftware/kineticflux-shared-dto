@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsUUID } from 'class-validator';
-import { PostUsageDTO } from './usageEvent.dto';
+import { PostUsageDTO } from './usageEvent.dto.js';
 
 /**
  * Admin-scoped usage POST. Used by internal services that authenticate as

@@ -1,4 +1,4 @@
-import { RoleENUM } from '../shared/enums/role.enum';
+import { RoleENUM } from '../shared/enums/role.enum.js';
 export declare class CreateUserDTO {
     emailOrUserName: string;
     name: string;

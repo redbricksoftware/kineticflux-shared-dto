@@ -1,19 +1,20 @@
-import { Organization } from '../../auth/organization.entity';
-import { User } from '../../auth/user.entity';
-import { Flow } from '../../runs/flow.entity';
-import { QuoteStatusENUM } from '../../shared/enums/quote-status.enum';
-import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum';
+import { Relation } from 'typeorm';
+import { Organization } from '../../auth/organization.entity.js';
+import { User } from '../../auth/user.entity.js';
+import { Flow } from '../../runs/flow.entity.js';
+import { QuoteStatusENUM } from '../../shared/enums/quote-status.enum.js';
+import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum.js';
 export declare class ProServiceQuote {
     id: string;
     organizationId: string;
-    organization: Organization;
+    organization: Relation<Organization>;
     flowId: string | null;
-    flow: Flow | null;
+    flow: Relation<Flow> | null;
     requesterUserId: string;
-    requester: User;
+    requester: Relation<User>;
     status: QuoteStatusENUM;
     assignedAdminUserId: string | null;
-    assignedAdmin: User | null;
+    assignedAdmin: Relation<User> | null;
     estimatedMinutesLow: number;
     estimatedMinutesHigh: number;
     rateLowPerHour: string | null;
@@ -27,7 +28,7 @@ export declare class ProServiceQuote {
     inProgressAt: Date | null;
     closedAt: Date | null;
     closedByUserId: string | null;
-    closedBy: User | null;
+    closedBy: Relation<User> | null;
     closeReason: QuoteCloseReasonENUM | null;
     createdAt: Date;
     updatedAt: Date;

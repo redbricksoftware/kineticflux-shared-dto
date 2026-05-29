@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.EngineErrorCodeENUM = void 0;
-var EngineErrorCodeENUM;
+export var EngineErrorCodeENUM;
 (function (EngineErrorCodeENUM) {
     EngineErrorCodeENUM["ENGINE_CYCLE_DETECTED"] = "ENGINE_CYCLE_DETECTED";
     EngineErrorCodeENUM["ENGINE_MISSING_INPUT"] = "ENGINE_MISSING_INPUT";
@@ -9,4 +6,4 @@ var EngineErrorCodeENUM;
     EngineErrorCodeENUM["ENGINE_VALIDATION_FAILED"] = "ENGINE_VALIDATION_FAILED";
     EngineErrorCodeENUM["ENGINE_VERTEX_FAILED"] = "ENGINE_VERTEX_FAILED";
     EngineErrorCodeENUM["ENGINE_INVALID_GRAPH"] = "ENGINE_INVALID_GRAPH";
-})(EngineErrorCodeENUM || (exports.EngineErrorCodeENUM = EngineErrorCodeENUM = {}));
+})(EngineErrorCodeENUM || (EngineErrorCodeENUM = {}));

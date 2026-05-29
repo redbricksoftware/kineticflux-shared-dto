@@ -1,7 +1,7 @@
 // shared-dto/src/platform/platformHealthTransition.entity.ts
 import { ApiProperty } from '@nestjs/swagger';
 import { Check, Column, CreateDateColumn, Entity, Index } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 
 export type HealthStatus = 'up' | 'down' | 'unknown';
 

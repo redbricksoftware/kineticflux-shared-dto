@@ -1,6 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.InputTypeENUM = void 0;
 /**
  * Discriminator for InputDefinitionDTO. Catalog covers the 4 ADP components.
  * NEVER add CODE, EXPRESSION, SCRIPT, EVAL, JS_FUNCTION, or any other type that
@@ -8,7 +5,7 @@ exports.InputTypeENUM = void 0;
  * conversation per `meta/.claude/agents/security-engineer.md` and
  * `feedback_no_code_execution.md`.
  */
-var InputTypeENUM;
+export var InputTypeENUM;
 (function (InputTypeENUM) {
     InputTypeENUM["SECRET"] = "SECRET";
     InputTypeENUM["SECRET_FILE"] = "SECRET_FILE";
@@ -25,4 +22,4 @@ var InputTypeENUM;
     InputTypeENUM["DATA_MAPPER_CONFIG"] = "DATA_MAPPER_CONFIG";
     InputTypeENUM["JSON_SCHEMA"] = "JSON_SCHEMA";
     InputTypeENUM["CONNECTOR_INSTANCE"] = "CONNECTOR_INSTANCE";
-})(InputTypeENUM || (exports.InputTypeENUM = InputTypeENUM = {}));
+})(InputTypeENUM || (InputTypeENUM = {}));

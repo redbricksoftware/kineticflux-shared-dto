@@ -1,4 +1,4 @@
-import type { HealthStatus } from './platformHealthTransition.entity';
+import type { HealthStatus } from './platformHealthTransition.entity.js';
 export type HealthEntityKind = 'service' | 'store';
 export declare class HealthEntitySnapshotDTO {
     id: string;

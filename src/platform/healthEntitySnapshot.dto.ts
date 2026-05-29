@@ -1,6 +1,6 @@
 // shared-dto/src/platform/healthEntitySnapshot.dto.ts
 import { ApiProperty } from '@nestjs/swagger';
-import type { HealthStatus } from './platformHealthTransition.entity';
+import type { HealthStatus } from './platformHealthTransition.entity.js';
 
 export type HealthEntityKind = 'service' | 'store';
 

@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
-import type { FlowGraph } from '../runs/flow.entity';
+import type { FlowGraph } from '../runs/flow.entity.js';
 
 export class CostEstimateRequestDTO {
   @ApiProperty({ description: 'Inline flow graph being estimated. Same shape as Flow.data.', type: 'object', additionalProperties: true })

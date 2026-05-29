@@ -1,4 +1,4 @@
-import { GraphPayloadDTO } from './graphPayload.dto';
+import { GraphPayloadDTO } from './graphPayload.dto.js';
 export declare class TestRunRequestDTO {
     templateId: string;
     graph: GraphPayloadDTO;

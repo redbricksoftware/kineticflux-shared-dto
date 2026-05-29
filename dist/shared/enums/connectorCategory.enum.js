@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ConnectorCategoryENUM = void 0;
-var ConnectorCategoryENUM;
+export var ConnectorCategoryENUM;
 (function (ConnectorCategoryENUM) {
     ConnectorCategoryENUM["HRIS"] = "HRIS";
     ConnectorCategoryENUM["COMMUNICATIONS"] = "COMMUNICATIONS";
@@ -18,4 +15,4 @@ var ConnectorCategoryENUM;
     ConnectorCategoryENUM["GOOGLE"] = "GOOGLE";
     ConnectorCategoryENUM["MICROSOFT"] = "MICROSOFT";
     ConnectorCategoryENUM["AMAZON"] = "AMAZON";
-})(ConnectorCategoryENUM || (exports.ConnectorCategoryENUM = ConnectorCategoryENUM = {}));
+})(ConnectorCategoryENUM || (ConnectorCategoryENUM = {}));

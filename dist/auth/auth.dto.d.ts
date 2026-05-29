@@ -1,4 +1,4 @@
-import { PermissionENUM } from '../shared/enums/permission.enum';
+import { PermissionENUM } from '../shared/enums/permission.enum.js';
 export declare class LoginDTO {
     emailOrUserName: string;
     password: string;

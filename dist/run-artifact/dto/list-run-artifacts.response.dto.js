@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,23 +7,20 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ListRunArtifactsResponseDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const run_artifact_response_dto_1 = require("./run-artifact.response.dto");
+import { ApiProperty } from '@nestjs/swagger';
+import { RunArtifactResponseDTO } from './run-artifact.response.dto.js';
 /**
  * Response DTO for `GET /organizations/:orgId/runs/:flowRunId/artifacts`.
  *
  * See: `meta/docs/superpowers/specs/2026-05-08-artifact-storage-design.md` §6.1
  */
-class ListRunArtifactsResponseDTO {
+export class ListRunArtifactsResponseDTO {
     artifacts;
 }
-exports.ListRunArtifactsResponseDTO = ListRunArtifactsResponseDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'All artifacts produced by the run, ordered by createdAt ascending.',
-        type: [run_artifact_response_dto_1.RunArtifactResponseDTO],
+        type: [RunArtifactResponseDTO],
     }),
     __metadata("design:type", Array)
 ], ListRunArtifactsResponseDTO.prototype, "artifacts", void 0);

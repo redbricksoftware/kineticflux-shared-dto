@@ -1,1 +1,1 @@
-export { PlatformSetting } from './platformSetting.entity';
+export { PlatformSetting } from './platformSetting.entity.js';

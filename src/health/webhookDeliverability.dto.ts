@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsArray, IsIn, IsInt, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
-import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum';
+import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum.js';
 
 export class InboundRollupBucketDTO {
   @ApiProperty() @IsString() hourStart!: string;

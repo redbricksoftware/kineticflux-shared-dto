@@ -1,4 +1,4 @@
-import { ConnectorTypeENUM } from '../../../src/shared/enums/connectorType.enum';
+import { ConnectorTypeENUM } from '../../../src/shared/enums/connectorType.enum.js';
 
 describe('ConnectorTypeENUM', () => {
   it('includes ZENDESK', () => {

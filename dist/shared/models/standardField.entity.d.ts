@@ -1,5 +1,5 @@
 import { Relation } from 'typeorm';
-import { User } from '../../auth';
+import type { User } from '../../auth/user.entity.js';
 export declare abstract class StandardFields {
     deletedDate?: Date;
     createdDate?: Date;

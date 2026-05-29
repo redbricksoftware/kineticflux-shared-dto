@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsOptional, IsString, IsUUID } from 'class-validator';
-import { QuoteStatusENUM } from '../../shared/enums/quote-status.enum';
-import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum';
+import { QuoteStatusENUM } from '../../shared/enums/quote-status.enum.js';
+import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum.js';
 
 export class UpdateProServiceQuoteDTO {
   @ApiProperty({ required: false, enum: QuoteStatusENUM }) @IsOptional() @IsEnum(QuoteStatusENUM)

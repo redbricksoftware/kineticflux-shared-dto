@@ -1,6 +1,6 @@
 import { validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CreateOrgDTO, UpdateOrgDTO, OrgRowDTO } from '../../src/token-svc/org.dto';
+import { CreateOrgDTO, UpdateOrgDTO, OrgRowDTO } from '../../src/token-svc/org.dto.js';
 
 describe('Org DTOs', () => {
   it('CreateOrgDTO accepts a valid payload', () => {

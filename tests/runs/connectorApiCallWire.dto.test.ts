@@ -1,4 +1,4 @@
-import type { ConnectorApiCallWireDTO } from '../../src/runs/connectorApiCallWire.dto';
+import type { ConnectorApiCallWireDTO } from '../../src/runs/connectorApiCallWire.dto.js';
 
 describe('ConnectorApiCallWireDTO', () => {
   it('round-trips a fully-populated wire event', () => {

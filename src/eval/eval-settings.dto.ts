@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
-import { EvalProviderENUM } from '../shared/enums';
+import { EvalProviderENUM } from '../shared/enums/index.js';
 
 /**
  * Platform-wide eval-svc configuration. Singleton — one row in

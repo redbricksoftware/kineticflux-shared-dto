@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { RunStatusENUM } from '../shared/enums/flowRun.enum';
+import { RunStatusENUM } from '../shared/enums/flowRun.enum.js';
 
 export class WebhookRunStatusLinksDTO {
   @ApiProperty({

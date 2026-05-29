@@ -4,8 +4,8 @@ import {
   ApiKeyRowDTO,
   CreateOrgApiKeyDTO,
   OrgApiKeyIssuedDTO,
-} from '../../src/token-svc/apiKey.dto';
-import { TokenApiKeyScopeENUM } from '../../src/shared/enums/tokenApiKeyScope.enum';
+} from '../../src/token-svc/apiKey.dto.js';
+import { TokenApiKeyScopeENUM } from '../../src/shared/enums/tokenApiKeyScope.enum.js';
 
 describe('ApiKey DTOs', () => {
   it('CreateOrgApiKeyDTO requires a name', () => {

@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,9 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.PlatformSetting = void 0;
-const typeorm_1 = require("typeorm");
+import { Column, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm';
 let PlatformSetting = class PlatformSetting {
     key;
     value;
@@ -18,27 +15,27 @@ let PlatformSetting = class PlatformSetting {
     updatedAt;
     updatedBy;
 };
-exports.PlatformSetting = PlatformSetting;
 __decorate([
-    (0, typeorm_1.PrimaryColumn)({ type: 'varchar', length: 128 }),
+    PrimaryColumn({ type: 'varchar', length: 128 }),
     __metadata("design:type", String)
 ], PlatformSetting.prototype, "key", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text' }),
+    Column({ type: 'text' }),
     __metadata("design:type", String)
 ], PlatformSetting.prototype, "value", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], PlatformSetting.prototype, "description", void 0);
 __decorate([
-    (0, typeorm_1.UpdateDateColumn)({ type: 'timestamptz' }),
+    UpdateDateColumn({ type: 'timestamptz' }),
     __metadata("design:type", Date)
 ], PlatformSetting.prototype, "updatedAt", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'uuid', nullable: true }),
+    Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], PlatformSetting.prototype, "updatedBy", void 0);
-exports.PlatformSetting = PlatformSetting = __decorate([
-    (0, typeorm_1.Entity)('platform_settings')
+PlatformSetting = __decorate([
+    Entity('platform_settings')
 ], PlatformSetting);
+export { PlatformSetting };

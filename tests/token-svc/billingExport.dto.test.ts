@@ -4,8 +4,8 @@ import {
   BillingExportRunRowDTO,
   TriggerBillingExportDTO,
   BillingExportPayloadDTO,
-} from '../../src/token-svc/billingExport.dto';
-import { TokenBillingExportStatusENUM } from '../../src/shared/enums/tokenBillingExportStatus.enum';
+} from '../../src/token-svc/billingExport.dto.js';
+import { TokenBillingExportStatusENUM } from '../../src/shared/enums/tokenBillingExportStatus.enum.js';
 
 describe('Billing export DTOs', () => {
   it('TriggerBillingExportDTO accepts a YYYY-MM period', () => {

@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,9 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.RingcentralOAuth2CredentialsDTO = exports.RingcentralEnvironmentENUM = void 0;
-const class_validator_1 = require("class-validator");
+import { IsEnum, IsString, Length } from 'class-validator';
 /**
  * RingCentral OAuth2 credential — DTO for the fields stored in the credential modal.
  *
@@ -32,38 +29,37 @@ const class_validator_1 = require("class-validator");
  * Resolved envelope:
  * `{ authType: 'RINGCENTRAL_OAUTH2', creds: { environment, accountId, extensionId, accessToken, refreshToken } }`.
  */
-var RingcentralEnvironmentENUM;
+export var RingcentralEnvironmentENUM;
 (function (RingcentralEnvironmentENUM) {
     RingcentralEnvironmentENUM["SANDBOX"] = "sandbox";
     RingcentralEnvironmentENUM["PRODUCTION"] = "production";
-})(RingcentralEnvironmentENUM || (exports.RingcentralEnvironmentENUM = RingcentralEnvironmentENUM = {}));
-class RingcentralOAuth2CredentialsDTO {
+})(RingcentralEnvironmentENUM || (RingcentralEnvironmentENUM = {}));
+export class RingcentralOAuth2CredentialsDTO {
     environment;
     accessToken;
     refreshToken;
     accountId;
     extensionId;
 }
-exports.RingcentralOAuth2CredentialsDTO = RingcentralOAuth2CredentialsDTO;
 __decorate([
-    (0, class_validator_1.IsEnum)(RingcentralEnvironmentENUM),
+    IsEnum(RingcentralEnvironmentENUM),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "environment", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(10, 4000),
+    IsString(),
+    Length(10, 4000),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "accessToken", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(10, 4000),
+    IsString(),
+    Length(10, 4000),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "refreshToken", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
+    IsString(),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "accountId", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
+    IsString(),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "extensionId", void 0);

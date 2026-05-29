@@ -1,13 +1,13 @@
 import { Column, Entity, Index, JoinColumn, ManyToOne, Relation, Unique } from 'typeorm';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { Organization } from '../auth/organization.entity';
-import { SecretRef } from '../secrets/secretRef.entity';
-import { Connector } from './connector.entity';
-import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
-import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum';
-import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { Organization } from '../auth/organization.entity.js';
+import { SecretRef } from '../secrets/secretRef.entity.js';
+import { Connector } from './connector.entity.js';
+import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
+import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum.js';
+import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum.js';
 
 @Unique('UQ_connector_instances_org_name', ['organizationId', 'name'])
 @Index('IX_connector_instances_org_connector', ['organizationId', 'connectorId'])

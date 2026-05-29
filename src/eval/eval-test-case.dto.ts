@@ -13,10 +13,10 @@ import {
   MinLength,
   ValidateNested,
 } from 'class-validator';
-import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum';
-import { EvalValidationRulesDTO, EvalPayloadJudgeConfigDTO } from './eval-validation-rule.dto';
-import { EvalTestCase } from './eval-test-case.entity';
-import { EvalTestCaseTool } from './eval-test-case-tool.entity';
+import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum.js';
+import { EvalValidationRulesDTO, EvalPayloadJudgeConfigDTO } from './eval-validation-rule.dto.js';
+import { EvalTestCase } from './eval-test-case.entity.js';
+import { EvalTestCaseTool } from './eval-test-case-tool.entity.js';
 
 export class EvalTestCaseToolInputDTO {
   @ApiProperty({ minLength: 1, maxLength: 200 })

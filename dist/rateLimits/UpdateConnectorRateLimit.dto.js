@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateConnectorRateLimitDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 /**
  * DTO for updating a `ConnectorRateLimit` catalog row.
  *
@@ -22,56 +19,55 @@ const class_validator_1 = require("class-validator");
  *
  * See: `meta/docs/superpowers/specs/2026-05-08-rate-limit-instrumentation-design.md` §12
  */
-class UpdateConnectorRateLimitDTO {
+export class UpdateConnectorRateLimitDTO {
     maxRequests;
     windowSeconds;
     alertThresholdPct;
     notes;
 }
-exports.UpdateConnectorRateLimitDTO = UpdateConnectorRateLimitDTO;
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'New vendor-published maximum requests in the window.',
         example: 100,
         type: Number,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsInt)(),
-    (0, class_validator_1.Min)(1),
+    IsOptional(),
+    IsInt(),
+    Min(1),
     __metadata("design:type", Number)
 ], UpdateConnectorRateLimitDTO.prototype, "maxRequests", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'New window duration in seconds.',
         example: 3600,
         type: Number,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsInt)(),
-    (0, class_validator_1.Min)(1),
+    IsOptional(),
+    IsInt(),
+    Min(1),
     __metadata("design:type", Number)
 ], UpdateConnectorRateLimitDTO.prototype, "windowSeconds", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'New utilization percentage threshold for RATE_LIMIT_HIGH alerts (1–99).',
         example: 75,
         type: Number,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsInt)(),
-    (0, class_validator_1.Min)(1),
-    (0, class_validator_1.Max)(99),
+    IsOptional(),
+    IsInt(),
+    Min(1),
+    Max(99),
     __metadata("design:type", Number)
 ], UpdateConnectorRateLimitDTO.prototype, "alertThresholdPct", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Updated source reference (vendor docs URL, ticket reference, etc.).',
         example: 'https://developers.adp.com/docs/rate-limits',
         type: String,
         nullable: true,
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(4000),
+    IsOptional(),
+    IsString(),
+    MaxLength(4000),
     __metadata("design:type", String)
 ], UpdateConnectorRateLimitDTO.prototype, "notes", void 0);

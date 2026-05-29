@@ -1,6 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.formatCostCeil2 = formatCostCeil2;
 const CURRENCY_SYMBOL = {
     USD: '$',
 };
@@ -10,7 +7,7 @@ const CURRENCY_SYMBOL = {
  *
  * Throws on negative, NaN, or non-finite input.
  */
-function formatCostCeil2(cost, currency = 'USD') {
+export function formatCostCeil2(cost, currency = 'USD') {
     const n = typeof cost === 'number' ? cost : Number(cost);
     if (!Number.isFinite(n)) {
         throw new Error(`formatCostCeil2: cost is not a finite number: ${String(cost)}`);

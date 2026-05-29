@@ -4,7 +4,7 @@ import {
   TokenAlertThresholdENUM,
   TokenBillingExportStatusENUM,
   TokenBudgetBlockerENUM,
-} from '../../src/shared/enums/index';
+} from '../../src/shared/enums/index.js';
 
 describe('token-svc enums', () => {
   it('TokenPeriodTypeENUM has DAY/WEEK/MONTH/YEAR', () => {

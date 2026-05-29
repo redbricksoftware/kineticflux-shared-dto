@@ -1,9 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Column, Entity, Index, OneToMany } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { PermissionENUM } from '../shared/enums/permission.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { RolePermission } from './rolePermission.entity';
+import { Column, Entity, Index, OneToMany, Relation } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { PermissionENUM } from '../shared/enums/permission.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { RolePermission } from './rolePermission.entity.js';
 
 @Entity('permissions')
 export class Permission {
@@ -42,7 +42,7 @@ export class Permission {
   permissionENUM: PermissionENUM;
 
   @OneToMany(() => RolePermission, (entity) => entity.permission)
-  rolePermissions: RolePermission[];
+  rolePermissions: Relation<RolePermission[]>;
 
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;

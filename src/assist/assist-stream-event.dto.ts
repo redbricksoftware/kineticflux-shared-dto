@@ -1,6 +1,6 @@
-import { AssistFormDescriptor, AssistFormSubmissionValues } from './assist-message-block.dto';
-import { AssistToolNameENUM } from './assist-tool-name.enum';
-import type { FlowGraph } from '../runs/flow.entity';
+import { AssistFormDescriptor, AssistFormSubmissionValues } from './assist-message-block.dto.js';
+import { AssistToolNameENUM } from './assist-tool-name.enum.js';
+import type { FlowGraph } from '../runs/flow.entity.js';
 
 /**
  * Union of all server-sent events emitted by the Assist SSE endpoints.

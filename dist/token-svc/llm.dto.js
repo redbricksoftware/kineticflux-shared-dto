@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,43 +7,39 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.LlmRowDTO = exports.CreateLlmDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-class CreateLlmDTO {
+import { ApiProperty } from '@nestjs/swagger';
+import { IsString, Length, Matches } from 'class-validator';
+export class CreateLlmDTO {
     slug;
     displayName;
 }
-exports.CreateLlmDTO = CreateLlmDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Vendor slug.', example: 'anthropic', type: String, minLength: 1, maxLength: 100 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 100),
-    (0, class_validator_1.Matches)(/^[a-z0-9-]+$/),
+    ApiProperty({ description: 'Vendor slug.', example: 'anthropic', type: String, minLength: 1, maxLength: 100 }),
+    IsString(),
+    Length(1, 100),
+    Matches(/^[a-z0-9-]+$/),
     __metadata("design:type", String)
 ], CreateLlmDTO.prototype, "slug", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Display name.', example: 'Anthropic', type: String, minLength: 1, maxLength: 200 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 200),
+    ApiProperty({ description: 'Display name.', example: 'Anthropic', type: String, minLength: 1, maxLength: 200 }),
+    IsString(),
+    Length(1, 200),
     __metadata("design:type", String)
 ], CreateLlmDTO.prototype, "displayName", void 0);
-class LlmRowDTO {
+export class LlmRowDTO {
     id;
     slug;
     displayName;
 }
-exports.LlmRowDTO = LlmRowDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'LLM id.', type: String, format: 'uuid' }),
+    ApiProperty({ description: 'LLM id.', type: String, format: 'uuid' }),
     __metadata("design:type", String)
 ], LlmRowDTO.prototype, "id", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Vendor slug.', example: 'anthropic', type: String }),
+    ApiProperty({ description: 'Vendor slug.', example: 'anthropic', type: String }),
     __metadata("design:type", String)
 ], LlmRowDTO.prototype, "slug", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Display name.', example: 'Anthropic', type: String }),
+    ApiProperty({ description: 'Display name.', example: 'Anthropic', type: String }),
     __metadata("design:type", String)
 ], LlmRowDTO.prototype, "displayName", void 0);

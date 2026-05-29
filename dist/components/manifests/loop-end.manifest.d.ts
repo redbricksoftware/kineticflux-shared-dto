@@ -1,4 +1,4 @@
-import type { ComponentManifestDTO } from '../component.dto';
+import type { ComponentManifestDTO } from '../component.dto.js';
 /**
  * Manifest snapshot for the LoopEnd component (`core.loop-end`). Hand-authored
  * to mirror the runtime-derived manifest produced by `runner/src/engine/manifest.ts`

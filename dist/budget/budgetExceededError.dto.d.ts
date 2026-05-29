@@ -1,5 +1,5 @@
-import type { BudgetRemainingDTO } from '../token-svc/budgetCheck.dto';
-import type { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum';
+import type { BudgetRemainingDTO } from '../token-svc/budgetCheck.dto.js';
+import type { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
 /**
  * Wire body returned with HTTP 422 when a run is blocked by the org's budget cap.
  * Consumed by web's axios interceptor to render the cap-reached toast.

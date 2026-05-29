@@ -1,7 +1,7 @@
 // SSE wire format for per-vertex run events. Stable contract — once flows
 // are running in production, changes here ripple to every web client.
 
-import type { ConnectorApiCallWireDTO } from './connectorApiCallWire.dto';
+import type { ConnectorApiCallWireDTO } from './connectorApiCallWire.dto.js';
 
 export type RunEventCategory = 'terminal' | 'content';
 

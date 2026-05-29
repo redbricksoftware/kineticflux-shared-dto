@@ -1,10 +1,10 @@
 import { type ValidationOptions } from 'class-validator';
 import { Relation } from 'typeorm';
 import type { Edge as RFEdge, Node as RFNode, ReactFlowJsonObject } from '@xyflow/react';
-import { Organization } from '../auth/organization.entity';
-import { User } from '../auth/user.entity';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { Template } from '../templates/template.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { User } from '../auth/user.entity.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { Template } from '../templates/template.entity.js';
 export type FlowNodeData = Record<string, unknown>;
 export type FlowNode = RFNode<FlowNodeData>;
 export type FlowEdge = RFEdge;

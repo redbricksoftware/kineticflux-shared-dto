@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsArray, IsIn, IsInt, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
-import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum';
+import { VertexResultStatusENUM } from '../shared/enums/flowRunVertexResult.enum.js';
 
 export class VendorKpiDTO {
   @ApiProperty() @IsInt() totalCalls!: number;

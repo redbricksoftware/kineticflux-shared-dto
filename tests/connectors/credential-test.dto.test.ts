@@ -1,7 +1,7 @@
 import { validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CredentialTestRequestDTO, CredentialTestResponseDTO } from '../../src/connectors/credential-test.dto';
-import { CredentialTestStatusENUM } from '../../src/shared/enums';
+import { CredentialTestRequestDTO, CredentialTestResponseDTO } from '../../src/connectors/credential-test.dto.js';
+import { CredentialTestStatusENUM } from '../../src/shared/enums/index.js';
 
 describe('CredentialTest DTOs', () => {
   it('CredentialTestRequestDTO accepts a fields map', () => {

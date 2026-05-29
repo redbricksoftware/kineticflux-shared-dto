@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,38 +7,35 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateProServiceQuoteSettingsDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-class UpdateProServiceQuoteSettingsDTO {
+import { ApiProperty } from '@nestjs/swagger';
+import { IsNumberString, IsOptional, IsString, IsUrl } from 'class-validator';
+export class UpdateProServiceQuoteSettingsDTO {
     defaultRateLowPerHour;
     defaultRateHighPerHour;
     webhookUrl;
     webhookSecret;
 }
-exports.UpdateProServiceQuoteSettingsDTO = UpdateProServiceQuoteSettingsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumberString)({ no_symbols: true }),
+    ApiProperty({ required: false }),
+    IsOptional(),
+    IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteSettingsDTO.prototype, "defaultRateLowPerHour", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumberString)({ no_symbols: true }),
+    ApiProperty({ required: false }),
+    IsOptional(),
+    IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteSettingsDTO.prototype, "defaultRateHighPerHour", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsUrl)({ require_protocol: true, protocols: ['https'] }),
+    ApiProperty({ required: false }),
+    IsOptional(),
+    IsUrl({ require_protocol: true, protocols: ['https'] }),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteSettingsDTO.prototype, "webhookUrl", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ required: false, description: 'Write-only — never returned' }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
+    ApiProperty({ required: false, description: 'Write-only — never returned' }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteSettingsDTO.prototype, "webhookSecret", void 0);

@@ -1,4 +1,4 @@
-import { AlertSeverityENUM } from '../alerts/alert.enum';
+import { AlertSeverityENUM } from '../alerts/alert.enum.js';
 /**
  * Thin per-alert row for the dashboard "Recent alerts" widget. Mapped from
  * `AlertRowDTO` by the dashboard's alerts service. The fuller `AlertRowDTO`

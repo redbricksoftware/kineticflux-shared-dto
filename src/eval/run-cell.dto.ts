@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { EvalProviderENUM, EvalRunCellStatusENUM } from '../shared/enums';
+import { EvalProviderENUM, EvalRunCellStatusENUM } from '../shared/enums/index.js';
 
 export class RunCellDTO {
   @ApiProperty({ format: 'uuid' })

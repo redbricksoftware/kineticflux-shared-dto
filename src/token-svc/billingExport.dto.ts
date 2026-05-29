@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsString, Length, Matches } from 'class-validator';
-import { TokenBillingExportStatusENUM } from '../shared/enums/tokenBillingExportStatus.enum';
+import { TokenBillingExportStatusENUM } from '../shared/enums/tokenBillingExportStatus.enum.js';
 
 const tokenOpts = { description: 'Integer token count (BIGINT-safe string).', type: String };
 const moneyOpts = { description: 'Integer cents (BIGINT-safe string).', type: String };

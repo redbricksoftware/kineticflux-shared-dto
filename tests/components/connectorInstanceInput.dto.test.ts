@@ -1,5 +1,5 @@
-import { InputTypeENUM } from '../../src/shared/enums';
-import type { InputDefinitionDTO } from '../../src/components';
+import { InputTypeENUM } from '../../src/shared/enums/index.js';
+import type { InputDefinitionDTO } from '../../src/components/index.js';
 
 describe('CONNECTOR_INSTANCE input type', () => {
   it('exists on InputTypeENUM', () => {

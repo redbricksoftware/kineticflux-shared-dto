@@ -1,5 +1,6 @@
-import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum';
-import { EvalTestCaseTool } from './eval-test-case-tool.entity';
+import { Relation } from 'typeorm';
+import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum.js';
+import { EvalTestCaseTool } from './eval-test-case-tool.entity.js';
 export declare class EvalTestCase {
     id: string;
     name: string;
@@ -16,5 +17,5 @@ export declare class EvalTestCase {
     updatedBy: string | null;
     createdAt: Date;
     updatedAt: Date;
-    tools: EvalTestCaseTool[];
+    tools: Relation<EvalTestCaseTool[]>;
 }

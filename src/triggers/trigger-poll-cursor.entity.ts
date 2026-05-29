@@ -5,7 +5,7 @@ import {
   Unique,
   UpdateDateColumn,
 } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 
 @Entity('trigger_poll_cursors')
 @Unique(['triggerId'])

@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsString, Length } from 'class-validator';
-import { EvalProviderENUM } from '../shared/enums/eval-provider.enum';
+import { EvalProviderENUM } from '../shared/enums/eval-provider.enum.js';
 
 export class CreateCellOnRunDTO {
   @ApiProperty({ enum: EvalProviderENUM })

@@ -1,6 +1,6 @@
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
-import { DataMapperConfigDTO } from '../../../src/components/data-mapper/data-mapper-config.dto';
+import { DataMapperConfigDTO } from '../../../src/components/data-mapper/data-mapper-config.dto.js';
 
 function asDto(plain: object) {
   return plainToInstance(DataMapperConfigDTO, {

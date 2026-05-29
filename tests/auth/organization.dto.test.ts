@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { UpdateOrganizationDTO } from '../../src/auth/organization.dto';
+import { UpdateOrganizationDTO } from '../../src/auth/organization.dto.js';
 
 async function violations(payload: unknown) {
   const dto = plainToInstance(UpdateOrganizationDTO, payload);

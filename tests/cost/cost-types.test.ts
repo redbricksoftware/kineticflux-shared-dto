@@ -1,6 +1,6 @@
 import 'reflect-metadata';
-import type { ComponentCostContractDTO } from '../../src/cost/component-cost-contract.dto';
-import { CostEstimateRequestDTO } from '../../src/cost/cost-estimate.dto';
+import type { ComponentCostContractDTO } from '../../src/cost/component-cost-contract.dto.js';
+import { CostEstimateRequestDTO } from '../../src/cost/cost-estimate.dto.js';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 

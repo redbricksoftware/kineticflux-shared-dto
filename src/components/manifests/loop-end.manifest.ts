@@ -1,7 +1,7 @@
-import { ComponentCategoryENUM } from '../../shared/enums/componentCategory.enum';
-import { ComponentKindENUM } from '../../shared/enums/componentKind.enum';
-import { InputTypeENUM } from '../../shared/enums/inputType.enum';
-import type { ComponentManifestDTO } from '../component.dto';
+import { ComponentCategoryENUM } from '../../shared/enums/componentCategory.enum.js';
+import { ComponentKindENUM } from '../../shared/enums/componentKind.enum.js';
+import { InputTypeENUM } from '../../shared/enums/inputType.enum.js';
+import type { ComponentManifestDTO } from '../component.dto.js';
 
 /**
  * Manifest snapshot for the LoopEnd component (`core.loop-end`). Hand-authored

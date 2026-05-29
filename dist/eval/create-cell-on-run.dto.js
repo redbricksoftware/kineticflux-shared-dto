@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,24 +7,21 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.CreateCellOnRunDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-const eval_provider_enum_1 = require("../shared/enums/eval-provider.enum");
-class CreateCellOnRunDTO {
+import { ApiProperty } from '@nestjs/swagger';
+import { IsEnum, IsString, Length } from 'class-validator';
+import { EvalProviderENUM } from '../shared/enums/eval-provider.enum.js';
+export class CreateCellOnRunDTO {
     provider;
     modelId;
 }
-exports.CreateCellOnRunDTO = CreateCellOnRunDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ enum: eval_provider_enum_1.EvalProviderENUM }),
-    (0, class_validator_1.IsEnum)(eval_provider_enum_1.EvalProviderENUM),
+    ApiProperty({ enum: EvalProviderENUM }),
+    IsEnum(EvalProviderENUM),
     __metadata("design:type", String)
 ], CreateCellOnRunDTO.prototype, "provider", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ minLength: 1, maxLength: 200 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 200),
+    ApiProperty({ minLength: 1, maxLength: 200 }),
+    IsString(),
+    Length(1, 200),
     __metadata("design:type", String)
 ], CreateCellOnRunDTO.prototype, "modelId", void 0);

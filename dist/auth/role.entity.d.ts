@@ -1,14 +1,15 @@
-import { RoleENUM } from '../shared/enums/role.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { RoleMembership } from './roleMembership.entity';
-import { RolePermission } from './rolePermission.entity';
+import { Relation } from 'typeorm';
+import { RoleENUM } from '../shared/enums/role.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { RoleMembership } from './roleMembership.entity.js';
+import { RolePermission } from './rolePermission.entity.js';
 export declare class Role {
     roleId: string;
     name: string;
     description?: string;
     roleENUM: RoleENUM | null;
-    rolePermissions: RolePermission[];
-    roleMemberships: RoleMembership[];
+    rolePermissions: Relation<RolePermission[]>;
+    roleMemberships: Relation<RoleMembership[]>;
     standardFields: StandardFields;
 }
 export declare class CreateRoleDTO {

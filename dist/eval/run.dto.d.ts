@@ -1,4 +1,4 @@
-import { EvalRunKindENUM, EvalRunStatusENUM } from '../shared/enums';
+import { EvalRunKindENUM, EvalRunStatusENUM } from '../shared/enums/index.js';
 export declare class RunDTO {
     id: string;
     testCaseId: string;

@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.DatabricksPatCredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials for a Databricks personal access token ConnectorInstance
  * (authType=DATABRICKS_PAT).
@@ -24,36 +21,35 @@ const swagger_1 = require("@nestjs/swagger");
  * Resolved envelope:
  * `{ authType: 'DATABRICKS_PAT', creds: { host, token, httpPath } }`.
  */
-class DatabricksPatCredentialsDTO {
+export class DatabricksPatCredentialsDTO {
     host;
     token;
     httpPath;
 }
-exports.DatabricksPatCredentialsDTO = DatabricksPatCredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Databricks workspace URL including scheme (https://).',
         example: 'https://adb-1234567890123456.7.azuredatabricks.net',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 512),
+    IsString(),
+    Length(1, 512),
     __metadata("design:type", String)
 ], DatabricksPatCredentialsDTO.prototype, "host", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Databricks personal access token (dapi* format).',
         example: 'dapi1234567890abcdef1234567890abcdef',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(10, 512),
+    IsString(),
+    Length(10, 512),
     __metadata("design:type", String)
 ], DatabricksPatCredentialsDTO.prototype, "token", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'HTTP path for the SQL warehouse or cluster endpoint.',
         example: '/sql/1.0/warehouses/abc123def456',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 512),
+    IsString(),
+    Length(1, 512),
     __metadata("design:type", String)
 ], DatabricksPatCredentialsDTO.prototype, "httpPath", void 0);

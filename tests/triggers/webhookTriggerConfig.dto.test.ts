@@ -1,6 +1,6 @@
 import { validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { WebhookTriggerConfigDTO } from '../../src/triggers/triggerCreate.dto';
+import { WebhookTriggerConfigDTO } from '../../src/triggers/triggerCreate.dto.js';
 
 describe('WebhookTriggerConfigDTO.eventTypes', () => {
   function validateConfig(partial: Record<string, unknown>) {

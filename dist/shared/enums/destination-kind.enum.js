@@ -1,6 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.DestinationKindENUM = void 0;
 /**
  * Discriminator enum for the Destination union.
  *
@@ -10,9 +7,9 @@ exports.DestinationKindENUM = void 0;
  *
  * See: `meta/docs/superpowers/specs/2026-05-08-artifact-storage-design.md` §2
  */
-var DestinationKindENUM;
+export var DestinationKindENUM;
 (function (DestinationKindENUM) {
     DestinationKindENUM["S3"] = "S3";
     DestinationKindENUM["SFTP"] = "SFTP";
     DestinationKindENUM["LOCAL_FS"] = "LOCAL_FS";
-})(DestinationKindENUM || (exports.DestinationKindENUM = DestinationKindENUM = {}));
+})(DestinationKindENUM || (DestinationKindENUM = {}));

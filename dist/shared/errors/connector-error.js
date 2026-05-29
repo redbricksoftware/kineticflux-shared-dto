@@ -1,23 +1,20 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ConnectorError = exports.CONNECTOR_DEFAULT_RETRYABLE = void 0;
-const connectorErrorCode_enum_1 = require("../enums/connectorErrorCode.enum");
-const kf_error_1 = require("./kf-error");
-exports.CONNECTOR_DEFAULT_RETRYABLE = {
-    [connectorErrorCode_enum_1.ConnectorErrorCodeENUM.CONNECTOR_AUTH_FAILED]: false,
-    [connectorErrorCode_enum_1.ConnectorErrorCodeENUM.CONNECTOR_RATE_LIMITED]: true,
-    [connectorErrorCode_enum_1.ConnectorErrorCodeENUM.CONNECTOR_NETWORK_ERROR]: true,
-    [connectorErrorCode_enum_1.ConnectorErrorCodeENUM.CONNECTOR_API_ERROR]: false,
-    [connectorErrorCode_enum_1.ConnectorErrorCodeENUM.CONNECTOR_WEBHOOK_SIGNATURE_INVALID]: false,
+import { ConnectorErrorCodeENUM } from '../enums/connectorErrorCode.enum.js';
+import { KFError } from './kf-error.js';
+export const CONNECTOR_DEFAULT_RETRYABLE = {
+    [ConnectorErrorCodeENUM.CONNECTOR_AUTH_FAILED]: false,
+    [ConnectorErrorCodeENUM.CONNECTOR_RATE_LIMITED]: true,
+    [ConnectorErrorCodeENUM.CONNECTOR_NETWORK_ERROR]: true,
+    [ConnectorErrorCodeENUM.CONNECTOR_API_ERROR]: false,
+    [ConnectorErrorCodeENUM.CONNECTOR_WEBHOOK_SIGNATURE_INVALID]: false,
 };
-class ConnectorError extends kf_error_1.KFError {
+export class ConnectorError extends KFError {
     code;
     vendor;
     vendorError;
     retryAfterMs;
     constructor(code, vendor, message, opts) {
         super(message, {
-            retryable: opts?.retryable ?? exports.CONNECTOR_DEFAULT_RETRYABLE[code],
+            retryable: opts?.retryable ?? CONNECTOR_DEFAULT_RETRYABLE[code],
             userMessage: opts?.userMessage,
         });
         this.code = code;
@@ -34,4 +31,3 @@ class ConnectorError extends kf_error_1.KFError {
         };
     }
 }
-exports.ConnectorError = ConnectorError;

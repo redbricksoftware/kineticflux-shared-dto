@@ -1,15 +1,12 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.WebhookDeliveryResultENUM = exports.SignatureStrategyENUM = exports.TriggerKindENUM = void 0;
-var TriggerKindENUM;
+export var TriggerKindENUM;
 (function (TriggerKindENUM) {
     TriggerKindENUM["WEBHOOK"] = "WEBHOOK";
     TriggerKindENUM["SCHEDULE"] = "SCHEDULE";
     TriggerKindENUM["QUEUE"] = "QUEUE";
     TriggerKindENUM["MANUAL"] = "MANUAL";
     TriggerKindENUM["POLLING"] = "POLLING";
-})(TriggerKindENUM || (exports.TriggerKindENUM = TriggerKindENUM = {}));
-var SignatureStrategyENUM;
+})(TriggerKindENUM || (TriggerKindENUM = {}));
+export var SignatureStrategyENUM;
 (function (SignatureStrategyENUM) {
     /**
      * Bearer-token style: the trigger's stored secret is sent verbatim in the
@@ -20,8 +17,8 @@ var SignatureStrategyENUM;
     SignatureStrategyENUM["HMAC_SHA256"] = "HMAC_SHA256";
     SignatureStrategyENUM["ADP_SHARED_SECRET"] = "ADP_SHARED_SECRET";
     SignatureStrategyENUM["NONE"] = "NONE";
-})(SignatureStrategyENUM || (exports.SignatureStrategyENUM = SignatureStrategyENUM = {}));
-var WebhookDeliveryResultENUM;
+})(SignatureStrategyENUM || (SignatureStrategyENUM = {}));
+export var WebhookDeliveryResultENUM;
 (function (WebhookDeliveryResultENUM) {
     /** Run was enqueued successfully (HTTP 202). */
     WebhookDeliveryResultENUM["ACCEPTED"] = "ACCEPTED";
@@ -48,4 +45,4 @@ var WebhookDeliveryResultENUM;
      * callers cannot tell draft-only triggers apart from non-existent ones.
      */
     WebhookDeliveryResultENUM["TRIGGER_UNPUBLISHED"] = "TRIGGER_UNPUBLISHED";
-})(WebhookDeliveryResultENUM || (exports.WebhookDeliveryResultENUM = WebhookDeliveryResultENUM = {}));
+})(WebhookDeliveryResultENUM || (WebhookDeliveryResultENUM = {}));

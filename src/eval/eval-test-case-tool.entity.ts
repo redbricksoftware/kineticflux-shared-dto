@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { EvalTestCase } from './eval-test-case.entity';
+import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn, Relation } from 'typeorm';
+import { EvalTestCase } from './eval-test-case.entity.js';
 
 @Entity('test_case_tools')
 @Index('IDX_test_case_tools_unique_name', ['testCaseId', 'name'], { unique: true })
@@ -15,7 +15,7 @@ export class EvalTestCaseTool {
 
   @ManyToOne(() => EvalTestCase, (tc) => tc.tools, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'testCaseId' })
-  testCase!: EvalTestCase;
+  testCase!: Relation<EvalTestCase>;
 
   @ApiProperty({ maxLength: 200, description: 'Tool name surfaced via MCP tools/list' })
   @Column({ type: 'varchar', length: 200 })

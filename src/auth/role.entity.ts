@@ -1,11 +1,11 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsArray, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
-import { Column, Entity, OneToMany } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { RoleENUM } from '../shared/enums/role.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { RoleMembership } from './roleMembership.entity';
-import { RolePermission } from './rolePermission.entity';
+import { Column, Entity, OneToMany, Relation } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { RoleENUM } from '../shared/enums/role.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { RoleMembership } from './roleMembership.entity.js';
+import { RolePermission } from './rolePermission.entity.js';
 
 @Entity('roles')
 export class Role {
@@ -44,10 +44,10 @@ export class Role {
   roleENUM: RoleENUM | null;
 
   @OneToMany(() => RolePermission, (entity) => entity.role)
-  rolePermissions: RolePermission[];
+  rolePermissions: Relation<RolePermission[]>;
 
   @OneToMany(() => RoleMembership, (entity) => entity.role)
-  roleMemberships: RoleMembership[];
+  roleMemberships: Relation<RoleMembership[]>;
 
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;

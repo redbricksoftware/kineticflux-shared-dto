@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,12 +7,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.StartAssistMessageDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_transformer_1 = require("class-transformer");
-const class_validator_1 = require("class-validator");
-const submit_assist_form_dto_1 = require("./submit-assist-form.dto");
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
+import { SubmitAssistFormDTO } from './submit-assist-form.dto.js';
 /**
  * Body of `POST /organizations/:orgId/flows/:flowId/assist/messages`.
  *
@@ -22,16 +19,15 @@ const submit_assist_form_dto_1 = require("./submit-assist-form.dto");
  * cannot express the exactly-one-of constraint cleanly. Both-empty and
  * both-set requests return 400.
  */
-class StartAssistMessageDTO {
+export class StartAssistMessageDTO {
     text;
     formSubmission;
 }
-exports.StartAssistMessageDTO = StartAssistMessageDTO;
 __decorate([
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MaxLength)(8000),
-    (0, swagger_1.ApiPropertyOptional)({
+    IsOptional(),
+    IsString(),
+    MaxLength(8000),
+    ApiPropertyOptional({
         description: 'Plain user text (mutually exclusive with formSubmission, max 8000 chars).',
         example: 'Add a Slack notifier after the Filter component.',
         type: String,
@@ -40,12 +36,12 @@ __decorate([
     __metadata("design:type", String)
 ], StartAssistMessageDTO.prototype, "text", void 0);
 __decorate([
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.ValidateNested)(),
-    (0, class_transformer_1.Type)(() => submit_assist_form_dto_1.SubmitAssistFormDTO),
-    (0, swagger_1.ApiPropertyOptional)({
+    IsOptional(),
+    ValidateNested(),
+    Type(() => SubmitAssistFormDTO),
+    ApiPropertyOptional({
         description: 'Form submission resuming a prior form-prompt block (mutually exclusive with text).',
-        type: () => submit_assist_form_dto_1.SubmitAssistFormDTO,
+        type: () => SubmitAssistFormDTO,
     }),
-    __metadata("design:type", submit_assist_form_dto_1.SubmitAssistFormDTO)
+    __metadata("design:type", SubmitAssistFormDTO)
 ], StartAssistMessageDTO.prototype, "formSubmission", void 0);

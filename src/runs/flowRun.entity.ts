@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsObject, IsOptional, IsUUID, Min } from 'class-validator';
-import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 import {
   BeforeInsert,
   Check,
@@ -12,21 +12,21 @@ import {
   ManyToOne,
   Relation,
 } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { User } from '../auth/user.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { uuidv7 } from '../shared/uuid';
+import { Organization } from '../auth/organization.entity.js';
+import { User } from '../auth/user.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { uuidv7 } from '../shared/uuid.js';
 import {
   FlowRunKindENUM,
   RunPriorityTierENUM,
   RunStatusENUM,
   RunTriggerENUM,
-} from '../shared/enums/flowRun.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
-import type { FlowGraph } from './flow.entity';
-import { Flow } from './flow.entity';
-import type { Trigger } from '../triggers/trigger.entity';
-import { FlowVersion } from './flowVersion.entity';
+} from '../shared/enums/flowRun.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import type { FlowGraph } from './flow.entity.js';
+import { Flow } from './flow.entity.js';
+import type { Trigger } from '../triggers/trigger.entity.js';
+import { FlowVersion } from './flowVersion.entity.js';
 
 @Check(`("kind" = 'FULL' AND "targetVertexId" IS NULL) OR ("kind" = 'PARTIAL' AND "targetVertexId" IS NOT NULL)`)
 @Index(['organizationId', 'status'])

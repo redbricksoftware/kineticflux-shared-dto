@@ -1,6 +1,6 @@
-import { EdgeKindENUM } from '../shared/enums/edgeKind.enum';
-import { NodeTypeENUM } from '../shared/enums/nodeType.enum';
-import { FlowDependencyEdge } from './flowDependencyEdge.entity';
+import { EdgeKindENUM } from '../shared/enums/edgeKind.enum.js';
+import { NodeTypeENUM } from '../shared/enums/nodeType.enum.js';
+import { FlowDependencyEdge } from './flowDependencyEdge.entity.js';
 export declare class GraphNodeDTO {
     id: string;
     type: NodeTypeENUM;

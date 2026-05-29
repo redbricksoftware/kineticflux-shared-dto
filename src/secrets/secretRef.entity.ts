@@ -9,11 +9,11 @@ import {
   ManyToOne,
   Relation,
 } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { SecretKindENUM } from '../shared/enums/secretKind.enum';
-import { SecretRefMigrationStateENUM } from '../shared/enums/secretRefMigrationState.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { SecretKindENUM } from '../shared/enums/secretKind.enum.js';
+import { SecretRefMigrationStateENUM } from '../shared/enums/secretRefMigrationState.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 
 // Partial unique index: an organization can have only ONE *active* SecretRef
 // with a given name. Soft-deleted rows (isActive = false) are retained for

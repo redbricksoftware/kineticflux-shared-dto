@@ -1,4 +1,4 @@
-import type { TransformStepDTO } from './transform-step.dto';
+import type { TransformStepDTO } from './transform-step.dto.js';
 export declare class FieldMappingDTO {
     /** Stable client-generated id used by the canvas to anchor the line. */
     id: string;

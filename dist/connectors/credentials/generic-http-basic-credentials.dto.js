@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.GenericHttpBasicCredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials for a generic_http ConnectorInstance with authType=BASIC.
  * Both fields persisted to the linked Vault SecretRef (username is co-located
@@ -22,26 +19,25 @@ const swagger_1 = require("@nestjs/swagger");
  *
  * Spec: docs/superpowers/specs/2026-05-17-connectors-phase-4-http-request-design.md §2.4
  */
-class GenericHttpBasicCredentialsDTO {
+export class GenericHttpBasicCredentialsDTO {
     username;
     password;
 }
-exports.GenericHttpBasicCredentialsDTO = GenericHttpBasicCredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'HTTP Basic auth username.',
         example: 'svc-account',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 256),
+    IsString(),
+    Length(1, 256),
     __metadata("design:type", String)
 ], GenericHttpBasicCredentialsDTO.prototype, "username", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'HTTP Basic auth password.',
         example: 'hunter2',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 1024),
+    IsString(),
+    Length(1, 1024),
     __metadata("design:type", String)
 ], GenericHttpBasicCredentialsDTO.prototype, "password", void 0);

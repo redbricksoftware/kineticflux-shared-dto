@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,32 +7,28 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.PartialRunPreviewResponseDTO = exports.PartialRunPreviewRequestDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-class PartialRunPreviewRequestDTO {
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsNotEmpty, IsString } from 'class-validator';
+export class PartialRunPreviewRequestDTO {
     targetVertexId;
 }
-exports.PartialRunPreviewRequestDTO = PartialRunPreviewRequestDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Vertex id to preview the partial-run reuse plan for',
         example: 'http-request-1',
         type: String,
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
+    IsString(),
+    IsNotEmpty(),
     __metadata("design:type", String)
 ], PartialRunPreviewRequestDTO.prototype, "targetVertexId", void 0);
-class PartialRunPreviewResponseDTO {
+export class PartialRunPreviewResponseDTO {
     reusable;
     mustReExecute;
     lastRunAt;
 }
-exports.PartialRunPreviewResponseDTO = PartialRunPreviewResponseDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         type: [String],
         description: 'Vertex IDs whose outputs can be reused from prior runs (config-hash match)',
         example: ['fetch-user-1', 'transform-1'],
@@ -41,7 +36,7 @@ __decorate([
     __metadata("design:type", Array)
 ], PartialRunPreviewResponseDTO.prototype, "reusable", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         type: [String],
         description: 'Vertex IDs that must re-execute because their config changed or no prior run exists',
         example: ['http-request-1'],
@@ -49,7 +44,7 @@ __decorate([
     __metadata("design:type", Array)
 ], PartialRunPreviewResponseDTO.prototype, "mustReExecute", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         type: String,
         format: 'date-time',
         description: 'enqueuedAt of the most recent run that contributed cached outputs; absent if no prior run is reusable',

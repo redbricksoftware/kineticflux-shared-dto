@@ -1,16 +1,11 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.signWebhookBody = signWebhookBody;
-exports.verifyWebhookSignature = verifyWebhookSignature;
-exports.parseWebhookTimestamp = parseWebhookTimestamp;
-const node_crypto_1 = require("node:crypto");
-function signWebhookBody(body, secret) {
+import { createHmac, timingSafeEqual } from 'node:crypto';
+export function signWebhookBody(body, secret) {
     if (!secret)
         throw new Error('signWebhookBody: secret must not be empty');
-    const hex = (0, node_crypto_1.createHmac)('sha256', secret).update(body, 'utf8').digest('hex');
+    const hex = createHmac('sha256', secret).update(body, 'utf8').digest('hex');
     return `sha256=${hex}`;
 }
-function verifyWebhookSignature(body, header, secret) {
+export function verifyWebhookSignature(body, header, secret) {
     if (!secret || !header)
         return false; // fail closed — empty secret already guarded here
     const expected = signWebhookBody(body, secret);
@@ -18,10 +13,10 @@ function verifyWebhookSignature(body, header, secret) {
     const b = Buffer.from(expected);
     if (a.length !== b.length)
         return false;
-    return (0, node_crypto_1.timingSafeEqual)(a, b);
+    return timingSafeEqual(a, b);
 }
 /** Accepts ISO-8601 datetime OR a unix-epoch-seconds integer string. Returns epoch ms, or null. */
-function parseWebhookTimestamp(raw) {
+export function parseWebhookTimestamp(raw) {
     if (/^\d{9,11}$/.test(raw.trim())) {
         const secs = Number(raw.trim());
         return Number.isFinite(secs) ? secs * 1000 : null;

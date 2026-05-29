@@ -4,7 +4,7 @@ import {
   PostUsageDTO,
   UsageEventResponseDTO,
   UsageEventRowDTO,
-} from '../../src/token-svc/usageEvent.dto';
+} from '../../src/token-svc/usageEvent.dto.js';
 
 describe('Usage event DTOs', () => {
   it('PostUsageDTO accepts a valid payload', () => {

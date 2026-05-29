@@ -11,7 +11,7 @@ import {
   Matches,
   ValidateNested,
 } from 'class-validator';
-import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum';
+import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
 
 const tokenOpts = { description: 'Integer token count (BIGINT-safe string).', type: String, example: '1000' };
 

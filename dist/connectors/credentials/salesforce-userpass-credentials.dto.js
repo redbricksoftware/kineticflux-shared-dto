@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.SalesforceUserpassCredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsString, IsUrl, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials for a Salesforce ConnectorInstance (authType=SALESFORCE_USERPASS).
  * Classic SOAP login flow: loginUrl + username + password + securityToken.
@@ -20,45 +17,44 @@ const swagger_1 = require("@nestjs/swagger");
  *
  * Spec: docs/superpowers/specs/2026-05-16-connectors-settings-redesign.md §5 Phase 6.
  */
-class SalesforceUserpassCredentialsDTO {
+export class SalesforceUserpassCredentialsDTO {
     loginUrl;
     username;
     password;
     securityToken;
 }
-exports.SalesforceUserpassCredentialsDTO = SalesforceUserpassCredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Login URL — https://login.salesforce.com (prod) or https://test.salesforce.com (sandbox).',
         example: 'https://login.salesforce.com',
     }),
-    (0, class_validator_1.IsUrl)({ require_tld: true, protocols: ['https'] }),
+    IsUrl({ require_tld: true, protocols: ['https'] }),
     __metadata("design:type", String)
 ], SalesforceUserpassCredentialsDTO.prototype, "loginUrl", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Salesforce username (typically an email).',
         example: 'integration@example.com',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 320),
+    IsString(),
+    Length(1, 320),
     __metadata("design:type", String)
 ], SalesforceUserpassCredentialsDTO.prototype, "username", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Salesforce password (sensitive).',
         example: 'hunter2',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 1024),
+    IsString(),
+    Length(1, 1024),
     __metadata("design:type", String)
 ], SalesforceUserpassCredentialsDTO.prototype, "password", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Per-user security token (sensitive). Set up under Personal Settings → Reset My Security Token.',
         example: 'AbCdEfGhIjKlMnOp',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 1024),
+    IsString(),
+    Length(1, 1024),
     __metadata("design:type", String)
 ], SalesforceUserpassCredentialsDTO.prototype, "securityToken", void 0);

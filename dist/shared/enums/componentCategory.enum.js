@@ -1,11 +1,8 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ComponentCategoryENUM = void 0;
 /**
  * High-level grouping for components in the palette UI.
  * Start small; add as we add components. YAGNI.
  */
-var ComponentCategoryENUM;
+export var ComponentCategoryENUM;
 (function (ComponentCategoryENUM) {
     ComponentCategoryENUM["CONNECTOR"] = "CONNECTOR";
     ComponentCategoryENUM["LLM"] = "LLM";
@@ -16,4 +13,4 @@ var ComponentCategoryENUM;
     ComponentCategoryENUM["FILES"] = "FILES";
     ComponentCategoryENUM["DATA_WAREHOUSE"] = "DATA_WAREHOUSE";
     ComponentCategoryENUM["DEVELOPER_TOOLS"] = "DEVELOPER_TOOLS";
-})(ComponentCategoryENUM || (exports.ComponentCategoryENUM = ComponentCategoryENUM = {}));
+})(ComponentCategoryENUM || (ComponentCategoryENUM = {}));

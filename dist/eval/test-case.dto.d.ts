@@ -1,5 +1,5 @@
-import { EvalTypeENUM } from '../shared/enums';
-import { ModelSelectionDTO } from './model-selection.dto';
+import { EvalTypeENUM } from '../shared/enums/index.js';
+import { ModelSelectionDTO } from './model-selection.dto.js';
 export declare class TestCaseDTO {
     id: string;
     name: string;

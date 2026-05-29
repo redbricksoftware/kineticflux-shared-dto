@@ -1,6 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.parseTemplate = parseTemplate;
 function isIdentStart(ch) {
     return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === '_' || ch === '$';
 }
@@ -170,7 +167,7 @@ function parseRefBody(scanner, refStartOffset) {
     }
     return { nodeId, path, filters };
 }
-function parseTemplate(input) {
+export function parseTemplate(input) {
     const scanner = new Scanner(input);
     const segments = [];
     let literalStart = 0;

@@ -13,7 +13,7 @@
  *  - `runner/src/worker/rateLimit.ts`  → RedisRateLimiter (sliding-window via Lua)
  *  - `svc/src/rateLimits/redisRateLimiter.ts` → same Redis adapter, svc copy
  */
-import { RateLimitReading } from './RateLimitReading';
+import { RateLimitReading } from './RateLimitReading.js';
 
 export interface RateLimiter {
   /**

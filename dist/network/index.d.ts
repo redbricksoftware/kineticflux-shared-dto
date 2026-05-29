@@ -1,5 +1,5 @@
-export { assertPublicUrlAsync, assertPublicUrlSync } from './assertPublicUrl';
-export type { PublicUrlOptions } from './assertPublicUrl';
-export { isBlockedIp } from './isBlockedIp';
-export { normalizeNumericHost } from './normalizeHost';
-export { signWebhookBody, verifyWebhookSignature, parseWebhookTimestamp } from './webhookSignature';
+export { assertPublicUrlAsync, assertPublicUrlSync } from './assertPublicUrl.js';
+export type { PublicUrlOptions } from './assertPublicUrl.js';
+export { isBlockedIp } from './isBlockedIp.js';
+export { normalizeNumericHost } from './normalizeHost.js';
+export { signWebhookBody, verifyWebhookSignature, parseWebhookTimestamp } from './webhookSignature.js';

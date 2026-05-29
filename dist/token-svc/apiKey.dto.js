@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,22 +7,19 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ApiKeyRowDTO = exports.OrgApiKeyIssuedDTO = exports.CreateOrgApiKeyDTO = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
-const tokenApiKeyScope_enum_1 = require("../shared/enums/tokenApiKeyScope.enum");
-class CreateOrgApiKeyDTO {
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsString, Length } from 'class-validator';
+import { TokenApiKeyScopeENUM } from '../shared/enums/tokenApiKeyScope.enum.js';
+export class CreateOrgApiKeyDTO {
     name;
 }
-exports.CreateOrgApiKeyDTO = CreateOrgApiKeyDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Human-friendly key label.', example: 'primary', type: String, minLength: 1, maxLength: 200 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 200),
+    ApiProperty({ description: 'Human-friendly key label.', example: 'primary', type: String, minLength: 1, maxLength: 200 }),
+    IsString(),
+    Length(1, 200),
     __metadata("design:type", String)
 ], CreateOrgApiKeyDTO.prototype, "name", void 0);
-class OrgApiKeyIssuedDTO {
+export class OrgApiKeyIssuedDTO {
     id;
     keyPrefix;
     plaintext;
@@ -31,32 +27,31 @@ class OrgApiKeyIssuedDTO {
     scope;
     createdAt;
 }
-exports.OrgApiKeyIssuedDTO = OrgApiKeyIssuedDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Key id.', type: String, format: 'uuid' }),
+    ApiProperty({ description: 'Key id.', type: String, format: 'uuid' }),
     __metadata("design:type", String)
 ], OrgApiKeyIssuedDTO.prototype, "id", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'First 12 chars of plaintext (also stored).', example: 'tok_live_AB', type: String }),
+    ApiProperty({ description: 'First 12 chars of plaintext (also stored).', example: 'tok_live_AB', type: String }),
     __metadata("design:type", String)
 ], OrgApiKeyIssuedDTO.prototype, "keyPrefix", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'FULL plaintext key. Returned exactly once at creation; never stored.', example: 'tok_live_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345', type: String }),
+    ApiProperty({ description: 'FULL plaintext key. Returned exactly once at creation; never stored.', example: 'tok_live_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345', type: String }),
     __metadata("design:type", String)
 ], OrgApiKeyIssuedDTO.prototype, "plaintext", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Display name.', example: 'primary', type: String }),
+    ApiProperty({ description: 'Display name.', example: 'primary', type: String }),
     __metadata("design:type", String)
 ], OrgApiKeyIssuedDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Key scope.', enum: tokenApiKeyScope_enum_1.TokenApiKeyScopeENUM, enumName: 'TokenApiKeyScopeENUM' }),
+    ApiProperty({ description: 'Key scope.', enum: TokenApiKeyScopeENUM, enumName: 'TokenApiKeyScopeENUM' }),
     __metadata("design:type", String)
 ], OrgApiKeyIssuedDTO.prototype, "scope", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Created-at ISO datetime.', type: String, format: 'date-time' }),
+    ApiProperty({ description: 'Created-at ISO datetime.', type: String, format: 'date-time' }),
     __metadata("design:type", String)
 ], OrgApiKeyIssuedDTO.prototype, "createdAt", void 0);
-class ApiKeyRowDTO {
+export class ApiKeyRowDTO {
     id;
     orgId;
     name;
@@ -66,36 +61,35 @@ class ApiKeyRowDTO {
     revokedAt;
     createdAt;
 }
-exports.ApiKeyRowDTO = ApiKeyRowDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Key id.', type: String, format: 'uuid' }),
+    ApiProperty({ description: 'Key id.', type: String, format: 'uuid' }),
     __metadata("design:type", String)
 ], ApiKeyRowDTO.prototype, "id", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Owning org id; null for admin keys.', type: String, format: 'uuid', nullable: true }),
+    ApiPropertyOptional({ description: 'Owning org id; null for admin keys.', type: String, format: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], ApiKeyRowDTO.prototype, "orgId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Human-friendly key label.', example: 'primary', type: String }),
+    ApiProperty({ description: 'Human-friendly key label.', example: 'primary', type: String }),
     __metadata("design:type", String)
 ], ApiKeyRowDTO.prototype, "name", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'First 12 chars of the plaintext key.', example: 'tok_live_AB', type: String }),
+    ApiProperty({ description: 'First 12 chars of the plaintext key.', example: 'tok_live_AB', type: String }),
     __metadata("design:type", String)
 ], ApiKeyRowDTO.prototype, "keyPrefix", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Key scope.', enum: tokenApiKeyScope_enum_1.TokenApiKeyScopeENUM, enumName: 'TokenApiKeyScopeENUM' }),
+    ApiProperty({ description: 'Key scope.', enum: TokenApiKeyScopeENUM, enumName: 'TokenApiKeyScopeENUM' }),
     __metadata("design:type", String)
 ], ApiKeyRowDTO.prototype, "scope", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Last time the key authenticated a request.', type: String, format: 'date-time', nullable: true }),
+    ApiPropertyOptional({ description: 'Last time the key authenticated a request.', type: String, format: 'date-time', nullable: true }),
     __metadata("design:type", Object)
 ], ApiKeyRowDTO.prototype, "lastUsedAt", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Revocation timestamp; null if active.', type: String, format: 'date-time', nullable: true }),
+    ApiPropertyOptional({ description: 'Revocation timestamp; null if active.', type: String, format: 'date-time', nullable: true }),
     __metadata("design:type", Object)
 ], ApiKeyRowDTO.prototype, "revokedAt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Created-at ISO datetime.', type: String, format: 'date-time' }),
+    ApiProperty({ description: 'Created-at ISO datetime.', type: String, format: 'date-time' }),
     __metadata("design:type", String)
 ], ApiKeyRowDTO.prototype, "createdAt", void 0);

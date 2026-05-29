@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CostEstimateRequestDTO, CostEstimateSampleSizesDTO } from '../../src/cost/cost-estimate.dto';
+import { CostEstimateRequestDTO, CostEstimateSampleSizesDTO } from '../../src/cost/cost-estimate.dto.js';
 
 describe('CostEstimateRequestDTO — new optional record fields', () => {
   it('accepts iterationsByLoopVertexId as a number record', async () => {

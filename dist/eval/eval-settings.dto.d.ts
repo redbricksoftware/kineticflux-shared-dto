@@ -1,4 +1,4 @@
-import { EvalProviderENUM } from '../shared/enums';
+import { EvalProviderENUM } from '../shared/enums/index.js';
 /**
  * Platform-wide eval-svc configuration. Singleton — one row in
  * `eval_settings`. PLATFORM_ADMIN-only via the /admin/eval-svc/* proxy.

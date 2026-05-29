@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,29 +7,26 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AgentRegistrationResponseDto = void 0;
-const swagger_1 = require("@nestjs/swagger");
-class AgentRegistrationResponseDto {
+import { ApiProperty } from '@nestjs/swagger';
+export class AgentRegistrationResponseDto {
     agentId;
     registrationToken;
     registrationTokenExpiresAt;
     cliCommand;
 }
-exports.AgentRegistrationResponseDto = AgentRegistrationResponseDto;
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", String)
 ], AgentRegistrationResponseDto.prototype, "agentId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Plaintext OTT — shown ONCE.' }),
+    ApiProperty({ description: 'Plaintext OTT — shown ONCE.' }),
     __metadata("design:type", String)
 ], AgentRegistrationResponseDto.prototype, "registrationToken", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)(),
+    ApiProperty(),
     __metadata("design:type", Date)
 ], AgentRegistrationResponseDto.prototype, "registrationTokenExpiresAt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Pre-formatted CLI helper string.' }),
+    ApiProperty({ description: 'Pre-formatted CLI helper string.' }),
     __metadata("design:type", String)
 ], AgentRegistrationResponseDto.prototype, "cliCommand", void 0);

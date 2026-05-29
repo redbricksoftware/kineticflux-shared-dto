@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,10 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.SnowflakeKeypairCredentialsDTO = void 0;
-const class_validator_1 = require("class-validator");
-const swagger_1 = require("@nestjs/swagger");
+import { IsOptional, IsString, Length } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 /**
  * Credentials for a Snowflake key-pair ConnectorInstance
  * (authType=SNOWFLAKE_KEYPAIR).
@@ -26,7 +23,7 @@ const swagger_1 = require("@nestjs/swagger");
  * `{ authType: 'SNOWFLAKE_KEYPAIR', creds: { account, username, privateKey,
  *   database, warehouse, schema, role? } }`.
  */
-class SnowflakeKeypairCredentialsDTO {
+export class SnowflakeKeypairCredentialsDTO {
     account;
     username;
     privateKey;
@@ -35,68 +32,67 @@ class SnowflakeKeypairCredentialsDTO {
     schema;
     role;
 }
-exports.SnowflakeKeypairCredentialsDTO = SnowflakeKeypairCredentialsDTO;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Snowflake account identifier (e.g. "acme-us-east-1" or the legacy "xy12345" form).',
         example: 'acme-us-east-1',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 256),
+    IsString(),
+    Length(1, 256),
     __metadata("design:type", String)
 ], SnowflakeKeypairCredentialsDTO.prototype, "account", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Snowflake username.',
         example: 'KINETICFLUX_SVC',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 256),
+    IsString(),
+    Length(1, 256),
     __metadata("design:type", String)
 ], SnowflakeKeypairCredentialsDTO.prototype, "username", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'PEM-encoded RSA private key (unencrypted PKCS#8 preferred).',
         example: '-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9...\n-----END PRIVATE KEY-----',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(100, 16384),
+    IsString(),
+    Length(100, 16384),
     __metadata("design:type", String)
 ], SnowflakeKeypairCredentialsDTO.prototype, "privateKey", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Default Snowflake database name.',
         example: 'MY_DATABASE',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 256),
+    IsString(),
+    Length(1, 256),
     __metadata("design:type", String)
 ], SnowflakeKeypairCredentialsDTO.prototype, "database", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Snowflake virtual warehouse to use for query execution.',
         example: 'COMPUTE_WH',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 256),
+    IsString(),
+    Length(1, 256),
     __metadata("design:type", String)
 ], SnowflakeKeypairCredentialsDTO.prototype, "warehouse", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Default schema within the database.',
         example: 'PUBLIC',
     }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 256),
+    IsString(),
+    Length(1, 256),
     __metadata("design:type", String)
 ], SnowflakeKeypairCredentialsDTO.prototype, "schema", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Snowflake role to assume after connecting. Defaults to the user\'s default role if omitted.',
         example: 'SYSADMIN',
     }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.Length)(1, 256),
+    IsOptional(),
+    IsString(),
+    Length(1, 256),
     __metadata("design:type", String)
 ], SnowflakeKeypairCredentialsDTO.prototype, "role", void 0);

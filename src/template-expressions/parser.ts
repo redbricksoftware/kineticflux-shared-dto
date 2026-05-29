@@ -6,7 +6,7 @@ import type {
   RefSegment,
   Segment,
   TemplateParseError,
-} from './grammar';
+} from './grammar.js';
 
 function isIdentStart(ch: string): boolean {
   return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === '_' || ch === '$';

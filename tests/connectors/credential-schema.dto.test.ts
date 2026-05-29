@@ -1,6 +1,6 @@
 import { validate, validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CredentialFieldDTO, CredentialFieldRequiredWhenDTO, CredentialSchemaDTO, discriminatorFieldKeys } from '../../src/connectors/credential-schema.dto';
+import { CredentialFieldDTO, CredentialFieldRequiredWhenDTO, CredentialSchemaDTO, discriminatorFieldKeys } from '../../src/connectors/credential-schema.dto.js';
 
 describe('CredentialSchemaDTO', () => {
   it('accepts a well-formed ADP schema', () => {

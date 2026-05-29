@@ -1,5 +1,5 @@
-import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum';
-import type { Destination } from './destination.dto';
+import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum.js';
+import type { Destination } from './destination.dto.js';
 /**
  * Internal-endpoint write body shape for runner → svc artifact metadata creation.
  *

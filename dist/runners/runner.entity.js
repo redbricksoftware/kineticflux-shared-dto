@@ -1,4 +1,3 @@
-"use strict";
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -8,12 +7,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Runner = void 0;
-const swagger_1 = require("@nestjs/swagger");
-const typeorm_1 = require("typeorm");
-const decorators_1 = require("../shared/decorators");
-const runner_capability_enum_1 = require("../shared/enums/runner-capability.enum");
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Column, CreateDateColumn, Entity, Index, UpdateDateColumn, } from 'typeorm';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { RunnerCapabilityENUM } from '../shared/enums/runner-capability.enum.js';
 /**
  * Runner / agent registration row.
  *
@@ -42,92 +39,92 @@ let Runner = class Runner {
     createdAt;
     updatedAt;
 };
-exports.Runner = Runner;
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Runner primary key (UUID v4). Stable across restarts for on-prem agents.',
         example: 'r1b2c3d4-e5f6-7890-abcd-ef1234567890',
         type: String,
         format: 'uuid',
     }),
-    (0, decorators_1.PrimaryUuidV7Column)(),
+    PrimaryUuidV7Column(),
     __metadata("design:type", String)
 ], Runner.prototype, "runnerId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Hostname of the runner / agent host. Not unique — a host may register multiple times.',
         example: 'worker-prod-1.acme.internal',
         type: String,
     }),
-    (0, typeorm_1.Column)({ type: 'text', nullable: false }),
+    Column({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], Runner.prototype, "hostname", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'True for customer-installable on-prem agents; false for platform cloud workers. ' +
             'Only self-hosted runners may report LOCAL_FS capability.',
         example: false,
         type: Boolean,
         default: false,
     }),
-    (0, typeorm_1.Column)({ type: 'boolean', nullable: false, default: false }),
+    Column({ type: 'boolean', nullable: false, default: false }),
     __metadata("design:type", Boolean)
 ], Runner.prototype, "selfHosted", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({
+    ApiPropertyOptional({
         description: 'Array of DestinationKindENUM / RunnerCapabilityENUM values this runner supports. ' +
             'Set at registration and refreshed on each heartbeat. ' +
             'svc reads this at flow-save and run-enqueue time to validate LOCAL_FS destinations.',
         type: 'array',
-        items: { type: 'string', enum: Object.values(runner_capability_enum_1.RunnerCapabilityENUM) },
-        example: [runner_capability_enum_1.RunnerCapabilityENUM.S3, runner_capability_enum_1.RunnerCapabilityENUM.SFTP],
+        items: { type: 'string', enum: Object.values(RunnerCapabilityENUM) },
+        example: [RunnerCapabilityENUM.S3, RunnerCapabilityENUM.SFTP],
         nullable: true,
     }),
-    (0, typeorm_1.Column)({ type: 'jsonb', nullable: true }),
+    Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], Runner.prototype, "capabilitiesJson", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Last heartbeat timestamp from the runner.',
         example: '2026-05-09T12:00:00.000Z',
         type: String,
         format: 'date-time',
         nullable: true,
     }),
-    (0, typeorm_1.Column)({ type: 'timestamptz', nullable: true }),
+    Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], Runner.prototype, "lastHeartbeatAt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'Whether the runner is currently considered online / active.',
         example: true,
         type: Boolean,
         default: true,
     }),
-    (0, typeorm_1.Column)({ type: 'boolean', nullable: false, default: true }),
+    Column({ type: 'boolean', nullable: false, default: true }),
     __metadata("design:type", Boolean)
 ], Runner.prototype, "active", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'When the runner first registered.',
         example: '2026-05-09T12:00:00.000Z',
         type: String,
         format: 'date-time',
     }),
-    (0, typeorm_1.CreateDateColumn)({ type: 'timestamptz', name: 'createdAt' }),
+    CreateDateColumn({ type: 'timestamptz', name: 'createdAt' }),
     __metadata("design:type", Date)
 ], Runner.prototype, "createdAt", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
+    ApiProperty({
         description: 'When the runner row was last updated (registration refresh or heartbeat).',
         example: '2026-05-09T12:00:00.000Z',
         type: String,
         format: 'date-time',
     }),
-    (0, typeorm_1.UpdateDateColumn)({ type: 'timestamptz', name: 'updatedAt' }),
+    UpdateDateColumn({ type: 'timestamptz', name: 'updatedAt' }),
     __metadata("design:type", Date)
 ], Runner.prototype, "updatedAt", void 0);
-exports.Runner = Runner = __decorate([
-    (0, typeorm_1.Index)('IDX_runners_hostname', ['hostname']),
-    (0, typeorm_1.Entity)('runners')
+Runner = __decorate([
+    Index('IDX_runners_hostname', ['hostname']),
+    Entity('runners')
 ], Runner);
+export { Runner };

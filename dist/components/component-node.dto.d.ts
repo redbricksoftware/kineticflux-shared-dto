@@ -1,4 +1,4 @@
-import type { FlowNodeData } from '../runs/flow.entity';
+import type { FlowNodeData } from '../runs/flow.entity.js';
 /** xyflow `node.type` discriminator for component-era vertices. */
 export declare const COMPONENT_NODE_TYPE: "component";
 /**

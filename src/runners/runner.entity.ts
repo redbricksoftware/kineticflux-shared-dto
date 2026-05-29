@@ -6,8 +6,8 @@ import {
   Index,
   UpdateDateColumn,
 } from 'typeorm';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { RunnerCapabilityENUM } from '../shared/enums/runner-capability.enum';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { RunnerCapabilityENUM } from '../shared/enums/runner-capability.enum.js';
 
 /**
  * Runner / agent registration row.

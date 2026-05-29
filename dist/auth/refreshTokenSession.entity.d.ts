@@ -1,6 +1,6 @@
 import { Relation } from 'typeorm';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { User } from './user.entity';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { User } from './user.entity.js';
 export declare class RefreshTokenSession {
     refreshTokenSessionId: string;
     jtiSha256: string;

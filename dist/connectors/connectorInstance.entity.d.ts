@@ -1,11 +1,11 @@
 import { Relation } from 'typeorm';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { Organization } from '../auth/organization.entity';
-import { SecretRef } from '../secrets/secretRef.entity';
-import { Connector } from './connector.entity';
-import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
-import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum';
-import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { Organization } from '../auth/organization.entity.js';
+import { SecretRef } from '../secrets/secretRef.entity.js';
+import { Connector } from './connector.entity.js';
+import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
+import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum.js';
+import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum.js';
 export declare class ConnectorInstance {
     connectorInstanceId: string;
     organizationId: string;

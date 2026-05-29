@@ -1,8 +1,8 @@
 import { Relation } from 'typeorm';
-import { Organization } from '../auth/organization.entity';
-import { SecretKindENUM } from '../shared/enums/secretKind.enum';
-import { SecretRefMigrationStateENUM } from '../shared/enums/secretRefMigrationState.enum';
-import { StandardFields } from '../shared/models/standardField.entity';
+import { Organization } from '../auth/organization.entity.js';
+import { SecretKindENUM } from '../shared/enums/secretKind.enum.js';
+import { SecretRefMigrationStateENUM } from '../shared/enums/secretRefMigrationState.enum.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 export declare class SecretRef {
     secretRefId: string;
     organizationId: string;

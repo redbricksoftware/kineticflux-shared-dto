@@ -1,8 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
-import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum';
-import { ConnectorCategoryENUM } from '../shared/enums/connectorCategory.enum';
-import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum';
+import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
+import { ConnectorCategoryENUM } from '../shared/enums/connectorCategory.enum.js';
+import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum.js';
 
 export class CatalogConnectorDTO {
   @ApiProperty({

@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsObject, IsString, IsUUID } from 'class-validator';
-import { AssistFormSubmissionValues } from './assist-message-block.dto';
-import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
+import { AssistFormSubmissionValues } from './assist-message-block.dto.js';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 
 export class SubmitAssistFormDTO {
   @IsString()

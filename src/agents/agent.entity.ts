@@ -8,10 +8,10 @@ import {
 } from 'typeorm';
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { Organization } from '../auth/organization.entity';
-import { PrimaryUuidV7Column } from '../shared/decorators';
-import { StandardFields } from '../shared/models/standardField.entity';
-import { AgentStatusENUM } from '../shared/enums/agent-status.enum';
+import { Organization } from '../auth/organization.entity.js';
+import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
+import { AgentStatusENUM } from '../shared/enums/agent-status.enum.js';
 
 @Entity('agents')
 @Index(['organizationId', 'status'])

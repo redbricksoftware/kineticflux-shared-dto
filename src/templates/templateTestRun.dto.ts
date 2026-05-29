@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsUUID, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
-import { GraphPayloadDTO } from './graphPayload.dto';
-import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator';
+import { GraphPayloadDTO } from './graphPayload.dto.js';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 
 export class TestRunRequestDTO {
   @ApiProperty()

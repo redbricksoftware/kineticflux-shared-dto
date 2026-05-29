@@ -1,7 +1,7 @@
 import { validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { TransformStepBuiltinDTO } from '../../src/components/data-mapper/transform-step.dto';
-import { BuiltinOpENUM } from '../../src/components/data-mapper/builtin-op.enum';
+import { TransformStepBuiltinDTO } from '../../src/components/data-mapper/transform-step.dto.js';
+import { BuiltinOpENUM } from '../../src/components/data-mapper/builtin-op.enum.js';
 
 describe('TransformStepBuiltinDTO.op @IsEnum(BuiltinOpENUM)', () => {
   function validateStep(partial: Record<string, unknown>) {

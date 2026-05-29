@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.OrgVaultStatusENUM = void 0;
-var OrgVaultStatusENUM;
+export var OrgVaultStatusENUM;
 (function (OrgVaultStatusENUM) {
     OrgVaultStatusENUM["UNINITIALIZED"] = "UNINITIALIZED";
     OrgVaultStatusENUM["ACTIVE"] = "ACTIVE";
@@ -20,4 +17,4 @@ var OrgVaultStatusENUM;
      * `meta/processes/runbooks/vault-dev-reinit.md` cascade (#38).
      */
     OrgVaultStatusENUM["STRANDED"] = "STRANDED";
-})(OrgVaultStatusENUM || (exports.OrgVaultStatusENUM = OrgVaultStatusENUM = {}));
+})(OrgVaultStatusENUM || (OrgVaultStatusENUM = {}));
