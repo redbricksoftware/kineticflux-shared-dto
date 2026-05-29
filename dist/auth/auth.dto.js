@@ -70,13 +70,13 @@ __decorate([
 ], ChangePasswordDTO.prototype, "oldPassword", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
-        description: 'The new password (>= 8 chars).',
-        example: 'new-password-456',
+        description: 'The new password (>= 12 chars). Strength is additionally gated server-side (zxcvbn score >= 3).',
+        example: 'correct-horse-battery-staple',
         type: String,
-        minLength: 8,
+        minLength: 12,
     }),
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MinLength)(8),
+    (0, class_validator_1.MinLength)(12),
     __metadata("design:type", String)
 ], ChangePasswordDTO.prototype, "newPassword", void 0);
 class PasswordResetRequestDTO {
@@ -110,13 +110,13 @@ __decorate([
 ], PasswordResetConfirmDTO.prototype, "token", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
-        description: 'The new password (>= 8 chars).',
-        example: 'new-password-456',
+        description: 'The new password (>= 12 chars). Strength is additionally gated server-side (zxcvbn score >= 3).',
+        example: 'correct-horse-battery-staple',
         type: String,
-        minLength: 8,
+        minLength: 12,
     }),
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MinLength)(8),
+    (0, class_validator_1.MinLength)(12),
     __metadata("design:type", String)
 ], PasswordResetConfirmDTO.prototype, "newPassword", void 0);
 class UpdateProfileDTO {

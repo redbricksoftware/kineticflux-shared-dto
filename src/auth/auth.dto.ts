@@ -45,13 +45,13 @@ export class ChangePasswordDTO {
   oldPassword: string;
 
   @ApiProperty({
-    description: 'The new password (>= 8 chars).',
-    example: 'new-password-456',
+    description: 'The new password (>= 12 chars). Strength is additionally gated server-side (zxcvbn score >= 3).',
+    example: 'correct-horse-battery-staple',
     type: String,
-    minLength: 8,
+    minLength: 12,
   })
   @IsString()
-  @MinLength(8)
+  @MinLength(12)
   newPassword: string;
 }
 
@@ -77,13 +77,13 @@ export class PasswordResetConfirmDTO {
   token: string;
 
   @ApiProperty({
-    description: 'The new password (>= 8 chars).',
-    example: 'new-password-456',
+    description: 'The new password (>= 12 chars). Strength is additionally gated server-side (zxcvbn score >= 3).',
+    example: 'correct-horse-battery-staple',
     type: String,
-    minLength: 8,
+    minLength: 12,
   })
   @IsString()
-  @MinLength(8)
+  @MinLength(12)
   newPassword: string;
 }
 

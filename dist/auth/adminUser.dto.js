@@ -42,13 +42,13 @@ __decorate([
 ], CreateUserDTO.prototype, "name", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
-        description: 'Temporary password — admin distributes out-of-band. Must be >= 8 chars.',
-        example: 'temp-password-123',
+        description: 'Temporary password — admin distributes out-of-band. Must be >= 12 chars; strength is additionally gated server-side (zxcvbn score >= 3).',
+        example: 'temp-correct-horse-staple',
         type: String,
-        minLength: 8,
+        minLength: 12,
     }),
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MinLength)(8),
+    (0, class_validator_1.MinLength)(12),
     __metadata("design:type", String)
 ], CreateUserDTO.prototype, "temporaryPassword", void 0);
 class UpdateUserDTO {

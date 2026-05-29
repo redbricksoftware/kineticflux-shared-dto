@@ -23,13 +23,13 @@ export class CreateUserDTO {
   name: string;
 
   @ApiProperty({
-    description: 'Temporary password — admin distributes out-of-band. Must be >= 8 chars.',
-    example: 'temp-password-123',
+    description: 'Temporary password — admin distributes out-of-band. Must be >= 12 chars; strength is additionally gated server-side (zxcvbn score >= 3).',
+    example: 'temp-correct-horse-staple',
     type: String,
-    minLength: 8,
+    minLength: 12,
   })
   @IsString()
-  @MinLength(8)
+  @MinLength(12)
   temporaryPassword: string;
 }
 
