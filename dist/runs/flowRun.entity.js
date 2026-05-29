@@ -18,6 +18,7 @@ import { uuidv7 } from '../shared/uuid.js';
 import { FlowRunKindENUM, RunPriorityTierENUM, RunStatusENUM, RunTriggerENUM, } from '../shared/enums/flowRun.enum.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Flow } from './flow.entity.js';
+import { Trigger } from '../triggers/trigger.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
 let FlowRun = class FlowRun {
     flowRunId;
@@ -133,8 +134,8 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRun.prototype, "triggerId", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Trigger (relation); null when not webhook/scheduled-triggered.', type: () => require('../triggers/trigger.entity').Trigger, nullable: true }),
-    ManyToOne(() => require('../triggers/trigger.entity').Trigger, { nullable: true, onDelete: 'SET NULL' }),
+    ApiPropertyOptional({ description: 'Trigger (relation); null when not webhook/scheduled-triggered.', type: () => Trigger, nullable: true }),
+    ManyToOne(() => Trigger, { nullable: true, onDelete: 'SET NULL' }),
     JoinColumn({ name: 'triggerId', referencedColumnName: 'triggerId' }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "trigger", void 0);

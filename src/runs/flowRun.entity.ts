@@ -25,7 +25,7 @@ import {
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import type { FlowGraph } from './flow.entity.js';
 import { Flow } from './flow.entity.js';
-import type { Trigger } from '../triggers/trigger.entity.js';
+import { Trigger } from '../triggers/trigger.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
 
 @Check(`("kind" = 'FULL' AND "targetVertexId" IS NULL) OR ("kind" = 'PARTIAL' AND "targetVertexId" IS NOT NULL)`)
@@ -86,8 +86,8 @@ export class FlowRun {
   @Column({ type: 'uuid', nullable: true })
   triggerId: string | null;
 
-  @ApiPropertyOptional({ description: 'Trigger (relation); null when not webhook/scheduled-triggered.', type: () => require('../triggers/trigger.entity').Trigger, nullable: true })
-  @ManyToOne(() => require('../triggers/trigger.entity').Trigger, { nullable: true, onDelete: 'SET NULL' })
+  @ApiPropertyOptional({ description: 'Trigger (relation); null when not webhook/scheduled-triggered.', type: () => Trigger, nullable: true })
+  @ManyToOne(() => Trigger, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'triggerId', referencedColumnName: 'triggerId' })
   trigger: Relation<Trigger> | null;
 

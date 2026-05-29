@@ -5,7 +5,7 @@ import { FlowRunKindENUM, RunPriorityTierENUM, RunStatusENUM, RunTriggerENUM } f
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import type { FlowGraph } from './flow.entity.js';
 import { Flow } from './flow.entity.js';
-import type { Trigger } from '../triggers/trigger.entity.js';
+import { Trigger } from '../triggers/trigger.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
 export declare class FlowRun {
     flowRunId: string;

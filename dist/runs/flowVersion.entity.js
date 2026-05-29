@@ -13,14 +13,14 @@ import { Organization } from '../auth/organization.entity.js';
 import { User } from '../auth/user.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
+import { Flow } from './flow.entity.js';
 let FlowVersion = class FlowVersion {
     flowVersionId;
     organizationId;
     organization;
     flowId;
-    // Lazy arrow avoids circular-import at module evaluation time.
-    // TypeORM resolves this at runtime after all modules have loaded.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    // Circular flow ↔ flowVersion ref: the `() => Flow` thunk is called lazily by
+    // TypeORM at metadata-build time, long after both modules finish evaluating.
     flow;
     versionNumber;
     data;
@@ -53,7 +53,7 @@ __decorate([
     __metadata("design:type", String)
 ], FlowVersion.prototype, "flowId", void 0);
 __decorate([
-    ManyToOne(() => require('./flow.entity').Flow, { nullable: false, onDelete: 'CASCADE' }),
+    ManyToOne(() => Flow, { nullable: false, onDelete: 'CASCADE' }),
     JoinColumn({ name: 'flowId', referencedColumnName: 'flowId' }),
     __metadata("design:type", Object)
 ], FlowVersion.prototype, "flow", void 0);

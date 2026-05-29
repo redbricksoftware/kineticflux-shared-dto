@@ -17,6 +17,7 @@ import { User } from '../auth/user.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Template } from '../templates/template.entity.js';
+import { FlowVersion } from './flowVersion.entity.js';
 // Per-node serialized-data ceiling. A node's `data` blob holds component config;
 // a single node should never carry hundreds of KB. Bounds the cost of a graph that
 // stays under node/edge counts but smuggles a huge payload in one node.
@@ -88,11 +89,10 @@ let Flow = class Flow {
     basedOnTemplate;
     // ─── Version pointers ────────────────────────────────────────────────────
     publishedVersionId;
-    // Lazy arrow to avoid circular reference at module evaluation time.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    // Circular flow ↔ flowVersion ref: `() => FlowVersion` is called lazily by
+    // TypeORM at metadata-build time, after both modules finish evaluating.
     publishedVersion;
     draftVersionId;
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     draftVersion;
     // ─── Ephemeral test-run flag ─────────────────────────────────────────────
     isEphemeralTestRun;
@@ -199,7 +199,7 @@ __decorate([
     __metadata("design:type", Object)
 ], Flow.prototype, "publishedVersionId", void 0);
 __decorate([
-    ManyToOne(() => require('./flowVersion.entity').FlowVersion, { nullable: true, onDelete: 'SET NULL' }),
+    ManyToOne(() => FlowVersion, { nullable: true, onDelete: 'SET NULL' }),
     JoinColumn({ name: 'publishedVersionId', referencedColumnName: 'flowVersionId' }),
     __metadata("design:type", Object)
 ], Flow.prototype, "publishedVersion", void 0);
@@ -209,7 +209,7 @@ __decorate([
     __metadata("design:type", Object)
 ], Flow.prototype, "draftVersionId", void 0);
 __decorate([
-    ManyToOne(() => require('./flowVersion.entity').FlowVersion, { nullable: true, onDelete: 'SET NULL' }),
+    ManyToOne(() => FlowVersion, { nullable: true, onDelete: 'SET NULL' }),
     JoinColumn({ name: 'draftVersionId', referencedColumnName: 'flowVersionId' }),
     __metadata("design:type", Object)
 ], Flow.prototype, "draftVersion", void 0);

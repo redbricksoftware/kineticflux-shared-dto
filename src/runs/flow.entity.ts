@@ -29,6 +29,7 @@ import { User } from '../auth/user.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Template } from '../templates/template.entity.js';
+import { FlowVersion } from './flowVersion.entity.js';
 
 export type FlowNodeData = Record<string, unknown>;
 export type FlowNode = RFNode<FlowNodeData>;
@@ -137,9 +138,9 @@ export class Flow {
   @Column({ type: 'uuid', nullable: true })
   publishedVersionId: string | null;
 
-  // Lazy arrow to avoid circular reference at module evaluation time.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  @ManyToOne(() => require('./flowVersion.entity').FlowVersion, { nullable: true, onDelete: 'SET NULL' })
+  // Circular flow ↔ flowVersion ref: `() => FlowVersion` is called lazily by
+  // TypeORM at metadata-build time, after both modules finish evaluating.
+  @ManyToOne(() => FlowVersion, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'publishedVersionId', referencedColumnName: 'flowVersionId' })
   publishedVersion: Relation<unknown> | null;
 
@@ -147,8 +148,7 @@ export class Flow {
   @Column({ type: 'uuid', nullable: true })
   draftVersionId: string | null;
 
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  @ManyToOne(() => require('./flowVersion.entity').FlowVersion, { nullable: true, onDelete: 'SET NULL' })
+  @ManyToOne(() => FlowVersion, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'draftVersionId', referencedColumnName: 'flowVersionId' })
   draftVersion: Relation<unknown> | null;
 
