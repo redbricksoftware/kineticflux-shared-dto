@@ -53,6 +53,14 @@
       "types": "./dist/dependency-graph/*.d.ts",
       "default": "./dist/dependency-graph/*.js"
     },
+    "./env": {
+      "types": "./dist/env/isProductionLike.d.ts",
+      "default": "./dist/env/isProductionLike.js"
+    },
+    "./env/*": {
+      "types": "./dist/env/*.d.ts",
+      "default": "./dist/env/*.js"
+    },
     "./enums/*": {
       "types": "./dist/shared/enums/*.d.ts",
       "default": "./dist/shared/enums/*.js"
