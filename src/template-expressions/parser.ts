@@ -119,7 +119,6 @@ class Scanner {
 
 function parseRefBody(
   scanner: Scanner,
-  refStartOffset: number,
 ): { nodeId: string; path: PathStep[]; filters: FilterCall[] } | TemplateParseError {
   scanner.skipWS();
 
@@ -220,7 +219,7 @@ export function parseTemplate(input: string): ParseResult {
       scanner.advance();
       scanner.advance();
 
-      const bodyResult = parseRefBody(scanner, refStartOffset);
+      const bodyResult = parseRefBody(scanner);
       if ('code' in bodyResult) {
         return { ok: false, error: { ...bodyResult, offset: refStartOffset } };
       }

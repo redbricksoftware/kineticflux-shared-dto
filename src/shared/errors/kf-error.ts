@@ -38,10 +38,13 @@ export abstract class KFError extends Error implements IKFError {
 }
 
 export function isKFError(e: unknown): e is IKFError {
+  if (!(e instanceof Error)) return false;
+  // Error carries the IKFError duck-typed props at runtime but not in its static
+  // type; assert through `unknown` (Error and Record don't statically overlap).
+  const candidate = e as unknown as Record<string, unknown>;
   return (
-    e instanceof Error &&
-    typeof (e as any).code === 'string' &&
-    typeof (e as any).retryable === 'boolean' &&
-    typeof (e as any).toJSON === 'function'
+    typeof candidate.code === 'string' &&
+    typeof candidate.retryable === 'boolean' &&
+    typeof candidate.toJSON === 'function'
   );
 }

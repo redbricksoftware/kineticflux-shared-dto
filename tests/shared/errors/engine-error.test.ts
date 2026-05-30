@@ -69,18 +69,18 @@ describe('EngineError', () => {
     it('preserves cause when provided', () => {
       const cause = new Error('root cause');
       const err = new EngineError(EngineErrorCodeENUM.ENGINE_VERTEX_FAILED, 'vertex failed', { cause });
-      expect((err as any).cause).toBe(cause);
+      expect((err as { cause?: unknown }).cause).toBe(cause);
     });
 
     it('does not set cause when not provided', () => {
       const err = new EngineError(EngineErrorCodeENUM.ENGINE_VERTEX_FAILED, 'vertex failed');
-      expect((err as any).cause).toBeUndefined();
+      expect((err as { cause?: unknown }).cause).toBeUndefined();
     });
 
     it('preserves non-Error cause', () => {
       const cause = { detail: 'something went wrong' };
       const err = new EngineError(EngineErrorCodeENUM.ENGINE_VERTEX_FAILED, 'vertex failed', { cause });
-      expect((err as any).cause).toBe(cause);
+      expect((err as { cause?: unknown }).cause).toBe(cause);
     });
   });
 

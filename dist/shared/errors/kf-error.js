@@ -18,8 +18,12 @@ export class KFError extends Error {
     }
 }
 export function isKFError(e) {
-    return (e instanceof Error &&
-        typeof e.code === 'string' &&
-        typeof e.retryable === 'boolean' &&
-        typeof e.toJSON === 'function');
+    if (!(e instanceof Error))
+        return false;
+    // Error carries the IKFError duck-typed props at runtime but not in its static
+    // type; assert through `unknown` (Error and Record don't statically overlap).
+    const candidate = e;
+    return (typeof candidate.code === 'string' &&
+        typeof candidate.retryable === 'boolean' &&
+        typeof candidate.toJSON === 'function');
 }

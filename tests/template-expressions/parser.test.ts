@@ -1,5 +1,5 @@
 import { parseTemplate } from '../../src/template-expressions/parser.js';
-import type { ParseResult, Segment, RefSegment, LiteralSegment } from '../../src/template-expressions/grammar.js';
+import type { RefSegment, LiteralSegment } from '../../src/template-expressions/grammar.js';
 
 function lit(text: string, offset: number): LiteralSegment {
   return { kind: 'literal', text, offset };

@@ -7,7 +7,6 @@ import {
   JoinColumn,
   ManyToOne,
   Relation,
-  Unique,
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';

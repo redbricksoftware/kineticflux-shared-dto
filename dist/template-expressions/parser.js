@@ -99,7 +99,7 @@ class Scanner {
         return this.pos >= this.src.length;
     }
 }
-function parseRefBody(scanner, refStartOffset) {
+function parseRefBody(scanner) {
     scanner.skipWS();
     const nodeId = scanner.readIdentifier();
     if (nodeId === null) {
@@ -182,7 +182,7 @@ export function parseTemplate(input) {
             }
             scanner.advance();
             scanner.advance();
-            const bodyResult = parseRefBody(scanner, refStartOffset);
+            const bodyResult = parseRefBody(scanner);
             if ('code' in bodyResult) {
                 return { ok: false, error: { ...bodyResult, offset: refStartOffset } };
             }

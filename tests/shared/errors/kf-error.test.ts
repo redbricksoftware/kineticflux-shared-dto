@@ -1,4 +1,4 @@
-import { KFError, isKFError, IKFError, KFErrorJSON } from '../../../src/shared/errors/kf-error.js';
+import { KFError, isKFError, KFErrorJSON } from '../../../src/shared/errors/kf-error.js';
 
 class ConcreteKFError extends KFError {
   readonly code = 'TEST_CODE';
@@ -117,28 +117,28 @@ describe('isKFError', () => {
   });
 
   it('returns false for Error with code but missing retryable', () => {
-    const err = new Error('test') as any;
+    const err = new Error('test') as Error & Record<string, unknown>;
     err.code = 'SOME_CODE';
     err.toJSON = () => ({});
     expect(isKFError(err)).toBe(false);
   });
 
   it('returns false for Error with retryable but missing code', () => {
-    const err = new Error('test') as any;
+    const err = new Error('test') as Error & Record<string, unknown>;
     err.retryable = false;
     err.toJSON = () => ({});
     expect(isKFError(err)).toBe(false);
   });
 
   it('returns false for Error with code and retryable but missing toJSON', () => {
-    const err = new Error('test') as any;
+    const err = new Error('test') as Error & Record<string, unknown>;
     err.code = 'SOME_CODE';
     err.retryable = false;
     expect(isKFError(err)).toBe(false);
   });
 
   it('returns true for duck-typed IKFError (Error with code + retryable + toJSON)', () => {
-    const duck = new Error('duck-typed') as any;
+    const duck = new Error('duck-typed') as Error & Record<string, unknown>;
     duck.code = 'DUCK_CODE';
     duck.retryable = true;
     duck.toJSON = () => ({ name: 'duck', code: 'DUCK_CODE', message: 'duck-typed', retryable: true });
