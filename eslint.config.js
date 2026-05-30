@@ -1,34 +1,10 @@
-import tsPlugin from '@typescript-eslint/eslint-plugin';
-import tsParser from '@typescript-eslint/parser';
+import lib from '@kineticflux/eslint-config/lib';
 
 export default [
+  ...lib,
+  { files: ['src/**/*.ts', 'tests/**/*.ts'] },
   {
-    files: ['src/**/*.ts', 'tests/**/*.ts'],
-    languageOptions: {
-      parser: tsParser,
-      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
-      globals: {
-        process: 'readonly',
-        __dirname: 'readonly',
-        __filename: 'readonly',
-        require: 'readonly',
-        module: 'readonly',
-        exports: 'writable',
-        describe: 'readonly',
-        it: 'readonly',
-        expect: 'readonly',
-        beforeEach: 'readonly',
-        afterEach: 'readonly',
-        beforeAll: 'readonly',
-        afterAll: 'readonly',
-      },
-    },
-    plugins: { '@typescript-eslint': tsPlugin },
-    rules: {
-      ...tsPlugin.configs.recommended.rules,
-    },
-  },
-  {
+    // Package-LOCAL guards (not part of the shared preset).
     files: ['src/**/*.ts'],
     rules: {
       'no-restricted-imports': [
@@ -55,4 +31,5 @@ export default [
       ],
     },
   },
+  { ignores: ['dist/**', 'node_modules/**'] },
 ];
