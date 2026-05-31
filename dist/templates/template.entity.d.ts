@@ -83,6 +83,7 @@ export declare class TemplateRowDTO {
     categories: CategoryRowDTO[];
     createdBy: string | null;
     createdAt: Date;
+    lockVersion: number;
     updatedBy: string | null;
     updatedAt: Date;
 }

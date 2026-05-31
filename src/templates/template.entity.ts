@@ -625,6 +625,13 @@ export class TemplateRowDTO {
   })
   createdAt: Date;
 
+  @ApiProperty({
+    description:
+      'Optimistic-lock version. Pass this back in UpdateTemplateDTO.lockVersion to prevent concurrent edit conflicts.',
+    type: Number,
+  })
+  lockVersion: number;
+
   @ApiPropertyOptional({
     description: 'User id of the most recent editor.',
     example: '22222222-2222-2222-2222-222222222222',

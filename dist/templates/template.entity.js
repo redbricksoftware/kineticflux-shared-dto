@@ -648,6 +648,7 @@ export class TemplateRowDTO {
     categories;
     createdBy;
     createdAt;
+    lockVersion;
     updatedBy;
     updatedAt;
 }
@@ -762,6 +763,13 @@ __decorate([
     }),
     __metadata("design:type", Date)
 ], TemplateRowDTO.prototype, "createdAt", void 0);
+__decorate([
+    ApiProperty({
+        description: 'Optimistic-lock version. Pass this back in UpdateTemplateDTO.lockVersion to prevent concurrent edit conflicts.',
+        type: Number,
+    }),
+    __metadata("design:type", Number)
+], TemplateRowDTO.prototype, "lockVersion", void 0);
 __decorate([
     ApiPropertyOptional({
         description: 'User id of the most recent editor.',
