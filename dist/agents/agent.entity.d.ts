@@ -4,6 +4,7 @@ import { StandardFields } from '../shared/models/standardField.entity.js';
 import { AgentStatusENUM } from '../shared/enums/agent-status.enum.js';
 export declare class Agent extends StandardFields {
     agentId: string;
+    ensureAgentId(): void;
     organizationId: string;
     organization?: Relation<Organization>;
     name: string;

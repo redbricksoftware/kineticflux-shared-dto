@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty } from '@nestjs/swagger';
-import { Column, Entity, JoinColumn, ManyToOne, RelationId } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, RelationId, Unique } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Permission } from './permission.entity.js';
@@ -66,6 +66,7 @@ __decorate([
     __metadata("design:type", StandardFields)
 ], RolePermission.prototype, "standardFields", void 0);
 RolePermission = __decorate([
-    Entity('role_permissions')
+    Entity('role_permissions'),
+    Unique('UQ_role_permissions_role_permission', ['roleId', 'permissionId'])
 ], RolePermission);
 export { RolePermission };

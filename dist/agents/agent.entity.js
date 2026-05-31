@@ -7,15 +7,21 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
+import { BeforeInsert, Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { AgentStatusENUM } from '../shared/enums/agent-status.enum.js';
+import { uuidv7 } from '../shared/uuid.js';
 let Agent = class Agent extends StandardFields {
     agentId;
+    ensureAgentId() {
+        if (!this.agentId) {
+            this.agentId = uuidv7();
+        }
+    }
     organizationId;
     organization;
     name;
@@ -43,6 +49,12 @@ __decorate([
     ApiProperty(),
     __metadata("design:type", String)
 ], Agent.prototype, "agentId", void 0);
+__decorate([
+    BeforeInsert(),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], Agent.prototype, "ensureAgentId", null);
 __decorate([
     Column({ type: 'uuid' }),
     ApiProperty(),

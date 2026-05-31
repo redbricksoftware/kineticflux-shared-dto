@@ -60,6 +60,7 @@ export class RefreshTokenSession {
   @Column({ type: 'timestamptz', nullable: false })
   expiresAt: Date;
 
+  @Index('idx_refresh_token_sessions_user_id')
   @ManyToOne(() => User, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId', referencedColumnName: 'userId' })
   user: Relation<User>;

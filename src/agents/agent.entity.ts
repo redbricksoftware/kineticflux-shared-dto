@@ -1,4 +1,5 @@
 import {
+  BeforeInsert,
   Column,
   Entity,
   Index,
@@ -12,6 +13,7 @@ import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { AgentStatusENUM } from '../shared/enums/agent-status.enum.js';
+import { uuidv7 } from '../shared/uuid.js';
 
 @Entity('agents')
 @Index(['organizationId', 'status'])
@@ -20,6 +22,13 @@ export class Agent extends StandardFields {
   @PrimaryUuidV7Column()
   @ApiProperty()
   agentId!: string;
+
+  @BeforeInsert()
+  ensureAgentId() {
+    if (!this.agentId) {
+      this.agentId = uuidv7();
+    }
+  }
 
   @Column({ type: 'uuid' })
   @ApiProperty()

@@ -1,11 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Column, Entity, JoinColumn, ManyToOne, Relation, RelationId } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, Relation, RelationId, Unique } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Permission } from './permission.entity.js';
 import { Role } from './role.entity.js';
 
 @Entity('role_permissions')
+@Unique('UQ_role_permissions_role_permission', ['roleId', 'permissionId'])
 export class RolePermission {
   @ApiProperty({
     description: 'Stable UUID for this role-permission link row.',

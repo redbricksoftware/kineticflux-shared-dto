@@ -84,6 +84,7 @@ __decorate([
     __metadata("design:type", Date)
 ], RefreshTokenSession.prototype, "expiresAt", void 0);
 __decorate([
+    Index('idx_refresh_token_sessions_user_id'),
     ManyToOne(() => User, { nullable: false, onDelete: 'CASCADE' }),
     JoinColumn({ name: 'userId', referencedColumnName: 'userId' }),
     __metadata("design:type", Object)
