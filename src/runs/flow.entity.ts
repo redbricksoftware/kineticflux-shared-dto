@@ -23,7 +23,6 @@ import {
   ManyToOne,
   Relation,
 } from 'typeorm';
-import type { Edge as RFEdge, Node as RFNode, ReactFlowJsonObject } from '@xyflow/react';
 import { Organization } from '../auth/organization.entity.js';
 import { User } from '../auth/user.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
@@ -31,11 +30,67 @@ import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Template } from '../templates/template.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
 
-export type FlowNodeData = Record<string, unknown>;
-export type FlowNode = RFNode<FlowNodeData>;
-export type FlowEdge = RFEdge;
+// ─── Persisted flow-graph shape ──────────────────────────────────────────────
+//
+// `FlowGraph` is the JSON stored on `FlowVersion.data`. It is the serialized
+// form of the web canvas's ReactFlow graph, but these types are intentionally
+// declared structurally rather than re-exported from `@xyflow/react`:
+//
+//   - `@xyflow/react` is a frontend-only package (it pulls React). Re-exporting
+//     its types forced every backend consumer (svc, runner) to carry
+//     `@xyflow/react` + `@types/react` as devDeps purely to resolve a shared
+//     type — a cross-boundary dependency leak.
+//   - These structural types describe exactly the fields persisted in the JSON
+//     and read by backends (`id` / `type` / `position` / `data` on nodes;
+//     `id` / `source` / `target` / handles on edges). Canvas-only fields
+//     (width, selected, measured, …) are preserved in the persisted JSON at
+//     runtime but are not part of the contract — no backend reads them.
+//
+// The web canvas continues to use xyflow's richer `Node` / `Edge` / and casts
+// at the serialization boundary (`rfInstance.toObject() as FlowGraph`,
+// `graph.nodes as Node[]`). Those casts remain sound because xyflow's `Node` /
+// `Edge` / `ReactFlowJsonObject` are assignable to the structural types below.
 
-export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
+/** Free-form config payload carried on a node's `data` (holds `componentId`, input values, etc.). */
+export type FlowNodeData = Record<string, unknown>;
+
+/** A vertex as persisted in `FlowVersion.data`. */
+export interface FlowNode {
+  /** Unique vertex id within the flow graph. */
+  id: string;
+  /** Node-type discriminator (e.g. `COMPONENT_NODE_TYPE`). */
+  type?: string;
+  /** Canvas position. Always present in persisted graphs. */
+  position: { x: number; y: number };
+  /** Component config payload. */
+  data: FlowNodeData;
+}
+
+/** A directed connection as persisted in `FlowVersion.data`. */
+export interface FlowEdge {
+  /** Unique edge id. */
+  id: string;
+  /** Source vertex id. */
+  source: string;
+  /** Target vertex id. */
+  target: string;
+  /** Source output handle name; null/undefined for the default handle. */
+  sourceHandle?: string | null;
+  /** Target input handle name; null/undefined for the default handle. */
+  targetHandle?: string | null;
+  /** Edge-type discriminator. */
+  type?: string;
+  /** Optional edge payload (e.g. `{ kind }` for loop edges). */
+  data?: FlowNodeData;
+}
+
+/** The persisted flow graph: `{ nodes, edges, viewport }`. */
+export interface FlowGraph {
+  nodes: FlowNode[];
+  edges: FlowEdge[];
+  /** Canvas viewport; absent on freshly-created/headless graphs. */
+  viewport?: { x: number; y: number; zoom: number };
+}
 
 // Per-node serialized-data ceiling. A node's `data` blob holds component config;
 // a single node should never carry hundreds of KB. Bounds the cost of a graph that

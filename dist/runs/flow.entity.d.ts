@@ -1,14 +1,53 @@
 import { type ValidationOptions } from 'class-validator';
 import { Relation } from 'typeorm';
-import type { Edge as RFEdge, Node as RFNode, ReactFlowJsonObject } from '@xyflow/react';
 import { Organization } from '../auth/organization.entity.js';
 import { User } from '../auth/user.entity.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Template } from '../templates/template.entity.js';
+/** Free-form config payload carried on a node's `data` (holds `componentId`, input values, etc.). */
 export type FlowNodeData = Record<string, unknown>;
-export type FlowNode = RFNode<FlowNodeData>;
-export type FlowEdge = RFEdge;
-export type FlowGraph = ReactFlowJsonObject<FlowNode, FlowEdge>;
+/** A vertex as persisted in `FlowVersion.data`. */
+export interface FlowNode {
+    /** Unique vertex id within the flow graph. */
+    id: string;
+    /** Node-type discriminator (e.g. `COMPONENT_NODE_TYPE`). */
+    type?: string;
+    /** Canvas position. Always present in persisted graphs. */
+    position: {
+        x: number;
+        y: number;
+    };
+    /** Component config payload. */
+    data: FlowNodeData;
+}
+/** A directed connection as persisted in `FlowVersion.data`. */
+export interface FlowEdge {
+    /** Unique edge id. */
+    id: string;
+    /** Source vertex id. */
+    source: string;
+    /** Target vertex id. */
+    target: string;
+    /** Source output handle name; null/undefined for the default handle. */
+    sourceHandle?: string | null;
+    /** Target input handle name; null/undefined for the default handle. */
+    targetHandle?: string | null;
+    /** Edge-type discriminator. */
+    type?: string;
+    /** Optional edge payload (e.g. `{ kind }` for loop edges). */
+    data?: FlowNodeData;
+}
+/** The persisted flow graph: `{ nodes, edges, viewport }`. */
+export interface FlowGraph {
+    nodes: FlowNode[];
+    edges: FlowEdge[];
+    /** Canvas viewport; absent on freshly-created/headless graphs. */
+    viewport?: {
+        x: number;
+        y: number;
+        zoom: number;
+    };
+}
 export declare const GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES: number;
 export declare function IsBoundedFlowGraph(opts?: ValidationOptions): PropertyDecorator;
 export declare class Flow {

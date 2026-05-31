@@ -55,5 +55,12 @@ export interface WebhookTriggerConfig {
      * Phase 1 default: false (only `bodyHash` lands in the audit row).
      */
     captureBody?: boolean;
+    /**
+     * Originating component id for connector-specific webhook triggers
+     * (e.g. `slack_events_trigger`). Lets ingress controllers distinguish
+     * connector triggers from the generic WebhookTrigger. Absent on generic
+     * webhook triggers.
+     */
+    componentId?: string;
 }
 export declare const DEFAULT_WEBHOOK_TRIGGER_CONFIG: WebhookTriggerConfig;
