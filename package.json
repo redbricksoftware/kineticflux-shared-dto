@@ -170,7 +170,9 @@
     "lint:fix": "eslint src tests --fix",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "validate:exports": "tsx scripts/validate-exports.ts",
-    "prepublishOnly": "npm run validate:exports"
+    "prepublishOnly": "npm run validate:exports",
+    "check:dist": "npm run buildProd && if [ -n \"$(git status --porcelain -uall -- dist)\" ]; then echo 'dist/ drift — rebuild changed dist/; commit it:'; git status --short -- dist; exit 1; fi",
+    "hooks:install": "git config core.hooksPath .githooks"
   },
   "keywords": [],
   "author": "",
