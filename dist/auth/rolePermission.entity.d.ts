@@ -4,9 +4,9 @@ import { Permission } from './permission.entity.js';
 import { Role } from './role.entity.js';
 export declare class RolePermission {
     rolePermissionId: string;
-    role: Relation<Role>;
     roleId: string;
-    permission: Relation<Permission>;
+    role: Relation<Role>;
     permissionId: string;
+    permission: Relation<Permission>;
     standardFields: StandardFields;
 }
