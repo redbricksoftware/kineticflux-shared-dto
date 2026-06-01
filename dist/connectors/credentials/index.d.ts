@@ -65,3 +65,4 @@ export * from './woocommerce-api-key-credentials.dto.js';
 export * from './domo-oauth2-credentials.dto.js';
 export * from './sugarcrm-oauth2-credentials.dto.js';
 export * from './zoominfo-pki-credentials.dto.js';
+export * from './anaplan-basic-credentials.dto.js';

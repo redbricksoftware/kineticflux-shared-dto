@@ -622,5 +622,25 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'ZOOMINFO_PKI', creds: { username, clientId, accessToken } }`.
      */
-    ZOOMINFO_PKI = "ZOOMINFO_PKI"
+    ZOOMINFO_PKI = "ZOOMINFO_PKI",
+    /**
+     * Anaplan Basic authentication (username + password, JIT token mint in svc).
+     *
+     * The user provides username + password via the credential modal. svc mints a
+     * short-lived AnaplanAuthToken from `https://auth.anaplan.com/token/authenticate`
+     * (HTTP Basic header: `Authorization: Basic base64(username:password)`) and
+     * returns only the minted token to the runner — the password NEVER leaves svc.
+     *
+     * Fixed authentication host: auth.anaplan.com
+     * Fixed API base: https://api.anaplan.com/2/0
+     * No per-tenant subdomain — NO SSRF guard needed.
+     *
+     * Vault stores: `{ password }`. Instance metadata stores: `{ username }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'ANAPLAN_BASIC', creds: { username, accessToken } }`
+     * where `accessToken` is the minted AnaplanAuthToken tokenValue string.
+     * Runner sends: `Authorization: AnaplanAuthToken {accessToken}`.
+     */
+    ANAPLAN_BASIC = "ANAPLAN_BASIC"
 }
