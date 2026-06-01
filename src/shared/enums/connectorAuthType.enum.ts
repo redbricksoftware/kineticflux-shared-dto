@@ -664,4 +664,31 @@ export enum ConnectorAuthTypeENUM {
    * The bindPassword MUST NOT appear in any log or error message.
    */
   LDAP_BIND = 'LDAP_BIND',
+  /**
+   * AdRoll (NextRoll) OAuth2 authorization-code credential. The user grants
+   * access via the browser OAuth flow on services.adroll.com. After the
+   * handshake, svc discovers the user's primary advertisable EID via
+   * GET https://api.nextroll.com/api/v1/organization/get_advertisables and
+   * stores it in instance.metadata. accessToken and refreshToken live in Vault.
+   *
+   * Key quirk: EVERY NextRoll API call requires both:
+   *   `Authorization: Bearer {accessToken}` AND `?apikey={clientId}` query param.
+   * The `apikey` is the app's Client ID (platform env var `ADROLL_CLIENT_ID`),
+   * NOT a per-instance secret — it is read by the runner from env at call time.
+   *
+   * Access tokens expire ~24 hours; refresh tokens are ~1 year (rolling).
+   * v1 deferred-refresh: stale token forces re-connect via OAuth modal.
+   *
+   * Auth endpoints:
+   *   Authorize: https://services.adroll.com/auth/authorize
+   *   Token:     https://services.adroll.com/auth/token
+   * Scope: "all" (single scope granting full API access).
+   *
+   * Vault stores: `{ accessToken, refreshToken }`.
+   * Instance metadata stores: `{ advertisableEid, grantedScope? }`.
+   *
+   * Resolved envelope:
+   * `{ authType: 'ADROLL_OAUTH2', creds: { advertisableEid, accessToken, refreshToken } }`.
+   */
+  ADROLL_OAUTH2 = 'ADROLL_OAUTH2',
 }
