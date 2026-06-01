@@ -68,3 +68,4 @@ export * from './zoominfo-pki-credentials.dto.js';
 export * from './anaplan-basic-credentials.dto.js';
 export * from './ldap-bind-credentials.dto.js';
 export * from './adroll-oauth2-credentials.dto.js';
+export * from './onelogin-oauth2-credentials.dto.js';

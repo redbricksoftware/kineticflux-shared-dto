@@ -692,4 +692,28 @@ export var ConnectorAuthTypeENUM;
      * `{ authType: 'ADROLL_OAUTH2', creds: { advertisableEid, accessToken, refreshToken } }`.
      */
     ConnectorAuthTypeENUM["ADROLL_OAUTH2"] = "ADROLL_OAUTH2";
+    /**
+     * OneLogin OAuth2 client_credentials — server-to-server identity platform integration.
+     * Three user-supplied fields: subdomain (tenant subdomain, e.g. `acme` for
+     * acme.onelogin.com), clientId, and clientSecret. The subdomain drives BOTH the
+     * token endpoint and the API base URL.
+     *
+     * Token endpoint (HTTP Basic auth — base64(clientId:clientSecret)):
+     *   `POST https://{subdomain}.onelogin.com/auth/oauth2/v2/token`
+     *   Headers: `Authorization: Basic base64("{clientId}:{clientSecret}")`
+     *   Body:    `{"grant_type":"client_credentials"}`
+     *
+     * API base: `https://{subdomain}.onelogin.com`
+     * Bearer: `Authorization: Bearer {accessToken}`
+     *
+     * SSRF guard: `subdomain` must match `/^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$|^[a-z0-9]{2}$/i`
+     * enforced at DTO layer AND runner URL helpers (defense-in-depth).
+     *
+     * Vault stores only: `{ clientSecret }`.
+     * Instance metadata stores: `{ subdomain, clientId }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'ONELOGIN_OAUTH2', creds: { subdomain, clientId, clientSecret, accessToken } }`.
+     */
+    ConnectorAuthTypeENUM["ONELOGIN_OAUTH2"] = "ONELOGIN_OAUTH2";
 })(ConnectorAuthTypeENUM || (ConnectorAuthTypeENUM = {}));
