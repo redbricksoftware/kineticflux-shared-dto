@@ -33,4 +33,5 @@ export type AssistStreamEvent =
       costUsd: string | null;
       modelId: string }
   | { type: 'error'; messageId: string; code: string; message: string }
+  | { type: 'warning'; messageId: string; code: string; message: string }
   | { type: 'done'; messageId: string };

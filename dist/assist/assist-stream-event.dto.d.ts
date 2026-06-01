@@ -60,6 +60,11 @@ export type AssistStreamEvent = {
     code: string;
     message: string;
 } | {
+    type: 'warning';
+    messageId: string;
+    code: string;
+    message: string;
+} | {
     type: 'done';
     messageId: string;
 };
