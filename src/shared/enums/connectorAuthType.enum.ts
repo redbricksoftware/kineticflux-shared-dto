@@ -569,4 +569,20 @@ export enum ConnectorAuthTypeENUM {
    * `{ authType: 'WOOCOMMERCE_API_KEY', creds: { storeUrl, consumerKey, consumerSecret } }`.
    */
   WOOCOMMERCE_API_KEY = 'WOOCOMMERCE_API_KEY',
+  /**
+   * Domo data-platform OAuth2 (client_credentials grant).
+   * Unlike browser-based OAuth2 flows, there is no authorization-code handshake — the user
+   * provides clientId + clientSecret via the credential modal.
+   *
+   * Fixed token endpoint (same for all customers — NO per-tenant subdomain):
+   *   `POST https://api.domo.com/oauth/token?grant_type=client_credentials&scope=data%20user`
+   *   Authorization: Basic base64(clientId:clientSecret)
+   *
+   * Tokens are minted JIT on every flow run — NOT persisted in Vault.
+   * Vault stores only `{ clientSecret }`. Instance metadata stores `{ clientId }`.
+   *
+   * Resolved envelope:
+   * `{ authType: 'DOMO_OAUTH2', creds: { clientId, clientSecret, accessToken } }`.
+   */
+  DOMO_OAUTH2 = 'DOMO_OAUTH2',
 }
