@@ -604,4 +604,24 @@ export var ConnectorAuthTypeENUM;
      * `{ authType: 'SUGARCRM_OAUTH2', creds: { instanceUrl, username, clientId, accessToken } }`.
      */
     ConnectorAuthTypeENUM["SUGARCRM_OAUTH2"] = "SUGARCRM_OAUTH2";
+    /**
+     * ZoomInfo PKI / JWT server-to-server authentication.
+     * Unlike browser-based OAuth2 flows, there is no authorization-code handshake — the user
+     * provides username + clientId + RSA privateKey (PEM) via the credential modal.
+     *
+     * Auth flow:
+     *   1. Build a JWT signed with RS256 using the privateKey.
+     *      Claims: `{ aud: "enterprise_api", iss: "kineticflux", username, client_id, iat, exp }`
+     *   2. POST that JWT as `Authorization: Bearer {clientJWT}` to
+     *      `https://api.zoominfo.com/authenticate`
+     *   3. The response `{ jwt }` is the actual ZoomInfo access token (~60 min lifetime).
+     *   4. Use `Authorization: Bearer {jwt}` against `https://api.zoominfo.com/`.
+     *
+     * Fixed host: api.zoominfo.com — NO per-tenant subdomain, NO SSRF guard needed.
+     * Vault stores only: `{ privateKey }`. Instance metadata stores: `{ username, clientId }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'ZOOMINFO_PKI', creds: { username, clientId, accessToken } }`.
+     */
+    ConnectorAuthTypeENUM["ZOOMINFO_PKI"] = "ZOOMINFO_PKI";
 })(ConnectorAuthTypeENUM || (ConnectorAuthTypeENUM = {}));
