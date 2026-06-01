@@ -63,3 +63,4 @@ export * from './azure-cosmos-key-credentials.dto.js';
 export * from './mongodb-connection-string-credentials.dto.js';
 export * from './woocommerce-api-key-credentials.dto.js';
 export * from './domo-oauth2-credentials.dto.js';
+export * from './sugarcrm-oauth2-credentials.dto.js';

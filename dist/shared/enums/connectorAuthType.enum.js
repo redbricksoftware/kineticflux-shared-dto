@@ -586,4 +586,22 @@ export var ConnectorAuthTypeENUM;
      * `{ authType: 'DOMO_OAUTH2', creds: { clientId, clientSecret, accessToken } }`.
      */
     ConnectorAuthTypeENUM["DOMO_OAUTH2"] = "DOMO_OAUTH2";
+    /**
+     * SugarCRM OAuth2 password grant (server-to-server, no browser flow).
+     * The user provides an instance URL, username, password, clientId (default 'sugar'),
+     * and optional clientSecret. Tokens are minted JIT on every resolve.
+     *
+     * Token endpoint: `POST {instanceUrl}/rest/v11/oauth2/token`
+     * Body: `{ grant_type: 'password', client_id, client_secret, username, password, platform: 'base' }`
+     *
+     * SSRF guard on instanceUrl: enforced at svc validate time (DNS-resolving) and
+     * in the runner client factory (assertPublicUrl).
+     *
+     * Vault stores: `{ password, clientSecret? }`.
+     * Instance metadata stores: `{ instanceUrl, username, clientId }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'SUGARCRM_OAUTH2', creds: { instanceUrl, username, clientId, accessToken } }`.
+     */
+    ConnectorAuthTypeENUM["SUGARCRM_OAUTH2"] = "SUGARCRM_OAUTH2";
 })(ConnectorAuthTypeENUM || (ConnectorAuthTypeENUM = {}));
