@@ -89,7 +89,7 @@ export class Agent extends StandardFields {
   // every active agent. This is a token *prefix* / HMAC index, NOT the token
   // hash, so it carries no @Exclude — but @ApiHideProperty keeps it out of the
   // Swagger surface. Migration owner: Lane S MIG-5
-  // (CREATE INDEX CONCURRENTLY ix_agents_token_lookup ... WHERE "isActive"=true).
+  // (CREATE INDEX CONCURRENTLY ix_agents_token_lookup ... WHERE status='ACTIVE').
   @Column({ type: 'text', nullable: true })
   @Index()
   @ApiHideProperty()
