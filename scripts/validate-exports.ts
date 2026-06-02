@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { translateSpecifier } from './translate-specifier.js';
 
-type ExportsValue = string | { types?: string; default?: string; import?: string };
+type ExportsValue = string | { types?: string; default?: string; import?: string; require?: never };
 type ExportsMap = Record<string, ExportsValue>;
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
