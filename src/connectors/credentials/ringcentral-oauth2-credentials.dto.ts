@@ -57,6 +57,7 @@ export class RingcentralOAuth2CredentialsDTO {
     example: '400123456',
   })
   @IsString()
+  @Length(1, 64)
   accountId: string;
 
   @ApiProperty({
@@ -64,5 +65,6 @@ export class RingcentralOAuth2CredentialsDTO {
     example: '400123789',
   })
   @IsString()
+  @Length(1, 64)
   extensionId: string;
 }

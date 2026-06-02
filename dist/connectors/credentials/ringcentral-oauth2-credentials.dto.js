@@ -75,6 +75,7 @@ __decorate([
         example: '400123456',
     }),
     IsString(),
+    Length(1, 64),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "accountId", void 0);
 __decorate([
@@ -83,5 +84,6 @@ __decorate([
         example: '400123789',
     }),
     IsString(),
+    Length(1, 64),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "extensionId", void 0);
