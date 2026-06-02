@@ -5,20 +5,20 @@ import { IsArray, IsInt, IsNumberString, IsOptional, IsString, IsUUID, Min, Vali
 export class TopFlowItemDTO {
   @ApiProperty({ description: 'Flow UUID' })
   @IsUUID()
-  flowId: string;
+  flowId!: string;
 
   @ApiProperty({ description: 'Flow name, or null if flow has been deleted', nullable: true, type: String })
   @IsOptional()
   @IsString()
-  flowName: string | null;
+  flowName!: string | null;
 
   @ApiProperty({ description: 'Total cost in cents, BIGINT-safe stringified' })
   @IsNumberString({ no_symbols: true })
-  totalCostCents: string;
+  totalCostCents!: string;
 
   @ApiProperty({ description: 'Total run count, BIGINT-safe stringified' })
   @IsNumberString({ no_symbols: true })
-  runCount: string;
+  runCount!: string;
 }
 
 export class TopFlowsResponseDTO {
@@ -26,18 +26,18 @@ export class TopFlowsResponseDTO {
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => TopFlowItemDTO)
-  items: TopFlowItemDTO[];
+  items!: TopFlowItemDTO[];
 
   @ApiProperty({ description: 'Range start, ISO-8601' })
   @IsString()
-  from: string;
+  from!: string;
 
   @ApiProperty({ description: 'Range end, ISO-8601' })
   @IsString()
-  to: string;
+  to!: string;
 
   @ApiProperty({ description: 'Maximum number of top flows returned', minimum: 1 })
   @IsInt()
   @Min(1)
-  limit: number;
+  limit!: number;
 }

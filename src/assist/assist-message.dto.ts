@@ -9,7 +9,7 @@ export class AssistMessageDTO {
     type: String,
     format: 'uuid',
   })
-  id: string;
+  id!: string;
 
   @ApiProperty({
     description: 'Owning conversation id.',
@@ -17,7 +17,7 @@ export class AssistMessageDTO {
     type: String,
     format: 'uuid',
   })
-  conversationId: string;
+  conversationId!: string;
 
   @ApiProperty({
     description: 'Owning organization (denormalized for query speed and authz).',
@@ -25,7 +25,7 @@ export class AssistMessageDTO {
     type: String,
     format: 'uuid',
   })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({
     description: 'Speaker role.',
@@ -33,14 +33,14 @@ export class AssistMessageDTO {
     enumName: 'AssistMessageRoleENUM',
     example: AssistMessageRoleENUM.ASSISTANT,
   })
-  role: AssistMessageRoleENUM;
+  role!: AssistMessageRoleENUM;
 
   @ApiProperty({
     description: 'Ordered content blocks. Each block is one of: text, tool-call, tool-result, form-prompt, form-submission, error. Discriminated by `kind`.',
     type: 'array',
     items: { type: 'object', additionalProperties: true },
   })
-  blocks: AssistMessageBlock[];
+  blocks!: AssistMessageBlock[];
 
   @ApiPropertyOptional({
     description: 'Provider input tokens consumed by this turn (assistant rows only).',
@@ -48,7 +48,7 @@ export class AssistMessageDTO {
     type: Number,
     nullable: true,
   })
-  inputTokens: number | null;
+  inputTokens!: number | null;
 
   @ApiPropertyOptional({
     description: 'Provider output tokens produced (assistant rows only).',
@@ -56,7 +56,7 @@ export class AssistMessageDTO {
     type: Number,
     nullable: true,
   })
-  outputTokens: number | null;
+  outputTokens!: number | null;
 
   @ApiPropertyOptional({
     description: 'Anthropic prompt-cache creation tokens (5m write).',
@@ -64,7 +64,7 @@ export class AssistMessageDTO {
     type: Number,
     nullable: true,
   })
-  cacheCreationTokens: number | null;
+  cacheCreationTokens!: number | null;
 
   @ApiPropertyOptional({
     description: 'Anthropic prompt-cache read tokens (cache hit).',
@@ -72,7 +72,7 @@ export class AssistMessageDTO {
     type: Number,
     nullable: true,
   })
-  cacheReadTokens: number | null;
+  cacheReadTokens!: number | null;
 
   @ApiPropertyOptional({
     description: 'Computed cost in USD as a string (decimal-safe).',
@@ -80,7 +80,7 @@ export class AssistMessageDTO {
     type: String,
     nullable: true,
   })
-  costUsd: string | null;
+  costUsd!: string | null;
 
   @ApiPropertyOptional({
     description: 'Provider model id used for this turn.',
@@ -88,7 +88,7 @@ export class AssistMessageDTO {
     type: String,
     nullable: true,
   })
-  modelId: string | null;
+  modelId!: string | null;
 
   @ApiProperty({
     description: 'ISO-8601 creation timestamp.',
@@ -96,5 +96,5 @@ export class AssistMessageDTO {
     type: String,
     format: 'date-time',
   })
-  createdAt: string;
+  createdAt!: string;
 }

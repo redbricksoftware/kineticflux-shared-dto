@@ -8,7 +8,7 @@ export class AssistConversationDTO {
     type: String,
     format: 'uuid',
   })
-  id: string;
+  id!: string;
 
   @ApiProperty({
     description: 'Owning organization.',
@@ -16,7 +16,7 @@ export class AssistConversationDTO {
     type: String,
     format: 'uuid',
   })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({
     description: 'Flow this conversation is bound to.',
@@ -24,7 +24,7 @@ export class AssistConversationDTO {
     type: String,
     format: 'uuid',
   })
-  flowId: string;
+  flowId!: string;
 
   @ApiProperty({
     description: 'User who created the conversation (one active conversation per (flow, user)).',
@@ -32,21 +32,21 @@ export class AssistConversationDTO {
     type: String,
     format: 'uuid',
   })
-  createdByUserId: string;
+  createdByUserId!: string;
 
   @ApiProperty({
     description: 'True after the proactive greeting has been emitted at least once.',
     example: false,
     type: Boolean,
   })
-  greeted: boolean;
+  greeted!: boolean;
 
   @ApiProperty({
     description: 'True when the conversation was archived via reset; archived conversations are not returned by GET conversation.',
     example: false,
     type: Boolean,
   })
-  archived: boolean;
+  archived!: boolean;
 
   @ApiProperty({
     description: 'ISO-8601 creation timestamp.',
@@ -54,7 +54,7 @@ export class AssistConversationDTO {
     type: String,
     format: 'date-time',
   })
-  createdAt: string;
+  createdAt!: string;
 
   @ApiProperty({
     description: 'ISO-8601 last-update timestamp.',
@@ -62,11 +62,11 @@ export class AssistConversationDTO {
     type: String,
     format: 'date-time',
   })
-  updatedAt: string;
+  updatedAt!: string;
 
   @ApiProperty({
     description: 'Ordered (createdAt asc) messages on this conversation.',
     type: () => [AssistMessageDTO],
   })
-  messages: AssistMessageDTO[];
+  messages!: AssistMessageDTO[];
 }

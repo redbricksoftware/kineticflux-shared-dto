@@ -15,11 +15,11 @@ export class AssistOrgConfig {
     format: 'uuid',
   })
   @PrimaryColumn({ type: 'uuid' })
-  organizationId: string;
+  organizationId!: string;
 
   @OneToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     description: 'LLM provider for this org-scoped Assist configuration.',
@@ -28,7 +28,7 @@ export class AssistOrgConfig {
     example: AssistProviderENUM.ANTHROPIC,
   })
   @Column({ type: 'enum', enum: AssistProviderENUM, nullable: false })
-  provider: AssistProviderENUM;
+  provider!: AssistProviderENUM;
 
   @ApiProperty({
     description: 'Curated provider-specific model id.',
@@ -36,7 +36,7 @@ export class AssistOrgConfig {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  modelId: string;
+  modelId!: string;
 
   @ApiPropertyOptional({
     description: 'SecretRef id pointing at the encrypted API key in Vault. Null when mode=PLATFORM_KEY.',
@@ -46,7 +46,7 @@ export class AssistOrgConfig {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  apiKeySecretRefId: string | null;
+  apiKeySecretRefId!: string | null;
 
   @ApiPropertyOptional({
     description: 'Provider base URL override (used by Ollama). Null falls back to provider default.',
@@ -55,7 +55,7 @@ export class AssistOrgConfig {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  baseUrl: string | null;
+  baseUrl!: string | null;
 
   @ApiPropertyOptional({
     description: 'User who last updated this config.',
@@ -65,10 +65,10 @@ export class AssistOrgConfig {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  updatedByUserId: string | null;
+  updatedByUserId!: string | null;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }
 
 export class UpdateAssistOrgConfigDTO {
@@ -141,7 +141,7 @@ export class AssistOrgConfigViewDTO {
     enumName: 'AssistModeENUM',
     example: AssistModeENUM.PLATFORM_KEY,
   })
-  mode: AssistModeENUM;
+  mode!: AssistModeENUM;
 
   @ApiPropertyOptional({
     description: 'Resolved provider (null when mode=DISABLED or no row exists).',
@@ -150,7 +150,7 @@ export class AssistOrgConfigViewDTO {
     example: AssistProviderENUM.ANTHROPIC,
     nullable: true,
   })
-  provider: AssistProviderENUM | null;
+  provider!: AssistProviderENUM | null;
 
   @ApiPropertyOptional({
     description: 'Resolved curated model id (null when mode=DISABLED).',
@@ -158,14 +158,14 @@ export class AssistOrgConfigViewDTO {
     type: String,
     nullable: true,
   })
-  modelId: string | null;
+  modelId!: string | null;
 
   @ApiProperty({
     description: 'True when an org-level API key is configured. The key itself is never returned.',
     example: false,
     type: Boolean,
   })
-  hasApiKey: boolean;
+  hasApiKey!: boolean;
 
   @ApiPropertyOptional({
     description: 'ISO-8601 timestamp of the last config update.',
@@ -174,7 +174,7 @@ export class AssistOrgConfigViewDTO {
     format: 'date-time',
     nullable: true,
   })
-  updatedAt: string | null;
+  updatedAt!: string | null;
 
   @ApiPropertyOptional({
     description: 'Resolved base URL (Ollama). Null when not applicable.',
@@ -182,5 +182,5 @@ export class AssistOrgConfigViewDTO {
     type: String,
     nullable: true,
   })
-  baseUrl: string | null;
+  baseUrl!: string | null;
 }

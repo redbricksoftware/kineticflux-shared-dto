@@ -6,11 +6,11 @@ import type { FlowGraph } from '../runs/flow.entity.js';
 export class CostEstimateRequestDTO {
   @ApiProperty({ description: 'Inline flow graph being estimated. Same shape as Flow.data.', type: 'object', additionalProperties: true })
   @IsObject()
-  flowData: FlowGraph;
+  flowData!: FlowGraph;
 
   @ApiProperty({ description: 'Resolved char-size sample per vertex id.', type: 'object', additionalProperties: { type: 'number' } })
   @IsObject()
-  sampleSizesByVertexId: Record<string, number>;
+  sampleSizesByVertexId!: Record<string, number>;
 
   @ApiPropertyOptional({ type: 'object', additionalProperties: { type: 'number' } })
   @IsObject()
@@ -26,28 +26,28 @@ export class CostEstimateRequestDTO {
 export class CostEstimateVertexDTO {
   @ApiProperty()
   @IsString()
-  vertexId: string;
+  vertexId!: string;
 
   @ApiProperty()
   @IsString()
-  componentName: string;
+  componentName!: string;
 
   @ApiProperty({ description: 'numeric(12,6)-stringified low USD' })
   @IsString()
-  lowUsd: string;
+  lowUsd!: string;
 
   @ApiProperty({ description: 'numeric(12,6)-stringified expected USD' })
   @IsString()
-  expectedUsd: string;
+  expectedUsd!: string;
 
   @ApiProperty({ description: 'numeric(12,6)-stringified high USD' })
   @IsString()
-  highUsd: string;
+  highUsd!: string;
 
   @ApiProperty({ nullable: true })
   @IsOptional()
   @IsString()
-  resolvedModelId: string | null;
+  resolvedModelId!: string | null;
 
   @ApiPropertyOptional()
   @IsOptional()
@@ -100,15 +100,15 @@ export class CostEstimateVertexDTO {
 export class CostEstimateTotalsDTO {
   @ApiProperty()
   @IsString()
-  lowUsd: string;
+  lowUsd!: string;
 
   @ApiProperty()
   @IsString()
-  expectedUsd: string;
+  expectedUsd!: string;
 
   @ApiProperty()
   @IsString()
-  highUsd: string;
+  highUsd!: string;
 }
 
 export class CostEstimateResponseDTO {
@@ -116,30 +116,30 @@ export class CostEstimateResponseDTO {
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => CostEstimateVertexDTO)
-  perVertex: CostEstimateVertexDTO[];
+  perVertex!: CostEstimateVertexDTO[];
 
   @ApiProperty({ type: CostEstimateTotalsDTO })
   @ValidateNested()
   @Type(() => CostEstimateTotalsDTO)
-  total: CostEstimateTotalsDTO;
+  total!: CostEstimateTotalsDTO;
 
   @ApiProperty({ type: [String] })
   @IsArray()
   @IsString({ each: true })
-  warnings: string[];
+  warnings!: string[];
 }
 
 export class CostEstimateSampleSizesDTO {
   @ApiProperty({ type: 'object', additionalProperties: { type: 'number' } })
   @IsObject()
-  sampleSizesByVertexId: Record<string, number>;
+  sampleSizesByVertexId!: Record<string, number>;
 
   @ApiProperty({ nullable: true })
   @IsOptional()
   @IsString()
-  sourcedFromRunId: string | null;
+  sourcedFromRunId!: string | null;
 
   @ApiProperty({ type: 'object', additionalProperties: { type: 'number' } })
   @IsObject()
-  sampleArrayLengthsByLoopVertexId: Record<string, number>;
+  sampleArrayLengthsByLoopVertexId!: Record<string, number>;
 }

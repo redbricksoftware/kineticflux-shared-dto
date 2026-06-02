@@ -14,7 +14,7 @@ export class AssistPlatformConfig {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  assistPlatformConfigId: string;
+  assistPlatformConfigId!: string;
 
   @ApiProperty({
     description: 'LLM provider for the platform-default Assist configuration.',
@@ -23,7 +23,7 @@ export class AssistPlatformConfig {
     example: AssistProviderENUM.ANTHROPIC,
   })
   @Column({ type: 'enum', enum: AssistProviderENUM, nullable: false })
-  provider: AssistProviderENUM;
+  provider!: AssistProviderENUM;
 
   @ApiProperty({
     description: 'Curated provider-specific model id.',
@@ -31,7 +31,7 @@ export class AssistPlatformConfig {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  modelId: string;
+  modelId!: string;
 
   @ApiPropertyOptional({
     description: 'Vault path for the platform API key. Never echoed in any response.',
@@ -40,7 +40,7 @@ export class AssistPlatformConfig {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  apiKeyVaultPath: string | null;
+  apiKeyVaultPath!: string | null;
 
   @ApiPropertyOptional({
     description: 'Provider base URL override (used by Ollama). Null falls back to provider default.',
@@ -49,7 +49,7 @@ export class AssistPlatformConfig {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  baseUrl: string | null;
+  baseUrl!: string | null;
 
   @ApiPropertyOptional({
     description: 'User who last updated this config.',
@@ -59,10 +59,10 @@ export class AssistPlatformConfig {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  updatedByUserId: string | null;
+  updatedByUserId!: string | null;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }
 
 export class UpdateAssistPlatformConfigDTO {
@@ -119,7 +119,7 @@ export class AssistPlatformConfigViewDTO {
     example: AssistProviderENUM.ANTHROPIC,
     nullable: true,
   })
-  provider: AssistProviderENUM | null;
+  provider!: AssistProviderENUM | null;
 
   @ApiPropertyOptional({
     description: 'Resolved model id.',
@@ -127,14 +127,14 @@ export class AssistPlatformConfigViewDTO {
     type: String,
     nullable: true,
   })
-  modelId: string | null;
+  modelId!: string | null;
 
   @ApiProperty({
     description: 'True when a platform-level API key is configured. The key itself is never returned.',
     example: true,
     type: Boolean,
   })
-  hasApiKey: boolean;
+  hasApiKey!: boolean;
 
   @ApiPropertyOptional({
     description: 'ISO-8601 timestamp of the last config update.',
@@ -143,7 +143,7 @@ export class AssistPlatformConfigViewDTO {
     format: 'date-time',
     nullable: true,
   })
-  updatedAt: string | null;
+  updatedAt!: string | null;
 
   @ApiPropertyOptional({
     description: 'Resolved base URL (Ollama).',
@@ -151,5 +151,5 @@ export class AssistPlatformConfigViewDTO {
     type: String,
     nullable: true,
   })
-  baseUrl: string | null;
+  baseUrl!: string | null;
 }

@@ -6,20 +6,20 @@ import { UsageBreakdownDimensionENUM } from '../shared/enums/usageBreakdownDimen
 export class UsageBreakdownItemDTO {
   @ApiProperty({ description: 'Dimension key value (e.g. vendor slug, model id, flow run id)' })
   @IsString()
-  key: string;
+  key!: string;
 
   @ApiProperty({ description: 'Human-readable label, or null if not resolvable', nullable: true, type: String })
   @IsOptional()
   @IsString()
-  label: string | null;
+  label!: string | null;
 
   @ApiProperty({ description: 'Total cost in cents, BIGINT-safe stringified' })
   @IsNumberString({ no_symbols: true })
-  totalCostCents: string;
+  totalCostCents!: string;
 
   @ApiProperty({ description: 'Total event count, BIGINT-safe stringified' })
   @IsNumberString({ no_symbols: true })
-  eventCount: string;
+  eventCount!: string;
 }
 
 export class UsageBreakdownResponseDTO {
@@ -27,17 +27,17 @@ export class UsageBreakdownResponseDTO {
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => UsageBreakdownItemDTO)
-  items: UsageBreakdownItemDTO[];
+  items!: UsageBreakdownItemDTO[];
 
   @ApiProperty({ description: 'Range start, ISO-8601' })
   @IsString()
-  from: string;
+  from!: string;
 
   @ApiProperty({ description: 'Range end, ISO-8601' })
   @IsString()
-  to: string;
+  to!: string;
 
   @ApiProperty({ enum: UsageBreakdownDimensionENUM, description: 'Dimension the breakdown is grouped by' })
   @IsEnum(UsageBreakdownDimensionENUM)
-  by: UsageBreakdownDimensionENUM;
+  by!: UsageBreakdownDimensionENUM;
 }

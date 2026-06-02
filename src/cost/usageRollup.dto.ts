@@ -5,15 +5,15 @@ import { IsArray, IsNumberString, IsString, ValidateNested } from 'class-validat
 export class DailyUsageRollupDTO {
   @ApiProperty({ description: 'Date in YYYY-MM-DD format' })
   @IsString()
-  date: string;
+  date!: string;
 
   @ApiProperty({ description: 'Total cost in cents, BIGINT-safe stringified' })
   @IsNumberString({ no_symbols: true })
-  totalCostCents: string;
+  totalCostCents!: string;
 
   @ApiProperty({ description: 'Total event count, BIGINT-safe stringified' })
   @IsNumberString({ no_symbols: true })
-  eventCount: string;
+  eventCount!: string;
 }
 
 export class DailyUsageRollupResponseDTO {
@@ -21,13 +21,13 @@ export class DailyUsageRollupResponseDTO {
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => DailyUsageRollupDTO)
-  items: DailyUsageRollupDTO[];
+  items!: DailyUsageRollupDTO[];
 
   @ApiProperty({ description: 'Range start, ISO-8601' })
   @IsString()
-  from: string;
+  from!: string;
 
   @ApiProperty({ description: 'Range end, ISO-8601' })
   @IsString()
-  to: string;
+  to!: string;
 }
