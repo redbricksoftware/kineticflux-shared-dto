@@ -1,6 +1,7 @@
 interface VertexInput {
     componentId: string;
-    manifestVersion: string;
+    /** Accepts string or number; normalised to string before hashing so `1` and `'1'` produce identical hashes. */
+    manifestVersion: string | number;
     data: Record<string, unknown>;
 }
 interface IncomingEdge {

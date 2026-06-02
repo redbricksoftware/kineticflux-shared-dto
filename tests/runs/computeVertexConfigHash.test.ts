@@ -66,4 +66,38 @@ describe('computeVertexConfigHash', () => {
     expect(computeVertexConfigHash(withUi, noEdges))
       .toBe(computeVertexConfigHash(baseVertex, noEdges));
   });
+
+  // L3: undefined coercion — a config with an explicit undefined value must hash
+  // identically to one omitting that key entirely.
+  it('treats explicit undefined values the same as omitted keys', () => {
+    const withUndefined = computeVertexConfigHash(
+      { ...baseVertex, data: { url: 'https://example.com', method: 'GET', extra: undefined } },
+      noEdges,
+    );
+    const withoutKey = computeVertexConfigHash(baseVertex, noEdges);
+    expect(withUndefined).toBe(withoutKey);
+  });
+
+  // L3: manifestVersion normalisation — number 1 and string '1' must hash identically.
+  it('treats numeric and string manifestVersion equivalently', () => {
+    const withString = computeVertexConfigHash({ ...baseVertex, manifestVersion: '1' }, noEdges);
+    const withNumber = computeVertexConfigHash(
+      { ...baseVertex, manifestVersion: 1 as unknown as string },
+      noEdges,
+    );
+    expect(withString).toBe(withNumber);
+  });
+
+  // regression guard: key-insertion-order independence across the full payload
+  it('is stable regardless of top-level key insertion order', () => {
+    const h1 = computeVertexConfigHash(
+      { componentId: 'x', manifestVersion: '1', data: { a: 1 } },
+      noEdges,
+    );
+    const h2 = computeVertexConfigHash(
+      { manifestVersion: '1', componentId: 'x', data: { a: 1 } },
+      noEdges,
+    );
+    expect(h1).toBe(h2);
+  });
 });

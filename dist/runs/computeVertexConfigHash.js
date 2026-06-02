@@ -28,7 +28,7 @@ export function computeVertexConfigHash(vertex, incomingEdges) {
     });
     const payload = stableStringify({
         componentId: vertex.componentId,
-        manifestVersion: vertex.manifestVersion,
+        manifestVersion: String(vertex.manifestVersion),
         data: cleanData,
         incomingEdges: sortedEdges,
     });
@@ -44,10 +44,18 @@ function stripUiFields(data) {
     return out;
 }
 function stableStringify(value) {
+    if (value === undefined)
+        return stableStringify(null);
     if (value === null || typeof value !== 'object')
         return JSON.stringify(value);
     if (Array.isArray(value))
         return `[${value.map(stableStringify).join(',')}]`;
-    const keys = Object.keys(value).sort();
+    // Coerce undefined values to null so {a: undefined, b: 1} hashes identically to {b: 1}:
+    // we skip keys whose value is undefined (matching JSON.stringify behaviour) but since
+    // undefined is normalised to null above, we instead filter undefined-valued keys to
+    // omit them entirely — the same result as if the key were never set.
+    const keys = Object.keys(value)
+        .filter((k) => value[k] !== undefined)
+        .sort();
     return `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify(value[k])}`).join(',')}}`;
 }

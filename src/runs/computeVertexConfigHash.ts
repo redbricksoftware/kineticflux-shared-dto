@@ -4,7 +4,8 @@ const UI_ONLY_FIELDS = new Set(['position', 'selected', 'width', 'height', 'drag
 
 interface VertexInput {
   componentId: string;
-  manifestVersion: string;
+  /** Accepts string or number; normalised to string before hashing so `1` and `'1'` produce identical hashes. */
+  manifestVersion: string | number;
   data: Record<string, unknown>;
 }
 
@@ -40,7 +41,7 @@ export function computeVertexConfigHash(vertex: VertexInput, incomingEdges: read
   });
   const payload = stableStringify({
     componentId: vertex.componentId,
-    manifestVersion: vertex.manifestVersion,
+    manifestVersion: String(vertex.manifestVersion),
     data: cleanData,
     incomingEdges: sortedEdges,
   });
@@ -57,8 +58,15 @@ function stripUiFields(data: Record<string, unknown>): Record<string, unknown> {
 }
 
 function stableStringify(value: unknown): string {
+  if (value === undefined) return stableStringify(null);
   if (value === null || typeof value !== 'object') return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
-  const keys = Object.keys(value as Record<string, unknown>).sort();
+  // Coerce undefined values to null so {a: undefined, b: 1} hashes identically to {b: 1}:
+  // we skip keys whose value is undefined (matching JSON.stringify behaviour) but since
+  // undefined is normalised to null above, we instead filter undefined-valued keys to
+  // omit them entirely — the same result as if the key were never set.
+  const keys = Object.keys(value as Record<string, unknown>)
+    .filter((k) => (value as Record<string, unknown>)[k] !== undefined)
+    .sort();
   return `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify((value as Record<string, unknown>)[k])}`).join(',')}}`;
 }
