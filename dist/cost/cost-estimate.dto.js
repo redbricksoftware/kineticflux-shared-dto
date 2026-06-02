@@ -171,6 +171,7 @@ export class CostEstimateResponseDTO {
 }
 __decorate([
     ApiProperty({ type: [CostEstimateVertexDTO] }),
+    IsArray(),
     ValidateNested({ each: true }),
     Type(() => CostEstimateVertexDTO),
     __metadata("design:type", Array)

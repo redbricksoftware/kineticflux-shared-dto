@@ -113,6 +113,7 @@ export class CostEstimateTotalsDTO {
 
 export class CostEstimateResponseDTO {
   @ApiProperty({ type: [CostEstimateVertexDTO] })
+  @IsArray()
   @ValidateNested({ each: true })
   @Type(() => CostEstimateVertexDTO)
   perVertex: CostEstimateVertexDTO[];
