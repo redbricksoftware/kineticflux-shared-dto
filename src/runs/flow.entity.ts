@@ -31,25 +31,7 @@ import { Template } from '../templates/template.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
 
 // ─── Persisted flow-graph shape ──────────────────────────────────────────────
-//
-// `FlowGraph` is the JSON stored on `FlowVersion.data`. It is the serialized
-// form of the web canvas's ReactFlow graph, but these types are intentionally
-// declared structurally rather than re-exported from `@xyflow/react`:
-//
-//   - `@xyflow/react` is a frontend-only package (it pulls React). Re-exporting
-//     its types forced every backend consumer (svc, runner) to carry
-//     `@xyflow/react` + `@types/react` as devDeps purely to resolve a shared
-//     type — a cross-boundary dependency leak.
-//   - These structural types describe exactly the fields persisted in the JSON
-//     and read by backends (`id` / `type` / `position` / `data` on nodes;
-//     `id` / `source` / `target` / handles on edges). Canvas-only fields
-//     (width, selected, measured, …) are preserved in the persisted JSON at
-//     runtime but are not part of the contract — no backend reads them.
-//
-// The web canvas continues to use xyflow's richer `Node` / `Edge` / and casts
-// at the serialization boundary (`rfInstance.toObject() as FlowGraph`,
-// `graph.nodes as Node[]`). Those casts remain sound because xyflow's `Node` /
-// `Edge` / `ReactFlowJsonObject` are assignable to the structural types below.
+// See docs/run-model-notes.md#flow-graph-type-rationale
 
 /** Free-form config payload carried on a node's `data` (holds `componentId`, input values, etc.). */
 export type FlowNodeData = Record<string, unknown>;
@@ -291,23 +273,7 @@ export class Flow {
   webhookSecretRefId: string | null;
 
   // ─── Soft-delete fields ─────────────────────────────────────────────────
-  //
-  // F4 Step 5 finding + DEFERRAL: the `flows` table carries TWO soft-delete
-  // timestamps — this hand-rolled `deletedAt` (a plain @Column, paired with the
-  // audit `deletedByUserId`) AND the embedded StandardFields `deletedDate`
-  // (a @DeleteDateColumn, which is what TypeORM's softRemove() actually drives).
-  // That is a genuine duplication. Consolidating onto StandardFields.deletedDate
-  // is the desired end-state, BUT deferred pre-launch because:
-  //   1. `deletedAt` has a companion `deletedByUserId` (who-deleted audit) with
-  //      NO equivalent on StandardFields — collapsing loses that semantic unless
-  //      a `deletedByUserId` is also added alongside `deletedDate`.
-  //   2. svc query sites filter `deletedAt IS NULL`; dropping the column here
-  //      without a coordinated svc query rewrite + backfill of
-  //      deletedDate <- deletedAt would break svc at runtime BEFORE the Lane S
-  //      drop migration lands.
-  // Decision: KEEP both for now; track consolidation as a follow-up that lands
-  // the svc query rewrite + backfill + Lane S column-drop together. No entity
-  // change made in F4.
+  // See docs/run-model-notes.md#soft-delete-duplication
   @ApiPropertyOptional({
     description: 'When this flow was soft-deleted; null if active',
     example: null,

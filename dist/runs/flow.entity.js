@@ -141,23 +141,7 @@ let Flow = class Flow {
     webhookUrl;
     webhookSecretRefId;
     // ─── Soft-delete fields ─────────────────────────────────────────────────
-    //
-    // F4 Step 5 finding + DEFERRAL: the `flows` table carries TWO soft-delete
-    // timestamps — this hand-rolled `deletedAt` (a plain @Column, paired with the
-    // audit `deletedByUserId`) AND the embedded StandardFields `deletedDate`
-    // (a @DeleteDateColumn, which is what TypeORM's softRemove() actually drives).
-    // That is a genuine duplication. Consolidating onto StandardFields.deletedDate
-    // is the desired end-state, BUT deferred pre-launch because:
-    //   1. `deletedAt` has a companion `deletedByUserId` (who-deleted audit) with
-    //      NO equivalent on StandardFields — collapsing loses that semantic unless
-    //      a `deletedByUserId` is also added alongside `deletedDate`.
-    //   2. svc query sites filter `deletedAt IS NULL`; dropping the column here
-    //      without a coordinated svc query rewrite + backfill of
-    //      deletedDate <- deletedAt would break svc at runtime BEFORE the Lane S
-    //      drop migration lands.
-    // Decision: KEEP both for now; track consolidation as a follow-up that lands
-    // the svc query rewrite + backfill + Lane S column-drop together. No entity
-    // change made in F4.
+    // See docs/run-model-notes.md#soft-delete-duplication
     deletedAt;
     deletedByUserId;
     deletedByUser;
