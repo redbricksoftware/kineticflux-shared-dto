@@ -6,13 +6,14 @@ import {
   Equals,
   IsArray,
   IsIn,
+  IsNotEmpty,
   IsNumber,
-  IsOptional,
   IsString,
   Matches,
   Max,
   MaxLength,
   Min,
+  ValidateIf,
   ValidateNested,
 } from 'class-validator';
 import { PATH_REGEX, PATH_REGEX_MESSAGE } from './field-mapping.dto.js';
@@ -81,6 +82,16 @@ export class DynamicFieldTemplateConfigDTO {
   @ApiProperty({ type: () => [Object], description: 'Ordered token list (literals + field refs)' })
   @IsArray()
   @ValidateNested({ each: true })
+  @Type(() => Object, {
+    discriminator: {
+      property: 'kind',
+      subTypes: [
+        { name: 'literal', value: TemplateTokenLiteralDTO },
+        { name: 'fieldRef', value: TemplateTokenFieldRefDTO },
+      ],
+    },
+    keepDiscriminatorProperty: true,
+  })
   tokens!: TemplateTokenDTO[];
 }
 
@@ -122,19 +133,22 @@ export class DynamicFieldDTO {
   kind!: 'template' | 'js' | 'llm';
 
   @ApiPropertyOptional({ type: () => DynamicFieldTemplateConfigDTO })
-  @IsOptional()
+  @ValidateIf((o: DynamicFieldDTO) => o.kind === 'template')
+  @IsNotEmpty()
   @ValidateNested()
   @Type(() => DynamicFieldTemplateConfigDTO)
   template?: DynamicFieldTemplateConfigDTO;
 
   @ApiPropertyOptional({ type: () => DynamicFieldJsConfigDTO })
-  @IsOptional()
+  @ValidateIf((o: DynamicFieldDTO) => o.kind === 'js')
+  @IsNotEmpty()
   @ValidateNested()
   @Type(() => DynamicFieldJsConfigDTO)
   js?: DynamicFieldJsConfigDTO;
 
   @ApiPropertyOptional({ type: () => LlmFieldConfigDTO })
-  @IsOptional()
+  @ValidateIf((o: DynamicFieldDTO) => o.kind === 'llm')
+  @IsNotEmpty()
   @ValidateNested()
   @Type(() => LlmFieldConfigDTO)
   llm?: LlmFieldConfigDTO;

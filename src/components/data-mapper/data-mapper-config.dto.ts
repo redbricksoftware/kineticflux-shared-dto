@@ -2,7 +2,7 @@
 
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsIn, IsObject, IsOptional, ValidateNested } from 'class-validator';
+import { IsArray, IsIn, IsNotEmpty, IsObject, IsOptional, ValidateIf, ValidateNested } from 'class-validator';
 import { AiConfigDTO } from './ai-config.dto.js';
 import { DynamicFieldDTO } from './dynamic-field.dto.js';
 import { FieldMappingDTO } from './field-mapping.dto.js';
@@ -54,7 +54,8 @@ export class DataMapperConfigDTO {
   dynamicFields!: DynamicFieldDTO[];
 
   /** AI-mode configuration. Required when mode === 'ai'. */
-  @IsOptional()
+  @ValidateIf((o: DataMapperConfigDTO) => o.mode === 'ai')
+  @IsNotEmpty()
   @ValidateNested()
   @Type(() => AiConfigDTO)
   @ApiPropertyOptional({ type: () => AiConfigDTO })

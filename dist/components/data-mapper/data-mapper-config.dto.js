@@ -10,7 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsIn, IsObject, IsOptional, ValidateNested } from 'class-validator';
+import { IsArray, IsIn, IsNotEmpty, IsObject, IsOptional, ValidateIf, ValidateNested } from 'class-validator';
 import { AiConfigDTO } from './ai-config.dto.js';
 import { DynamicFieldDTO } from './dynamic-field.dto.js';
 import { FieldMappingDTO } from './field-mapping.dto.js';
@@ -81,7 +81,8 @@ __decorate([
     __metadata("design:type", Array)
 ], DataMapperConfigDTO.prototype, "dynamicFields", void 0);
 __decorate([
-    IsOptional(),
+    ValidateIf((o) => o.mode === 'ai'),
+    IsNotEmpty(),
     ValidateNested(),
     Type(() => AiConfigDTO),
     ApiPropertyOptional({ type: () => AiConfigDTO }),

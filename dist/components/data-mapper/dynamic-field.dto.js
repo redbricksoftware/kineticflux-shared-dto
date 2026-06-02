@@ -10,7 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { Equals, IsArray, IsIn, IsNumber, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateNested, } from 'class-validator';
+import { Equals, IsArray, IsIn, IsNotEmpty, IsNumber, IsString, Matches, Max, MaxLength, Min, ValidateIf, ValidateNested, } from 'class-validator';
 import { PATH_REGEX, PATH_REGEX_MESSAGE } from './field-mapping.dto.js';
 // ---------------------------------------------------------------------------
 // Template token types
@@ -89,6 +89,16 @@ __decorate([
     ApiProperty({ type: () => [Object], description: 'Ordered token list (literals + field refs)' }),
     IsArray(),
     ValidateNested({ each: true }),
+    Type(() => Object, {
+        discriminator: {
+            property: 'kind',
+            subTypes: [
+                { name: 'literal', value: TemplateTokenLiteralDTO },
+                { name: 'fieldRef', value: TemplateTokenFieldRefDTO },
+            ],
+        },
+        keepDiscriminatorProperty: true,
+    }),
     __metadata("design:type", Array)
 ], DynamicFieldTemplateConfigDTO.prototype, "tokens", void 0);
 export class DynamicFieldJsConfigDTO {
@@ -145,21 +155,24 @@ __decorate([
 ], DynamicFieldDTO.prototype, "kind", void 0);
 __decorate([
     ApiPropertyOptional({ type: () => DynamicFieldTemplateConfigDTO }),
-    IsOptional(),
+    ValidateIf((o) => o.kind === 'template'),
+    IsNotEmpty(),
     ValidateNested(),
     Type(() => DynamicFieldTemplateConfigDTO),
     __metadata("design:type", DynamicFieldTemplateConfigDTO)
 ], DynamicFieldDTO.prototype, "template", void 0);
 __decorate([
     ApiPropertyOptional({ type: () => DynamicFieldJsConfigDTO }),
-    IsOptional(),
+    ValidateIf((o) => o.kind === 'js'),
+    IsNotEmpty(),
     ValidateNested(),
     Type(() => DynamicFieldJsConfigDTO),
     __metadata("design:type", DynamicFieldJsConfigDTO)
 ], DynamicFieldDTO.prototype, "js", void 0);
 __decorate([
     ApiPropertyOptional({ type: () => LlmFieldConfigDTO }),
-    IsOptional(),
+    ValidateIf((o) => o.kind === 'llm'),
+    IsNotEmpty(),
     ValidateNested(),
     Type(() => LlmFieldConfigDTO),
     __metadata("design:type", LlmFieldConfigDTO)
