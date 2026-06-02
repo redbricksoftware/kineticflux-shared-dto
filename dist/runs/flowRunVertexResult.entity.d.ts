@@ -32,7 +32,7 @@ export interface VertexIOSummary {
  * 'reused-from-prior-run' maps to status=CACHED in the consumer; everything
  * else maps to status=SKIPPED.
  */
-export type VertexSkipReason = 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run';
+export type VertexSkipReason = 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run' | 'conditional-branch-not-taken';
 /**
  * Durable per-vertex execution metadata for a single FlowRun. Populated by
  * the svc-side XREADGROUP consumer (`RunEventsConsumerService`) reading the

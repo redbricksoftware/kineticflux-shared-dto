@@ -49,7 +49,8 @@ export interface VertexIOSummary {
 export type VertexSkipReason =
   | 'upstream-failed'
   | 'upstream-cancelled'
-  | 'reused-from-prior-run';
+  | 'reused-from-prior-run'
+  | 'conditional-branch-not-taken';
 
 /**
  * Durable per-vertex execution metadata for a single FlowRun. Populated by
