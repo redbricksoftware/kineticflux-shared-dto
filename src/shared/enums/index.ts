@@ -24,7 +24,6 @@ export * from '../../assist/assist-tool-name.enum.js'; // see N6 comment above
 export * from './assistMode.enum.js';
 export * from './assistProvider.enum.js';
 export * from './connectorAuthType.enum.js';
-export * from './connectorType.enum.js';
 export * from './connectorCategory.enum.js';
 export * from './connectorStatus.enum.js';
 export * from './timeRange.enum.js';
