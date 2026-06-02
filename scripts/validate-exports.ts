@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { translateSpecifier } from './translate-specifier.js';
+import { assertModuleLoads } from './assert-module-loads.js';
 
 type ExportsValue = string | { types?: string; default?: string; import?: string; require?: never };
 type ExportsMap = Record<string, ExportsValue>;
@@ -100,6 +101,8 @@ function resolveAgainstExports(spec: string): { ok: true; file: string } | { ok:
   return { ok: false, reason: 'no exports entry covers this specifier' };
 }
 
+const skipLoad = process.argv.includes('--no-load');
+
 const raw = [...collectConsumerSpecifiers()].sort();
 const failures: Array<{ raw: string; translated: string; reason: string }> = [];
 const ok: Array<{ raw: string; translated: string; file: string }> = [];
@@ -114,10 +117,29 @@ for (const r of raw) {
   }
 }
 
+// Phase 2: load-check — dynamically import each unique resolved .js file.
+// Deduplicates so a file shared by many specifiers is only loaded once.
+if (!skipLoad) {
+  const seenFiles = new Map<string, string>(); // file -> first raw specifier that mapped to it
+  for (const entry of ok) {
+    if (!seenFiles.has(entry.file)) seenFiles.set(entry.file, entry.raw);
+  }
+  const loadFailures: Array<{ raw: string; translated: string; reason: string }> = [];
+  for (const [file, origRaw] of seenFiles) {
+    const reason = await assertModuleLoads(file);
+    if (reason !== null) {
+      const translated = translateSpecifier(origRaw);
+      loadFailures.push({ raw: origRaw, translated, reason });
+    }
+  }
+  failures.push(...loadFailures);
+}
+
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify({ ok, failures }, null, 2));
 } else {
   console.log(`Checked ${raw.length} unique specifiers across ${CONSUMER_DIRS.length} consumer dirs.`);
+  if (!skipLoad) console.log(`Load-checked ${new Set(ok.map((e) => e.file)).size} unique .js files.`);
   for (const f of failures) {
     console.error(`FAIL: ${f.raw}`);
     console.error(`      → translated: ${f.translated}`);

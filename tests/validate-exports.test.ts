@@ -1,5 +1,46 @@
 // shared-dto/tests/validate-exports.test.ts
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { translateSpecifier } from '../scripts/translate-specifier.js';
+import { assertModuleLoads } from '../scripts/assert-module-loads.js';
+
+const tmpDir = join(fileURLToPath(new URL('..', import.meta.url)), 'tmp-test-modules');
+
+beforeAll(() => {
+  mkdirSync(tmpDir, { recursive: true });
+  writeFileSync(join(tmpDir, 'valid.js'), 'export const x = 1;\n');
+  writeFileSync(join(tmpDir, 'empty.js'), 'export {};\n');
+  writeFileSync(join(tmpDir, 'broken.js'), 'throw new Error("load error");\n');
+});
+
+afterAll(() => {
+  if (existsSync(tmpDir)) rmSync(tmpDir, { recursive: true });
+});
+
+describe('assertModuleLoads', () => {
+  it('returns null for a valid JS module with exports', async () => {
+    const result = await assertModuleLoads(join(tmpDir, 'valid.js'));
+    expect(result).toBeNull();
+  });
+
+  it('returns null for a type-only module (export {})', async () => {
+    const result = await assertModuleLoads(join(tmpDir, 'empty.js'));
+    expect(result).toBeNull();
+  });
+
+  it('returns an error string when the module throws on import', async () => {
+    const result = await assertModuleLoads(join(tmpDir, 'broken.js'));
+    expect(result).not.toBeNull();
+    expect(result).toContain('dynamic import failed');
+    expect(result).toContain('load error');
+  });
+
+  it('returns null for non-.js files (skipped)', async () => {
+    const result = await assertModuleLoads('/some/path/types.d.ts');
+    expect(result).toBeNull();
+  });
+});
 
 describe('translateSpecifier', () => {
   it('leaves the root barrel unchanged', () => {
