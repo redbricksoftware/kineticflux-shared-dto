@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsString, Length } from 'class-validator';
+import { IsString, Length, MaxLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 /**
@@ -39,6 +39,7 @@ __decorate([
         example: 'https://mystore.com',
     }),
     IsPublicUrl({ protocols: ['https'] }),
+    MaxLength(2048),
     __metadata("design:type", String)
 ], WoocommerceApiKeyCredentialsDTO.prototype, "storeUrl", void 0);
 __decorate([

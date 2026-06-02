@@ -59,6 +59,15 @@ describe('WoocommerceApiKeyCredentialsDTO.storeUrl — SSRF guard', () => {
     });
     expect(await fieldErrors(inst)).toBe(0);
   });
+
+  it('rejects a storeUrl exceeding 2048 chars', async () => {
+    const longPath = 'a'.repeat(2050);
+    const inst = plainToInstance(WoocommerceApiKeyCredentialsDTO, {
+      ...base,
+      storeUrl: `https://mystore.com/${longPath}`,
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
 });
 
 // ── DatabricksPatCredentialsDTO.host ──────────────────────────────────────────
@@ -99,6 +108,15 @@ describe('DatabricksPatCredentialsDTO.host — SSRF guard', () => {
       host: 'https://adb-1234567890123456.7.azuredatabricks.net',
     });
     expect(await fieldErrors(inst)).toBe(0);
+  });
+
+  it('rejects a host exceeding 512 chars', async () => {
+    const longLabel = 'a'.repeat(510);
+    const inst = plainToInstance(DatabricksPatCredentialsDTO, {
+      ...base,
+      host: `https://${longLabel}.azuredatabricks.net`,
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });
 });
 
@@ -141,6 +159,15 @@ describe('AwsAccessKeyCredentialsDTO.queueUrl — SSRF guard', () => {
       queueUrl: 'https://sqs.us-east-1.amazonaws.com/123456789012/my-queue',
     });
     expect(await fieldErrors(inst)).toBe(0);
+  });
+
+  it('rejects a queueUrl exceeding 1024 chars', async () => {
+    const longName = 'q'.repeat(1020);
+    const inst = plainToInstance(AwsAccessKeyCredentialsDTO, {
+      ...base,
+      queueUrl: `https://sqs.us-east-1.amazonaws.com/123456789012/${longName}`,
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });
 });
 

@@ -1,4 +1,4 @@
-import { IsString, Length } from 'class-validator';
+import { IsString, Length, MaxLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
@@ -20,6 +20,7 @@ export class DatabricksPatCredentialsDTO {
     example: 'https://adb-1234567890123456.7.azuredatabricks.net',
   })
   @IsPublicUrl({ protocols: ['https'] })
+  @MaxLength(512)
   host: string;
 
   @ApiProperty({

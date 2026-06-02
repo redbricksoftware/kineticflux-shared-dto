@@ -1,4 +1,4 @@
-import { IsString, Length, Matches } from 'class-validator';
+import { IsString, Length, Matches, MaxLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
@@ -42,5 +42,6 @@ export class AwsAccessKeyCredentialsDTO {
     example: 'https://sqs.us-east-1.amazonaws.com/123456789012/my-queue',
   })
   @IsPublicUrl({ protocols: ['https'] })
+  @MaxLength(1024)
   queueUrl: string;
 }
