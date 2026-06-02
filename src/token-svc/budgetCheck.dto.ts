@@ -1,16 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
-  IsBoolean,
   IsDefined,
-  IsEnum,
   IsNumberString,
   IsOptional,
   IsString,
-  Length,
-  Matches,
-  MaxLength,
   ValidateNested,
+  MaxLength,
 } from 'class-validator';
 import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
 
@@ -80,26 +76,18 @@ export class BudgetRemainingDTO {
 
 export class BudgetVerdictDTO {
   @ApiProperty({ description: 'True when the org has a budget config row; false means no cap enforced.', type: Boolean })
-  @IsBoolean()
   configured!: boolean;
 
   @ApiProperty({ description: 'True when the call may proceed under all configured caps.', type: Boolean })
-  @IsBoolean()
   canProceed!: boolean;
 
   @ApiProperty({ description: 'True when current spend (plus estimate, if any) crosses any configured warning threshold.', type: Boolean })
-  @IsBoolean()
   warningTriggered!: boolean;
 
   @ApiProperty({ description: 'Period that would be exceeded; null when canProceed is true.', enum: TokenBudgetBlockerENUM, enumName: 'TokenBudgetBlockerENUM', nullable: true })
-  @IsOptional()
-  @IsEnum(TokenBudgetBlockerENUM)
   blockedBy!: TokenBudgetBlockerENUM | null;
 
   @ApiProperty({ description: 'ISO-4217 currency code.', example: 'USD', type: String })
-  @IsString()
-  @Length(3, 3)
-  @Matches(/^[A-Z]{3}$/)
   currency!: string;
 
   @ApiProperty({ description: 'Estimated cents for the supplied estimate; "0" when no estimate was provided.', type: String, example: '12345' })

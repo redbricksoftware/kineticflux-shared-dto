@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsObject, IsOptional, IsString, IsUUID } from 'class-validator';
+import { IsObject, IsOptional, IsUUID } from 'class-validator';
 export class PreviewConnectorTestDTO {
     connectorId;
     credsJson;
@@ -56,7 +56,6 @@ __decorate([
         type: Boolean,
         example: true,
     }),
-    IsBoolean(),
     __metadata("design:type", Boolean)
 ], PreviewConnectorTestResultDTO.prototype, "ok", void 0);
 __decorate([
@@ -65,7 +64,5 @@ __decorate([
         type: String,
         example: 'HeadBucket failed: AccessDenied',
     }),
-    IsString(),
-    IsOptional(),
     __metadata("design:type", String)
 ], PreviewConnectorTestResultDTO.prototype, "message", void 0);

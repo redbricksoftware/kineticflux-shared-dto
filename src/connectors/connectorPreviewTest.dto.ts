@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsObject, IsOptional, IsString, IsUUID } from 'class-validator';
+import { IsObject, IsOptional, IsUUID } from 'class-validator';
 
 export class PreviewConnectorTestDTO {
   @ApiProperty({
@@ -38,7 +38,6 @@ export class PreviewConnectorTestResultDTO {
     type: Boolean,
     example: true,
   })
-  @IsBoolean()
   ok: boolean;
 
   @ApiPropertyOptional({
@@ -46,7 +45,5 @@ export class PreviewConnectorTestResultDTO {
     type: String,
     example: 'HeadBucket failed: AccessDenied',
   })
-  @IsString()
-  @IsOptional()
   message?: string;
 }
