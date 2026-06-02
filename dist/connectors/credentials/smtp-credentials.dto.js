@@ -61,7 +61,10 @@ __decorate([
 ], SmtpCredentialsDTO.prototype, "port", void 0);
 __decorate([
     ApiProperty({
-        description: 'Use TLS / STARTTLS. "true" for implicit TLS (typically port 465); "false" for STARTTLS or plaintext.',
+        description: 'Use TLS / STARTTLS. "true" for implicit TLS (typically port 465); "false" for STARTTLS or plaintext. ' +
+            'Stored as a boolean-string in the form ("true"/"false"); the materialiser in ' +
+            'connectorInstanceInternal.service.ts coerces to a real boolean in the resolved envelope ' +
+            '({ authType: "SMTP", creds: { ..., secure: boolean } }) via JSON.parse.',
         example: 'true',
     }),
     IsBooleanString(),
