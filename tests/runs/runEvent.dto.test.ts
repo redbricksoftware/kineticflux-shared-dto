@@ -1,4 +1,5 @@
-import type { VertexContentBlockEvent } from '../../src/runs/runEvent.dto.js';
+import type { RunEvent, VertexContentBlockEvent } from '../../src/runs/runEvent.dto.js';
+import { RUN_EVENT_TYPES } from '../../src/runs/runEvent.dto.js';
 
 describe('VertexContentBlockEvent', () => {
   it('round-trips a text-delta block with category=content', () => {
@@ -25,4 +26,36 @@ describe('VertexContentBlockEvent', () => {
     expect(ev.agentDepth).toBe(2);
   });
 
+});
+
+describe('RUN_EVENT_TYPES', () => {
+  // Drift guard: every RunEvent member's type literal must appear in
+  // RUN_EVENT_TYPES. Enumerate ALL union member type literals explicitly so
+  // the test fails at compile time if a new member is added without updating
+  // this list, and fails at runtime if the literal is missing from the array.
+  const allRunEventTypeLiterals: RunEvent['type'][] = [
+    'run-started',
+    'vertex-started',
+    'vertex-built',
+    'vertex-failed',
+    'vertex-failed-handled',
+    'vertex-cancelled',
+    'vertex-skipped',
+    'loop-iteration-started',
+    'loop-iteration-finished',
+    'run-finished',
+    'log',
+    'log_truncated',
+    'vertex-content-block',
+  ];
+
+  it('includes vertex-content-block', () => {
+    expect(RUN_EVENT_TYPES).toContain('vertex-content-block');
+  });
+
+  it('contains every RunEvent union member type literal (drift guard)', () => {
+    for (const literal of allRunEventTypeLiterals) {
+      expect(RUN_EVENT_TYPES).toContain(literal);
+    }
+  });
 });

@@ -44,7 +44,7 @@ export interface LlmUsageWireDTO {
     /** Model slug, e.g. 'claude-sonnet-4-6' — pass-through to token-svc `model` field. */
     model: string;
 }
-export declare const RUN_EVENT_TYPES: readonly ["run-started", "vertex-started", "vertex-built", "vertex-failed", "vertex-failed-handled", "vertex-cancelled", "vertex-skipped", "loop-iteration-started", "loop-iteration-finished", "run-finished", "log", "log_truncated"];
+export declare const RUN_EVENT_TYPES: readonly ["run-started", "vertex-started", "vertex-built", "vertex-failed", "vertex-failed-handled", "vertex-cancelled", "vertex-skipped", "loop-iteration-started", "loop-iteration-finished", "run-finished", "log", "log_truncated", "vertex-content-block"];
 export type RunEventType = typeof RUN_EVENT_TYPES[number];
 export interface RunErrorSummary {
     errorType: string;

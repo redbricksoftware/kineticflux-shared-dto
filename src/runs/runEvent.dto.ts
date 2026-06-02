@@ -53,6 +53,7 @@ export const RUN_EVENT_TYPES = [
   'run-finished',
   'log',
   'log_truncated',
+  'vertex-content-block',
 ] as const;
 export type RunEventType = typeof RUN_EVENT_TYPES[number];
 
