@@ -8,6 +8,7 @@ import {
   IsIn,
   IsNotEmpty,
   IsNumber,
+  IsOptional,
   IsString,
   Matches,
   Max,
@@ -67,11 +68,12 @@ export class LlmFieldConfigDTO {
   @MaxLength(128)
   model!: string;
 
-  @ApiProperty({ minimum: 0, maximum: 1 })
+  @ApiPropertyOptional({ minimum: 0, maximum: 1 })
+  @IsOptional()
   @IsNumber()
   @Min(0)
   @Max(1)
-  temperature!: number;
+  temperature?: number;
 }
 
 // ---------------------------------------------------------------------------

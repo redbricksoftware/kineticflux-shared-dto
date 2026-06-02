@@ -12,7 +12,7 @@ export declare class LlmFieldConfigDTO {
     prompt: string;
     bindings: string[];
     model: string;
-    temperature: number;
+    temperature?: number;
 }
 export declare class DynamicFieldTemplateConfigDTO {
     tokens: TemplateTokenDTO[];

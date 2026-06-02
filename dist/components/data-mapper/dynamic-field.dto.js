@@ -10,7 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { Equals, IsArray, IsIn, IsNotEmpty, IsNumber, IsString, Matches, Max, MaxLength, Min, ValidateIf, ValidateNested, } from 'class-validator';
+import { Equals, IsArray, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateIf, ValidateNested, } from 'class-validator';
 import { PATH_REGEX, PATH_REGEX_MESSAGE } from './field-mapping.dto.js';
 // ---------------------------------------------------------------------------
 // Template token types
@@ -73,7 +73,8 @@ __decorate([
     __metadata("design:type", String)
 ], LlmFieldConfigDTO.prototype, "model", void 0);
 __decorate([
-    ApiProperty({ minimum: 0, maximum: 1 }),
+    ApiPropertyOptional({ minimum: 0, maximum: 1 }),
+    IsOptional(),
     IsNumber(),
     Min(0),
     Max(1),
