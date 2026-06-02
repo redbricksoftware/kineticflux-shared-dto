@@ -8,6 +8,7 @@ const BLOCKED_RANGES_V4 = [
 ];
 const BLOCKED_RANGES_V6 = [
   '::/128', '::1/128', '::ffff:0:0/96', 'fe80::/10', 'fc00::/7', 'ff00::/8',
+  '64:ff9b::/96', '64:ff9b:1::/48', '2002::/16',
 ];
 
 type ParsedCidr = readonly [base: ipaddr.IPv4 | ipaddr.IPv6, prefix: number];
