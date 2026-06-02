@@ -79,6 +79,6 @@ export class SugarcrmOAuth2CredentialsDTO {
   })
   @IsOptional()
   @IsString()
-  @Length(0, 512)
+  @Length(0, 512) // min 0 is intentional: the built-in "sugar" public OAuth client has no secret
   clientSecret?: string;
 }

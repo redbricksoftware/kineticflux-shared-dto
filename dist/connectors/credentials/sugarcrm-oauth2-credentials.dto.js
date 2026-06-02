@@ -95,6 +95,7 @@ __decorate([
     }),
     IsOptional(),
     IsString(),
-    Length(0, 512),
+    Length(0, 512) // min 0 is intentional: the built-in "sugar" public OAuth client has no secret
+    ,
     __metadata("design:type", String)
 ], SugarcrmOAuth2CredentialsDTO.prototype, "clientSecret", void 0);
