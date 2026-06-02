@@ -1,4 +1,4 @@
-import { IsString, Length, MaxLength } from 'class-validator';
+import { IsString, Length, Matches, MaxLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
@@ -29,6 +29,9 @@ export class DatabricksPatCredentialsDTO {
   })
   @IsString()
   @Length(10, 512)
+  @Matches(/^dapi[a-f0-9]{32,}$/, {
+    message: 'token must be a Databricks personal access token (dapi followed by 32+ lowercase hex chars)',
+  })
   token: string;
 
   @ApiProperty({

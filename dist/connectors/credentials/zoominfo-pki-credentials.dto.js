@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsString, Length } from 'class-validator';
+import { IsEmail, IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials supplied by the user in the ZoomInfo connector modal.
@@ -49,6 +49,7 @@ __decorate([
         example: 'user@example.com',
     }),
     IsString(),
+    IsEmail(),
     Length(3, 256),
     __metadata("design:type", String)
 ], ZoominfoPkiCredentialsDTO.prototype, "username", void 0);

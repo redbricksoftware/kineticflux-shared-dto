@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsString, Length } from 'class-validator';
+import { IsString, Length, Matches } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials for an Azure Blob Storage ConnectorInstance (authType=AZURE_BLOB_KEY).
@@ -28,6 +28,9 @@ __decorate([
     }),
     IsString(),
     Length(3, 24),
+    Matches(/^[a-z0-9]{3,24}$/, {
+        message: 'accountName must be 3-24 lowercase alphanumeric characters (Azure storage account naming rules)',
+    }),
     __metadata("design:type", String)
 ], AzureBlobCredentialsDTO.prototype, "accountName", void 0);
 __decorate([

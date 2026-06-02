@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsString, Length, MaxLength } from 'class-validator';
+import { IsString, Length, Matches, MaxLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 /**
@@ -43,6 +43,9 @@ __decorate([
     }),
     IsString(),
     Length(10, 512),
+    Matches(/^dapi[a-f0-9]{32,}$/, {
+        message: 'token must be a Databricks personal access token (dapi followed by 32+ lowercase hex chars)',
+    }),
     __metadata("design:type", String)
 ], DatabricksPatCredentialsDTO.prototype, "token", void 0);
 __decorate([

@@ -1,4 +1,4 @@
-import { IsString, Length } from 'class-validator';
+import { IsString, Length, Matches } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 /**
@@ -16,6 +16,9 @@ export class AzureBlobCredentialsDTO {
   })
   @IsString()
   @Length(3, 24)
+  @Matches(/^[a-z0-9]{3,24}$/, {
+    message: 'accountName must be 3-24 lowercase alphanumeric characters (Azure storage account naming rules)',
+  })
   accountName: string;
 
   @ApiProperty({
