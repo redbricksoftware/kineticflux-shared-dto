@@ -8,7 +8,7 @@ import { IsOptional, IsString, MaxLength } from 'class-validator';
  * which writes them directly via markRunning). Both fields are optional so an
  * older agent that sends an empty body still claims successfully.
  */
-export class AgentClaimStartDTO {
+export class AgentClaimStartDto {
   @ApiPropertyOptional({ description: 'Runner package.json version, e.g. "1.4.2".', type: String })
   @IsOptional()
   @IsString()

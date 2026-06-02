@@ -16,7 +16,7 @@ import { IsOptional, IsString, MaxLength } from 'class-validator';
  * which writes them directly via markRunning). Both fields are optional so an
  * older agent that sends an empty body still claims successfully.
  */
-export class AgentClaimStartDTO {
+export class AgentClaimStartDto {
     runnerVersion;
     runnerInstanceId;
 }
@@ -26,11 +26,11 @@ __decorate([
     IsString(),
     MaxLength(64),
     __metadata("design:type", String)
-], AgentClaimStartDTO.prototype, "runnerVersion", void 0);
+], AgentClaimStartDto.prototype, "runnerVersion", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'Stable friendly runner instance name, e.g. "brave-amber-otter".', type: String }),
     IsOptional(),
     IsString(),
     MaxLength(128),
     __metadata("design:type", String)
-], AgentClaimStartDTO.prototype, "runnerInstanceId", void 0);
+], AgentClaimStartDto.prototype, "runnerInstanceId", void 0);

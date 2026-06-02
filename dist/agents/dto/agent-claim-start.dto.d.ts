@@ -5,7 +5,7 @@
  * which writes them directly via markRunning). Both fields are optional so an
  * older agent that sends an empty body still claims successfully.
  */
-export declare class AgentClaimStartDTO {
+export declare class AgentClaimStartDto {
     runnerVersion?: string;
     runnerInstanceId?: string;
 }
