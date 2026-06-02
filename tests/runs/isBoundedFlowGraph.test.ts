@@ -74,3 +74,56 @@ describe('IsBoundedFlowGraph per-node payload + shape', () => {
     expect(await violations({ name: 'Flow', data })).toEqual([]);
   });
 });
+
+describe('IsBoundedFlowGraph edge integrity checks (L2)', () => {
+  it('accepts a well-formed graph with valid edge endpoints', async () => {
+    const data = {
+      nodes: [
+        { id: 'n1', data: {} },
+        { id: 'n2', data: {} },
+      ],
+      edges: [{ id: 'e1', source: 'n1', target: 'n2' }],
+    };
+    expect(await violations({ name: 'Flow', data })).toEqual([]);
+  });
+
+  it('rejects a graph with a dangling edge (target not in nodes)', async () => {
+    const data = {
+      nodes: [{ id: 'n1', data: {} }],
+      edges: [{ id: 'e1', source: 'n1', target: 'DOES_NOT_EXIST' }],
+    };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects a graph with a dangling edge (source not in nodes)', async () => {
+    const data = {
+      nodes: [{ id: 'n2', data: {} }],
+      edges: [{ id: 'e1', source: 'DOES_NOT_EXIST', target: 'n2' }],
+    };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects an edge missing source', async () => {
+    const data = {
+      nodes: [{ id: 'n1', data: {} }, { id: 'n2', data: {} }],
+      edges: [{ id: 'e1', target: 'n2' }],
+    };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects an edge with an empty id', async () => {
+    const data = {
+      nodes: [{ id: 'n1', data: {} }, { id: 'n2', data: {} }],
+      edges: [{ id: '', source: 'n1', target: 'n2' }],
+    };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+});

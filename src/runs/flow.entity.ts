@@ -128,11 +128,31 @@ class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
     if (v.edges !== undefined) {
       if (!Array.isArray(v.edges)) return false;
       if (v.edges.length > GRAPH_PAYLOAD_MAX_EDGES) return false;
+      // Build the set of node ids from the nodes array (may be undefined/empty).
+      const nodeIds = new Set<string>();
+      if (Array.isArray(v.nodes)) {
+        for (const node of v.nodes) {
+          const id = (node as { id?: unknown }).id;
+          if (typeof id === 'string' && id.length > 0) nodeIds.add(id);
+        }
+      }
+      for (const edge of v.edges) {
+        if (edge === null || typeof edge !== 'object' || Array.isArray(edge)) return false;
+        const e = edge as { id?: unknown; source?: unknown; target?: unknown };
+        // Each edge must have a non-empty string id.
+        if (typeof e.id !== 'string' || e.id.length === 0) return false;
+        // source and target must be non-empty strings.
+        if (typeof e.source !== 'string' || e.source.length === 0) return false;
+        if (typeof e.target !== 'string' || e.target.length === 0) return false;
+        // Both endpoints must reference existing node ids (no dangling edges).
+        if (!nodeIds.has(e.source)) return false;
+        if (!nodeIds.has(e.target)) return false;
+      }
     }
     return true;
   }
   defaultMessage(): string {
-    return `data must be { nodes?: array (<= ${GRAPH_PAYLOAD_MAX_NODES}, each with a string id and <= ${GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES}-byte data), edges?: array (<= ${GRAPH_PAYLOAD_MAX_EDGES}) }`;
+    return `data must be { nodes?: array (<= ${GRAPH_PAYLOAD_MAX_NODES}, each with a string id and <= ${GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES}-byte data), edges?: array (<= ${GRAPH_PAYLOAD_MAX_EDGES}, each edge must have non-empty id/source/target referencing node ids) }`;
   }
 }
 
