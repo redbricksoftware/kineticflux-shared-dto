@@ -1,3 +1,4 @@
+// intentional lowercase — these are MCP tool names
 export var AssistToolNameENUM;
 (function (AssistToolNameENUM) {
     AssistToolNameENUM["LIST_CATEGORIES"] = "list_categories";

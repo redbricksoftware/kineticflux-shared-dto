@@ -1,3 +1,4 @@
+// intentional lowercase — these are SQL GROUP BY identifiers
 export var UsageBreakdownDimensionENUM;
 (function (UsageBreakdownDimensionENUM) {
     UsageBreakdownDimensionENUM["VENDOR"] = "vendor";

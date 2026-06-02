@@ -1,3 +1,4 @@
+// intentional lowercase — these are MCP tool names
 export enum AssistToolNameENUM {
   LIST_CATEGORIES = 'list_categories',
   SEARCH_COMPONENTS = 'search_components',
