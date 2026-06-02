@@ -46,4 +46,7 @@ export class EvalValidationResultDTO {
 
   @ApiPropertyOptional({ description: 'Whether payload judge flipped a strict-fail to pass' })
   payloadJudgeOverridden?: boolean;
+
+  @ApiPropertyOptional({ description: 'Whether payload judge vetoed a strict-pass (fields passed but judge said not equivalent)' })
+  payloadJudgeVetoed?: boolean;
 }

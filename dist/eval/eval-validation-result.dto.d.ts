@@ -17,4 +17,5 @@ export declare class EvalValidationResultDTO {
     judgeUsed: boolean;
     payloadJudgeReasoning?: string;
     payloadJudgeOverridden?: boolean;
+    payloadJudgeVetoed?: boolean;
 }

@@ -59,6 +59,7 @@ export class EvalValidationResultDTO {
     judgeUsed;
     payloadJudgeReasoning;
     payloadJudgeOverridden;
+    payloadJudgeVetoed;
 }
 __decorate([
     ApiProperty({ description: 'true when toolName matched + every field rule passed (after optional judge override)' }),
@@ -84,3 +85,7 @@ __decorate([
     ApiPropertyOptional({ description: 'Whether payload judge flipped a strict-fail to pass' }),
     __metadata("design:type", Boolean)
 ], EvalValidationResultDTO.prototype, "payloadJudgeOverridden", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Whether payload judge vetoed a strict-pass (fields passed but judge said not equivalent)' }),
+    __metadata("design:type", Boolean)
+], EvalValidationResultDTO.prototype, "payloadJudgeVetoed", void 0);
