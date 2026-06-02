@@ -6,3 +6,4 @@ export * from './dto/agent-register-request.dto.js';
 export * from './dto/agent-register-response.dto.js';
 export * from './dto/run-snapshot.dto.js';
 export * from './dto/run-terminal.dto.js';
+export * from './dto/agent-claim-start.dto.js';
