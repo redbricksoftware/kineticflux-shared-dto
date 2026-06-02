@@ -105,11 +105,13 @@ __decorate([
 ], RunArtifactResponseDTO.prototype, "mimeType", void 0);
 __decorate([
     ApiProperty({
-        description: 'Total bytes written.',
-        example: 204800,
-        type: Number,
+        description: 'Total bytes written to the destination. Postgres bigint serialized as a decimal string ' +
+            '(precision-safe — values above Number.MAX_SAFE_INTEGER are preserved exactly). ' +
+            'Consumers should parse with BigInt() when arithmetic is needed.',
+        example: '204800',
+        type: String,
     }),
-    __metadata("design:type", Number)
+    __metadata("design:type", String)
 ], RunArtifactResponseDTO.prototype, "sizeBytes", void 0);
 __decorate([
     ApiProperty({

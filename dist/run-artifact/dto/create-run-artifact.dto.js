@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsDateString, IsEnum, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, IsUUID, MaxLength, Min, } from 'class-validator';
+import { IsDateString, IsEnum, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, IsUUID, Max, MaxLength, Min, } from 'class-validator';
 import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum.js';
 import { IsDestination } from './destination.dto.js';
 /**
@@ -119,13 +119,18 @@ __decorate([
 ], CreateRunArtifactDTO.prototype, "mimeType", void 0);
 __decorate([
     ApiProperty({
-        description: 'Total bytes written to the destination. Computed by the worker during streaming.',
+        description: 'Total bytes written to the destination. Computed by the worker during streaming. ' +
+            'Must be a safe integer (0 ≤ sizeBytes ≤ Number.MAX_SAFE_INTEGER = 2^53-1). ' +
+            'Values larger than this cannot be represented exactly as a JS number; the runner ' +
+            'must chunk or reject artifacts exceeding ~9 PB.',
         example: 204800,
         type: Number,
         minimum: 0,
+        maximum: Number.MAX_SAFE_INTEGER,
     }),
     IsInt(),
     Min(0),
+    Max(Number.MAX_SAFE_INTEGER),
     __metadata("design:type", Number)
 ], CreateRunArtifactDTO.prototype, "sizeBytes", void 0);
 __decorate([

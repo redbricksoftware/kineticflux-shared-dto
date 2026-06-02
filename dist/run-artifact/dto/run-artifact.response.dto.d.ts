@@ -18,7 +18,7 @@ export declare class RunArtifactResponseDTO {
     destinationRef: Record<string, unknown>;
     filename: string;
     mimeType: string;
-    sizeBytes: number;
+    sizeBytes: string;
     checksum: string;
     createdAt: Date;
     expiresAt: Date | null;

@@ -74,11 +74,14 @@ export class RunArtifactResponseDTO {
   mimeType: string;
 
   @ApiProperty({
-    description: 'Total bytes written.',
-    example: 204800,
-    type: Number,
+    description:
+      'Total bytes written to the destination. Postgres bigint serialized as a decimal string ' +
+      '(precision-safe — values above Number.MAX_SAFE_INTEGER are preserved exactly). ' +
+      'Consumers should parse with BigInt() when arithmetic is needed.',
+    example: '204800',
+    type: String,
   })
-  sizeBytes: number;
+  sizeBytes: string;
 
   @ApiProperty({
     description: 'SHA-256 hex checksum (lowercase, 64 chars).',

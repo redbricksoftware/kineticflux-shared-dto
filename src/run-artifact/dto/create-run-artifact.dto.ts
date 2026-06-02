@@ -8,6 +8,7 @@ import {
   IsOptional,
   IsString,
   IsUUID,
+  Max,
   MaxLength,
   Min,
 } from 'class-validator';
@@ -106,13 +107,19 @@ export class CreateRunArtifactDTO {
   mimeType: string;
 
   @ApiProperty({
-    description: 'Total bytes written to the destination. Computed by the worker during streaming.',
+    description:
+      'Total bytes written to the destination. Computed by the worker during streaming. ' +
+      'Must be a safe integer (0 ≤ sizeBytes ≤ Number.MAX_SAFE_INTEGER = 2^53-1). ' +
+      'Values larger than this cannot be represented exactly as a JS number; the runner ' +
+      'must chunk or reject artifacts exceeding ~9 PB.',
     example: 204800,
     type: Number,
     minimum: 0,
+    maximum: Number.MAX_SAFE_INTEGER,
   })
   @IsInt()
   @Min(0)
+  @Max(Number.MAX_SAFE_INTEGER)
   sizeBytes: number;
 
   @ApiProperty({
