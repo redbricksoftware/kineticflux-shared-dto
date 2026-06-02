@@ -8,11 +8,13 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsObject, IsOptional, IsUUID } from 'class-validator';
+import { IsEnum, IsObject, IsOptional, IsUUID } from 'class-validator';
+import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
 export class PreviewConnectorTestDTO {
     connectorId;
     credsJson;
     metadata;
+    authType;
 }
 __decorate([
     ApiProperty({
@@ -46,6 +48,17 @@ __decorate([
     IsOptional(),
     __metadata("design:type", Object)
 ], PreviewConnectorTestDTO.prototype, "metadata", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Auth scheme to test against. Required for multi-auth connectors (e.g. generic_http) where the credential shape varies per scheme. When omitted the svc falls back to the catalog connector\'s default auth type.',
+        enum: ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        example: ConnectorAuthTypeENUM.BEARER,
+    }),
+    IsOptional(),
+    IsEnum(ConnectorAuthTypeENUM),
+    __metadata("design:type", String)
+], PreviewConnectorTestDTO.prototype, "authType", void 0);
 export class PreviewConnectorTestResultDTO {
     ok;
     message;

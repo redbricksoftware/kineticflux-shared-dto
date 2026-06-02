@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsObject, IsOptional, IsUUID } from 'class-validator';
+import { IsEnum, IsObject, IsOptional, IsUUID } from 'class-validator';
+import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
 
 export class PreviewConnectorTestDTO {
   @ApiProperty({
@@ -30,6 +31,16 @@ export class PreviewConnectorTestDTO {
   @IsObject()
   @IsOptional()
   metadata?: Record<string, unknown>;
+
+  @ApiPropertyOptional({
+    description: 'Auth scheme to test against. Required for multi-auth connectors (e.g. generic_http) where the credential shape varies per scheme. When omitted the svc falls back to the catalog connector\'s default auth type.',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    example: ConnectorAuthTypeENUM.BEARER,
+  })
+  @IsOptional()
+  @IsEnum(ConnectorAuthTypeENUM)
+  authType?: ConnectorAuthTypeENUM;
 }
 
 export class PreviewConnectorTestResultDTO {

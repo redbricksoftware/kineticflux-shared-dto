@@ -4,6 +4,7 @@ import {
   PreviewConnectorTestDTO,
   PreviewConnectorTestResultDTO,
 } from '../../src/connectors/index.js';
+import { ConnectorAuthTypeENUM } from '../../src/shared/enums/connectorAuthType.enum.js';
 
 describe('PreviewConnectorTestDTO', () => {
   it('accepts a minimal payload with just connectorId', () => {
@@ -42,6 +43,32 @@ describe('PreviewConnectorTestDTO', () => {
     });
     const errors = validateSync(dto);
     expect(errors.some((e) => e.property === 'credsJson')).toBe(true);
+  });
+
+  // M20: optional authType field
+  it('M20: accepts a valid authType (optional field present)', () => {
+    const dto = plainToInstance(PreviewConnectorTestDTO, {
+      connectorId: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
+      authType: ConnectorAuthTypeENUM.BEARER,
+    });
+    expect(validateSync(dto)).toHaveLength(0);
+  });
+
+  it('M20: accepts when authType is absent (field is optional)', () => {
+    const dto = plainToInstance(PreviewConnectorTestDTO, {
+      connectorId: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
+    });
+    const errors = validateSync(dto);
+    expect(errors.every((e) => e.property !== 'authType')).toBe(true);
+  });
+
+  it('M20: rejects an invalid authType value', () => {
+    const dto = plainToInstance(PreviewConnectorTestDTO, {
+      connectorId: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
+      authType: 'NOT_A_VALID_AUTH_TYPE',
+    });
+    const errors = validateSync(dto);
+    expect(errors.some((e) => e.property === 'authType')).toBe(true);
   });
 });
 
