@@ -23,3 +23,7 @@ export declare class AlertRowDTO {
     createdAt: string;
     ageMs: number;
 }
+export declare class AlertRowListDTO {
+    items: AlertRowDTO[];
+    nextCursor: string | null;
+}

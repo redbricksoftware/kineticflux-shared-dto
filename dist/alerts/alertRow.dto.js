@@ -93,3 +93,15 @@ __decorate([
     ApiProperty({ description: 'Server-computed milliseconds since `createdAt`.', example: 60000, type: Number }),
     __metadata("design:type", Number)
 ], AlertRowDTO.prototype, "ageMs", void 0);
+export class AlertRowListDTO {
+    items;
+    nextCursor;
+}
+__decorate([
+    ApiProperty({ type: [AlertRowDTO], description: 'Alert rows for the current page.' }),
+    __metadata("design:type", Array)
+], AlertRowListDTO.prototype, "items", void 0);
+__decorate([
+    ApiProperty({ type: String, nullable: true, description: 'Cursor for next page; null when no more results.' }),
+    __metadata("design:type", Object)
+], AlertRowListDTO.prototype, "nextCursor", void 0);

@@ -58,3 +58,11 @@ export class AlertRowDTO {
   @ApiProperty({ description: 'Server-computed milliseconds since `createdAt`.', example: 60000, type: Number })
   ageMs: number;
 }
+
+export class AlertRowListDTO {
+  @ApiProperty({ type: [AlertRowDTO], description: 'Alert rows for the current page.' })
+  items: AlertRowDTO[];
+
+  @ApiProperty({ type: String, nullable: true, description: 'Cursor for next page; null when no more results.' })
+  nextCursor: string | null;
+}
