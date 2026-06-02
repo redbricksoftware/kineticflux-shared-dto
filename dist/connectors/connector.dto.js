@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
+import { ArrayMinSize, IsArray, IsEnum, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
 import { ConnectorCategoryENUM } from '../shared/enums/connectorCategory.enum.js';
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum.js';
@@ -119,6 +119,7 @@ export class CreateCatalogConnectorDTO {
     category;
     icon;
     authType;
+    allowedAuthTypes;
     docsUrl;
     status;
     deprecationNote;
@@ -174,6 +175,19 @@ __decorate([
     IsEnum(ConnectorAuthTypeENUM),
     __metadata("design:type", String)
 ], CreateCatalogConnectorDTO.prototype, "authType", void 0);
+__decorate([
+    ApiProperty({
+        description: 'Auth schemes this connector permits per instance. Always non-empty. Single-auth vendors have one entry equal to authType; multi-auth vendors (e.g. generic_http) carry the full allowed set. The wizard renders an auth-method picker when length > 1.',
+        enum: ConnectorAuthTypeENUM,
+        enumName: 'ConnectorAuthTypeENUM',
+        isArray: true,
+        example: [ConnectorAuthTypeENUM.OAUTH2],
+    }),
+    IsArray(),
+    ArrayMinSize(1),
+    IsEnum(ConnectorAuthTypeENUM, { each: true }),
+    __metadata("design:type", Array)
+], CreateCatalogConnectorDTO.prototype, "allowedAuthTypes", void 0);
 __decorate([
     ApiPropertyOptional({
         description: 'Public docs landing page URL.',

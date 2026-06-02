@@ -19,6 +19,7 @@ export declare class CreateCatalogConnectorDTO {
     category: ConnectorCategoryENUM;
     icon?: string;
     authType: ConnectorAuthTypeENUM;
+    allowedAuthTypes: ConnectorAuthTypeENUM[];
     docsUrl?: string;
     status?: ConnectorStatusENUM;
     deprecationNote?: string;

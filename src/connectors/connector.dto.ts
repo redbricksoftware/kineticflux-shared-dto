@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
+import { ArrayMinSize, IsArray, IsEnum, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
 import { ConnectorCategoryENUM } from '../shared/enums/connectorCategory.enum.js';
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum.js';
@@ -131,6 +131,18 @@ export class CreateCatalogConnectorDTO {
   })
   @IsEnum(ConnectorAuthTypeENUM)
   authType: ConnectorAuthTypeENUM;
+
+  @ApiProperty({
+    description: 'Auth schemes this connector permits per instance. Always non-empty. Single-auth vendors have one entry equal to authType; multi-auth vendors (e.g. generic_http) carry the full allowed set. The wizard renders an auth-method picker when length > 1.',
+    enum: ConnectorAuthTypeENUM,
+    enumName: 'ConnectorAuthTypeENUM',
+    isArray: true,
+    example: [ConnectorAuthTypeENUM.OAUTH2],
+  })
+  @IsArray()
+  @ArrayMinSize(1)
+  @IsEnum(ConnectorAuthTypeENUM, { each: true })
+  allowedAuthTypes: ConnectorAuthTypeENUM[];
 
   @ApiPropertyOptional({
     description: 'Public docs landing page URL.',
