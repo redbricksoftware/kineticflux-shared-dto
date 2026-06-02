@@ -39,6 +39,9 @@ export class TestCaseDTO {
   expectedJson!: unknown | null;
 
   @ApiPropertyOptional({ nullable: true })
+  expectedText!: string | null;
+
+  @ApiPropertyOptional({ nullable: true })
   evalPrompt!: string | null;
 
   @ApiProperty({ type: [ModelSelectionDTO] })
@@ -100,6 +103,12 @@ export class CreateTestCaseDTO {
   @ApiPropertyOptional({ nullable: true, type: 'object', additionalProperties: true })
   @IsOptional()
   expectedJson?: unknown;
+
+  @ApiPropertyOptional({ nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(50000)
+  expectedText?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
@@ -169,6 +178,12 @@ export class UpdateTestCaseDTO {
   @ApiPropertyOptional({ nullable: true, type: 'object', additionalProperties: true })
   @IsOptional()
   expectedJson?: unknown;
+
+  @ApiPropertyOptional({ nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(50000)
+  expectedText?: string;
 
   @ApiPropertyOptional()
   @IsOptional()

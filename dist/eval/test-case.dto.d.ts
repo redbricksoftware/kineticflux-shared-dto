@@ -9,6 +9,7 @@ export declare class TestCaseDTO {
     inputData: string;
     evalType: EvalTypeENUM;
     expectedJson: unknown | null;
+    expectedText: string | null;
     evalPrompt: string | null;
     models: ModelSelectionDTO[];
     fieldOverrides: unknown | null;
@@ -27,6 +28,7 @@ export declare class CreateTestCaseDTO {
     inputData: string;
     evalType: EvalTypeENUM;
     expectedJson?: unknown;
+    expectedText?: string;
     evalPrompt?: string;
     models: ModelSelectionDTO[];
     fieldOverrides?: unknown;
@@ -41,6 +43,7 @@ export declare class UpdateTestCaseDTO {
     inputData?: string;
     evalType?: EvalTypeENUM;
     expectedJson?: unknown;
+    expectedText?: string;
     evalPrompt?: string;
     models?: ModelSelectionDTO[];
     fieldOverrides?: unknown;

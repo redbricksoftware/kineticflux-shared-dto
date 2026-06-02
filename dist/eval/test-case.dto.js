@@ -21,6 +21,7 @@ export class TestCaseDTO {
     inputData;
     evalType;
     expectedJson;
+    expectedText;
     evalPrompt;
     models;
     fieldOverrides;
@@ -66,6 +67,10 @@ __decorate([
 __decorate([
     ApiPropertyOptional({ nullable: true }),
     __metadata("design:type", Object)
+], TestCaseDTO.prototype, "expectedText", void 0);
+__decorate([
+    ApiPropertyOptional({ nullable: true }),
+    __metadata("design:type", Object)
 ], TestCaseDTO.prototype, "evalPrompt", void 0);
 __decorate([
     ApiProperty({ type: [ModelSelectionDTO] }),
@@ -107,6 +112,7 @@ export class CreateTestCaseDTO {
     inputData;
     evalType;
     expectedJson;
+    expectedText;
     evalPrompt;
     models;
     fieldOverrides;
@@ -155,6 +161,13 @@ __decorate([
     __metadata("design:type", Object)
 ], CreateTestCaseDTO.prototype, "expectedJson", void 0);
 __decorate([
+    ApiPropertyOptional({ nullable: true }),
+    IsOptional(),
+    IsString(),
+    MaxLength(50000),
+    __metadata("design:type", String)
+], CreateTestCaseDTO.prototype, "expectedText", void 0);
+__decorate([
     ApiPropertyOptional(),
     IsOptional(),
     IsString(),
@@ -195,6 +208,7 @@ export class UpdateTestCaseDTO {
     inputData;
     evalType;
     expectedJson;
+    expectedText;
     evalPrompt;
     models;
     fieldOverrides;
@@ -247,6 +261,13 @@ __decorate([
     IsOptional(),
     __metadata("design:type", Object)
 ], UpdateTestCaseDTO.prototype, "expectedJson", void 0);
+__decorate([
+    ApiPropertyOptional({ nullable: true }),
+    IsOptional(),
+    IsString(),
+    MaxLength(50000),
+    __metadata("design:type", String)
+], UpdateTestCaseDTO.prototype, "expectedText", void 0);
 __decorate([
     ApiPropertyOptional(),
     IsOptional(),
