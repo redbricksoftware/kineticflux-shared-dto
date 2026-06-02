@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { ArrayUnique, IsArray, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
+import { ArrayUnique, IsArray, IsIn, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
 import { Column, CreateDateColumn, Entity, Index, UpdateDateColumn } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 
@@ -231,6 +231,7 @@ export class AssignCategoriesDTO {
     example: ['7e2c4a30-7b9c-4f8a-9c1e-1234567890ab'],
   })
   @IsArray()
+  @IsUUID(undefined, { each: true })
   @ArrayUnique()
   categoryIds: string[];
 }
