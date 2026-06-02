@@ -1,9 +1,9 @@
-export interface ComponentBreakdownItem {
+export declare class ComponentBreakdownItem {
     type: string;
     minutesLow: number;
     minutesHigh: number;
 }
-export interface PreviewProServiceQuoteDTO {
+export declare class PreviewProServiceQuoteDTO {
     minutesLow: number;
     minutesHigh: number;
     rateLowPerHour: string | null;
