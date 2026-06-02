@@ -72,6 +72,11 @@ export class TestCaseDTO {
 
 export class CreateTestCaseDTO {
   @ApiProperty()
+  // Trim first (same as CloneTestCaseDTO) so a whitespace-only name (`'   '`)
+  // collapses to `''` and is rejected by @IsNotEmpty rather than persisting a
+  // blank name. Guarded by `typeof === 'string'` so a non-string flows through
+  // to @IsString untouched and produces the right 400.
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
