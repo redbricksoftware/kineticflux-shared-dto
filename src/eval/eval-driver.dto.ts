@@ -32,7 +32,7 @@ export class EvalDriverResultDTO {
   @ApiProperty({ type: [EvalToolCallDTO] })
   toolCalls!: EvalToolCallDTO[];
 
-  @ApiPropertyOptional({ nullable: true, description: 'Free-text the model emitted alongside (or instead of) a tool call' })
+  @ApiProperty({ nullable: true, description: 'Free-text the model emitted alongside (or instead of) a tool call' })
   textContent!: string | null;
 
   @ApiProperty({ type: EvalDriverTokensDTO })

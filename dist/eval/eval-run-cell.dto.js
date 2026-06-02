@@ -64,11 +64,11 @@ __decorate([
     __metadata("design:type", String)
 ], EvalRunCellDTO.prototype, "id", void 0);
 __decorate([
-    ApiPropertyOptional({ format: 'uuid', nullable: true, description: 'NULL for DRY_RUN responses (no run row)' }),
+    ApiProperty({ format: 'uuid', nullable: true, description: 'NULL for DRY_RUN responses (no run row)' }),
     __metadata("design:type", Object)
 ], EvalRunCellDTO.prototype, "runId", void 0);
 __decorate([
-    ApiPropertyOptional({ format: 'uuid', nullable: true, description: 'Source test case id (NULL if dry-run with overridden inputs)' }),
+    ApiProperty({ format: 'uuid', nullable: true, description: 'Source test case id (NULL if dry-run with overridden inputs)' }),
     __metadata("design:type", Object)
 ], EvalRunCellDTO.prototype, "testCaseId", void 0);
 __decorate([
@@ -108,11 +108,11 @@ __decorate([
     __metadata("design:type", Object)
 ], EvalRunCellDTO.prototype, "rawProviderResponse", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true }),
+    ApiProperty({ nullable: true }),
     __metadata("design:type", Object)
 ], EvalRunCellDTO.prototype, "capturedToolName", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true, type: 'object', additionalProperties: true }),
+    ApiProperty({ nullable: true, type: 'object', additionalProperties: true }),
     __metadata("design:type", Object)
 ], EvalRunCellDTO.prototype, "capturedToolArgs", void 0);
 __decorate([
@@ -124,7 +124,7 @@ __decorate([
     __metadata("design:type", Boolean)
 ], EvalRunCellDTO.prototype, "judgeUsed", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true, description: 'Aggregated judge reasoning (field + payload)' }),
+    ApiProperty({ nullable: true, description: 'Aggregated judge reasoning (field + payload)' }),
     __metadata("design:type", Object)
 ], EvalRunCellDTO.prototype, "judgeReasoning", void 0);
 __decorate([
@@ -148,15 +148,15 @@ __decorate([
     __metadata("design:type", Number)
 ], EvalRunCellDTO.prototype, "latencyTotalMs", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true, description: 'NULL if cost calc unavailable' }),
+    ApiProperty({ nullable: true, description: 'NULL if cost calc unavailable' }),
     __metadata("design:type", Object)
 ], EvalRunCellDTO.prototype, "costUsd", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true, description: 'See spec §12.1 error taxonomy' }),
+    ApiProperty({ nullable: true, description: 'See spec §12.1 error taxonomy' }),
     __metadata("design:type", Object)
 ], EvalRunCellDTO.prototype, "errorCode", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true }),
+    ApiProperty({ nullable: true }),
     __metadata("design:type", Object)
 ], EvalRunCellDTO.prototype, "errorMessage", void 0);
 __decorate([
@@ -168,7 +168,7 @@ __decorate([
     __metadata("design:type", String)
 ], EvalRunCellDTO.prototype, "createdAt", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true }),
+    ApiProperty({ nullable: true }),
     __metadata("design:type", Object)
 ], EvalRunCellDTO.prototype, "completedAt", void 0);
 __decorate([

@@ -19,10 +19,10 @@ export class EvalRunCellDTO {
   @ApiProperty({ format: 'uuid' })
   id!: string;
 
-  @ApiPropertyOptional({ format: 'uuid', nullable: true, description: 'NULL for DRY_RUN responses (no run row)' })
+  @ApiProperty({ format: 'uuid', nullable: true, description: 'NULL for DRY_RUN responses (no run row)' })
   runId!: string | null;
 
-  @ApiPropertyOptional({ format: 'uuid', nullable: true, description: 'Source test case id (NULL if dry-run with overridden inputs)' })
+  @ApiProperty({ format: 'uuid', nullable: true, description: 'Source test case id (NULL if dry-run with overridden inputs)' })
   testCaseId!: string | null;
 
   @ApiProperty({ description: 'Snapshot of the test case JSON at execution time', type: 'object', additionalProperties: true })
@@ -52,10 +52,10 @@ export class EvalRunCellDTO {
   @ApiProperty({ description: 'Provider raw response', type: 'object', additionalProperties: true })
   rawProviderResponse!: unknown;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   capturedToolName!: string | null;
 
-  @ApiPropertyOptional({ nullable: true, type: 'object', additionalProperties: true })
+  @ApiProperty({ nullable: true, type: 'object', additionalProperties: true })
   capturedToolArgs!: Record<string, unknown> | null;
 
   @ApiProperty({ type: EvalValidationResultDTO })
@@ -64,7 +64,7 @@ export class EvalRunCellDTO {
   @ApiProperty()
   judgeUsed!: boolean;
 
-  @ApiPropertyOptional({ nullable: true, description: 'Aggregated judge reasoning (field + payload)' })
+  @ApiProperty({ nullable: true, description: 'Aggregated judge reasoning (field + payload)' })
   judgeReasoning!: string | null;
 
   @ApiProperty()
@@ -82,13 +82,13 @@ export class EvalRunCellDTO {
   @ApiProperty()
   latencyTotalMs!: number;
 
-  @ApiPropertyOptional({ nullable: true, description: 'NULL if cost calc unavailable' })
+  @ApiProperty({ nullable: true, description: 'NULL if cost calc unavailable' })
   costUsd!: number | null;
 
-  @ApiPropertyOptional({ nullable: true, description: 'See spec §12.1 error taxonomy' })
+  @ApiProperty({ nullable: true, description: 'See spec §12.1 error taxonomy' })
   errorCode!: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   errorMessage!: string | null;
 
   @ApiProperty()
@@ -97,7 +97,7 @@ export class EvalRunCellDTO {
   @ApiProperty()
   createdAt!: string;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   completedAt!: string | null;
 
   /**

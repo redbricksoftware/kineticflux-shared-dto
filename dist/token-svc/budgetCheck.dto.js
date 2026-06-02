@@ -81,19 +81,19 @@ export class BudgetRemainingDTO {
     year;
 }
 __decorate([
-    ApiPropertyOptional({ description: 'Cents remaining for the daily cap; null if no daily cap.', type: String, nullable: true }),
+    ApiProperty({ description: 'Cents remaining for the daily cap; null if no daily cap.', type: String, nullable: true }),
     __metadata("design:type", Object)
 ], BudgetRemainingDTO.prototype, "day", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Cents remaining for the weekly cap; null if no weekly cap.', type: String, nullable: true }),
+    ApiProperty({ description: 'Cents remaining for the weekly cap; null if no weekly cap.', type: String, nullable: true }),
     __metadata("design:type", Object)
 ], BudgetRemainingDTO.prototype, "week", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Cents remaining for the monthly cap; null if no monthly cap.', type: String, nullable: true }),
+    ApiProperty({ description: 'Cents remaining for the monthly cap; null if no monthly cap.', type: String, nullable: true }),
     __metadata("design:type", Object)
 ], BudgetRemainingDTO.prototype, "month", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Cents remaining for the yearly cap; null if no yearly cap.', type: String, nullable: true }),
+    ApiProperty({ description: 'Cents remaining for the yearly cap; null if no yearly cap.', type: String, nullable: true }),
     __metadata("design:type", Object)
 ], BudgetRemainingDTO.prototype, "year", void 0);
 export class BudgetVerdictDTO {
@@ -121,7 +121,7 @@ __decorate([
     __metadata("design:type", Boolean)
 ], BudgetVerdictDTO.prototype, "warningTriggered", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Period that would be exceeded; null when canProceed is true.', enum: TokenBudgetBlockerENUM, enumName: 'TokenBudgetBlockerENUM', nullable: true }),
+    ApiProperty({ description: 'Period that would be exceeded; null when canProceed is true.', enum: TokenBudgetBlockerENUM, enumName: 'TokenBudgetBlockerENUM', nullable: true }),
     IsOptional(),
     IsEnum(TokenBudgetBlockerENUM),
     __metadata("design:type", Object)

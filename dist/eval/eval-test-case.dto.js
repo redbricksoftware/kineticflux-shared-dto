@@ -318,7 +318,7 @@ __decorate([
     __metadata("design:type", String)
 ], EvalTestCaseDTO.prototype, "name", void 0);
 __decorate([
-    ApiPropertyOptional(),
+    ApiProperty({ nullable: true }),
     __metadata("design:type", Object)
 ], EvalTestCaseDTO.prototype, "description", void 0);
 __decorate([
@@ -342,7 +342,7 @@ __decorate([
     __metadata("design:type", EvalValidationRulesDTO)
 ], EvalTestCaseDTO.prototype, "validationRules", void 0);
 __decorate([
-    ApiPropertyOptional({ type: EvalPayloadJudgeConfigDTO, nullable: true }),
+    ApiProperty({ type: EvalPayloadJudgeConfigDTO, nullable: true }),
     __metadata("design:type", Object)
 ], EvalTestCaseDTO.prototype, "payloadJudge", void 0);
 __decorate([
@@ -354,11 +354,11 @@ __decorate([
     __metadata("design:type", Boolean)
 ], EvalTestCaseDTO.prototype, "enabled", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true }),
+    ApiProperty({ nullable: true }),
     __metadata("design:type", Object)
 ], EvalTestCaseDTO.prototype, "createdBy", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true }),
+    ApiProperty({ nullable: true }),
     __metadata("design:type", Object)
 ], EvalTestCaseDTO.prototype, "updatedBy", void 0);
 __decorate([

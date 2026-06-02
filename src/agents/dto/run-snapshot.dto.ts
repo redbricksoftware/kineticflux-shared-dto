@@ -1,4 +1,4 @@
-import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
 
 export class RunSnapshotFlowRunDto {
   @ApiProperty() flowRunId!: string;
@@ -17,7 +17,7 @@ export class RunSnapshotFlowDto {
 }
 
 export class RunSnapshotActorContextDto {
-  @ApiPropertyOptional() userId!: string | null;
+  @ApiProperty({ nullable: true }) userId!: string | null;
   @ApiProperty() organizationId!: string;
 }
 

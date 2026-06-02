@@ -60,7 +60,7 @@ __decorate([
     __metadata("design:type", Array)
 ], EvalDriverResultDTO.prototype, "toolCalls", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true, description: 'Free-text the model emitted alongside (or instead of) a tool call' }),
+    ApiProperty({ nullable: true, description: 'Free-text the model emitted alongside (or instead of) a tool call' }),
     __metadata("design:type", Object)
 ], EvalDriverResultDTO.prototype, "textContent", void 0);
 __decorate([

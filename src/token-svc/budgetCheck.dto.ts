@@ -65,16 +65,16 @@ export class BudgetCheckDTO {
 }
 
 export class BudgetRemainingDTO {
-  @ApiPropertyOptional({ description: 'Cents remaining for the daily cap; null if no daily cap.', type: String, nullable: true })
+  @ApiProperty({ description: 'Cents remaining for the daily cap; null if no daily cap.', type: String, nullable: true })
   day!: string | null;
 
-  @ApiPropertyOptional({ description: 'Cents remaining for the weekly cap; null if no weekly cap.', type: String, nullable: true })
+  @ApiProperty({ description: 'Cents remaining for the weekly cap; null if no weekly cap.', type: String, nullable: true })
   week!: string | null;
 
-  @ApiPropertyOptional({ description: 'Cents remaining for the monthly cap; null if no monthly cap.', type: String, nullable: true })
+  @ApiProperty({ description: 'Cents remaining for the monthly cap; null if no monthly cap.', type: String, nullable: true })
   month!: string | null;
 
-  @ApiPropertyOptional({ description: 'Cents remaining for the yearly cap; null if no yearly cap.', type: String, nullable: true })
+  @ApiProperty({ description: 'Cents remaining for the yearly cap; null if no yearly cap.', type: String, nullable: true })
   year!: string | null;
 }
 
@@ -91,7 +91,7 @@ export class BudgetVerdictDTO {
   @IsBoolean()
   warningTriggered!: boolean;
 
-  @ApiPropertyOptional({ description: 'Period that would be exceeded; null when canProceed is true.', enum: TokenBudgetBlockerENUM, enumName: 'TokenBudgetBlockerENUM', nullable: true })
+  @ApiProperty({ description: 'Period that would be exceeded; null when canProceed is true.', enum: TokenBudgetBlockerENUM, enumName: 'TokenBudgetBlockerENUM', nullable: true })
   @IsOptional()
   @IsEnum(TokenBudgetBlockerENUM)
   blockedBy!: TokenBudgetBlockerENUM | null;

@@ -219,7 +219,7 @@ export class EvalTestCaseDTO {
   @ApiProperty()
   name!: string;
 
-  @ApiPropertyOptional()
+  @ApiProperty({ nullable: true })
   description!: string | null;
 
   @ApiProperty({ enum: EvalInputTypeENUM })
@@ -237,7 +237,7 @@ export class EvalTestCaseDTO {
   @ApiProperty({ type: EvalValidationRulesDTO })
   validationRules!: EvalValidationRulesDTO;
 
-  @ApiPropertyOptional({ type: EvalPayloadJudgeConfigDTO, nullable: true })
+  @ApiProperty({ type: EvalPayloadJudgeConfigDTO, nullable: true })
   payloadJudge!: EvalPayloadJudgeConfigDTO | null;
 
   @ApiProperty({ type: [String] })
@@ -246,10 +246,10 @@ export class EvalTestCaseDTO {
   @ApiProperty()
   enabled!: boolean;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   createdBy!: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiProperty({ nullable: true })
   updatedBy!: string | null;
 
   @ApiProperty()

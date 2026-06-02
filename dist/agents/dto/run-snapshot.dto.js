@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
 export class RunSnapshotFlowRunDto {
     flowRunId;
     flowId;
@@ -67,7 +67,7 @@ export class RunSnapshotActorContextDto {
     organizationId;
 }
 __decorate([
-    ApiPropertyOptional(),
+    ApiProperty({ nullable: true }),
     __metadata("design:type", Object)
 ], RunSnapshotActorContextDto.prototype, "userId", void 0);
 __decorate([
