@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { IsUUID, IsString, MaxLength, IsInt, IsISO8601, IsOptional } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-export class PostConnectorUsageDto {
+export class PostConnectorUsageDTO {
     orgId;
     connectorSlug;
     method;
@@ -24,51 +24,51 @@ __decorate([
     ApiProperty({ format: 'uuid' }),
     IsUUID(),
     __metadata("design:type", String)
-], PostConnectorUsageDto.prototype, "orgId", void 0);
+], PostConnectorUsageDTO.prototype, "orgId", void 0);
 __decorate([
     ApiProperty({ example: 'slack', maxLength: 64 }),
     IsString(),
     MaxLength(64),
     __metadata("design:type", String)
-], PostConnectorUsageDto.prototype, "connectorSlug", void 0);
+], PostConnectorUsageDTO.prototype, "connectorSlug", void 0);
 __decorate([
     ApiProperty({ example: 'POST', maxLength: 10 }),
     IsString(),
     MaxLength(10),
     __metadata("design:type", String)
-], PostConnectorUsageDto.prototype, "method", void 0);
+], PostConnectorUsageDTO.prototype, "method", void 0);
 __decorate([
     ApiProperty({ example: '/conversations.list', maxLength: 512 }),
     IsString(),
     MaxLength(512),
     __metadata("design:type", String)
-], PostConnectorUsageDto.prototype, "endpoint", void 0);
+], PostConnectorUsageDTO.prototype, "endpoint", void 0);
 __decorate([
     ApiProperty({ example: 200 }),
     IsInt(),
     __metadata("design:type", Number)
-], PostConnectorUsageDto.prototype, "statusCode", void 0);
+], PostConnectorUsageDTO.prototype, "statusCode", void 0);
 __decorate([
     ApiProperty({ example: '2026-05-24T12:00:00.000Z' }),
     IsISO8601(),
     __metadata("design:type", String)
-], PostConnectorUsageDto.prototype, "occurredAt", void 0);
+], PostConnectorUsageDTO.prototype, "occurredAt", void 0);
 __decorate([
     ApiPropertyOptional({ format: 'uuid' }),
     IsOptional(),
     IsUUID(),
     __metadata("design:type", String)
-], PostConnectorUsageDto.prototype, "flowRunId", void 0);
+], PostConnectorUsageDTO.prototype, "flowRunId", void 0);
 __decorate([
     ApiPropertyOptional(),
     IsOptional(),
     IsString(),
     __metadata("design:type", String)
-], PostConnectorUsageDto.prototype, "vertexId", void 0);
+], PostConnectorUsageDTO.prototype, "vertexId", void 0);
 __decorate([
     ApiPropertyOptional({ maxLength: 200 }),
     IsOptional(),
     IsString(),
     MaxLength(200),
     __metadata("design:type", String)
-], PostConnectorUsageDto.prototype, "idempotencyKey", void 0);
+], PostConnectorUsageDTO.prototype, "idempotencyKey", void 0);

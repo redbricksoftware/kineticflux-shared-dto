@@ -7,9 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { IsEnum, IsOptional, IsString, Length } from 'class-validator';
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
@@ -148,58 +147,3 @@ SecretRef = __decorate([
     Entity('secret_refs')
 ], SecretRef);
 export { SecretRef };
-export class CreateSecretRefDTO {
-    name;
-    kind;
-    value;
-}
-__decorate([
-    ApiProperty({
-        description: 'User-facing label for the secret. Unique per (organizationId, name).',
-        example: 'Slack OAuth — Production',
-        type: String,
-        minLength: 1,
-        maxLength: 100,
-    }),
-    IsString(),
-    Length(1, 100),
-    __metadata("design:type", String)
-], CreateSecretRefDTO.prototype, "name", void 0);
-__decorate([
-    ApiProperty({
-        description: 'Secret category. Used by pickers to filter to compatible kinds.',
-        enum: SecretKindENUM,
-        enumName: 'SecretKindENUM',
-        example: SecretKindENUM.API_KEY,
-    }),
-    IsEnum(SecretKindENUM),
-    __metadata("design:type", String)
-], CreateSecretRefDTO.prototype, "kind", void 0);
-__decorate([
-    ApiProperty({
-        description: 'Plaintext UTF-8 value, max 64KB. Written to Vault server-side and never returned by any read endpoint.',
-        example: '********',
-        type: String,
-        minLength: 1,
-        maxLength: 65536,
-    }),
-    IsString(),
-    Length(1, 65536),
-    __metadata("design:type", String)
-], CreateSecretRefDTO.prototype, "value", void 0);
-export class UpdateSecretRefDTO {
-    name;
-}
-__decorate([
-    ApiPropertyOptional({
-        description: 'New human-readable label. Must remain unique per (organizationId, name).',
-        example: 'Slack OAuth — Production (renamed)',
-        type: String,
-        minLength: 1,
-        maxLength: 100,
-    }),
-    IsString(),
-    IsOptional(),
-    Length(1, 100),
-    __metadata("design:type", String)
-], UpdateSecretRefDTO.prototype, "name", void 0);

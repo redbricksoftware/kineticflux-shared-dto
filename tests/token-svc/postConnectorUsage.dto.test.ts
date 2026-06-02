@@ -1,11 +1,11 @@
 import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { PostConnectorUsageDto } from '../../src/token-svc/postConnectorUsage.dto.js';
+import { PostConnectorUsageDTO } from '../../src/token-svc/postConnectorUsage.dto.js';
 
-describe('PostConnectorUsageDto', () => {
+describe('PostConnectorUsageDTO', () => {
   it('accepts a fully-populated body', async () => {
-    const dto = plainToInstance(PostConnectorUsageDto, {
+    const dto = plainToInstance(PostConnectorUsageDTO, {
       orgId: '550e8400-e29b-41d4-a716-446655440000',
       connectorSlug: 'slack',
       method: 'POST',
@@ -21,7 +21,7 @@ describe('PostConnectorUsageDto', () => {
   });
 
   it('accepts minimal body (optional fields omitted)', async () => {
-    const dto = plainToInstance(PostConnectorUsageDto, {
+    const dto = plainToInstance(PostConnectorUsageDTO, {
       orgId: '550e8400-e29b-41d4-a716-446655440000',
       connectorSlug: 'stripe',
       method: 'GET',
@@ -34,7 +34,7 @@ describe('PostConnectorUsageDto', () => {
   });
 
   it('rejects missing required fields', async () => {
-    const dto = plainToInstance(PostConnectorUsageDto, {});
+    const dto = plainToInstance(PostConnectorUsageDTO, {});
     const errors = await validate(dto);
     expect(errors.length).toBeGreaterThan(0);
     const props = errors.map((e) => e.property);
@@ -47,7 +47,7 @@ describe('PostConnectorUsageDto', () => {
   });
 
   it('rejects non-UUID orgId', async () => {
-    const dto = plainToInstance(PostConnectorUsageDto, {
+    const dto = plainToInstance(PostConnectorUsageDTO, {
       orgId: 'not-a-uuid',
       connectorSlug: 'slack',
       method: 'GET',

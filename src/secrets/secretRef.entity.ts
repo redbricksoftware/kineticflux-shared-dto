@@ -1,6 +1,5 @@
-import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { IsEnum, IsOptional, IsString, Length } from 'class-validator';
 import {
   Check,
   Column,
@@ -122,52 +121,4 @@ export class SecretRef {
     default: SecretRefMigrationStateENUM.PHASE1,
   })
   migrationState: SecretRefMigrationStateENUM;
-}
-
-export class CreateSecretRefDTO {
-  @ApiProperty({
-    description: 'User-facing label for the secret. Unique per (organizationId, name).',
-    example: 'Slack OAuth — Production',
-    type: String,
-    minLength: 1,
-    maxLength: 100,
-  })
-  @IsString()
-  @Length(1, 100)
-  name: string;
-
-  @ApiProperty({
-    description: 'Secret category. Used by pickers to filter to compatible kinds.',
-    enum: SecretKindENUM,
-    enumName: 'SecretKindENUM',
-    example: SecretKindENUM.API_KEY,
-  })
-  @IsEnum(SecretKindENUM)
-  kind: SecretKindENUM;
-
-  @ApiProperty({
-    description:
-      'Plaintext UTF-8 value, max 64KB. Written to Vault server-side and never returned by any read endpoint.',
-    example: '********',
-    type: String,
-    minLength: 1,
-    maxLength: 65536,
-  })
-  @IsString()
-  @Length(1, 65536)
-  value: string;
-}
-
-export class UpdateSecretRefDTO {
-  @ApiPropertyOptional({
-    description: 'New human-readable label. Must remain unique per (organizationId, name).',
-    example: 'Slack OAuth — Production (renamed)',
-    type: String,
-    minLength: 1,
-    maxLength: 100,
-  })
-  @IsString()
-  @IsOptional()
-  @Length(1, 100)
-  name?: string;
 }

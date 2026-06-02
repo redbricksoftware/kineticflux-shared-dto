@@ -1,4 +1,4 @@
-export declare class PostConnectorUsageDto {
+export declare class PostConnectorUsageDTO {
     orgId: string;
     connectorSlug: string;
     method: string;

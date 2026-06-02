@@ -16,11 +16,3 @@ export declare class SecretRef {
     kekVersion?: number;
     migrationState: SecretRefMigrationStateENUM;
 }
-export declare class CreateSecretRefDTO {
-    name: string;
-    kind: SecretKindENUM;
-    value: string;
-}
-export declare class UpdateSecretRefDTO {
-    name?: string;
-}

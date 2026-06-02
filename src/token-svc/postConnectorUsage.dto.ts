@@ -1,7 +1,7 @@
 import { IsUUID, IsString, MaxLength, IsInt, IsISO8601, IsOptional } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
-export class PostConnectorUsageDto {
+export class PostConnectorUsageDTO {
   @ApiProperty({ format: 'uuid' })
   @IsUUID()
   orgId!: string;
