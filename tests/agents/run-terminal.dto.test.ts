@@ -50,4 +50,34 @@ describe('RunTerminalDto — terminal-status contract (H11)', () => {
       violations({ ...validPayload, error: { type: 'COMPONENT_ERROR', message: 'boom' } }),
     ).toEqual([]);
   });
+
+  it('rejects an error object with a missing type field (nested validation — L11)', () => {
+    const v = violations({ ...validPayload, error: { message: 'boom' } });
+    expect(v.length).toBeGreaterThan(0);
+    const errViolation = v.find((e) => e.property === 'error');
+    expect(errViolation).toBeDefined();
+  });
+
+  it('rejects an error object with a missing message field (nested validation — L11)', () => {
+    const v = violations({ ...validPayload, error: { type: 'COMPONENT_ERROR' } });
+    expect(v.length).toBeGreaterThan(0);
+    const errViolation = v.find((e) => e.property === 'error');
+    expect(errViolation).toBeDefined();
+  });
+
+  it('rejects an error object with a non-string type (nested validation — L11)', () => {
+    const v = violations({ ...validPayload, error: { type: 42, message: 'boom' } });
+    expect(v.length).toBeGreaterThan(0);
+    const errViolation = v.find((e) => e.property === 'error');
+    expect(errViolation).toBeDefined();
+  });
+
+  it('accepts an error object with optional stack field', () => {
+    expect(
+      violations({
+        ...validPayload,
+        error: { type: 'COMPONENT_ERROR', message: 'boom', stack: 'Error: boom\n    at ...' },
+      }),
+    ).toEqual([]);
+  });
 });

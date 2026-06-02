@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsBoolean, IsEmail, IsEnum, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsEmail, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
 import { RoleENUM } from '../shared/enums/role.enum.js';
 
 export class CreateUserDTO {
@@ -55,11 +55,11 @@ export class UpdateUserDTO {
 
 export class GrantPlatformRoleDTO {
   @ApiProperty({
-    enum: RoleENUM,
-    enumName: 'RoleENUM',
-    description: 'PLATFORM_ADMIN or SUPER_ADMIN only — service rejects org-scoped roles.',
+    enum: [RoleENUM.PLATFORM_ADMIN, RoleENUM.SUPER_ADMIN],
+    enumName: 'PlatformRoleENUM',
+    description: 'PLATFORM_ADMIN or SUPER_ADMIN only — org-scoped roles are rejected.',
   })
-  @IsEnum(RoleENUM)
+  @IsIn([RoleENUM.PLATFORM_ADMIN, RoleENUM.SUPER_ADMIN])
   roleENUM: RoleENUM;
 }
 

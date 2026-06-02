@@ -7,7 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsIn, IsObject, IsOptional } from 'class-validator';
+import { IsIn, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RunStatusENUM } from '../../shared/enums/flowRun.enum.js';
 export const TERMINAL_STATUSES = [
@@ -16,6 +17,28 @@ export const TERMINAL_STATUSES = [
     RunStatusENUM.TIMED_OUT,
     RunStatusENUM.CANCELLED,
 ];
+/** Structured error payload carried on a terminal run status. */
+export class RunErrorDto {
+    type;
+    message;
+    stack;
+}
+__decorate([
+    ApiProperty({ description: 'Machine-readable error type (e.g. COMPONENT_ERROR, TIMEOUT).', type: String }),
+    IsString(),
+    __metadata("design:type", String)
+], RunErrorDto.prototype, "type", void 0);
+__decorate([
+    ApiProperty({ description: 'Human-readable error message.', type: String }),
+    IsString(),
+    __metadata("design:type", String)
+], RunErrorDto.prototype, "message", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Stack trace, if available.', type: String }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", String)
+], RunErrorDto.prototype, "stack", void 0);
 export class RunTerminalDto {
     status;
     result;
@@ -34,7 +57,8 @@ __decorate([
 ], RunTerminalDto.prototype, "result", void 0);
 __decorate([
     IsOptional(),
-    IsObject(),
-    ApiPropertyOptional(),
-    __metadata("design:type", Object)
+    ValidateNested(),
+    Type(() => RunErrorDto),
+    ApiPropertyOptional({ type: () => RunErrorDto }),
+    __metadata("design:type", RunErrorDto)
 ], RunTerminalDto.prototype, "error", void 0);

@@ -1,4 +1,5 @@
-import { IsIn, IsObject, IsOptional } from 'class-validator';
+import { IsIn, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RunStatusENUM } from '../../shared/enums/flowRun.enum.js';
 
@@ -8,6 +9,22 @@ export const TERMINAL_STATUSES = [
   RunStatusENUM.TIMED_OUT,
   RunStatusENUM.CANCELLED,
 ] as const;
+
+/** Structured error payload carried on a terminal run status. */
+export class RunErrorDto {
+  @ApiProperty({ description: 'Machine-readable error type (e.g. COMPONENT_ERROR, TIMEOUT).', type: String })
+  @IsString()
+  type!: string;
+
+  @ApiProperty({ description: 'Human-readable error message.', type: String })
+  @IsString()
+  message!: string;
+
+  @ApiPropertyOptional({ description: 'Stack trace, if available.', type: String })
+  @IsOptional()
+  @IsString()
+  stack?: string;
+}
 
 export class RunTerminalDto {
   @IsIn([...TERMINAL_STATUSES])
@@ -20,7 +37,8 @@ export class RunTerminalDto {
   result?: unknown;
 
   @IsOptional()
-  @IsObject()
-  @ApiPropertyOptional()
-  error?: { type: string; message: string; stack?: string };
+  @ValidateNested()
+  @Type(() => RunErrorDto)
+  @ApiPropertyOptional({ type: () => RunErrorDto })
+  error?: RunErrorDto;
 }

@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEmail, IsObject, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsEmail, IsObject, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 import { PermissionENUM } from '../shared/enums/permission.enum.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 export class LoginDTO {
@@ -92,12 +92,12 @@ export class PasswordResetConfirmDTO {
 }
 __decorate([
     ApiProperty({
-        description: 'Opaque reset token from the password-reset email (format: "<userId>.<uuid>").',
+        description: 'Opaque reset token from the password-reset email (format: "<userId>.<uuid>"). Must be at least 8 non-whitespace characters.',
         example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e.abcd1234-5678-90ab-cdef-1234567890ab',
         type: String,
     }),
     IsString(),
-    MinLength(1),
+    Matches(/^\S{8,}$/, { message: 'token must be a non-whitespace string of at least 8 characters' }),
     __metadata("design:type", String)
 ], PasswordResetConfirmDTO.prototype, "token", void 0);
 __decorate([

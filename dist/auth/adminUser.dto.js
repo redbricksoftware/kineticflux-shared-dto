@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsBoolean, IsEmail, IsEnum, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsEmail, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
 import { RoleENUM } from '../shared/enums/role.enum.js';
 export class CreateUserDTO {
     emailOrUserName;
@@ -76,11 +76,11 @@ export class GrantPlatformRoleDTO {
 }
 __decorate([
     ApiProperty({
-        enum: RoleENUM,
-        enumName: 'RoleENUM',
-        description: 'PLATFORM_ADMIN or SUPER_ADMIN only — service rejects org-scoped roles.',
+        enum: [RoleENUM.PLATFORM_ADMIN, RoleENUM.SUPER_ADMIN],
+        enumName: 'PlatformRoleENUM',
+        description: 'PLATFORM_ADMIN or SUPER_ADMIN only — org-scoped roles are rejected.',
     }),
-    IsEnum(RoleENUM),
+    IsIn([RoleENUM.PLATFORM_ADMIN, RoleENUM.SUPER_ADMIN]),
     __metadata("design:type", String)
 ], GrantPlatformRoleDTO.prototype, "roleENUM", void 0);
 export class ListUsersQueryDTO {
