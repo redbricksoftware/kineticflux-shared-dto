@@ -16,13 +16,19 @@ let TriggerPollCursor = class TriggerPollCursor {
     // existing v4 rows are untouched; only the DB-side default for new inserts
     // changes to uuidv7(). Migration owner: Lane S (ALTER COLUMN ... SET DEFAULT
     // uuidv7() on trigger_poll_cursors.id).
+    // DB-internal; not in API responses
     id;
+    // DB-internal; not in API responses
     triggerId;
+    // DB-internal; not in API responses
     cursorValue;
+    // DB-internal; not in API responses
     organizationId;
     // timestamptz to match the Agent reference shape; bare @CreateDateColumn
     // defaults to `timestamp without time zone`. Migration owner: Lane S.
+    // DB-internal; not in API responses
     createdAt;
+    // DB-internal; not in API responses
     updatedAt;
 };
 __decorate([

@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { BeforeInsert, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { uuidv7 } from '../shared/uuid.js';
@@ -69,11 +70,14 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     outputSummary;
     // Full resolved inputs passed to component.build(), post-Layer-3 redaction.
     // select:false prevents the list endpoint from loading TOAST pages.
+    // DB-internal; not in API responses (select:false — loaded only by detail endpoints)
     inputPayload;
     // Full outputs returned by component.build(), post-stripHandleOutputs.
     // select:false prevents the list endpoint from loading TOAST pages.
+    // DB-internal; not in API responses (select:false — loaded only by detail endpoints)
     outputPayload;
     // Set when payload data is purged by the retention worker.
+    // DB-internal; not in API responses
     payloadPurgedAt;
     // null when status is BUILT, CACHED, or SKIPPED (without error). Populated
     // for FAILED, FAILED_HANDLED, TIMED_OUT, and CANCELLED-with-error.
@@ -86,6 +90,7 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     // portion (the `<ms>-<seq>` prefix split off the stream id). Strictly
     // increasing within a run. The read endpoint orders by this.
     // bigint is serialized as a string per pg-bigint convention.
+    // DB-internal; not in API responses
     eventSeq;
     // === Cost tracking — added 2026-05-21 ===
     inputTokens; // pg-bigint serialized as string
@@ -95,6 +100,7 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     /** Authoritative for display. Computed locally from PricingCacheService — 1e-6 USD precision. */
     costMicros;
     /** token-svc usage_events.id. NULL when the token-svc record failed and retry cron has not yet succeeded. */
+    // DB-internal; not in API responses
     usageEventId;
     modelSlug;
     providerSlug;
@@ -103,17 +109,25 @@ let FlowRunVertexResult = class FlowRunVertexResult {
      * occurred-at to token-svc instead of the row's createdAt. NULL for rows that
      * predate the column.
      */
+    // DB-internal; not in API responses
     usageOccurredAt;
     /**
      * Set of eventSeq values that have already contributed to tokens / cost.
      * Guards against Redis redelivery and lets Loop iterations sum cleanly.
      */
+    // DB-internal; not in API responses
     appliedEventSeqs;
     createdAt;
     updatedAt;
     standardFields;
 };
 __decorate([
+    ApiProperty({
+        description: 'Per-vertex result primary key (UUID v7).',
+        example: '018f1a2b-3c4d-7e5f-8a9b-0c1d2e3f4a5b',
+        type: String,
+        format: 'uuid',
+    }),
     PrimaryUuidV7Column(),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "flowRunVertexResultId", void 0);
@@ -124,6 +138,12 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], FlowRunVertexResult.prototype, "ensureId", null);
 __decorate([
+    ApiProperty({
+        description: 'Owning organization id.',
+        example: '11111111-2222-3333-4444-555555555555',
+        type: String,
+        format: 'uuid',
+    }),
     Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "organizationId", void 0);
@@ -133,6 +153,12 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "organization", void 0);
 __decorate([
+    ApiProperty({
+        description: 'FK to the parent FlowRun.',
+        example: '018f1a2b-3c4d-7e5f-9a0b-1c2d3e4f5a6b',
+        type: String,
+        format: 'uuid',
+    }),
     Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "flowRunId", void 0);
@@ -142,54 +168,134 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "flowRun", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Author-assigned vertex id from the flow DAG. NOT a UUID — a string from the graph JSON.',
+        example: 'vertex-slack-post-1',
+        type: String,
+    }),
     Column({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "vertexId", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Parent loop vertex id when this result is from a loop iteration; null for non-loop vertices.',
+        example: 'vertex-loop-1',
+        type: String,
+        nullable: true,
+    }),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "loopVertexId", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Zero-based iteration index within the loop; null for non-loop vertices.',
+        example: 0,
+        type: Number,
+        nullable: true,
+    }),
     Column({ type: 'int', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "iterationIndex", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Total iteration count for the loop; null for non-loop vertices.',
+        example: 5,
+        type: Number,
+        nullable: true,
+    }),
     Column({ type: 'int', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "iterationTotal", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Manifest componentId at run time, e.g. "slack.postMessage". Frozen at execution time.',
+        example: 'slack.postMessage',
+        type: String,
+    }),
     Column({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "componentId", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Manifest version of the component at execution time; null only for events with no resolvable componentId.',
+        example: 1,
+        type: Number,
+        nullable: true,
+    }),
     Column({ type: 'int', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "componentVersion", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Vendor slug extracted from componentId (e.g. "slack" from "slack.postMessage"); null when not applicable.',
+        example: 'slack',
+        type: String,
+        nullable: true,
+    }),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "vendor", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Execution status of this vertex.',
+        enum: VertexResultStatusENUM,
+        enumName: 'VertexResultStatusENUM',
+        example: VertexResultStatusENUM.BUILT,
+    }),
     Column({ type: 'enum', enum: VertexResultStatusENUM, nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "status", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'ISO timestamp when the vertex started executing; null until the runner emits vertex-started.',
+        example: '2026-05-08T13:24:00.000Z',
+        type: String,
+        format: 'date-time',
+        nullable: true,
+    }),
     Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "startedAt", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'ISO timestamp when the vertex finished executing; null until the runner emits vertex-built or vertex-failed.',
+        example: '2026-05-08T13:24:02.000Z',
+        type: String,
+        format: 'date-time',
+        nullable: true,
+    }),
     Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "finishedAt", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Wall-clock duration in milliseconds; null until both startedAt and finishedAt are known.',
+        example: 2000,
+        type: Number,
+        nullable: true,
+    }),
     Column({ type: 'int', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "durationMs", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Compact summary of resolved inputs (top-level keys + byte size). Null until runner emits inputSummary.',
+        type: 'object',
+        additionalProperties: true,
+        example: { keys: ['message', 'channel'], size: 128 },
+        nullable: true,
+    }),
     Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "inputSummary", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Compact summary of outputs (top-level keys + byte size). Full payload is on FlowRun.result.outputs.',
+        type: 'object',
+        additionalProperties: true,
+        example: { keys: ['ok', 'ts'], size: 64 },
+        nullable: true,
+    }),
     Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "outputSummary", void 0);
@@ -206,14 +312,34 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "payloadPurgedAt", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Error detail when the vertex failed; null for successful or skipped vertices.',
+        type: 'object',
+        additionalProperties: true,
+        example: { errorType: 'ComponentExecutionError', code: 'RATE_LIMITED', message: 'Too many requests', retryable: true, userMessage: null },
+        nullable: true,
+    }),
     Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "error", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Reason this vertex was skipped or served from cache; null when not applicable.',
+        type: String,
+        example: 'upstream-failed',
+        nullable: true,
+    }),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "skipReason", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'FlowRun id this vertex result was reused from (CACHED status); null when not a cache hit.',
+        example: '018f1a2b-3c4d-7e5f-9b0c-1d2e3f4a5b6c',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
     Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "reusedFromRunId", void 0);
@@ -222,22 +348,47 @@ __decorate([
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "eventSeq", void 0);
 __decorate([
+    ApiProperty({
+        description: 'LLM input tokens consumed by this vertex in the run. pg-bigint serialized as string.',
+        example: '1024',
+        type: String,
+    }),
     Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "inputTokens", void 0);
 __decorate([
+    ApiProperty({
+        description: 'LLM output tokens produced by this vertex. pg-bigint serialized as string.',
+        example: '256',
+        type: String,
+    }),
     Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "outputTokens", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Prompt-cache creation tokens consumed by this vertex. pg-bigint serialized as string.',
+        example: '0',
+        type: String,
+    }),
     Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "cacheCreationTokens", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Prompt-cache read tokens consumed by this vertex. pg-bigint serialized as string.',
+        example: '512',
+        type: String,
+    }),
     Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "cacheReadTokens", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Authoritative cost in microdollars (1e-6 USD), computed from PricingCacheService. pg-bigint serialized as string.',
+        example: '3200',
+        type: String,
+    }),
     Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "costMicros", void 0);
@@ -246,10 +397,22 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "usageEventId", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'LLM model slug used by this vertex, e.g. "claude-sonnet-4-6"; null for non-LLM vertices.',
+        example: 'claude-sonnet-4-6',
+        type: String,
+        nullable: true,
+    }),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "modelSlug", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'LLM provider slug used by this vertex, e.g. "anthropic"; null for non-LLM vertices.',
+        example: 'anthropic',
+        type: String,
+        nullable: true,
+    }),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "providerSlug", void 0);
@@ -262,10 +425,23 @@ __decorate([
     __metadata("design:type", Array)
 ], FlowRunVertexResult.prototype, "appliedEventSeqs", void 0);
 __decorate([
+    ApiProperty({
+        description: 'ISO timestamp when this vertex result row was created.',
+        example: '2026-05-08T13:24:00.000Z',
+        type: String,
+        format: 'date-time',
+    }),
     CreateDateColumn({ type: 'timestamptz', name: 'createdAt' }),
     __metadata("design:type", Date)
 ], FlowRunVertexResult.prototype, "createdAt", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'ISO timestamp of the most recent update to this vertex result; null for rows not yet updated.',
+        example: '2026-05-08T13:24:02.000Z',
+        type: String,
+        format: 'date-time',
+        nullable: true,
+    }),
     Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "updatedAt", void 0);
