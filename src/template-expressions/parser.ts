@@ -65,6 +65,22 @@ class Scanner {
     return id;
   }
 
+  // A vertex/node id is an opaque token: UUID/nanoid/underscore id — everything
+  // up to the first '.', '|', whitespace, or the closing '}}'. We intentionally
+  // allow '-' and a leading digit here (crypto.randomUUID() produces both),
+  // unlike object key segments which keep the JS-identifier rule.
+  readNodeId(): string | null {
+    const ch = this.peek();
+    if (ch === undefined || (!isIdentStart(ch) && !isDigit(ch) && ch !== '-')) return null;
+    let id = '';
+    while (this.pos < this.src.length) {
+      const c = this.src[this.pos];
+      if (!isIdentPart(c) && c !== '-') break;
+      id += this.advance();
+    }
+    return id.length > 0 ? id : null;
+  }
+
   readNonNegativeInt(): number | null {
     const ch = this.peek();
     if (ch === undefined || !isDigit(ch)) return null;
@@ -122,7 +138,7 @@ function parseRefBody(
 ): { nodeId: string; path: PathStep[]; filters: FilterCall[] } | TemplateParseError {
   scanner.skipWS();
 
-  const nodeId = scanner.readIdentifier();
+  const nodeId = scanner.readNodeId();
   if (nodeId === null) {
     return parseError('Expected identifier at start of ref expression', scanner.position);
   }

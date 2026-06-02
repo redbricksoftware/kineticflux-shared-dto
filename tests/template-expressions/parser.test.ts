@@ -248,6 +248,22 @@ describe('parseTemplate — $-prefixed node IDs', () => {
   });
 });
 
+describe('parseTemplate — UUID node ids (C1)', () => {
+  it('parses a hyphenated, digit-leading UUID nodeId', () => {
+    const r = parseTemplate('{{550e8400-e29b-41d4-a716-446655440000.user.name}}');
+    expect(r.ok).not.toBe(false);
+    const seg = r.segments.find((s) => s.kind === 'ref') as RefSegment;
+    expect(seg.nodeId).toBe('550e8400-e29b-41d4-a716-446655440000');
+    expect(seg.path.map((p) => (p.kind === 'prop' ? p.name : p.index))).toEqual(['user', 'name']);
+  });
+
+  it('parses a UUID nodeId with a default filter', () => {
+    const r = parseTemplate("{{f47ac10b-58cc-4372-a567-0e02b2c3d479.x | default('z')}}");
+    expect(r.ok).not.toBe(false);
+    expect((r.segments[0] as RefSegment).nodeId).toBe('f47ac10b-58cc-4372-a567-0e02b2c3d479');
+  });
+});
+
 describe('parseTemplate — parse errors', () => {
   it('returns error for empty ref {{}}', () => {
     const r = parseTemplate('{{}}');
