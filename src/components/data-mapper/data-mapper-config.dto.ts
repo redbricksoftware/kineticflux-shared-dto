@@ -3,6 +3,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsIn, IsNotEmpty, IsObject, IsOptional, ValidateIf, ValidateNested } from 'class-validator';
+import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
 import { AiConfigDTO } from './ai-config.dto.js';
 import { DynamicFieldDTO } from './dynamic-field.dto.js';
 import { FieldMappingDTO } from './field-mapping.dto.js';
@@ -69,8 +70,9 @@ export class DataMapperConfigDTO {
   @IsIn(['fail', 'emitEmpty', 'fallback'])
   errorMode!: 'fail' | 'emitEmpty' | 'fallback';
 
-  /** Used when errorMode === 'fallback'. */
+  /** Used when errorMode === 'fallback'. Max 64 KiB serialized JSON. */
   @IsOptional()
+  @MaxJsonSize(64 * 1024)
   fallbackPayload?: unknown;
 
   /** When 'byHash', the runtime caches output keyed by hash(input + config). Phase 1 implements. */

@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsIn, IsNotEmpty, IsObject, IsOptional, ValidateIf, ValidateNested } from 'class-validator';
+import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
 import { AiConfigDTO } from './ai-config.dto.js';
 import { DynamicFieldDTO } from './dynamic-field.dto.js';
 import { FieldMappingDTO } from './field-mapping.dto.js';
@@ -51,7 +52,7 @@ export class DataMapperConfigDTO {
     outputMode;
     /** Mapping-level error mode. Per-line errors aggregate up. */
     errorMode;
-    /** Used when errorMode === 'fallback'. */
+    /** Used when errorMode === 'fallback'. Max 64 KiB serialized JSON. */
     fallbackPayload;
     /** When 'byHash', the runtime caches output keyed by hash(input + config). Phase 1 implements. */
     cacheMode;
@@ -98,6 +99,7 @@ __decorate([
 ], DataMapperConfigDTO.prototype, "errorMode", void 0);
 __decorate([
     IsOptional(),
+    MaxJsonSize(64 * 1024),
     __metadata("design:type", Object)
 ], DataMapperConfigDTO.prototype, "fallbackPayload", void 0);
 __decorate([

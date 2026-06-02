@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNumberString, IsOptional, IsString, IsUrl } from 'class-validator';
+import { IsNumberString, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
 export class UpdateProServiceQuoteSettingsDTO {
     defaultRateLowPerHour;
     defaultRateHighPerHour;
@@ -31,6 +31,7 @@ __decorate([
     ApiProperty({ required: false }),
     IsOptional(),
     IsUrl({ require_protocol: true, protocols: ['https'] }),
+    MaxLength(500),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteSettingsDTO.prototype, "webhookUrl", void 0);
 __decorate([

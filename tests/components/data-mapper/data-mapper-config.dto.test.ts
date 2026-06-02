@@ -80,3 +80,27 @@ describe('DataMapperConfigDTO nested mapping validation', () => {
     expect(JSON.stringify(errs)).toMatch(/dynamicFields/);
   });
 });
+
+describe('DataMapperConfigDTO fallbackPayload @MaxJsonSize (N16)', () => {
+  it('accepts a fallbackPayload within 64 KiB', () => {
+    const smallPayload = { data: 'x'.repeat(100) };
+    const errs = validateSync(
+      asDto({ errorMode: 'fallback', fallbackPayload: smallPayload }),
+    );
+    expect(errs.filter((e) => e.property === 'fallbackPayload')).toHaveLength(0);
+  });
+
+  it('rejects a fallbackPayload exceeding 64 KiB', () => {
+    const hugePayload = { data: 'x'.repeat(64 * 1024 + 1) };
+    const errs = validateSync(
+      asDto({ errorMode: 'fallback', fallbackPayload: hugePayload }),
+    );
+    const fieldErrs = errs.filter((e) => e.property === 'fallbackPayload');
+    expect(fieldErrs.length).toBeGreaterThan(0);
+  });
+
+  it('accepts an omitted fallbackPayload (optional)', () => {
+    const errs = validateSync(asDto({ errorMode: 'fail' }));
+    expect(errs.filter((e) => e.property === 'fallbackPayload')).toHaveLength(0);
+  });
+});

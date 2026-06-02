@@ -8,7 +8,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, Length, Matches } from 'class-validator';
+import { IsArray, IsNumberString, IsString, Length, Matches, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
 import { TokenBillingExportStatusENUM } from '../shared/enums/tokenBillingExportStatus.enum.js';
 const tokenOpts = { description: 'Integer token count (BIGINT-safe string).', type: String };
 const moneyOpts = { description: 'Integer cents (BIGINT-safe string).', type: String };
@@ -33,30 +34,37 @@ export class BillingExportBreakdownRowDTO {
 }
 __decorate([
     ApiProperty({ description: 'LLM slug.', type: String, example: 'anthropic' }),
+    IsString(),
     __metadata("design:type", String)
 ], BillingExportBreakdownRowDTO.prototype, "llm", void 0);
 __decorate([
     ApiProperty({ description: 'Model slug.', type: String, example: 'claude-sonnet-4-6' }),
+    IsString(),
     __metadata("design:type", String)
 ], BillingExportBreakdownRowDTO.prototype, "model", void 0);
 __decorate([
     ApiProperty(tokenOpts),
+    IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], BillingExportBreakdownRowDTO.prototype, "inputTokens", void 0);
 __decorate([
     ApiProperty(tokenOpts),
+    IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], BillingExportBreakdownRowDTO.prototype, "outputTokens", void 0);
 __decorate([
     ApiProperty(tokenOpts),
+    IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], BillingExportBreakdownRowDTO.prototype, "cacheWriteTokens", void 0);
 __decorate([
     ApiProperty(tokenOpts),
+    IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], BillingExportBreakdownRowDTO.prototype, "cacheReadTokens", void 0);
 __decorate([
     ApiProperty(moneyOpts),
+    IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], BillingExportBreakdownRowDTO.prototype, "costCents", void 0);
 export class BillingExportPeriodDTO {
@@ -102,6 +110,9 @@ __decorate([
 ], BillingExportPayloadDTO.prototype, "eventCount", void 0);
 __decorate([
     ApiProperty({ description: 'Cost breakdown by model.', type: () => [BillingExportBreakdownRowDTO] }),
+    IsArray(),
+    ValidateNested({ each: true }),
+    Type(() => BillingExportBreakdownRowDTO),
     __metadata("design:type", Array)
 ], BillingExportPayloadDTO.prototype, "breakdownByModel", void 0);
 __decorate([

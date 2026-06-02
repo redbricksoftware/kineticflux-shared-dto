@@ -39,7 +39,7 @@ export declare class DataMapperConfigDTO {
     outputMode: 'single' | 'wrapInArray';
     /** Mapping-level error mode. Per-line errors aggregate up. */
     errorMode: 'fail' | 'emitEmpty' | 'fallback';
-    /** Used when errorMode === 'fallback'. */
+    /** Used when errorMode === 'fallback'. Max 64 KiB serialized JSON. */
     fallbackPayload?: unknown;
     /** When 'byHash', the runtime caches output keyed by hash(input + config). Phase 1 implements. */
     cacheMode: 'always' | 'byHash';

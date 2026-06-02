@@ -1,9 +1,10 @@
 import { validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
 import {
+  BillingExportBreakdownRowDTO,
+  BillingExportPayloadDTO,
   BillingExportRunRowDTO,
   TriggerBillingExportDTO,
-  BillingExportPayloadDTO,
 } from '../../src/token-svc/billingExport.dto.js';
 import { TokenBillingExportStatusENUM } from '../../src/shared/enums/tokenBillingExportStatus.enum.js';
 
@@ -53,5 +54,52 @@ describe('Billing export DTOs', () => {
       lineItemsUrl: 'https://token-svc/.../exports/runId.csv?sig=...',
     };
     expect(p.breakdownByModel[0].llm).toBe('anthropic');
+  });
+});
+
+describe('BillingExportPayloadDTO breakdownByModel nested validation (N16)', () => {
+  const VALID_ROW = {
+    llm: 'anthropic',
+    model: 'claude-sonnet-4-6',
+    inputTokens: '12345678',
+    outputTokens: '234567',
+    cacheWriteTokens: '1000',
+    cacheReadTokens: '50000',
+    costCents: '987654',
+  };
+
+  it('a well-formed BillingExportBreakdownRowDTO has no validation errors', () => {
+    const dto = plainToInstance(BillingExportBreakdownRowDTO, VALID_ROW);
+    expect(validateSync(dto)).toHaveLength(0);
+  });
+
+  it('BillingExportPayloadDTO validates nested breakdownByModel rows', () => {
+    const payload = {
+      orgId: 'oo',
+      currency: 'USD',
+      period: { start: '2026-04-01T00:00:00.000Z', end: '2026-05-01T00:00:00.000Z' },
+      totalCostCents: '1234567',
+      eventCount: 42000,
+      breakdownByModel: [VALID_ROW],
+      lineItemsUrl: 'https://token-svc/exports/run.csv',
+    };
+    const dto = plainToInstance(BillingExportPayloadDTO, payload);
+    expect(validateSync(dto)).toHaveLength(0);
+  });
+
+  it('BillingExportPayloadDTO fails when breakdownByModel is not an array', () => {
+    const payload = {
+      orgId: 'oo',
+      currency: 'USD',
+      period: { start: '2026-04-01T00:00:00.000Z', end: '2026-05-01T00:00:00.000Z' },
+      totalCostCents: '1234567',
+      eventCount: 42000,
+      breakdownByModel: 'not-an-array',
+      lineItemsUrl: 'https://token-svc/exports/run.csv',
+    };
+    const dto = plainToInstance(BillingExportPayloadDTO, payload);
+    const errors = validateSync(dto);
+    const fieldErrors = errors.filter((e) => e.property === 'breakdownByModel');
+    expect(fieldErrors.length).toBeGreaterThan(0);
   });
 });

@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, Length, Matches } from 'class-validator';
+import { IsArray, IsNumberString, IsString, Length, Matches, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
 import { TokenBillingExportStatusENUM } from '../shared/enums/tokenBillingExportStatus.enum.js';
 
 const tokenOpts = { description: 'Integer token count (BIGINT-safe string).', type: String };
@@ -15,17 +16,19 @@ export class TriggerBillingExportDTO {
 
 export class BillingExportBreakdownRowDTO {
   @ApiProperty({ description: 'LLM slug.', type: String, example: 'anthropic' })
+  @IsString()
   llm!: string;
 
   @ApiProperty({ description: 'Model slug.', type: String, example: 'claude-sonnet-4-6' })
+  @IsString()
   model!: string;
 
-  @ApiProperty(tokenOpts) inputTokens!: string;
-  @ApiProperty(tokenOpts) outputTokens!: string;
-  @ApiProperty(tokenOpts) cacheWriteTokens!: string;
-  @ApiProperty(tokenOpts) cacheReadTokens!: string;
+  @ApiProperty(tokenOpts) @IsNumberString({ no_symbols: true }) inputTokens!: string;
+  @ApiProperty(tokenOpts) @IsNumberString({ no_symbols: true }) outputTokens!: string;
+  @ApiProperty(tokenOpts) @IsNumberString({ no_symbols: true }) cacheWriteTokens!: string;
+  @ApiProperty(tokenOpts) @IsNumberString({ no_symbols: true }) cacheReadTokens!: string;
 
-  @ApiProperty(moneyOpts) costCents!: string;
+  @ApiProperty(moneyOpts) @IsNumberString({ no_symbols: true }) costCents!: string;
 }
 
 export class BillingExportPeriodDTO {
@@ -52,6 +55,9 @@ export class BillingExportPayloadDTO {
   eventCount!: number;
 
   @ApiProperty({ description: 'Cost breakdown by model.', type: () => [BillingExportBreakdownRowDTO] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => BillingExportBreakdownRowDTO)
   breakdownByModel!: BillingExportBreakdownRowDTO[];
 
   @ApiProperty({ description: 'Presigned URL for the line-item CSV.', type: String })
