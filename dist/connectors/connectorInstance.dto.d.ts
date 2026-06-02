@@ -16,8 +16,6 @@ export declare class CreateConnectorInstanceDTO {
     authType?: ConnectorAuthTypeENUM;
     metadata?: Record<string, unknown>;
     environment: ConnectorEnvironmentENUM;
-    lastTestStatus?: CredentialTestStatusENUM;
-    lastTestedAt?: string;
 }
 export declare class UpdateConnectorInstanceDTO {
     name?: string;

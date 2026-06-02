@@ -131,25 +131,6 @@ export class CreateConnectorInstanceDTO {
   @IsEnum(ConnectorEnvironmentENUM)
   environment: ConnectorEnvironmentENUM;
 
-  @ApiPropertyOptional({
-    description: 'Credential verification status; only set if the user ran a Test before Save.',
-    enum: CredentialTestStatusENUM,
-    enumName: 'CredentialTestStatusENUM',
-    example: CredentialTestStatusENUM.VERIFIED,
-  })
-  @IsEnum(CredentialTestStatusENUM)
-  @IsOptional()
-  lastTestStatus?: CredentialTestStatusENUM;
-
-  @ApiPropertyOptional({
-    description: 'ISO datetime when the credential was last tested; null if never tested.',
-    example: '2026-05-17T20:00:00.000Z',
-    type: String,
-    format: 'date-time',
-  })
-  @IsISO8601()
-  @IsOptional()
-  lastTestedAt?: string;
 }
 
 export class UpdateConnectorInstanceDTO {

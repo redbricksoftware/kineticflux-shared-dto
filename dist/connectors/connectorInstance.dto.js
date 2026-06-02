@@ -61,8 +61,6 @@ export class CreateConnectorInstanceDTO {
     authType;
     metadata;
     environment;
-    lastTestStatus;
-    lastTestedAt;
 }
 __decorate([
     ApiProperty({
@@ -140,28 +138,6 @@ __decorate([
     IsEnum(ConnectorEnvironmentENUM),
     __metadata("design:type", String)
 ], CreateConnectorInstanceDTO.prototype, "environment", void 0);
-__decorate([
-    ApiPropertyOptional({
-        description: 'Credential verification status; only set if the user ran a Test before Save.',
-        enum: CredentialTestStatusENUM,
-        enumName: 'CredentialTestStatusENUM',
-        example: CredentialTestStatusENUM.VERIFIED,
-    }),
-    IsEnum(CredentialTestStatusENUM),
-    IsOptional(),
-    __metadata("design:type", String)
-], CreateConnectorInstanceDTO.prototype, "lastTestStatus", void 0);
-__decorate([
-    ApiPropertyOptional({
-        description: 'ISO datetime when the credential was last tested; null if never tested.',
-        example: '2026-05-17T20:00:00.000Z',
-        type: String,
-        format: 'date-time',
-    }),
-    IsISO8601(),
-    IsOptional(),
-    __metadata("design:type", String)
-], CreateConnectorInstanceDTO.prototype, "lastTestedAt", void 0);
 export class UpdateConnectorInstanceDTO {
     name;
     secretRefId;
