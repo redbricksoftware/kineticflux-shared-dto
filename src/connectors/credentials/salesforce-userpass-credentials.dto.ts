@@ -1,5 +1,6 @@
-import { IsString, IsUrl, Length } from 'class-validator';
+import { IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
 /**
  * Credentials for a Salesforce ConnectorInstance (authType=SALESFORCE_USERPASS).
@@ -14,7 +15,7 @@ export class SalesforceUserpassCredentialsDTO {
     description: 'Login URL — https://login.salesforce.com (prod) or https://test.salesforce.com (sandbox).',
     example: 'https://login.salesforce.com',
   })
-  @IsUrl({ require_tld: true, protocols: ['https'] })
+  @IsPublicUrl({ protocols: ['https'] })
   loginUrl: string;
 
   @ApiProperty({

@@ -1,5 +1,6 @@
 import { IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
 /**
  * Credentials for a WooCommerce ConnectorInstance
@@ -14,8 +15,6 @@ import { ApiProperty } from '@nestjs/swagger';
  *   - consumerKey    → Vault (password-typed secret)
  *   - consumerSecret → Vault (password-typed secret)
  *
- * // TODO(S7): add SSRF guard on storeUrl at svc validate time.
- *
  * Resolved envelope:
  * `{ authType: 'WOOCOMMERCE_API_KEY', creds: { storeUrl, consumerKey, consumerSecret } }`.
  *
@@ -26,8 +25,7 @@ export class WoocommerceApiKeyCredentialsDTO {
     description: 'WooCommerce store URL, e.g. https://mystore.com.',
     example: 'https://mystore.com',
   })
-  @IsString()
-  @Length(1, 2048)
+  @IsPublicUrl({ protocols: ['https'] })
   storeUrl: string;
 
   @ApiProperty({

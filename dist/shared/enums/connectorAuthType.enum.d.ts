@@ -560,8 +560,6 @@ export declare enum ConnectorAuthTypeENUM {
      * `instance.metadata.storeUrl` without conflicting with the generic
      * `parsed.apiKey` contract.
      *
-     * // TODO(S7): add SSRF guard on storeUrl at svc validate time.
-     *
      * Vault stores: `{ consumerKey, consumerSecret }`.
      * Instance metadata stores: `{ storeUrl }`.
      *

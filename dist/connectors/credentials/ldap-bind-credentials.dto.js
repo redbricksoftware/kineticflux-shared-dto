@@ -7,8 +7,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsString, IsUrl, Length } from 'class-validator';
+import { IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 /**
  * Credentials for an LDAP ConnectorInstance (authType=LDAP_BIND).
  *
@@ -43,11 +44,7 @@ __decorate([
         description: 'LDAP server URL (e.g. ldaps://ldap.jumpcloud.com:636). Must be a publicly-reachable endpoint. Stored as metadata (non-secret).',
         example: 'ldaps://ldap.jumpcloud.com:636',
     }),
-    IsUrl({
-        require_tld: false,
-        require_protocol: true,
-        protocols: ['ldap', 'ldaps'],
-    }),
+    IsPublicUrl({ protocols: ['ldap', 'ldaps'] }),
     __metadata("design:type", String)
 ], LdapBindCredentialsDTO.prototype, "url", void 0);
 __decorate([

@@ -1,5 +1,6 @@
 import { IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
 /**
  * Credentials for a Databricks personal access token ConnectorInstance
@@ -18,8 +19,7 @@ export class DatabricksPatCredentialsDTO {
     description: 'Databricks workspace URL including scheme (https://).',
     example: 'https://adb-1234567890123456.7.azuredatabricks.net',
   })
-  @IsString()
-  @Length(1, 512)
+  @IsPublicUrl({ protocols: ['https'] })
   host: string;
 
   @ApiProperty({

@@ -1,5 +1,6 @@
 import { IsString, Length, Matches } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
 /**
  * Credentials for an AWS access-key ConnectorInstance (authType=AWS_ACCESS_KEY).
@@ -40,7 +41,6 @@ export class AwsAccessKeyCredentialsDTO {
     description: 'Full SQS queue URL as returned by the AWS Console or CreateQueue API.',
     example: 'https://sqs.us-east-1.amazonaws.com/123456789012/my-queue',
   })
-  @IsString()
-  @Length(1, 1024)
+  @IsPublicUrl({ protocols: ['https'] })
   queueUrl: string;
 }

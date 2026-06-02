@@ -7,8 +7,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsString, IsUrl, Length, Matches } from 'class-validator';
+import { Matches } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 /**
  * Credentials for a Discord ConnectorInstance.
  *
@@ -37,9 +38,7 @@ __decorate([
         description: 'Discord channel webhook URL. Must match the discord.com/api/webhooks/{channelId}/{token} shape. Stored as a secret because the URL contains the channel-scoped token.',
         example: 'https://discord.com/api/webhooks/123456789012345678/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
     }),
-    IsString(),
-    IsUrl({ require_tld: true, require_protocol: true, protocols: ['https'] }),
-    Length(1, 2048),
+    IsPublicUrl({ protocols: ['https'] }),
     Matches(/^https:\/\/(discord\.com|discordapp\.com)\/api\/webhooks\/[0-9]+\/[A-Za-z0-9_-]+/, {
         message: 'webhookUrl must point at the Discord webhooks endpoint',
     }),

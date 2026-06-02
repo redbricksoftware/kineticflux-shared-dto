@@ -9,6 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 /**
  * Credentials for a Databricks personal access token ConnectorInstance
  * (authType=DATABRICKS_PAT).
@@ -31,8 +32,7 @@ __decorate([
         description: 'Databricks workspace URL including scheme (https://).',
         example: 'https://adb-1234567890123456.7.azuredatabricks.net',
     }),
-    IsString(),
-    Length(1, 512),
+    IsPublicUrl({ protocols: ['https'] }),
     __metadata("design:type", String)
 ], DatabricksPatCredentialsDTO.prototype, "host", void 0);
 __decorate([

@@ -7,8 +7,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsString, IsUrl, Length } from 'class-validator';
+import { IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 /**
  * Credentials for a Salesforce ConnectorInstance (authType=SALESFORCE_USERPASS).
  * Classic SOAP login flow: loginUrl + username + password + securityToken.
@@ -28,7 +29,7 @@ __decorate([
         description: 'Login URL — https://login.salesforce.com (prod) or https://test.salesforce.com (sandbox).',
         example: 'https://login.salesforce.com',
     }),
-    IsUrl({ require_tld: true, protocols: ['https'] }),
+    IsPublicUrl({ protocols: ['https'] }),
     __metadata("design:type", String)
 ], SalesforceUserpassCredentialsDTO.prototype, "loginUrl", void 0);
 __decorate([

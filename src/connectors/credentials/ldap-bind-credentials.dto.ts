@@ -1,5 +1,6 @@
-import { IsString, IsUrl, Length } from 'class-validator';
+import { IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
 /**
  * Credentials for an LDAP ConnectorInstance (authType=LDAP_BIND).
@@ -31,11 +32,7 @@ export class LdapBindCredentialsDTO {
       'LDAP server URL (e.g. ldaps://ldap.jumpcloud.com:636). Must be a publicly-reachable endpoint. Stored as metadata (non-secret).',
     example: 'ldaps://ldap.jumpcloud.com:636',
   })
-  @IsUrl({
-    require_tld: false,
-    require_protocol: true,
-    protocols: ['ldap', 'ldaps'],
-  })
+  @IsPublicUrl({ protocols: ['ldap', 'ldaps'] })
   url: string;
 
   @ApiProperty({

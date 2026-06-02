@@ -11,8 +11,6 @@
  *   - consumerKey    → Vault (password-typed secret)
  *   - consumerSecret → Vault (password-typed secret)
  *
- * // TODO(S7): add SSRF guard on storeUrl at svc validate time.
- *
  * Resolved envelope:
  * `{ authType: 'WOOCOMMERCE_API_KEY', creds: { storeUrl, consumerKey, consumerSecret } }`.
  *

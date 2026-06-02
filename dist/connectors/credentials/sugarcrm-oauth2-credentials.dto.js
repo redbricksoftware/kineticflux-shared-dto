@@ -7,8 +7,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsOptional, IsString, IsUrl, Length } from 'class-validator';
+import { IsOptional, IsString, Length } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 /**
  * Credentials supplied by the user in the SugarCRM connector modal.
  *
@@ -52,8 +53,7 @@ __decorate([
             'Example: https://acme.sugarondemand.com or https://crm.example.com.',
         example: 'https://acme.sugarondemand.com',
     }),
-    IsString(),
-    IsUrl({ require_tld: true, protocols: ['https', 'http'] }),
+    IsPublicUrl({ protocols: ['https', 'http'] }),
     __metadata("design:type", String)
 ], SugarcrmOAuth2CredentialsDTO.prototype, "instanceUrl", void 0);
 __decorate([

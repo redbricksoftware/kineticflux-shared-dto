@@ -1,5 +1,6 @@
-import { IsOptional, IsString, IsUrl, Length } from 'class-validator';
+import { IsOptional, IsString, Length } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
 /**
  * Credentials supplied by the user in the SugarCRM connector modal.
@@ -38,8 +39,7 @@ export class SugarcrmOAuth2CredentialsDTO {
       'Example: https://acme.sugarondemand.com or https://crm.example.com.',
     example: 'https://acme.sugarondemand.com',
   })
-  @IsString()
-  @IsUrl({ require_tld: true, protocols: ['https', 'http'] })
+  @IsPublicUrl({ protocols: ['https', 'http'] })
   instanceUrl: string;
 
   @ApiProperty({
