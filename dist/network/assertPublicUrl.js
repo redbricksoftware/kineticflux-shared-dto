@@ -1,4 +1,4 @@
-import * as dnsPromises from 'node:dns/promises';
+import { lookup } from 'node:dns/promises';
 import ipaddr from 'ipaddr.js';
 import { isBlockedIp } from './isBlockedIp.js';
 import { normalizeNumericHost } from './normalizeHost.js';
@@ -80,7 +80,7 @@ export async function assertPublicUrlAsync(rawUrl, field, options = {}) {
     // DNS name: resolve ALL addresses and reject if ANY is blocked (rebinding / mixed records).
     let results;
     try {
-        results = await dnsPromises.lookup(hostname, { all: true });
+        results = await lookup(hostname, { all: true });
     }
     catch {
         // Fail closed: an unresolvable host (ENOTFOUND, etc.) is rejected in the same

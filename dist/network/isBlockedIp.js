@@ -34,8 +34,14 @@ export function isBlockedIp(addressLiteral) {
     for (const [baseParsed, prefix] of ranges) {
         if (baseParsed.kind() !== parsed.kind())
             continue;
-        if (parsed.match(baseParsed, prefix))
-            return true;
+        if (parsed.kind() === 'ipv4') {
+            if (parsed.match(baseParsed, prefix))
+                return true;
+        }
+        else {
+            if (parsed.match(baseParsed, prefix))
+                return true;
+        }
     }
     return false;
 }

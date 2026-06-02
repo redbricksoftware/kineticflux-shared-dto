@@ -38,7 +38,11 @@ export function isBlockedIp(addressLiteral: string): boolean {
   const ranges = parsed.kind() === 'ipv4' ? PARSED_RANGES_V4 : PARSED_RANGES_V6;
   for (const [baseParsed, prefix] of ranges) {
     if (baseParsed.kind() !== parsed.kind()) continue;
-    if (parsed.match(baseParsed as never, prefix)) return true;
+    if (parsed.kind() === 'ipv4') {
+      if ((parsed as ipaddr.IPv4).match(baseParsed as ipaddr.IPv4, prefix)) return true;
+    } else {
+      if ((parsed as ipaddr.IPv6).match(baseParsed as ipaddr.IPv6, prefix)) return true;
+    }
   }
   return false;
 }
