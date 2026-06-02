@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { OmitType, PartialType, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsOptional, IsString, IsUUID, Length, Matches } from 'class-validator';
 export class CreateModelDTO {
     llmId;
@@ -32,6 +32,12 @@ __decorate([
     Length(1, 200),
     __metadata("design:type", String)
 ], CreateModelDTO.prototype, "displayName", void 0);
+/**
+ * Patch DTO for an existing model. Identity fields (llmId, slug) are omitted
+ * because a model cannot be reassigned to a different LLM or renamed after creation.
+ */
+export class UpdateModelDTO extends PartialType(OmitType(CreateModelDTO, ['llmId', 'slug'])) {
+}
 export class ModelRowDTO {
     id;
     llmId;

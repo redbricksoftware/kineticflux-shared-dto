@@ -1,5 +1,5 @@
 import { IsOptional, IsString, MaxLength, MinLength, IsArray, ArrayMaxSize, ValidateBy } from 'class-validator';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import ipaddr from 'ipaddr.js';
 
 export class CreateAgentDto {
@@ -42,3 +42,9 @@ export class CreateAgentDto {
   @ApiPropertyOptional({ type: [String], description: 'CIDR list. Empty/omitted = any IP.' })
   egressIpAllowlist?: string[];
 }
+
+/**
+ * Patch DTO for an existing agent. All fields from CreateAgentDto are optional;
+ * identity is the agent's server-assigned UUID (path param), not any DTO field.
+ */
+export class UpdateAgentDto extends PartialType(CreateAgentDto) {}

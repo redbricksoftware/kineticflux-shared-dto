@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty } from '@nestjs/swagger';
+import { OmitType, PartialType, ApiProperty } from '@nestjs/swagger';
 import { IsString, Length, Matches } from 'class-validator';
 export class CreateLlmDTO {
     slug;
@@ -26,6 +26,12 @@ __decorate([
     Length(1, 200),
     __metadata("design:type", String)
 ], CreateLlmDTO.prototype, "displayName", void 0);
+/**
+ * Patch DTO for an existing LLM. The slug is the identity key and cannot
+ * be changed after creation.
+ */
+export class UpdateLlmDTO extends PartialType(OmitType(CreateLlmDTO, ['slug'])) {
+}
 export class LlmRowDTO {
     id;
     slug;

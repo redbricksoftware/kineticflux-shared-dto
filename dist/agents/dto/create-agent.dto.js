@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsOptional, IsString, MaxLength, MinLength, IsArray, ArrayMaxSize, ValidateBy } from 'class-validator';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import ipaddr from 'ipaddr.js';
 export class CreateAgentDto {
     name;
@@ -60,3 +60,9 @@ __decorate([
     ApiPropertyOptional({ type: [String], description: 'CIDR list. Empty/omitted = any IP.' }),
     __metadata("design:type", Array)
 ], CreateAgentDto.prototype, "egressIpAllowlist", void 0);
+/**
+ * Patch DTO for an existing agent. All fields from CreateAgentDto are optional;
+ * identity is the agent's server-assigned UUID (path param), not any DTO field.
+ */
+export class UpdateAgentDto extends PartialType(CreateAgentDto) {
+}

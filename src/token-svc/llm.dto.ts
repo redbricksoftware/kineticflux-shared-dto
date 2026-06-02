@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { OmitType, PartialType, ApiProperty } from '@nestjs/swagger';
 import { IsString, Length, Matches } from 'class-validator';
 
 export class CreateLlmDTO {
@@ -13,6 +13,12 @@ export class CreateLlmDTO {
   @Length(1, 200)
   displayName!: string;
 }
+
+/**
+ * Patch DTO for an existing LLM. The slug is the identity key and cannot
+ * be changed after creation.
+ */
+export class UpdateLlmDTO extends PartialType(OmitType(CreateLlmDTO, ['slug'] as const)) {}
 
 export class LlmRowDTO {
   @ApiProperty({ description: 'LLM id.', type: String, format: 'uuid' })

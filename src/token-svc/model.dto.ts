@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { OmitType, PartialType, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsOptional, IsString, IsUUID, Length, Matches } from 'class-validator';
 
 export class CreateModelDTO {
@@ -17,6 +17,12 @@ export class CreateModelDTO {
   @Length(1, 200)
   displayName!: string;
 }
+
+/**
+ * Patch DTO for an existing model. Identity fields (llmId, slug) are omitted
+ * because a model cannot be reassigned to a different LLM or renamed after creation.
+ */
+export class UpdateModelDTO extends PartialType(OmitType(CreateModelDTO, ['llmId', 'slug'] as const)) {}
 
 export class ModelRowDTO {
   @ApiProperty({ description: 'Model id.', type: String, format: 'uuid' })
