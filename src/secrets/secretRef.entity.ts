@@ -1,4 +1,5 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude } from 'class-transformer';
 import { IsEnum, IsOptional, IsString, Length } from 'class-validator';
 import {
   Check,
@@ -76,11 +77,9 @@ export class SecretRef {
   @Column({ type: 'enum', enum: SecretKindENUM, nullable: false })
   kind: SecretKindENUM;
 
-  @ApiProperty({
-    description: 'Vault path where the encrypted value is stored. The plaintext is never returned by the API.',
-    example: 'kf/org/11111111-2222-3333-4444-555555555555/secret/7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
-    type: String,
-  })
+  // Vault-routing internals — never serialized in responses.
+  @Exclude()
+  @ApiHideProperty()
   @Column({ type: 'text', nullable: false })
   vaultPath: string;
 
@@ -96,23 +95,15 @@ export class SecretRef {
   @Column(() => StandardFields, { prefix: false })
   standardFields: StandardFields;
 
-  @ApiPropertyOptional({
-    description:
-      'Base64-encoded ciphertext: AES-256-GCM-wrapped (under K_derived) DEK, further wrapped by Vault Transit under the per-org KEK. Null for pre-migration (Phase 1) refs.',
-    example: 'vault:v1:base64encodedciphertexthere==',
-    type: String,
-    nullable: true,
-  })
+  // Vault-routing internals — never serialized in responses.
+  @Exclude()
+  @ApiHideProperty()
   @Column({ type: 'text', nullable: true })
   wrappedDek?: string;
 
-  @ApiPropertyOptional({
-    description:
-      'The integer version of the per-org Vault Transit key used to wrap the inner blob. Null for pre-migration refs.',
-    example: 1,
-    type: Number,
-    nullable: true,
-  })
+  // Vault-routing internals — never serialized in responses.
+  @Exclude()
+  @ApiHideProperty()
   @Column({ type: 'integer', nullable: true })
   kekVersion?: number;
 

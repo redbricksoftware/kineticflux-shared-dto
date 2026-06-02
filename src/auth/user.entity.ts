@@ -46,12 +46,9 @@ export class User {
   @Generated('uuid')
   verificationCode: string;
 
-  @ApiPropertyOptional({
-    description: 'Expiry timestamp for the verification code.',
-    example: '2026-05-09T12:34:56.789Z',
-    type: String,
-    format: 'date-time',
-  })
+  // Sensitive — never serialized in responses.
+  @Exclude()
+  @ApiHideProperty()
   @Column({ type: 'timestamptz', nullable: true })
   verificationCodeExpiry?: Date;
 
@@ -101,13 +98,9 @@ export class User {
   @Column({ type: 'text', nullable: true })
   passwordResetCodeHash?: string | null;
 
-  @ApiPropertyOptional({
-    description: 'Expiry timestamp for the password reset code.',
-    example: '2026-05-09T12:34:56.789Z',
-    type: String,
-    format: 'date-time',
-    nullable: true,
-  })
+  // Sensitive — never serialized in responses.
+  @Exclude()
+  @ApiHideProperty()
   @Column({ type: 'timestamptz', nullable: true })
   passwordResetCodeExpiresAt?: Date | null;
 

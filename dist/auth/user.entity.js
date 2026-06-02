@@ -20,6 +20,7 @@ let User = class User {
     // Sensitive — never serialized in responses.
     hashedPassword;
     verificationCode;
+    // Sensitive — never serialized in responses.
     verificationCodeExpiry;
     userVerified;
     googleUserId;
@@ -28,6 +29,7 @@ let User = class User {
     tokenVersion;
     // Sensitive — never serialized in responses.
     passwordResetCodeHash;
+    // Sensitive — never serialized in responses.
     passwordResetCodeExpiresAt;
     preferredLanguage;
     preferredTheme;
@@ -80,12 +82,8 @@ __decorate([
     __metadata("design:type", String)
 ], User.prototype, "verificationCode", void 0);
 __decorate([
-    ApiPropertyOptional({
-        description: 'Expiry timestamp for the verification code.',
-        example: '2026-05-09T12:34:56.789Z',
-        type: String,
-        format: 'date-time',
-    }),
+    Exclude(),
+    ApiHideProperty(),
     Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Date)
 ], User.prototype, "verificationCodeExpiry", void 0);
@@ -141,13 +139,8 @@ __decorate([
     __metadata("design:type", Object)
 ], User.prototype, "passwordResetCodeHash", void 0);
 __decorate([
-    ApiPropertyOptional({
-        description: 'Expiry timestamp for the password reset code.',
-        example: '2026-05-09T12:34:56.789Z',
-        type: String,
-        format: 'date-time',
-        nullable: true,
-    }),
+    Exclude(),
+    ApiHideProperty(),
     Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], User.prototype, "passwordResetCodeExpiresAt", void 0);

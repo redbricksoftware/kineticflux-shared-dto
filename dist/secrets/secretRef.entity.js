@@ -7,7 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude } from 'class-transformer';
 import { IsEnum, IsOptional, IsString, Length } from 'class-validator';
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
@@ -26,10 +27,13 @@ let SecretRef = class SecretRef {
     organization;
     name;
     kind;
+    // Vault-routing internals — never serialized in responses.
     vaultPath;
     isActive;
     standardFields;
+    // Vault-routing internals — never serialized in responses.
     wrappedDek;
+    // Vault-routing internals — never serialized in responses.
     kekVersion;
     migrationState;
 };
@@ -81,11 +85,8 @@ __decorate([
     __metadata("design:type", String)
 ], SecretRef.prototype, "kind", void 0);
 __decorate([
-    ApiProperty({
-        description: 'Vault path where the encrypted value is stored. The plaintext is never returned by the API.',
-        example: 'kf/org/11111111-2222-3333-4444-555555555555/secret/7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
-        type: String,
-    }),
+    Exclude(),
+    ApiHideProperty(),
     Column({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], SecretRef.prototype, "vaultPath", void 0);
@@ -104,22 +105,14 @@ __decorate([
     __metadata("design:type", StandardFields)
 ], SecretRef.prototype, "standardFields", void 0);
 __decorate([
-    ApiPropertyOptional({
-        description: 'Base64-encoded ciphertext: AES-256-GCM-wrapped (under K_derived) DEK, further wrapped by Vault Transit under the per-org KEK. Null for pre-migration (Phase 1) refs.',
-        example: 'vault:v1:base64encodedciphertexthere==',
-        type: String,
-        nullable: true,
-    }),
+    Exclude(),
+    ApiHideProperty(),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", String)
 ], SecretRef.prototype, "wrappedDek", void 0);
 __decorate([
-    ApiPropertyOptional({
-        description: 'The integer version of the per-org Vault Transit key used to wrap the inner blob. Null for pre-migration refs.',
-        example: 1,
-        type: Number,
-        nullable: true,
-    }),
+    Exclude(),
+    ApiHideProperty(),
     Column({ type: 'integer', nullable: true }),
     __metadata("design:type", Number)
 ], SecretRef.prototype, "kekVersion", void 0);
