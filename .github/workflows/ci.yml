@@ -17,11 +17,10 @@ env:
   npm_config_fetch_timeout: '600000'
 
 # Fast, infra-free package — typecheck + build + the jest suite run on every push.
-# LINT is not gated yet (shared @kineticflux/eslint-config keeps no-unsafe-* at error;
-# burndown pending). `[skip ci]` in a commit message skips this gate.
+# `[skip ci]` in a commit message skips this gate.
 jobs:
   check:
-    name: typecheck · build · test
+    name: typecheck · build · test · lint · check:dist
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,3 +46,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
+      - run: npm run lint
+      - run: npx tsc -p tsconfig.test.json --noEmit
+      - run: npm run check:dist
