@@ -40,6 +40,43 @@ describe('CreateConnectorInstanceDTO', () => {
   });
 });
 
+describe('UpdateConnectorInstanceDTO — M19: credsJson/credsJsonPatch mutual exclusion', () => {
+  it('FAILS when both credsJson and credsJsonPatch are present', () => {
+    const dto = plainToInstance(UpdateConnectorInstanceDTO, {
+      credsJson: { token: 'abc' },
+      credsJsonPatch: { token: 'xyz' },
+    });
+    const errors = validateSync(dto);
+    expect(errors.some((e) => e.property === 'credsJson')).toBe(true);
+    const credsJsonError = errors.find((e) => e.property === 'credsJson');
+    expect(Object.keys(credsJsonError?.constraints ?? {})).toContain('credsJsonMutuallyExclusive');
+  });
+
+  it('passes when only credsJson is present', () => {
+    const dto = plainToInstance(UpdateConnectorInstanceDTO, {
+      credsJson: { token: 'abc' },
+    });
+    const errors = validateSync(dto);
+    expect(errors).toHaveLength(0);
+  });
+
+  it('passes when only credsJsonPatch is present', () => {
+    const dto = plainToInstance(UpdateConnectorInstanceDTO, {
+      credsJsonPatch: { token: 'xyz' },
+    });
+    const errors = validateSync(dto);
+    expect(errors).toHaveLength(0);
+  });
+
+  it('passes when neither credsJson nor credsJsonPatch is present', () => {
+    const dto = plainToInstance(UpdateConnectorInstanceDTO, {
+      environment: ConnectorEnvironmentENUM.SANDBOX,
+    });
+    const errors = validateSync(dto);
+    expect(errors).toHaveLength(0);
+  });
+});
+
 describe('UpdateConnectorInstanceDTO', () => {
   it('validates with only environment field', () => {
     const valid = plainToInstance(UpdateConnectorInstanceDTO, {

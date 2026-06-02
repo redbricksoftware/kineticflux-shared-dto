@@ -1,7 +1,13 @@
+import { type ValidationOptions } from 'class-validator';
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum.js';
 import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum.js';
 import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum.js';
+/**
+ * Applies `CredsJsonMutuallyExclusiveConstraint` to the decorated property.
+ * Place on `credsJson`; validation fails when `credsJsonPatch` is also present.
+ */
+export declare function IsCredsJsonMutuallyExclusive(validationOptions?: ValidationOptions): PropertyDecorator;
 export declare class CreateConnectorInstanceDTO {
     connectorId: string;
     name: string;

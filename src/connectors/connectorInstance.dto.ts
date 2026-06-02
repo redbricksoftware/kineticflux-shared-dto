@@ -1,9 +1,65 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsEnum, IsISO8601, IsNotEmptyObject, IsObject, IsOptional, IsString, IsUUID, Length } from 'class-validator';
+import {
+  IsBoolean,
+  IsEnum,
+  IsISO8601,
+  IsNotEmptyObject,
+  IsObject,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Length,
+  registerDecorator,
+  type ValidationArguments,
+  type ValidationOptions,
+  ValidatorConstraint,
+  type ValidatorConstraintInterface,
+} from 'class-validator';
 import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js';
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum.js';
 import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum.js';
 import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum.js';
+
+// ─── Cross-field validator: credsJson and credsJsonPatch are mutually exclusive ─
+
+/**
+ * Fails when BOTH `credsJson` and `credsJsonPatch` are present on the same DTO.
+ * Supplying both is ambiguous: use `credsJson` for full replacement, or
+ * `credsJsonPatch` for a partial merge — never both at once.
+ */
+@ValidatorConstraint({ name: 'credsJsonMutuallyExclusive', async: false })
+class CredsJsonMutuallyExclusiveConstraint implements ValidatorConstraintInterface {
+  validate(value: unknown, args?: ValidationArguments): boolean {
+    const obj = args?.object as Record<string, unknown> | undefined;
+    if (!obj) return true;
+    const hasCredsJson = value !== undefined && value !== null;
+    const hasCredsJsonPatch = obj['credsJsonPatch'] !== undefined && obj['credsJsonPatch'] !== null;
+    // Fail only when both are present simultaneously.
+    return !(hasCredsJson && hasCredsJsonPatch);
+  }
+
+  defaultMessage(args?: ValidationArguments): string {
+    const property = args?.property ?? 'credsJson';
+    return `${property} and credsJsonPatch are mutually exclusive — provide one or the other, never both`;
+  }
+}
+
+/**
+ * Applies `CredsJsonMutuallyExclusiveConstraint` to the decorated property.
+ * Place on `credsJson`; validation fails when `credsJsonPatch` is also present.
+ */
+export function IsCredsJsonMutuallyExclusive(validationOptions?: ValidationOptions): PropertyDecorator {
+  return function (object: object, propertyName: string | symbol) {
+    registerDecorator({
+      name: 'credsJsonMutuallyExclusive',
+      target: object.constructor,
+      propertyName: String(propertyName),
+      constraints: [],
+      options: validationOptions,
+      validator: CredsJsonMutuallyExclusiveConstraint,
+    });
+  };
+}
 
 export class CreateConnectorInstanceDTO {
   @ApiProperty({
@@ -129,10 +185,11 @@ export class UpdateConnectorInstanceDTO {
   enabled?: boolean;
 
   @ApiPropertyOptional({
-    description: 'Replacement connector credentials JSON. Shape is validated per (connector.vendor, authType) on the service side.',
+    description: 'Replacement connector credentials JSON. Shape is validated per (connector.vendor, authType) on the service side. Mutually exclusive with credsJsonPatch.',
     type: 'object',
     additionalProperties: true,
   })
+  @IsCredsJsonMutuallyExclusive()
   @IsObject()
   @IsOptional()
   credsJson?: Record<string, unknown>;
