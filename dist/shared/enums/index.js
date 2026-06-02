@@ -29,7 +29,6 @@ export * from './connectorCategory.enum.js';
 export * from './connectorStatus.enum.js';
 export * from './timeRange.enum.js';
 export * from './connectorHealthStatus.enum.js';
-export * from './tokenPeriodType.enum.js';
 export * from './tokenApiKeyScope.enum.js';
 export * from './tokenAlertThreshold.enum.js';
 export * from './tokenBillingExportStatus.enum.js';

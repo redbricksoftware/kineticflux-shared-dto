@@ -1,5 +1,4 @@
 import {
-  TokenPeriodTypeENUM,
   TokenApiKeyScopeENUM,
   TokenAlertThresholdENUM,
   TokenBillingExportStatusENUM,
@@ -7,13 +6,6 @@ import {
 } from '../../src/shared/enums/index.js';
 
 describe('token-svc enums', () => {
-  it('TokenPeriodTypeENUM has DAY/WEEK/MONTH/YEAR', () => {
-    expect(TokenPeriodTypeENUM.DAY).toBe('DAY');
-    expect(TokenPeriodTypeENUM.WEEK).toBe('WEEK');
-    expect(TokenPeriodTypeENUM.MONTH).toBe('MONTH');
-    expect(TokenPeriodTypeENUM.YEAR).toBe('YEAR');
-  });
-
   it('TokenApiKeyScopeENUM has ORG/ADMIN', () => {
     expect(TokenApiKeyScopeENUM.ORG).toBe('ORG');
     expect(TokenApiKeyScopeENUM.ADMIN).toBe('ADMIN');
