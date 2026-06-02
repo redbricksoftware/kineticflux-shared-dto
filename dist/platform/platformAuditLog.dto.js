@@ -33,7 +33,7 @@ __decorate([
     __metadata("design:type", String)
 ], PlatformAuditLogDTO.prototype, "actorUserId", void 0);
 __decorate([
-    ApiProperty({ enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN'] }),
+    ApiProperty({ enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN', 'ORG_ADMIN'] }),
     __metadata("design:type", String)
 ], PlatformAuditLogDTO.prototype, "actorRole", void 0);
 __decorate([

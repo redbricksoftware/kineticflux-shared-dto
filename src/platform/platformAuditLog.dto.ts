@@ -11,7 +11,7 @@ export class PlatformAuditLogDTO {
   @ApiProperty({ type: String, format: 'uuid' })
   actorUserId: string;
 
-  @ApiProperty({ enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN'] })
+  @ApiProperty({ enum: ['PLATFORM_ADMIN', 'SUPER_ADMIN', 'ORG_ADMIN'] })
   actorRole: PlatformAuditActorRole;
 
   @ApiProperty({ type: String })
