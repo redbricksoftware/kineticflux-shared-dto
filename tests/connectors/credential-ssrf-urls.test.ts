@@ -74,7 +74,7 @@ describe('WoocommerceApiKeyCredentialsDTO.storeUrl — SSRF guard', () => {
 
 describe('DatabricksPatCredentialsDTO.host — SSRF guard', () => {
   const base = {
-    token: 'dapi1234567890abcdef',
+    token: 'dapi0123456789abcdef0123456789abcdef',
     httpPath: '/sql/1.0/warehouses/abc123',
   };
 
