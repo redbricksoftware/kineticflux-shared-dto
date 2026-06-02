@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, IsUUID } from 'class-validator';
+import { IsEnum, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
 import { QuoteStatusENUM } from '../../shared/enums/quote-status.enum.js';
 import { QuoteCloseReasonENUM } from '../../shared/enums/quote-close-reason.enum.js';
 export class UpdateProServiceQuoteDTO {
@@ -34,12 +34,14 @@ __decorate([
     ApiProperty({ required: false }),
     IsOptional(),
     IsString(),
+    MaxLength(10000),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteDTO.prototype, "adminNotes", void 0);
 __decorate([
     ApiProperty({ required: false }),
     IsOptional(),
     IsString(),
+    MaxLength(10000),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteDTO.prototype, "orgNotes", void 0);
 __decorate([

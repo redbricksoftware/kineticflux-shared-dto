@@ -9,6 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty } from '@nestjs/swagger';
 import { IsISO8601, IsObject, IsOptional, IsString, IsUUID, Matches, MaxLength } from 'class-validator';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 // Matches KFEventEmitterV2's permissive regex: 2–3 dotted lowercase segments.
 const EVENT_NAME_REGEX = /^[a-z][a-z_]*(?:\.[a-z][a-z_]*){1,2}$/;
 export class InternalPlatformEventPostBodyDTO {
@@ -43,6 +44,7 @@ __decorate([
 __decorate([
     ApiProperty({ type: Object, description: 'Pre-redaction payload, ≤ 64 KB serialized.' }),
     IsObject(),
+    MaxJsonSize(64 * 1024),
     __metadata("design:type", Object)
 ], InternalPlatformEventPostBodyDTO.prototype, "payload", void 0);
 __decorate([
