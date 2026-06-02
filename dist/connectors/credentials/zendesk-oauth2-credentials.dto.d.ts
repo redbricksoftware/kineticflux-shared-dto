@@ -10,4 +10,5 @@
 export declare class ZendeskOAuth2CredentialsDTO {
     subdomain: string;
     accessToken: string;
+    refreshToken: string;
 }

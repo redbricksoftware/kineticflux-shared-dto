@@ -31,4 +31,13 @@ export class ZendeskOAuth2CredentialsDTO {
   @IsString()
   @Length(20, 4096)
   accessToken: string;
+
+  @ApiProperty({
+    description:
+      'OAuth2 refresh token returned by Zendesk POST /oauth/tokens. Used to obtain a fresh accessToken against the Zendesk OAuth2 token endpoint. Stored encrypted via SecretRef.',
+    example: 'r1s2t3u4v5w6...',
+  })
+  @IsString()
+  @Length(20, 4096)
+  refreshToken: string;
 }

@@ -21,6 +21,7 @@ import { ApiProperty } from '@nestjs/swagger';
 export class ZendeskOAuth2CredentialsDTO {
     subdomain;
     accessToken;
+    refreshToken;
 }
 __decorate([
     ApiProperty({
@@ -43,3 +44,12 @@ __decorate([
     Length(20, 4096),
     __metadata("design:type", String)
 ], ZendeskOAuth2CredentialsDTO.prototype, "accessToken", void 0);
+__decorate([
+    ApiProperty({
+        description: 'OAuth2 refresh token returned by Zendesk POST /oauth/tokens. Used to obtain a fresh accessToken against the Zendesk OAuth2 token endpoint. Stored encrypted via SecretRef.',
+        example: 'r1s2t3u4v5w6...',
+    }),
+    IsString(),
+    Length(20, 4096),
+    __metadata("design:type", String)
+], ZendeskOAuth2CredentialsDTO.prototype, "refreshToken", void 0);
