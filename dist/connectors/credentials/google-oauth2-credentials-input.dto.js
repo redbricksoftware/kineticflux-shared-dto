@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsString, Length, MinLength } from 'class-validator';
+import { IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 /**
  * Input shape for the JSON-paste fallback when a deployment has not configured
@@ -33,7 +33,6 @@ __decorate([
         example: '123456789012-abc...xyz.apps.googleusercontent.com',
     }),
     IsString(),
-    MinLength(10),
     Length(10, 256),
     __metadata("design:type", String)
 ], GoogleOAuth2CredentialsInputDTO.prototype, "clientId", void 0);
@@ -43,7 +42,6 @@ __decorate([
         example: 'GOCSPX-abc...xyz',
     }),
     IsString(),
-    MinLength(10),
     Length(10, 256),
     __metadata("design:type", String)
 ], GoogleOAuth2CredentialsInputDTO.prototype, "clientSecret", void 0);
@@ -53,7 +51,6 @@ __decorate([
         example: '1//04abcdEFGHijklMNOPqrstuvWXyz_-1234567890',
     }),
     IsString(),
-    MinLength(10),
     Length(10, 4096),
     __metadata("design:type", String)
 ], GoogleOAuth2CredentialsInputDTO.prototype, "refreshToken", void 0);

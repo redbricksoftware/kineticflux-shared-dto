@@ -1,4 +1,4 @@
-import { IsString, Length, MinLength } from 'class-validator';
+import { IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 /**
@@ -20,7 +20,6 @@ export class GoogleOAuth2CredentialsInputDTO {
     example: '123456789012-abc...xyz.apps.googleusercontent.com',
   })
   @IsString()
-  @MinLength(10)
   @Length(10, 256)
   clientId: string;
 
@@ -29,7 +28,6 @@ export class GoogleOAuth2CredentialsInputDTO {
     example: 'GOCSPX-abc...xyz',
   })
   @IsString()
-  @MinLength(10)
   @Length(10, 256)
   clientSecret: string;
 
@@ -38,7 +36,6 @@ export class GoogleOAuth2CredentialsInputDTO {
     example: '1//04abcdEFGHijklMNOPqrstuvWXyz_-1234567890',
   })
   @IsString()
-  @MinLength(10)
   @Length(10, 4096)
   refreshToken: string;
 }
