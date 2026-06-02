@@ -80,7 +80,7 @@ export class FlowRun {
 
   @ManyToOne(() => FlowVersion, { nullable: true })
   @JoinColumn({ name: 'flowVersionId', referencedColumnName: 'flowVersionId' })
-  flowVersion: Relation<FlowVersion>;
+  flowVersion: Relation<FlowVersion> | null;
 
   @ApiPropertyOptional({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
