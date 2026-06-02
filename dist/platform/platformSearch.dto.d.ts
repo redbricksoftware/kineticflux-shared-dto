@@ -9,6 +9,7 @@ export declare class PlatformSearchResultDTO {
     context: Record<string, unknown>;
 }
 export declare class PlatformSearchListDTO {
-    results: PlatformSearchResultDTO[];
+    items: PlatformSearchResultDTO[];
+    nextCursor: string | null;
     interpretedAs: PlatformSearchInterpretation;
 }

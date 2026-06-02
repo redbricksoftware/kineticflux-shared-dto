@@ -41,13 +41,18 @@ __decorate([
     __metadata("design:type", Object)
 ], PlatformSearchResultDTO.prototype, "context", void 0);
 export class PlatformSearchListDTO {
-    results;
+    items;
+    nextCursor;
     interpretedAs;
 }
 __decorate([
     ApiProperty({ type: [PlatformSearchResultDTO] }),
     __metadata("design:type", Array)
-], PlatformSearchListDTO.prototype, "results", void 0);
+], PlatformSearchListDTO.prototype, "items", void 0);
+__decorate([
+    ApiProperty({ type: String, nullable: true }),
+    __metadata("design:type", Object)
+], PlatformSearchListDTO.prototype, "nextCursor", void 0);
 __decorate([
     ApiProperty({ enum: ['uuid-exact', 'email', 'external-org-id', 'free-text'] }),
     __metadata("design:type", String)

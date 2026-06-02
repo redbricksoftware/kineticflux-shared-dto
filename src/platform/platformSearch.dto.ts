@@ -13,6 +13,7 @@ export class PlatformSearchResultDTO {
 }
 
 export class PlatformSearchListDTO {
-  @ApiProperty({ type: [PlatformSearchResultDTO] }) results: PlatformSearchResultDTO[];
+  @ApiProperty({ type: [PlatformSearchResultDTO] }) items: PlatformSearchResultDTO[];
+  @ApiProperty({ type: String, nullable: true }) nextCursor: string | null;
   @ApiProperty({ enum: ['uuid-exact', 'email', 'external-org-id', 'free-text'] }) interpretedAs: PlatformSearchInterpretation;
 }
