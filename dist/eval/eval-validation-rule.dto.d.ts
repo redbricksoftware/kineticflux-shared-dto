@@ -1,5 +1,7 @@
 import { EvalMatcherENUM } from '../shared/enums/eval-matcher.enum.js';
 import { EvalPresenceENUM } from '../shared/enums/eval-presence.enum.js';
+import { EvalJudgeInvokeWhenENUM } from '../shared/enums/eval-judge-invoke-when.enum.js';
+import { EvalToolNameMatcherENUM } from '../shared/enums/eval-tool-name-matcher.enum.js';
 export declare class EvalValidationRuleDTO {
     path: string;
     presence: EvalPresenceENUM;
@@ -14,12 +16,12 @@ export declare class EvalValidationRuleDTO {
 }
 export declare class EvalPayloadJudgeConfigDTO {
     enabled: boolean;
-    invokeWhen: 'ALWAYS' | 'ANY_FIELD_FAIL';
+    invokeWhen: EvalJudgeInvokeWhenENUM;
     judgePrompt?: string;
     judgeModel?: string;
 }
 export declare class EvalValidationRulesDTO {
-    toolNameMatcher?: 'EQUALS' | 'ONE_OF';
+    toolNameMatcher?: EvalToolNameMatcherENUM;
     toolNameOneOf?: string[];
     fields: EvalValidationRuleDTO[];
     payloadJudge?: EvalPayloadJudgeConfigDTO;

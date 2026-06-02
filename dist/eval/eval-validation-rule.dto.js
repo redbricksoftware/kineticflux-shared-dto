@@ -9,9 +9,11 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsBoolean, IsEnum, IsIn, IsOptional, IsString, ValidateNested, } from 'class-validator';
+import { IsArray, IsBoolean, IsEnum, IsOptional, IsString, ValidateNested, } from 'class-validator';
 import { EvalMatcherENUM } from '../shared/enums/eval-matcher.enum.js';
 import { EvalPresenceENUM } from '../shared/enums/eval-presence.enum.js';
+import { EvalJudgeInvokeWhenENUM } from '../shared/enums/eval-judge-invoke-when.enum.js';
+import { EvalToolNameMatcherENUM } from '../shared/enums/eval-tool-name-matcher.enum.js';
 export class EvalValidationRuleDTO {
     path;
     presence;
@@ -92,8 +94,8 @@ __decorate([
     __metadata("design:type", Boolean)
 ], EvalPayloadJudgeConfigDTO.prototype, "enabled", void 0);
 __decorate([
-    ApiProperty({ enum: ['ALWAYS', 'ANY_FIELD_FAIL'] }),
-    IsIn(['ALWAYS', 'ANY_FIELD_FAIL']),
+    ApiProperty({ enum: EvalJudgeInvokeWhenENUM }),
+    IsEnum(EvalJudgeInvokeWhenENUM),
     __metadata("design:type", String)
 ], EvalPayloadJudgeConfigDTO.prototype, "invokeWhen", void 0);
 __decorate([
@@ -115,9 +117,9 @@ export class EvalValidationRulesDTO {
     payloadJudge;
 }
 __decorate([
-    ApiPropertyOptional({ enum: ['EQUALS', 'ONE_OF'], description: 'How to validate the tool name itself' }),
+    ApiPropertyOptional({ enum: EvalToolNameMatcherENUM, description: 'How to validate the tool name itself' }),
     IsOptional(),
-    IsIn(['EQUALS', 'ONE_OF']),
+    IsEnum(EvalToolNameMatcherENUM),
     __metadata("design:type", String)
 ], EvalValidationRulesDTO.prototype, "toolNameMatcher", void 0);
 __decorate([

@@ -4,13 +4,14 @@ import {
   IsArray,
   IsBoolean,
   IsEnum,
-  IsIn,
   IsOptional,
   IsString,
   ValidateNested,
 } from 'class-validator';
 import { EvalMatcherENUM } from '../shared/enums/eval-matcher.enum.js';
 import { EvalPresenceENUM } from '../shared/enums/eval-presence.enum.js';
+import { EvalJudgeInvokeWhenENUM } from '../shared/enums/eval-judge-invoke-when.enum.js';
+import { EvalToolNameMatcherENUM } from '../shared/enums/eval-tool-name-matcher.enum.js';
 
 export class EvalValidationRuleDTO {
   @ApiProperty({ description: 'JSONPath into expectedArgs, e.g. "$.customer.email"' })
@@ -65,9 +66,9 @@ export class EvalPayloadJudgeConfigDTO {
   @IsBoolean()
   enabled!: boolean;
 
-  @ApiProperty({ enum: ['ALWAYS', 'ANY_FIELD_FAIL'] })
-  @IsIn(['ALWAYS', 'ANY_FIELD_FAIL'])
-  invokeWhen!: 'ALWAYS' | 'ANY_FIELD_FAIL';
+  @ApiProperty({ enum: EvalJudgeInvokeWhenENUM })
+  @IsEnum(EvalJudgeInvokeWhenENUM)
+  invokeWhen!: EvalJudgeInvokeWhenENUM;
 
   @ApiPropertyOptional()
   @IsOptional()
@@ -81,10 +82,10 @@ export class EvalPayloadJudgeConfigDTO {
 }
 
 export class EvalValidationRulesDTO {
-  @ApiPropertyOptional({ enum: ['EQUALS', 'ONE_OF'], description: 'How to validate the tool name itself' })
+  @ApiPropertyOptional({ enum: EvalToolNameMatcherENUM, description: 'How to validate the tool name itself' })
   @IsOptional()
-  @IsIn(['EQUALS', 'ONE_OF'])
-  toolNameMatcher?: 'EQUALS' | 'ONE_OF';
+  @IsEnum(EvalToolNameMatcherENUM)
+  toolNameMatcher?: EvalToolNameMatcherENUM;
 
   @ApiPropertyOptional({ type: [String] })
   @IsOptional()

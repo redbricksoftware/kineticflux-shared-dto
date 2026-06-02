@@ -37,6 +37,8 @@ export * from './eval-provider.enum.js';
 export * from './eval-presence.enum.js';
 export * from './eval-matcher.enum.js';
 export * from './eval-type.enum.js';
+export * from './eval-judge-invoke-when.enum.js';
+export * from './eval-tool-name-matcher.enum.js';
 export * from './quote-status.enum.js';
 export * from './quote-close-reason.enum.js';
 export * from './connectorEnvironment.enum.js';
