@@ -83,6 +83,11 @@ export class CreateRunArtifactDTO {
       bucketKey: 'exports/${flowRunId}/output.csv',
     },
   })
+  // @IsDestination() is the sole and sufficient structural gate for this field.
+  // It validates: presence, object shape, a known `kind`, per-kind invariants
+  // (UUID connectorInstanceId for S3/SFTP; path for LOCAL_FS), and the Phase 1
+  // allow-list. A discriminated @ValidateNested approach would duplicate this
+  // logic and could diverge; @IsDestination() is the canonical validator.
   @IsDestination()
   destination: Destination;
 

@@ -91,7 +91,13 @@ __decorate([
             connectorInstanceId: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
             bucketKey: 'exports/${flowRunId}/output.csv',
         },
-    }),
+    })
+    // @IsDestination() is the sole and sufficient structural gate for this field.
+    // It validates: presence, object shape, a known `kind`, per-kind invariants
+    // (UUID connectorInstanceId for S3/SFTP; path for LOCAL_FS), and the Phase 1
+    // allow-list. A discriminated @ValidateNested approach would duplicate this
+    // logic and could diverge; @IsDestination() is the canonical validator.
+    ,
     IsDestination(),
     __metadata("design:type", Object)
 ], CreateRunArtifactDTO.prototype, "destination", void 0);
