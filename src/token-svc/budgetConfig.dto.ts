@@ -8,44 +8,53 @@ import {
 } from 'class-validator';
 
 const moneyOpts = { description: 'Money amount in integer cents (BIGINT-safe string).', type: String, example: '10000000' };
+const integerCentsMsg = { message: 'must be a whole-number string (digits only, e.g. "10000000")' };
 
 export class UpdateOrgBudgetConfigDTO {
   @ApiProperty(moneyOpts)
   @IsNumberString({ no_symbols: true })
+  @Matches(/^\d+$/, integerCentsMsg)
   yearlyWarningCents!: string;
 
   @ApiProperty(moneyOpts)
   @IsNumberString({ no_symbols: true })
+  @Matches(/^\d+$/, integerCentsMsg)
   yearlyCutoffCents!: string;
 
   @ApiPropertyOptional(moneyOpts)
   @IsOptional()
   @IsNumberString({ no_symbols: true })
+  @Matches(/^\d+$/, integerCentsMsg)
   monthlyWarningCents?: string | null;
 
   @ApiPropertyOptional(moneyOpts)
   @IsOptional()
   @IsNumberString({ no_symbols: true })
+  @Matches(/^\d+$/, integerCentsMsg)
   monthlyCutoffCents?: string | null;
 
   @ApiPropertyOptional(moneyOpts)
   @IsOptional()
   @IsNumberString({ no_symbols: true })
+  @Matches(/^\d+$/, integerCentsMsg)
   weeklyWarningCents?: string | null;
 
   @ApiPropertyOptional(moneyOpts)
   @IsOptional()
   @IsNumberString({ no_symbols: true })
+  @Matches(/^\d+$/, integerCentsMsg)
   weeklyCutoffCents?: string | null;
 
   @ApiPropertyOptional(moneyOpts)
   @IsOptional()
   @IsNumberString({ no_symbols: true })
+  @Matches(/^\d+$/, integerCentsMsg)
   dailyWarningCents?: string | null;
 
   @ApiPropertyOptional(moneyOpts)
   @IsOptional()
   @IsNumberString({ no_symbols: true })
+  @Matches(/^\d+$/, integerCentsMsg)
   dailyCutoffCents?: string | null;
 }
 

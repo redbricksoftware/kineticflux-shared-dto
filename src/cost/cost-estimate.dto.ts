@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsArray, IsObject, IsOptional, IsString, Matches, ValidateNested } from 'class-validator';
 import type { FlowGraph } from '../runs/flow.entity.js';
 
 export class CostEstimateRequestDTO {
@@ -34,14 +34,17 @@ export class CostEstimateVertexDTO {
 
   @ApiProperty({ description: 'numeric(12,6)-stringified low USD' })
   @IsString()
+  @Matches(/^\d+(\.\d+)?$/, { message: 'lowUsd must be a non-negative decimal string (e.g. "0.000001")' })
   lowUsd!: string;
 
   @ApiProperty({ description: 'numeric(12,6)-stringified expected USD' })
   @IsString()
+  @Matches(/^\d+(\.\d+)?$/, { message: 'expectedUsd must be a non-negative decimal string (e.g. "0.000002")' })
   expectedUsd!: string;
 
   @ApiProperty({ description: 'numeric(12,6)-stringified high USD' })
   @IsString()
+  @Matches(/^\d+(\.\d+)?$/, { message: 'highUsd must be a non-negative decimal string (e.g. "0.000003")' })
   highUsd!: string;
 
   @ApiProperty({ nullable: true })
@@ -100,14 +103,17 @@ export class CostEstimateVertexDTO {
 export class CostEstimateTotalsDTO {
   @ApiProperty()
   @IsString()
+  @Matches(/^\d+(\.\d+)?$/, { message: 'lowUsd must be a non-negative decimal string (e.g. "0.01")' })
   lowUsd!: string;
 
   @ApiProperty()
   @IsString()
+  @Matches(/^\d+(\.\d+)?$/, { message: 'expectedUsd must be a non-negative decimal string (e.g. "0.02")' })
   expectedUsd!: string;
 
   @ApiProperty()
   @IsString()
+  @Matches(/^\d+(\.\d+)?$/, { message: 'highUsd must be a non-negative decimal string (e.g. "0.03")' })
   highUsd!: string;
 }
 

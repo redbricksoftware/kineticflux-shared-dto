@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsNumberString, IsOptional, IsString, Length, Matches, } from 'class-validator';
 const moneyOpts = { description: 'Money amount in integer cents (BIGINT-safe string).', type: String, example: '10000000' };
+const integerCentsMsg = { message: 'must be a whole-number string (digits only, e.g. "10000000")' };
 export class UpdateOrgBudgetConfigDTO {
     yearlyWarningCents;
     yearlyCutoffCents;
@@ -23,47 +24,55 @@ export class UpdateOrgBudgetConfigDTO {
 __decorate([
     ApiProperty(moneyOpts),
     IsNumberString({ no_symbols: true }),
+    Matches(/^\d+$/, integerCentsMsg),
     __metadata("design:type", String)
 ], UpdateOrgBudgetConfigDTO.prototype, "yearlyWarningCents", void 0);
 __decorate([
     ApiProperty(moneyOpts),
     IsNumberString({ no_symbols: true }),
+    Matches(/^\d+$/, integerCentsMsg),
     __metadata("design:type", String)
 ], UpdateOrgBudgetConfigDTO.prototype, "yearlyCutoffCents", void 0);
 __decorate([
     ApiPropertyOptional(moneyOpts),
     IsOptional(),
     IsNumberString({ no_symbols: true }),
+    Matches(/^\d+$/, integerCentsMsg),
     __metadata("design:type", Object)
 ], UpdateOrgBudgetConfigDTO.prototype, "monthlyWarningCents", void 0);
 __decorate([
     ApiPropertyOptional(moneyOpts),
     IsOptional(),
     IsNumberString({ no_symbols: true }),
+    Matches(/^\d+$/, integerCentsMsg),
     __metadata("design:type", Object)
 ], UpdateOrgBudgetConfigDTO.prototype, "monthlyCutoffCents", void 0);
 __decorate([
     ApiPropertyOptional(moneyOpts),
     IsOptional(),
     IsNumberString({ no_symbols: true }),
+    Matches(/^\d+$/, integerCentsMsg),
     __metadata("design:type", Object)
 ], UpdateOrgBudgetConfigDTO.prototype, "weeklyWarningCents", void 0);
 __decorate([
     ApiPropertyOptional(moneyOpts),
     IsOptional(),
     IsNumberString({ no_symbols: true }),
+    Matches(/^\d+$/, integerCentsMsg),
     __metadata("design:type", Object)
 ], UpdateOrgBudgetConfigDTO.prototype, "weeklyCutoffCents", void 0);
 __decorate([
     ApiPropertyOptional(moneyOpts),
     IsOptional(),
     IsNumberString({ no_symbols: true }),
+    Matches(/^\d+$/, integerCentsMsg),
     __metadata("design:type", Object)
 ], UpdateOrgBudgetConfigDTO.prototype, "dailyWarningCents", void 0);
 __decorate([
     ApiPropertyOptional(moneyOpts),
     IsOptional(),
     IsNumberString({ no_symbols: true }),
+    Matches(/^\d+$/, integerCentsMsg),
     __metadata("design:type", Object)
 ], UpdateOrgBudgetConfigDTO.prototype, "dailyCutoffCents", void 0);
 export class OrgBudgetConfigDTO {

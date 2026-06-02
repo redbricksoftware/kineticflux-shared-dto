@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsArray, IsObject, IsOptional, IsString, Matches, ValidateNested } from 'class-validator';
 export class CostEstimateRequestDTO {
     flowData;
     sampleSizesByVertexId;
@@ -69,16 +69,19 @@ __decorate([
 __decorate([
     ApiProperty({ description: 'numeric(12,6)-stringified low USD' }),
     IsString(),
+    Matches(/^\d+(\.\d+)?$/, { message: 'lowUsd must be a non-negative decimal string (e.g. "0.000001")' }),
     __metadata("design:type", String)
 ], CostEstimateVertexDTO.prototype, "lowUsd", void 0);
 __decorate([
     ApiProperty({ description: 'numeric(12,6)-stringified expected USD' }),
     IsString(),
+    Matches(/^\d+(\.\d+)?$/, { message: 'expectedUsd must be a non-negative decimal string (e.g. "0.000002")' }),
     __metadata("design:type", String)
 ], CostEstimateVertexDTO.prototype, "expectedUsd", void 0);
 __decorate([
     ApiProperty({ description: 'numeric(12,6)-stringified high USD' }),
     IsString(),
+    Matches(/^\d+(\.\d+)?$/, { message: 'highUsd must be a non-negative decimal string (e.g. "0.000003")' }),
     __metadata("design:type", String)
 ], CostEstimateVertexDTO.prototype, "highUsd", void 0);
 __decorate([
@@ -152,16 +155,19 @@ export class CostEstimateTotalsDTO {
 __decorate([
     ApiProperty(),
     IsString(),
+    Matches(/^\d+(\.\d+)?$/, { message: 'lowUsd must be a non-negative decimal string (e.g. "0.01")' }),
     __metadata("design:type", String)
 ], CostEstimateTotalsDTO.prototype, "lowUsd", void 0);
 __decorate([
     ApiProperty(),
     IsString(),
+    Matches(/^\d+(\.\d+)?$/, { message: 'expectedUsd must be a non-negative decimal string (e.g. "0.02")' }),
     __metadata("design:type", String)
 ], CostEstimateTotalsDTO.prototype, "expectedUsd", void 0);
 __decorate([
     ApiProperty(),
     IsString(),
+    Matches(/^\d+(\.\d+)?$/, { message: 'highUsd must be a non-negative decimal string (e.g. "0.03")' }),
     __metadata("design:type", String)
 ], CostEstimateTotalsDTO.prototype, "highUsd", void 0);
 export class CostEstimateResponseDTO {
