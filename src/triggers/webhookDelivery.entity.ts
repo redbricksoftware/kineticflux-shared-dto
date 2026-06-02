@@ -13,6 +13,7 @@ import { Flow } from '../runs/flow.entity.js';
 import { FlowRun } from '../runs/flowRun.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum.js';
+import { WebhookDirectionENUM } from '../shared/enums/webhookDirection.enum.js';
 import { Trigger } from './trigger.entity.js';
 
 /**
@@ -192,10 +193,16 @@ export class WebhookDelivery {
 
   @ApiProperty({
     description: 'Whether this delivery is inbound (trigger ingress) or outbound (terminal notification)',
-    example: 'inbound',
-    enum: ['inbound', 'outbound'],
-    type: String,
+    enum: WebhookDirectionENUM,
+    enumName: 'WebhookDirectionENUM',
+    example: WebhookDirectionENUM.INBOUND,
   })
-  @Column({ type: 'varchar', length: 10, nullable: false, default: 'inbound' })
-  direction: 'inbound' | 'outbound';
+  @Column({
+    type: 'enum',
+    enum: WebhookDirectionENUM,
+    enumName: 'webhook_direction_enum',
+    nullable: false,
+    default: WebhookDirectionENUM.INBOUND,
+  })
+  direction: WebhookDirectionENUM;
 }

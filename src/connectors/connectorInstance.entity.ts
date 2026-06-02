@@ -43,6 +43,11 @@ export class ConnectorInstance {
     type: String,
     format: 'uuid',
   })
+  // N12: retained — NOT redundant with the composite IX_connector_instances_org_connector.
+  // connectorId is that composite's SECOND column, so the composite cannot serve
+  // connectorId-only access. This standalone index backs the FK to connectors
+  // (onDelete: RESTRICT delete-check) and catalog-side "instances binding to
+  // connector X" lookups.
   @Index()
   @Column({ type: 'uuid', nullable: false })
   connectorId: string;

@@ -242,7 +242,7 @@ __decorate([
         enumName: 'VertexResultStatusENUM',
         example: VertexResultStatusENUM.BUILT,
     }),
-    Column({ type: 'enum', enum: VertexResultStatusENUM, nullable: false }),
+    Column({ type: 'enum', enum: VertexResultStatusENUM, enumName: 'vertex_result_status_enum', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "status", void 0);
 __decorate([

@@ -81,7 +81,7 @@ __decorate([
         enumName: 'SecretKindENUM',
         example: SecretKindENUM.OAUTH_TOKEN,
     }),
-    Column({ type: 'enum', enum: SecretKindENUM, nullable: false }),
+    Column({ type: 'enum', enum: SecretKindENUM, enumName: 'secret_kind_enum', nullable: false }),
     __metadata("design:type", String)
 ], SecretRef.prototype, "kind", void 0);
 __decorate([

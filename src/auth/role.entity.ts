@@ -40,7 +40,7 @@ export class Role {
     nullable: true,
     description: 'Stable enum identifier for built-in roles. Null for custom roles.',
   })
-  @Column({ type: 'enum', enum: RoleENUM, nullable: true })
+  @Column({ type: 'enum', enum: RoleENUM, enumName: 'role_enum', nullable: true })
   roleENUM: RoleENUM | null;
 
   @OneToMany(() => RolePermission, (entity) => entity.role)

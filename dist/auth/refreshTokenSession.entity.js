@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Column, Entity, Index, JoinColumn, ManyToOne, RelationId } from 'typeorm';
+import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { User } from './user.entity.js';
@@ -26,6 +26,10 @@ let RefreshTokenSession = class RefreshTokenSession {
     lastUsed;
     expiresAt;
     user;
+    // M16: a real, writable @Column (was a read-only @RelationId). The physical
+    // `userId` FK column is the same one the @JoinColumn above binds to, so this
+    // is ORM-metadata-only — no DDL change. Mirrors the RolePermission house
+    // pattern and lets the auth service set/filter userId directly.
     userId;
     standardFields;
 };
@@ -84,7 +88,6 @@ __decorate([
     __metadata("design:type", Date)
 ], RefreshTokenSession.prototype, "expiresAt", void 0);
 __decorate([
-    Index('idx_refresh_token_sessions_user_id'),
     ManyToOne(() => User, { nullable: false, onDelete: 'CASCADE' }),
     JoinColumn({ name: 'userId', referencedColumnName: 'userId' }),
     __metadata("design:type", Object)
@@ -96,7 +99,8 @@ __decorate([
         type: String,
         format: 'uuid',
     }),
-    RelationId((thisEntity) => thisEntity.user),
+    Index('idx_refresh_token_sessions_user_id'),
+    Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], RefreshTokenSession.prototype, "userId", void 0);
 __decorate([

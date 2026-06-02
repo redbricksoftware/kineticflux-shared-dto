@@ -81,5 +81,8 @@ ImpersonationSession = __decorate([
     Index('idx_imp_session_admin_active', ['adminUserId'], { where: '"endedAt" IS NULL' }),
     Index('idx_imp_session_admin_started', ['adminUserId', 'startedAt']),
     Index('idx_imp_session_target_org_started', ['targetOrgId', 'startedAt'])
+    // L17: backs the "impersonations OF this user, over time" compliance/audit query.
+    ,
+    Index('idx_imp_session_target_started', ['targetUserId', 'startedAt'])
 ], ImpersonationSession);
 export { ImpersonationSession };

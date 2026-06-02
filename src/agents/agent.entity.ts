@@ -16,6 +16,8 @@ import { AgentStatusENUM } from '../shared/enums/agent-status.enum.js';
 import { uuidv7 } from '../shared/uuid.js';
 
 @Entity('agents')
+// L17: no standalone @Index on organizationId — the composite
+// (organizationId, status) below serves org-only lookups via its leftmost prefix.
 @Index(['organizationId', 'status'])
 @Index(['status'])
 export class Agent extends StandardFields {
@@ -46,8 +48,8 @@ export class Agent extends StandardFields {
   @ApiPropertyOptional()
   description?: string | null;
 
-  @Column({ type: 'enum', enum: AgentStatusENUM })
-  @ApiProperty({ enum: AgentStatusENUM })
+  @Column({ type: 'enum', enum: AgentStatusENUM, enumName: 'agent_status_enum' })
+  @ApiProperty({ enum: AgentStatusENUM, enumName: 'AgentStatusENUM' })
   status!: AgentStatusENUM;
 
   @Column({ type: 'text', nullable: true })

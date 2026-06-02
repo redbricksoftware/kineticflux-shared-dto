@@ -92,11 +92,11 @@ export class FlowRun {
   trigger: Relation<Trigger> | null;
 
   @ApiProperty({ enum: RunStatusENUM, enumName: 'RunStatusENUM', description: 'Current run lifecycle status', example: RunStatusENUM.QUEUED })
-  @Column({ type: 'enum', enum: RunStatusENUM, nullable: false })
+  @Column({ type: 'enum', enum: RunStatusENUM, enumName: 'run_status_enum', nullable: false })
   status: RunStatusENUM;
 
   @ApiProperty({ enum: RunTriggerENUM, enumName: 'RunTriggerENUM', description: 'How this run was initiated', example: RunTriggerENUM.API })
-  @Column({ type: 'enum', enum: RunTriggerENUM, nullable: false })
+  @Column({ type: 'enum', enum: RunTriggerENUM, enumName: 'run_trigger_enum', nullable: false })
   triggeredBy: RunTriggerENUM;
 
   @ApiProperty({ description: 'User id that initiated this run; null for system-triggered runs', example: null, type: String, format: 'uuid', nullable: true })
@@ -109,11 +109,11 @@ export class FlowRun {
   actorUser: Relation<User> | null;
 
   @ApiProperty({ enum: RunPriorityTierENUM, enumName: 'RunPriorityTierENUM', description: 'Priority queue tier for this run', example: RunPriorityTierENUM.DEFAULT })
-  @Column({ type: 'enum', enum: RunPriorityTierENUM, nullable: false })
+  @Column({ type: 'enum', enum: RunPriorityTierENUM, enumName: 'run_priority_tier_enum', nullable: false })
   priorityTier: RunPriorityTierENUM;
 
   @ApiProperty({ enum: FlowRunKindENUM, enumName: 'FlowRunKindENUM', description: 'FULL = whole graph; PARTIAL = a subgraph rooted at targetVertexId', example: FlowRunKindENUM.FULL })
-  @Column({ type: 'enum', enum: FlowRunKindENUM, nullable: false, default: FlowRunKindENUM.FULL })
+  @Column({ type: 'enum', enum: FlowRunKindENUM, enumName: 'flow_run_kind_enum', nullable: false, default: FlowRunKindENUM.FULL })
   kind: FlowRunKindENUM;
 
   @ApiProperty({ description: 'Vertex id that is the target of a PARTIAL run; null for FULL runs', example: null, type: String, nullable: true })

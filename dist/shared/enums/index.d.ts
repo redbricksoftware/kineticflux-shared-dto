@@ -12,6 +12,7 @@ export * from './secretKind.enum.js';
 export * from './secretRefMigrationState.enum.js';
 export * from './templateScope.enum.js';
 export * from './trigger.enum.js';
+export * from './webhookDirection.enum.js';
 export * from '../../assist/assist-message-role.enum.js';
 export * from '../../assist/assist-tool-name.enum.js';
 export * from './assistMode.enum.js';

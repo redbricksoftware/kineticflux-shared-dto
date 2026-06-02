@@ -92,8 +92,13 @@ __decorate([
         enumName: 'ConnectorAuthTypeENUM',
         isArray: true,
         example: [ConnectorAuthTypeENUM.BOT_TOKEN],
-    }),
-    Column({ type: 'text', array: true, nullable: false, default: [] }),
+    })
+    // H8: no column DEFAULT. allowedAuthTypes must be explicitly supplied and is
+    // always non-empty (CreateCatalogConnectorDTO enforces @ArrayMinSize(1)). The
+    // former `default: []` silently allowed rows with no auth types. ConnectorSeed
+    // supplies it on every row.
+    ,
+    Column({ type: 'text', array: true, nullable: false }),
     __metadata("design:type", Array)
 ], Connector.prototype, "allowedAuthTypes", void 0);
 __decorate([

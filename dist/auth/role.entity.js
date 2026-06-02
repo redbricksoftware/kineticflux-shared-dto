@@ -59,7 +59,7 @@ __decorate([
         nullable: true,
         description: 'Stable enum identifier for built-in roles. Null for custom roles.',
     }),
-    Column({ type: 'enum', enum: RoleENUM, nullable: true }),
+    Column({ type: 'enum', enum: RoleENUM, enumName: 'role_enum', nullable: true }),
     __metadata("design:type", Object)
 ], Role.prototype, "roleENUM", void 0);
 __decorate([

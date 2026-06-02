@@ -7,8 +7,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { Column, CreateDateColumn, Entity, Unique, UpdateDateColumn, } from 'typeorm';
+import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, Unique, UpdateDateColumn, } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { Trigger } from './trigger.entity.js';
 let TriggerPollCursor = class TriggerPollCursor {
     // PK strategy standardized onto uuidv7 (same as FlowRun / FlowRunVertexResult)
     // so id generation does not diverge across run-family tables. Previously used
@@ -20,8 +21,13 @@ let TriggerPollCursor = class TriggerPollCursor {
     id;
     // DB-internal; not in API responses
     triggerId;
+    // L18: real FK to triggers with cascade delete — a poll cursor is meaningless
+    // without its trigger; deleting the trigger removes the cursor. Previously
+    // triggerId was an unconstrained uuid column (orphan risk).
+    trigger;
     // DB-internal; not in API responses
     cursorValue;
+    // L18: index the org filter used by the org-scoped poll-cursor sweeps.
     // DB-internal; not in API responses
     organizationId;
     // timestamptz to match the Agent reference shape; bare @CreateDateColumn
@@ -40,10 +46,16 @@ __decorate([
     __metadata("design:type", String)
 ], TriggerPollCursor.prototype, "triggerId", void 0);
 __decorate([
+    ManyToOne(() => Trigger, { onDelete: 'CASCADE' }),
+    JoinColumn({ name: 'triggerId', referencedColumnName: 'triggerId' }),
+    __metadata("design:type", Object)
+], TriggerPollCursor.prototype, "trigger", void 0);
+__decorate([
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], TriggerPollCursor.prototype, "cursorValue", void 0);
 __decorate([
+    Index(),
     Column({ type: 'uuid' }),
     __metadata("design:type", String)
 ], TriggerPollCursor.prototype, "organizationId", void 0);

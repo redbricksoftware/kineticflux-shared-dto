@@ -1,5 +1,5 @@
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Column, Entity, Index, JoinColumn, ManyToOne, Relation, RelationId } from 'typeorm';
+import { Column, Entity, Index, JoinColumn, ManyToOne, Relation } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { User } from './user.entity.js';
@@ -60,18 +60,22 @@ export class RefreshTokenSession {
   @Column({ type: 'timestamptz', nullable: false })
   expiresAt: Date;
 
-  @Index('idx_refresh_token_sessions_user_id')
   @ManyToOne(() => User, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId', referencedColumnName: 'userId' })
   user: Relation<User>;
 
+  // M16: a real, writable @Column (was a read-only @RelationId). The physical
+  // `userId` FK column is the same one the @JoinColumn above binds to, so this
+  // is ORM-metadata-only — no DDL change. Mirrors the RolePermission house
+  // pattern and lets the auth service set/filter userId directly.
   @ApiProperty({
     description: 'UUID of the user who owns this session.',
     example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
     type: String,
     format: 'uuid',
   })
-  @RelationId((thisEntity: RefreshTokenSession) => thisEntity.user)
+  @Index('idx_refresh_token_sessions_user_id')
+  @Column({ type: 'uuid', nullable: false })
   userId: string;
 
   @Column(() => StandardFields, { prefix: false })

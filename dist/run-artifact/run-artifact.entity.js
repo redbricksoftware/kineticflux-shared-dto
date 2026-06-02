@@ -221,6 +221,6 @@ __decorate([
 RunArtifact = __decorate([
     Index('run_artifact_org_run_idx', ['organizationId', 'flowRunId']),
     Index('run_artifact_org_created_idx', ['organizationId', 'createdAt']),
-    Entity('run_artifact')
+    Entity('run_artifacts')
 ], RunArtifact);
 export { RunArtifact };

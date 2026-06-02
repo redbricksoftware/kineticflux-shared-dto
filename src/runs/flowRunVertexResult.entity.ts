@@ -195,7 +195,7 @@ export class FlowRunVertexResult {
     enumName: 'VertexResultStatusENUM',
     example: VertexResultStatusENUM.BUILT,
   })
-  @Column({ type: 'enum', enum: VertexResultStatusENUM, nullable: false })
+  @Column({ type: 'enum', enum: VertexResultStatusENUM, enumName: 'vertex_result_status_enum', nullable: false })
   status: VertexResultStatusENUM;
 
   @ApiPropertyOptional({

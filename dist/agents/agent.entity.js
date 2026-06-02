@@ -76,8 +76,8 @@ __decorate([
     __metadata("design:type", Object)
 ], Agent.prototype, "description", void 0);
 __decorate([
-    Column({ type: 'enum', enum: AgentStatusENUM }),
-    ApiProperty({ enum: AgentStatusENUM }),
+    Column({ type: 'enum', enum: AgentStatusENUM, enumName: 'agent_status_enum' }),
+    ApiProperty({ enum: AgentStatusENUM, enumName: 'AgentStatusENUM' }),
     __metadata("design:type", String)
 ], Agent.prototype, "status", void 0);
 __decorate([
@@ -128,7 +128,10 @@ __decorate([
     __metadata("design:type", Object)
 ], Agent.prototype, "tokenLookupKey", void 0);
 Agent = __decorate([
-    Entity('agents'),
+    Entity('agents')
+    // L17: no standalone @Index on organizationId — the composite
+    // (organizationId, status) below serves org-only lookups via its leftmost prefix.
+    ,
     Index(['organizationId', 'status']),
     Index(['status'])
 ], Agent);

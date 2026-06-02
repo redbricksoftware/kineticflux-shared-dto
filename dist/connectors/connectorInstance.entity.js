@@ -69,7 +69,13 @@ __decorate([
         example: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
         type: String,
         format: 'uuid',
-    }),
+    })
+    // N12: retained — NOT redundant with the composite IX_connector_instances_org_connector.
+    // connectorId is that composite's SECOND column, so the composite cannot serve
+    // connectorId-only access. This standalone index backs the FK to connectors
+    // (onDelete: RESTRICT delete-check) and catalog-side "instances binding to
+    // connector X" lookups.
+    ,
     Index(),
     Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)

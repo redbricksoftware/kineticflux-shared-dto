@@ -143,12 +143,12 @@ __decorate([
 ], FlowRun.prototype, "trigger", void 0);
 __decorate([
     ApiProperty({ enum: RunStatusENUM, enumName: 'RunStatusENUM', description: 'Current run lifecycle status', example: RunStatusENUM.QUEUED }),
-    Column({ type: 'enum', enum: RunStatusENUM, nullable: false }),
+    Column({ type: 'enum', enum: RunStatusENUM, enumName: 'run_status_enum', nullable: false }),
     __metadata("design:type", String)
 ], FlowRun.prototype, "status", void 0);
 __decorate([
     ApiProperty({ enum: RunTriggerENUM, enumName: 'RunTriggerENUM', description: 'How this run was initiated', example: RunTriggerENUM.API }),
-    Column({ type: 'enum', enum: RunTriggerENUM, nullable: false }),
+    Column({ type: 'enum', enum: RunTriggerENUM, enumName: 'run_trigger_enum', nullable: false }),
     __metadata("design:type", String)
 ], FlowRun.prototype, "triggeredBy", void 0);
 __decorate([
@@ -164,12 +164,12 @@ __decorate([
 ], FlowRun.prototype, "actorUser", void 0);
 __decorate([
     ApiProperty({ enum: RunPriorityTierENUM, enumName: 'RunPriorityTierENUM', description: 'Priority queue tier for this run', example: RunPriorityTierENUM.DEFAULT }),
-    Column({ type: 'enum', enum: RunPriorityTierENUM, nullable: false }),
+    Column({ type: 'enum', enum: RunPriorityTierENUM, enumName: 'run_priority_tier_enum', nullable: false }),
     __metadata("design:type", String)
 ], FlowRun.prototype, "priorityTier", void 0);
 __decorate([
     ApiProperty({ enum: FlowRunKindENUM, enumName: 'FlowRunKindENUM', description: 'FULL = whole graph; PARTIAL = a subgraph rooted at targetVertexId', example: FlowRunKindENUM.FULL }),
-    Column({ type: 'enum', enum: FlowRunKindENUM, nullable: false, default: FlowRunKindENUM.FULL }),
+    Column({ type: 'enum', enum: FlowRunKindENUM, enumName: 'flow_run_kind_enum', nullable: false, default: FlowRunKindENUM.FULL }),
     __metadata("design:type", String)
 ], FlowRun.prototype, "kind", void 0);
 __decorate([

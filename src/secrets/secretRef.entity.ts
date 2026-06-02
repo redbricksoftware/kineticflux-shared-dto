@@ -74,7 +74,7 @@ export class SecretRef {
     enumName: 'SecretKindENUM',
     example: SecretKindENUM.OAUTH_TOKEN,
   })
-  @Column({ type: 'enum', enum: SecretKindENUM, nullable: false })
+  @Column({ type: 'enum', enum: SecretKindENUM, enumName: 'secret_kind_enum', nullable: false })
   kind: SecretKindENUM;
 
   // Vault-routing internals — never serialized in responses.

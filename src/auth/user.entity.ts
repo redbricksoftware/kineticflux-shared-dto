@@ -22,7 +22,9 @@ export class User {
     type: String,
     format: 'email',
   })
-  @Index()
+  // Unique (H12): the login identifier must be unique across users. Was a
+  // non-unique @Index, which allowed duplicate-account races on signup.
+  @Index({ unique: true })
   @Column({ nullable: false })
   emailOrUserName: string;
 
@@ -65,6 +67,7 @@ export class User {
     example: '110248495614130842360',
     type: String,
   })
+  @Index()
   @Column({ nullable: true })
   googleUserId?: string;
 
@@ -73,6 +76,7 @@ export class User {
     example: '001234.abcdef1234567890.0123',
     type: String,
   })
+  @Index()
   @Column({ nullable: true })
   appleUserId?: string;
 
@@ -81,6 +85,7 @@ export class User {
     example: '10218409123456789',
     type: String,
   })
+  @Index()
   @Column({ nullable: true })
   facebookUserId?: string;
 

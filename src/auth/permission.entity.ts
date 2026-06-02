@@ -38,7 +38,7 @@ export class Permission {
     description: 'Stable enum identifier for the permission. Unique across all permissions.',
   })
   @Index({ unique: true })
-  @Column({ type: 'enum', enum: PermissionENUM, nullable: false })
+  @Column({ type: 'enum', enum: PermissionENUM, enumName: 'permission_enum', nullable: false })
   permissionENUM: PermissionENUM;
 
   @OneToMany(() => RolePermission, (entity) => entity.permission)

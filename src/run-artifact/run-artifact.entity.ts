@@ -35,7 +35,7 @@ import { DestinationKindENUM } from '../shared/enums/destination-kind.enum.js';
  */
 @Index('run_artifact_org_run_idx', ['organizationId', 'flowRunId'])
 @Index('run_artifact_org_created_idx', ['organizationId', 'createdAt'])
-@Entity('run_artifact')
+@Entity('run_artifacts')
 export class RunArtifact {
   @ApiProperty({
     description: 'Artifact primary key (UUID v7).',

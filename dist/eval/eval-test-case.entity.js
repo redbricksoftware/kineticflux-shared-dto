@@ -12,6 +12,13 @@ import { Column, CreateDateColumn, Entity, Index, OneToMany, PrimaryColumn, Upda
 import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum.js';
 import { EvalTestCaseTool } from './eval-test-case-tool.entity.js';
 let EvalTestCase = class EvalTestCase {
+    // PK strategy (M24): eval-svc generates ids application-side via `uuidv7()`
+    // (see eval-svc test-cases.service.ts `const id = uuidv7()`) and registers its
+    // OWN local TestCaseEntity for schema/migrations — this shared-dto class is a
+    // CONTRACT type, not a live TypeORM entity in any DB. We deliberately keep a
+    // bare `@PrimaryColumn` here (no DB-side `DEFAULT uuidv7()`): adding one would
+    // demand the `pg_uuidv7` extension in the eval DB for a default that never
+    // fires, so `@PrimaryUuidV7Column` is intentionally NOT used. See N7.
     id;
     name;
     description;
@@ -45,8 +52,8 @@ __decorate([
     __metadata("design:type", Object)
 ], EvalTestCase.prototype, "description", void 0);
 __decorate([
-    ApiProperty({ enum: EvalInputTypeENUM }),
-    Column({ type: 'enum', enum: EvalInputTypeENUM }),
+    ApiProperty({ enum: EvalInputTypeENUM, enumName: 'EvalInputTypeENUM' }),
+    Column({ type: 'enum', enum: EvalInputTypeENUM, enumName: 'eval_input_type_enum' }),
     __metadata("design:type", String)
 ], EvalTestCase.prototype, "inputType", void 0);
 __decorate([

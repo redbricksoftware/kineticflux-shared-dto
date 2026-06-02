@@ -9,6 +9,7 @@ import {
 } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 
 @Entity('org_vault_recovery_shares')
 @Index(['organizationId', 'shareIndex'])
@@ -73,12 +74,12 @@ export class OrgVaultRecoveryShare {
   // NOTE: NO encryptedShare COLUMN. The plaintext share is delivered exactly
   // once in the /initialize response and never stored. See spec §7.2.
 
+  // M23: standardize onto the embedded StandardFields audit block, replacing the
+  // bespoke `createdAt` column. createdDate is the createdAt successor.
   @ApiProperty({
-    description: 'ISO datetime when the share record was created.',
-    example: '2026-05-10T12:00:00.000Z',
-    type: String,
-    format: 'date-time',
+    description: 'Standard audit fields (createdDate, updatedDate, deletedDate, modifiedByUser).',
+    type: () => StandardFields,
   })
-  @Column({ type: 'timestamptz', nullable: false, default: () => 'NOW()' })
-  createdAt: Date;
+  @Column(() => StandardFields, { prefix: false })
+  standardFields: StandardFields;
 }

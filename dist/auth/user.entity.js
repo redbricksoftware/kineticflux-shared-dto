@@ -54,8 +54,11 @@ __decorate([
         example: 'jane@acme.com',
         type: String,
         format: 'email',
-    }),
-    Index(),
+    })
+    // Unique (H12): the login identifier must be unique across users. Was a
+    // non-unique @Index, which allowed duplicate-account races on signup.
+    ,
+    Index({ unique: true }),
     Column({ nullable: false }),
     __metadata("design:type", String)
 ], User.prototype, "emailOrUserName", void 0);
@@ -102,6 +105,7 @@ __decorate([
         example: '110248495614130842360',
         type: String,
     }),
+    Index(),
     Column({ nullable: true }),
     __metadata("design:type", String)
 ], User.prototype, "googleUserId", void 0);
@@ -111,6 +115,7 @@ __decorate([
         example: '001234.abcdef1234567890.0123',
         type: String,
     }),
+    Index(),
     Column({ nullable: true }),
     __metadata("design:type", String)
 ], User.prototype, "appleUserId", void 0);
@@ -120,6 +125,7 @@ __decorate([
         example: '10218409123456789',
         type: String,
     }),
+    Index(),
     Column({ nullable: true }),
     __metadata("design:type", String)
 ], User.prototype, "facebookUserId", void 0);

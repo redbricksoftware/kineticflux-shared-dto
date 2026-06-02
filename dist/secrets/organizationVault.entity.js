@@ -11,6 +11,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Column, Entity, Index, JoinColumn, OneToOne, Unique, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 import { OrgVaultStatusENUM } from '../shared/enums/orgVaultStatus.enum.js';
 let OrganizationVault = class OrganizationVault {
     orgVaultId;
@@ -25,7 +26,11 @@ let OrganizationVault = class OrganizationVault {
     pendingCanaryCiphertext;
     pendingKekVersion;
     rotatedAt;
-    createdAt;
+    // M23: standardize onto the embedded StandardFields audit block (createdDate,
+    // updatedDate, deletedDate, modifiedByUser) like every other svc entity,
+    // replacing the bespoke `createdAt` column. createdDate is the createdAt
+    // successor.
+    standardFields;
 };
 __decorate([
     ApiProperty({
@@ -152,14 +157,12 @@ __decorate([
 ], OrganizationVault.prototype, "rotatedAt", void 0);
 __decorate([
     ApiProperty({
-        description: 'ISO datetime when the vault record was created.',
-        example: '2026-05-10T12:00:00.000Z',
-        type: String,
-        format: 'date-time',
+        description: 'Standard audit fields (createdDate, updatedDate, deletedDate, modifiedByUser).',
+        type: () => StandardFields,
     }),
-    Column({ type: 'timestamptz', nullable: false, default: () => 'NOW()' }),
-    __metadata("design:type", Date)
-], OrganizationVault.prototype, "createdAt", void 0);
+    Column(() => StandardFields, { prefix: false }),
+    __metadata("design:type", StandardFields)
+], OrganizationVault.prototype, "standardFields", void 0);
 OrganizationVault = __decorate([
     Unique('UQ_organization_vaults_org', ['organizationId']),
     Entity('organization_vaults')

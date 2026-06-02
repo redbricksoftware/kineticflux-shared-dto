@@ -16,6 +16,13 @@ import { EvalTestCaseTool } from './eval-test-case-tool.entity.js';
 @Index('IDX_test_cases_name', ['name'], { unique: true })
 @Index('IDX_test_cases_enabled_tags', ['enabled', 'tags'])
 export class EvalTestCase {
+  // PK strategy (M24): eval-svc generates ids application-side via `uuidv7()`
+  // (see eval-svc test-cases.service.ts `const id = uuidv7()`) and registers its
+  // OWN local TestCaseEntity for schema/migrations — this shared-dto class is a
+  // CONTRACT type, not a live TypeORM entity in any DB. We deliberately keep a
+  // bare `@PrimaryColumn` here (no DB-side `DEFAULT uuidv7()`): adding one would
+  // demand the `pg_uuidv7` extension in the eval DB for a default that never
+  // fires, so `@PrimaryUuidV7Column` is intentionally NOT used. See N7.
   @ApiProperty({ format: 'uuid' })
   @PrimaryColumn({ type: 'uuid' })
   id!: string;
@@ -28,8 +35,8 @@ export class EvalTestCase {
   @Column({ type: 'text', nullable: true })
   description!: string | null;
 
-  @ApiProperty({ enum: EvalInputTypeENUM })
-  @Column({ type: 'enum', enum: EvalInputTypeENUM })
+  @ApiProperty({ enum: EvalInputTypeENUM, enumName: 'EvalInputTypeENUM' })
+  @Column({ type: 'enum', enum: EvalInputTypeENUM, enumName: 'eval_input_type_enum' })
   inputType!: EvalInputTypeENUM;
 
   @ApiProperty({ description: 'JSON object for inputType=JSON, or { text: string } for TEXT', type: 'object', additionalProperties: true })

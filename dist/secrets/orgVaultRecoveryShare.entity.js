@@ -11,6 +11,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 let OrgVaultRecoveryShare = class OrgVaultRecoveryShare {
     shareId;
     organizationId;
@@ -21,7 +22,9 @@ let OrgVaultRecoveryShare = class OrgVaultRecoveryShare {
     holderHint;
     // NOTE: NO encryptedShare COLUMN. The plaintext share is delivered exactly
     // once in the /initialize response and never stored. See spec §7.2.
-    createdAt;
+    // M23: standardize onto the embedded StandardFields audit block, replacing the
+    // bespoke `createdAt` column. createdDate is the createdAt successor.
+    standardFields;
 };
 __decorate([
     ApiProperty({
@@ -87,14 +90,12 @@ __decorate([
 ], OrgVaultRecoveryShare.prototype, "holderHint", void 0);
 __decorate([
     ApiProperty({
-        description: 'ISO datetime when the share record was created.',
-        example: '2026-05-10T12:00:00.000Z',
-        type: String,
-        format: 'date-time',
+        description: 'Standard audit fields (createdDate, updatedDate, deletedDate, modifiedByUser).',
+        type: () => StandardFields,
     }),
-    Column({ type: 'timestamptz', nullable: false, default: () => 'NOW()' }),
-    __metadata("design:type", Date)
-], OrgVaultRecoveryShare.prototype, "createdAt", void 0);
+    Column(() => StandardFields, { prefix: false }),
+    __metadata("design:type", StandardFields)
+], OrgVaultRecoveryShare.prototype, "standardFields", void 0);
 OrgVaultRecoveryShare = __decorate([
     Entity('org_vault_recovery_shares'),
     Index(['organizationId', 'shareIndex']),

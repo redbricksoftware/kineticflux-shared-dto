@@ -5,7 +5,7 @@ import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 
 export type HealthStatus = 'up' | 'down' | 'unknown';
 
-@Entity('platform_health_transition')
+@Entity('platform_health_transitions')
 @Index('idx_health_transition_at', ['atTs'])
 @Index('idx_health_transition_entity_at', ['entityId', 'atTs'])
 @Check(`from_status IN ('up','down','unknown')`)

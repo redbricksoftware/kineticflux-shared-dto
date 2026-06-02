@@ -3,6 +3,7 @@ import { Organization } from '../auth/organization.entity.js';
 import { Flow } from '../runs/flow.entity.js';
 import { FlowRun } from '../runs/flowRun.entity.js';
 import { WebhookDeliveryResultENUM } from '../shared/enums/trigger.enum.js';
+import { WebhookDirectionENUM } from '../shared/enums/webhookDirection.enum.js';
 import { Trigger } from './trigger.entity.js';
 /**
  * Append-only audit row for every webhook ingress hit — accept OR reject.
@@ -49,5 +50,5 @@ export declare class WebhookDelivery {
     latencyMs: number | null;
     /** Capped to 500 chars by the service before insert. */
     errorMessage: string | null;
-    direction: 'inbound' | 'outbound';
+    direction: WebhookDirectionENUM;
 }

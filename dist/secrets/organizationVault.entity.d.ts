@@ -1,5 +1,6 @@
 import { Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 import { OrgVaultStatusENUM } from '../shared/enums/orgVaultStatus.enum.js';
 export declare class OrganizationVault {
     orgVaultId: string;
@@ -14,5 +15,5 @@ export declare class OrganizationVault {
     pendingCanaryCiphertext?: string;
     pendingKekVersion?: number;
     rotatedAt?: Date;
-    createdAt: Date;
+    standardFields: StandardFields;
 }

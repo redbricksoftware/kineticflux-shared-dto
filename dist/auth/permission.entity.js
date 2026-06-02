@@ -56,7 +56,7 @@ __decorate([
         description: 'Stable enum identifier for the permission. Unique across all permissions.',
     }),
     Index({ unique: true }),
-    Column({ type: 'enum', enum: PermissionENUM, nullable: false }),
+    Column({ type: 'enum', enum: PermissionENUM, enumName: 'permission_enum', nullable: false }),
     __metadata("design:type", String)
 ], Permission.prototype, "permissionENUM", void 0);
 __decorate([

@@ -1,5 +1,6 @@
 import { Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
+import { StandardFields } from '../shared/models/standardField.entity.js';
 export declare class OrgVaultRecoveryShare {
     shareId: string;
     organizationId: string;
@@ -8,5 +9,5 @@ export declare class OrgVaultRecoveryShare {
     totalShares: number;
     threshold: number;
     holderHint?: string;
-    createdAt: Date;
+    standardFields: StandardFields;
 }

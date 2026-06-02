@@ -56,7 +56,7 @@ __decorate([
     __metadata("design:type", Date)
 ], PlatformHealthTransition.prototype, "createdAt", void 0);
 PlatformHealthTransition = __decorate([
-    Entity('platform_health_transition'),
+    Entity('platform_health_transitions'),
     Index('idx_health_transition_at', ['atTs']),
     Index('idx_health_transition_entity_at', ['entityId', 'atTs']),
     Check(`from_status IN ('up','down','unknown')`),
