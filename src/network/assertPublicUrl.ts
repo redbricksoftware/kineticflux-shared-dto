@@ -15,6 +15,15 @@ export interface PublicUrlOptions {
  * If `rawUrl` has a bare IPv6 authority (e.g. `http://::1/path`) that `new URL()`
  * rejects, return the same URL with the host wrapped in `[...]`. Returns null when
  * the URL has no scheme separator or the authority is not a bracket-less IPv6 literal.
+ *
+ * Edge case — `[::1]:80` (bracket + port):
+ *   `new URL('http://[::1]:80/path')` IS valid; the bracket form with a port is
+ *   accepted by the WHATWG URL parser without hitting this function. This helper
+ *   only fires when the brackets are absent entirely (e.g. `http://::1/path`).
+ *   The regex matches on 2+ colons, so `host:port` (exactly one colon) is
+ *   correctly passed through unchanged. After wrapping, `parsed.hostname` is
+ *   `[::1]` — the bracket-stripping in `preflight()` normalizes it to `::1`
+ *   before the ipaddr / isBlockedIp check, so the loopback block fires as expected.
  */
 function tryBracketIpv6Authority(rawUrl: string): string | null {
   const schemeMatch = /^([a-z][a-z0-9+.-]*:\/\/)([^/?#]*)(.*)$/i.exec(rawUrl);
