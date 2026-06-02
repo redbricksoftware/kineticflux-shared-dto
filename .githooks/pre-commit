@@ -1,14 +1,21 @@
 #!/usr/bin/env sh
-# Auto-bump the patch version on every commit so each build/run maps to a
-# distinct, traceable package.json version. If the version was already changed
-# manually in this commit (the staged value differs from HEAD), that intentional
-# bump is respected and this hook does nothing. Bypass once with:
+# Auto-bump the patch version when a real code change is staged (i.e. any file
+# under src/ or dist/ is in the staged set). Docs-only, config-only, or hook-only
+# commits do NOT churn the version. If the version was already changed manually in
+# this commit (the staged value differs from HEAD), that intentional bump is
+# respected and this hook does nothing. Bypass once with:
 #   git commit --no-verify
 #
 # Activate after a fresh clone:  npm run hooks:install
 set -e
 PKG="package.json"
 [ -f "$PKG" ] || exit 0
+
+# Only bump when src/ or dist/ files are among the staged changes.
+has_code_change=$(git diff --cached --name-only | grep -E '^(src|dist)/' || true)
+if [ -z "$has_code_change" ]; then
+  exit 0
+fi
 
 read_ver() { grep -m1 '"version"' | sed 's/.*"version": *"\([^"]*\)".*/\1/'; }
 staged_ver=$(git show ":$PKG" 2>/dev/null | read_ver || true)
