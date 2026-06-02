@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsBoolean, IsDefined, IsEnum, IsNumberString, IsOptional, IsString, Length, Matches, ValidateNested, } from 'class-validator';
+import { IsBoolean, IsDefined, IsEnum, IsNumberString, IsOptional, IsString, Length, Matches, MaxLength, ValidateNested, } from 'class-validator';
 import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
 const tokenOpts = { description: 'Integer token count (BIGINT-safe string).', type: String, example: '1000' };
 export class EstimateDTO {
@@ -22,24 +22,28 @@ __decorate([
     ApiProperty(tokenOpts),
     IsDefined(),
     IsNumberString({ no_symbols: true }),
+    MaxLength(18),
     __metadata("design:type", String)
 ], EstimateDTO.prototype, "inputTokens", void 0);
 __decorate([
     ApiProperty(tokenOpts),
     IsDefined(),
     IsNumberString({ no_symbols: true }),
+    MaxLength(18),
     __metadata("design:type", String)
 ], EstimateDTO.prototype, "outputTokens", void 0);
 __decorate([
     ApiPropertyOptional(tokenOpts),
     IsOptional(),
     IsNumberString({ no_symbols: true }),
+    MaxLength(18),
     __metadata("design:type", String)
 ], EstimateDTO.prototype, "cacheWriteTokens", void 0);
 __decorate([
     ApiPropertyOptional(tokenOpts),
     IsOptional(),
     IsNumberString({ no_symbols: true }),
+    MaxLength(18),
     __metadata("design:type", String)
 ], EstimateDTO.prototype, "cacheReadTokens", void 0);
 export class BudgetCheckDTO {
@@ -89,8 +93,8 @@ __decorate([
     __metadata("design:type", Object)
 ], BudgetRemainingDTO.prototype, "month", void 0);
 __decorate([
-    ApiProperty({ description: 'Cents remaining for the yearly cap.', type: String }),
-    __metadata("design:type", String)
+    ApiPropertyOptional({ description: 'Cents remaining for the yearly cap; null if no yearly cap.', type: String, nullable: true }),
+    __metadata("design:type", Object)
 ], BudgetRemainingDTO.prototype, "year", void 0);
 export class BudgetVerdictDTO {
     configured;

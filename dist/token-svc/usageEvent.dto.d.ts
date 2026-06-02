@@ -21,7 +21,6 @@ export declare class UsageEventResponseDTO {
     id: string;
     costCents: string;
     costUsd: string;
-    currency: string;
     balances: UsageBalancesDTO;
 }
 export declare class UsageEventRowDTO {

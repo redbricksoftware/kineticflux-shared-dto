@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsDateString, IsNumberString, IsObject, IsOptional, IsString, MaxLength, } from 'class-validator';
+import { IsDateString, IsNotEmpty, IsNumberString, IsObject, IsOptional, IsString, MaxLength, } from 'class-validator';
 const tokenOpts = { description: 'Integer token count (BIGINT-safe string).', type: String, example: '1000' };
 const moneyOpts = { description: 'Integer cents (BIGINT-safe string).', type: String, example: '12345' };
 export class PostUsageDTO {
@@ -26,6 +26,7 @@ export class PostUsageDTO {
 }
 __decorate([
     ApiProperty({ description: 'Caller-supplied event label (e.g. agent name).', type: String, maxLength: 200, example: 'agent-run' }),
+    IsNotEmpty(),
     IsString(),
     MaxLength(200),
     __metadata("design:type", String)
@@ -44,12 +45,14 @@ __decorate([
 ], PostUsageDTO.prototype, "occurredAt", void 0);
 __decorate([
     ApiProperty({ description: 'LLM vendor slug.', type: String, example: 'anthropic' }),
+    IsNotEmpty(),
     IsString(),
     MaxLength(64),
     __metadata("design:type", String)
 ], PostUsageDTO.prototype, "llm", void 0);
 __decorate([
     ApiProperty({ description: 'Model slug (unique within the LLM).', type: String, example: 'claude-sonnet-4-6' }),
+    IsNotEmpty(),
     IsString(),
     MaxLength(64),
     __metadata("design:type", String)
@@ -57,23 +60,27 @@ __decorate([
 __decorate([
     ApiProperty(tokenOpts),
     IsNumberString({ no_symbols: true }),
+    MaxLength(18),
     __metadata("design:type", String)
 ], PostUsageDTO.prototype, "inputTokens", void 0);
 __decorate([
     ApiProperty(tokenOpts),
     IsNumberString({ no_symbols: true }),
+    MaxLength(18),
     __metadata("design:type", String)
 ], PostUsageDTO.prototype, "outputTokens", void 0);
 __decorate([
     ApiPropertyOptional(tokenOpts),
     IsOptional(),
     IsNumberString({ no_symbols: true }),
+    MaxLength(18),
     __metadata("design:type", String)
 ], PostUsageDTO.prototype, "cacheWriteTokens", void 0);
 __decorate([
     ApiPropertyOptional(tokenOpts),
     IsOptional(),
     IsNumberString({ no_symbols: true }),
+    MaxLength(18),
     __metadata("design:type", String)
 ], PostUsageDTO.prototype, "cacheReadTokens", void 0);
 __decorate([
@@ -115,7 +122,6 @@ export class UsageEventResponseDTO {
     id;
     costCents;
     costUsd;
-    currency;
     balances;
 }
 __decorate([
@@ -127,13 +133,9 @@ __decorate([
     __metadata("design:type", String)
 ], UsageEventResponseDTO.prototype, "costCents", void 0);
 __decorate([
-    ApiProperty({ description: 'Computed cost as a display string in the response currency.', type: String, example: '123.45' }),
+    ApiProperty({ description: 'Computed cost as a display string in USD.', type: String, example: '123.45' }),
     __metadata("design:type", String)
 ], UsageEventResponseDTO.prototype, "costUsd", void 0);
-__decorate([
-    ApiProperty({ description: 'ISO-4217 currency code for cost values.', type: String, example: 'USD' }),
-    __metadata("design:type", String)
-], UsageEventResponseDTO.prototype, "currency", void 0);
 __decorate([
     ApiProperty({ description: 'Refreshed balances after this event.', type: () => UsageBalancesDTO }),
     __metadata("design:type", UsageBalancesDTO)

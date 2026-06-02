@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 // shared-dto/src/cost/platformCostUsage.dto.ts
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsArray, IsInt, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 /**
@@ -49,9 +49,10 @@ __decorate([
     __metadata("design:type", String)
 ], CrossOrgCostRowDTO.prototype, "eventCount7d", void 0);
 __decorate([
-    ApiProperty({ description: 'ISO timestamp of the latest event in window (non-null for token-svc rows).' }),
+    ApiPropertyOptional({ description: 'ISO timestamp of the latest event in window; null when the org has no events in window.', type: String, nullable: true }),
+    IsOptional(),
     IsString(),
-    __metadata("design:type", String)
+    __metadata("design:type", Object)
 ], CrossOrgCostRowDTO.prototype, "lastEventAt", void 0);
 /** token-svc envelope. */
 export class CrossOrgCostSummaryDTO {

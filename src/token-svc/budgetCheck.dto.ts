@@ -9,6 +9,7 @@ import {
   IsString,
   Length,
   Matches,
+  MaxLength,
   ValidateNested,
 } from 'class-validator';
 import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
@@ -19,21 +20,25 @@ export class EstimateDTO {
   @ApiProperty(tokenOpts)
   @IsDefined()
   @IsNumberString({ no_symbols: true })
+  @MaxLength(18)
   inputTokens!: string;
 
   @ApiProperty(tokenOpts)
   @IsDefined()
   @IsNumberString({ no_symbols: true })
+  @MaxLength(18)
   outputTokens!: string;
 
   @ApiPropertyOptional(tokenOpts)
   @IsOptional()
   @IsNumberString({ no_symbols: true })
+  @MaxLength(18)
   cacheWriteTokens?: string;
 
   @ApiPropertyOptional(tokenOpts)
   @IsOptional()
   @IsNumberString({ no_symbols: true })
+  @MaxLength(18)
   cacheReadTokens?: string;
 }
 
@@ -69,8 +74,8 @@ export class BudgetRemainingDTO {
   @ApiPropertyOptional({ description: 'Cents remaining for the monthly cap; null if no monthly cap.', type: String, nullable: true })
   month!: string | null;
 
-  @ApiProperty({ description: 'Cents remaining for the yearly cap.', type: String })
-  year!: string;
+  @ApiPropertyOptional({ description: 'Cents remaining for the yearly cap; null if no yearly cap.', type: String, nullable: true })
+  year!: string | null;
 }
 
 export class BudgetVerdictDTO {

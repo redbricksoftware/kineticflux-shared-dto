@@ -14,7 +14,7 @@ export declare class BudgetRemainingDTO {
     day: string | null;
     week: string | null;
     month: string | null;
-    year: string;
+    year: string | null;
 }
 export declare class BudgetVerdictDTO {
     configured: boolean;

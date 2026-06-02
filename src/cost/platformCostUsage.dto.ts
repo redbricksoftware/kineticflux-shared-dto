@@ -1,5 +1,5 @@
 // shared-dto/src/cost/platformCostUsage.dto.ts
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsArray, IsInt, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 
@@ -13,9 +13,10 @@ export class CrossOrgCostRowDTO {
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() spend7dCents!: string;
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() eventCount24h!: string;
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() eventCount7d!: string;
-  @ApiProperty({ description: 'ISO timestamp of the latest event in window (non-null for token-svc rows).' })
+  @ApiPropertyOptional({ description: 'ISO timestamp of the latest event in window; null when the org has no events in window.', type: String, nullable: true })
+  @IsOptional()
   @IsString()
-  lastEventAt!: string;
+  lastEventAt!: string | null;
 }
 
 /** token-svc envelope. */

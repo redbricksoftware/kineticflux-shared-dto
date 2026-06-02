@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsDateString,
+  IsNotEmpty,
   IsNumberString,
   IsObject,
   IsOptional,
@@ -13,6 +14,7 @@ const moneyOpts = { description: 'Integer cents (BIGINT-safe string).', type: St
 
 export class PostUsageDTO {
   @ApiProperty({ description: 'Caller-supplied event label (e.g. agent name).', type: String, maxLength: 200, example: 'agent-run' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(200)
   name!: string;
@@ -28,31 +30,37 @@ export class PostUsageDTO {
   occurredAt!: string;
 
   @ApiProperty({ description: 'LLM vendor slug.', type: String, example: 'anthropic' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(64)
   llm!: string;
 
   @ApiProperty({ description: 'Model slug (unique within the LLM).', type: String, example: 'claude-sonnet-4-6' })
+  @IsNotEmpty()
   @IsString()
   @MaxLength(64)
   model!: string;
 
   @ApiProperty(tokenOpts)
   @IsNumberString({ no_symbols: true })
+  @MaxLength(18)
   inputTokens!: string;
 
   @ApiProperty(tokenOpts)
   @IsNumberString({ no_symbols: true })
+  @MaxLength(18)
   outputTokens!: string;
 
   @ApiPropertyOptional(tokenOpts)
   @IsOptional()
   @IsNumberString({ no_symbols: true })
+  @MaxLength(18)
   cacheWriteTokens?: string;
 
   @ApiPropertyOptional(tokenOpts)
   @IsOptional()
   @IsNumberString({ no_symbols: true })
+  @MaxLength(18)
   cacheReadTokens?: string;
 
   @ApiPropertyOptional({ description: 'Caller-supplied idempotency key.', type: String, maxLength: 200 })
@@ -88,11 +96,8 @@ export class UsageEventResponseDTO {
   @ApiProperty({ description: 'Computed cost in integer cents.', type: String, example: '12345' })
   costCents!: string;
 
-  @ApiProperty({ description: 'Computed cost as a display string in the response currency.', type: String, example: '123.45' })
+  @ApiProperty({ description: 'Computed cost as a display string in USD.', type: String, example: '123.45' })
   costUsd!: string;
-
-  @ApiProperty({ description: 'ISO-4217 currency code for cost values.', type: String, example: 'USD' })
-  currency!: string;
 
   @ApiProperty({ description: 'Refreshed balances after this event.', type: () => UsageBalancesDTO })
   balances!: UsageBalancesDTO;
