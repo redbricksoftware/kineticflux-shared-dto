@@ -1,4 +1,5 @@
 import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 
 /**
  * Zoom OAuth2 credential — four-field Vault shape (userId + accountId +
@@ -17,18 +18,34 @@ import { IsString, Length } from 'class-validator';
  * `{ authType: 'ZOOM_OAUTH2', creds: { userId, accountId, accessToken, refreshToken } }`.
  */
 export class ZoomOAuth2CredentialsDTO {
+  @ApiProperty({
+    description: 'Zoom user UUID (~22 chars). Discovered via GET https://api.zoom.us/v2/users/me after the token exchange. Stored in instance.metadata (non-secret).',
+    example: 'AbCdEfGh12IjKlMnOpQrSt',
+  })
   @IsString()
   @Length(8, 64)
   userId: string;
 
+  @ApiProperty({
+    description: 'Zoom account ID. Discovered via GET https://api.zoom.us/v2/users/me after the token exchange. Stored in instance.metadata (non-secret).',
+    example: 'ABCDE12345',
+  })
   @IsString()
   @Length(4, 64)
   accountId: string;
 
+  @ApiProperty({
+    description: 'Zoom OAuth2 access token. Short-lived (1 hour). Sent as Bearer token on every API call.',
+    example: '••••',
+  })
   @IsString()
   @Length(20, 4096)
   accessToken: string;
 
+  @ApiProperty({
+    description: 'Zoom OAuth2 refresh token. 90-day rolling; rotates on each refresh.',
+    example: '••••',
+  })
   @IsString()
   @Length(20, 4096)
   refreshToken: string;

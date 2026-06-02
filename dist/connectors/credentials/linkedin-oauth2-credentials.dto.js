@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsOptional, IsString, Length, Matches } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 /**
  * LinkedIn OAuth2 credential — three-field Vault shape (personId + accessToken +
  * optional refreshToken). personId is the LinkedIn member identifier discovered
@@ -32,16 +33,28 @@ export class LinkedinOAuth2CredentialsDTO {
     refreshToken;
 }
 __decorate([
+    ApiProperty({
+        description: 'LinkedIn member identifier (bare, without the urn:li:person: prefix). Discovered via GET /v2/userinfo immediately after token exchange.',
+        example: 'abc123XYZ',
+    }),
     IsString(),
     Matches(/^[A-Za-z0-9_-]{4,50}$/, { message: 'personId must be a LinkedIn member id' }),
     __metadata("design:type", String)
 ], LinkedinOAuth2CredentialsDTO.prototype, "personId", void 0);
 __decorate([
+    ApiProperty({
+        description: 'LinkedIn OAuth2 access token. Valid for ~60 days for standard sign-in OAuth2. Sent as Bearer token on every API call.',
+        example: '••••',
+    }),
     IsString(),
     Length(20, 4096),
     __metadata("design:type", String)
 ], LinkedinOAuth2CredentialsDTO.prototype, "accessToken", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'LinkedIn OAuth2 refresh token. Only issued to Marketing Developer Platform (MDP) partners — not present for standard sign-in OAuth2.',
+        example: '••••',
+    }),
     IsOptional(),
     IsString(),
     Length(20, 4096),

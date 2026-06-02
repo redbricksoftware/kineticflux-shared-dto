@@ -8,11 +8,16 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsString, Length, Matches } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 export class ShopifyAccessTokenCredentialsDTO {
     shop;
     accessToken;
 }
 __decorate([
+    ApiProperty({
+        description: 'Shopify store domain (*.myshopify.com). Identifies the store for every Admin API call.',
+        example: 'my-store.myshopify.com',
+    }),
     IsString(),
     Matches(/^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]\.myshopify\.com$/, {
         message: 'shop must be a valid *.myshopify.com domain',
@@ -21,6 +26,10 @@ __decorate([
     __metadata("design:type", String)
 ], ShopifyAccessTokenCredentialsDTO.prototype, "shop", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Shopify Admin API access token (private app or custom app). Sent as the X-Shopify-Access-Token header.',
+        example: '••••',
+    }),
     IsString(),
     Length(10, 4096),
     __metadata("design:type", String)

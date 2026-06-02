@@ -8,10 +8,15 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 export class IntercomOAuth2CredentialsDTO {
     accessToken;
 }
 __decorate([
+    ApiProperty({
+        description: 'Intercom OAuth2 access token. Produced by the authorization-code flow in svc; stored in Vault.',
+        example: '••••',
+    }),
     IsString(),
     Length(10, 4096),
     __metadata("design:type", String)

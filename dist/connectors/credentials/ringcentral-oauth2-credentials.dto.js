@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsEnum, IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * RingCentral OAuth2 credential — DTO for the fields stored in the credential modal.
  *
@@ -42,24 +43,45 @@ export class RingcentralOAuth2CredentialsDTO {
     extensionId;
 }
 __decorate([
+    ApiProperty({
+        description: 'RingCentral environment. Controls the API base URL: sandbox=https://platform.devtest.ringcentral.com, production=https://platform.ringcentral.com.',
+        enum: RingcentralEnvironmentENUM,
+        example: RingcentralEnvironmentENUM.PRODUCTION,
+    }),
     IsEnum(RingcentralEnvironmentENUM),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "environment", void 0);
 __decorate([
+    ApiProperty({
+        description: 'RingCentral OAuth2 access token. Short-lived (~1 hour). Sent as Bearer token on every API call.',
+        example: '••••',
+    }),
     IsString(),
     Length(10, 4000),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "accessToken", void 0);
 __decorate([
+    ApiProperty({
+        description: 'RingCentral OAuth2 refresh token. Valid ~7 days; rotates on each refresh.',
+        example: '••••',
+    }),
     IsString(),
     Length(10, 4000),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "refreshToken", void 0);
 __decorate([
+    ApiProperty({
+        description: 'RingCentral account ID. Discovered via GET /restapi/v1.0/account/~/extension/~ after the OAuth token exchange.',
+        example: '400123456',
+    }),
     IsString(),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "accountId", void 0);
 __decorate([
+    ApiProperty({
+        description: 'RingCentral extension ID. Discovered via GET /restapi/v1.0/account/~/extension/~ after the OAuth token exchange.',
+        example: '400123789',
+    }),
     IsString(),
     __metadata("design:type", String)
 ], RingcentralOAuth2CredentialsDTO.prototype, "extensionId", void 0);

@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Credentials for a Linear ConnectorInstance (authType=LINEAR_OAUTH2).
  *
@@ -20,11 +21,19 @@ export class LinearOAuth2CredentialsDTO {
     refreshToken;
 }
 __decorate([
+    ApiProperty({
+        description: 'Linear OAuth2 access token. Short-lived (~10 min default). Sent as Bearer token on every API call.',
+        example: '••••',
+    }),
     IsString(),
     Length(10, 4096),
     __metadata("design:type", String)
 ], LinearOAuth2CredentialsDTO.prototype, "accessToken", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Linear OAuth2 refresh token. Long-lived; used to obtain a new access token when the current one expires.',
+        example: '••••',
+    }),
     IsString(),
     Length(10, 4096),
     __metadata("design:type", String)

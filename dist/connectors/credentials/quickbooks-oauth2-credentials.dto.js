@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsString, Length, Matches } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * QuickBooks Online OAuth2 credential — three-field Vault shape (realmId +
  * accessToken + refreshToken). realmId is the Intuit company identifier returned
@@ -25,16 +26,28 @@ export class QuickbooksOAuth2CredentialsDTO {
     refreshToken;
 }
 __decorate([
+    ApiProperty({
+        description: 'Intuit company (realm) identifier. Returned as a query param on the OAuth callback; scopes every QuickBooks Online API call (base: https://quickbooks.api.intuit.com/v3/company/{realmId}/).',
+        example: '4620816365',
+    }),
     IsString(),
     Matches(/^[0-9]{6,20}$/, { message: 'realmId must be a numeric Intuit company id' }),
     __metadata("design:type", String)
 ], QuickbooksOAuth2CredentialsDTO.prototype, "realmId", void 0);
 __decorate([
+    ApiProperty({
+        description: 'QuickBooks OAuth2 access token. Short-lived (~1 hour).',
+        example: '••••',
+    }),
     IsString(),
     Length(20, 4096),
     __metadata("design:type", String)
 ], QuickbooksOAuth2CredentialsDTO.prototype, "accessToken", void 0);
 __decorate([
+    ApiProperty({
+        description: 'QuickBooks OAuth2 refresh token. Long-lived (~100 days); rotates on each refresh.',
+        example: '••••',
+    }),
     IsString(),
     Length(20, 4096),
     __metadata("design:type", String)

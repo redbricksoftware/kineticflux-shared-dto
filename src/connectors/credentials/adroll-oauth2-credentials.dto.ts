@@ -1,4 +1,5 @@
 import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 
 /**
  * AdRoll (NextRoll) OAuth2 authorization-code credential.
@@ -34,10 +35,18 @@ import { IsString, Length } from 'class-validator';
  * `apikey` query parameter on every API call (NextRoll requirement).
  */
 export class AdrollOAuth2CredentialsDTO {
+  @ApiProperty({
+    description: 'OAuth2 access token. Expires after ~24 hours. Sent as Bearer + also as `apikey` query param on every NextRoll API call.',
+    example: '••••',
+  })
   @IsString()
   @Length(20, 4096)
   accessToken: string;
 
+  @ApiProperty({
+    description: 'OAuth2 refresh token. Long-lived (~1 year) and rotates on each refresh.',
+    example: '••••',
+  })
   @IsString()
   @Length(20, 4096)
   refreshToken: string;

@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * AdRoll (NextRoll) OAuth2 authorization-code credential.
  *
@@ -46,11 +47,19 @@ export class AdrollOAuth2CredentialsDTO {
     refreshToken;
 }
 __decorate([
+    ApiProperty({
+        description: 'OAuth2 access token. Expires after ~24 hours. Sent as Bearer + also as `apikey` query param on every NextRoll API call.',
+        example: '••••',
+    }),
     IsString(),
     Length(20, 4096),
     __metadata("design:type", String)
 ], AdrollOAuth2CredentialsDTO.prototype, "accessToken", void 0);
 __decorate([
+    ApiProperty({
+        description: 'OAuth2 refresh token. Long-lived (~1 year) and rotates on each refresh.',
+        example: '••••',
+    }),
     IsString(),
     Length(20, 4096),
     __metadata("design:type", String)

@@ -8,16 +8,25 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 export class JiraOAuth2CredentialsDTO {
     accessToken;
     refreshToken;
 }
 __decorate([
+    ApiProperty({
+        description: 'Jira OAuth2 access token. Short-lived; used as Bearer token on every Atlassian REST API call.',
+        example: '••••',
+    }),
     IsString(),
     Length(20, 4096),
     __metadata("design:type", String)
 ], JiraOAuth2CredentialsDTO.prototype, "accessToken", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Jira OAuth2 refresh token. Used to obtain a new access token when the current one expires.',
+        example: '••••',
+    }),
     IsString(),
     Length(20, 4096),
     __metadata("design:type", String)

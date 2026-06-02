@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsString, Length, Matches } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Xero OAuth2 credential — three-field Vault shape (tenantId + accessToken +
  * refreshToken). tenantId is the Xero organisation identifier discovered via
@@ -25,16 +26,28 @@ export class XeroOAuth2CredentialsDTO {
     refreshToken;
 }
 __decorate([
+    ApiProperty({
+        description: 'Xero organisation tenant ID (UUID). Discovered via GET https://api.xero.com/connections after token exchange. Sent as the Xero-tenant-id header on every API call.',
+        example: 'b1234567-89ab-cdef-0123-456789abcdef',
+    }),
     IsString(),
     Matches(/^[0-9a-f-]{36}$/i, { message: 'tenantId must be a Xero organisation UUID' }),
     __metadata("design:type", String)
 ], XeroOAuth2CredentialsDTO.prototype, "tenantId", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Xero OAuth2 access token. Short-lived (~30 minutes).',
+        example: '••••',
+    }),
     IsString(),
     Length(20, 4096),
     __metadata("design:type", String)
 ], XeroOAuth2CredentialsDTO.prototype, "accessToken", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Xero OAuth2 refresh token. Long-lived (~60 days); rotates on each refresh.',
+        example: '••••',
+    }),
     IsString(),
     Length(20, 4096),
     __metadata("design:type", String)

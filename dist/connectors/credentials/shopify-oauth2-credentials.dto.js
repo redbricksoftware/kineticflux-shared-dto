@@ -8,10 +8,15 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 export class ShopifyOAuth2CredentialsDTO {
     accessToken;
 }
 __decorate([
+    ApiProperty({
+        description: 'Shopify OAuth2 access token. Produced by the authorization-code flow; non-expiring (offline access token). Sent as the X-Shopify-Access-Token header.',
+        example: '••••',
+    }),
     IsString(),
     Length(10, 4096),
     __metadata("design:type", String)

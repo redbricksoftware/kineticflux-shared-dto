@@ -1,4 +1,5 @@
 import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 
 /**
  * Pinterest OAuth2 credential DTO — three-field Vault shape.
@@ -27,14 +28,26 @@ import { IsString, Length } from 'class-validator';
  * `{ authType: 'PINTEREST_OAUTH2', creds: { username, accessToken, refreshToken } }`.
  */
 export class PinterestOAuth2CredentialsDTO {
+  @ApiProperty({
+    description: 'Pinterest username. Discovered via GET /v5/user_account after token exchange. Treat as a display hint — not a stable foreign-key (can change if user renames account).',
+    example: 'my_pinterest_account',
+  })
   @IsString()
   @Length(1, 100)
   username: string;
 
+  @ApiProperty({
+    description: 'Pinterest OAuth2 access token. Valid for ~30 days.',
+    example: '••••',
+  })
   @IsString()
   @Length(10, 4000)
   accessToken: string;
 
+  @ApiProperty({
+    description: 'Pinterest OAuth2 refresh token. Rolls forward on each use when continuous_refresh=true; stays valid ~1 year while actively refreshed.',
+    example: '••••',
+  })
   @IsString()
   @Length(10, 4000)
   refreshToken: string;

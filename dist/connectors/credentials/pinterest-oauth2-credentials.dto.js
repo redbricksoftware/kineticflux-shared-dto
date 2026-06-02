@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 /**
  * Pinterest OAuth2 credential DTO — three-field Vault shape.
  *
@@ -40,16 +41,28 @@ export class PinterestOAuth2CredentialsDTO {
     refreshToken;
 }
 __decorate([
+    ApiProperty({
+        description: 'Pinterest username. Discovered via GET /v5/user_account after token exchange. Treat as a display hint — not a stable foreign-key (can change if user renames account).',
+        example: 'my_pinterest_account',
+    }),
     IsString(),
     Length(1, 100),
     __metadata("design:type", String)
 ], PinterestOAuth2CredentialsDTO.prototype, "username", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Pinterest OAuth2 access token. Valid for ~30 days.',
+        example: '••••',
+    }),
     IsString(),
     Length(10, 4000),
     __metadata("design:type", String)
 ], PinterestOAuth2CredentialsDTO.prototype, "accessToken", void 0);
 __decorate([
+    ApiProperty({
+        description: 'Pinterest OAuth2 refresh token. Rolls forward on each use when continuous_refresh=true; stays valid ~1 year while actively refreshed.',
+        example: '••••',
+    }),
     IsString(),
     Length(10, 4000),
     __metadata("design:type", String)
