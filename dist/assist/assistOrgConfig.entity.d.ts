@@ -14,6 +14,12 @@ export declare class AssistOrgConfig {
     standardFields: StandardFields;
 }
 export declare class UpdateAssistOrgConfigDTO {
+    /**
+     * Requested mode transition. The value is not interpreted by the DTO itself —
+     * the svc service layer owns the transition-matrix validation and side-effects
+     * (e.g. key provisioning, scope changes). Invalid transitions are rejected at
+     * the service layer, not here.
+     */
     mode?: AssistModeENUM;
     provider?: AssistProviderENUM;
     modelId?: string;
