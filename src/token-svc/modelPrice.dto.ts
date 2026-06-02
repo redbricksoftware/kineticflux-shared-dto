@@ -56,3 +56,11 @@ export class ModelPriceRowDTO {
   @ApiPropertyOptional({ description: 'Effective-to datetime; null = current.', type: String, format: 'date-time', nullable: true })
   effectiveTo!: string | null;
 }
+
+export class ModelPriceHistoryDTO {
+  @ApiProperty({ type: [ModelPriceRowDTO], description: 'Price history rows, newest first.' })
+  items!: ModelPriceRowDTO[];
+
+  @ApiProperty({ type: String, nullable: true, description: 'Cursor for next page; null when no more results.' })
+  nextCursor!: string | null;
+}

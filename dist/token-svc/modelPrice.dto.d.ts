@@ -16,3 +16,7 @@ export declare class ModelPriceRowDTO {
     effectiveFrom: string;
     effectiveTo: string | null;
 }
+export declare class ModelPriceHistoryDTO {
+    items: ModelPriceRowDTO[];
+    nextCursor: string | null;
+}

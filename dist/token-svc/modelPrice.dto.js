@@ -92,3 +92,15 @@ __decorate([
     ApiPropertyOptional({ description: 'Effective-to datetime; null = current.', type: String, format: 'date-time', nullable: true }),
     __metadata("design:type", Object)
 ], ModelPriceRowDTO.prototype, "effectiveTo", void 0);
+export class ModelPriceHistoryDTO {
+    items;
+    nextCursor;
+}
+__decorate([
+    ApiProperty({ type: [ModelPriceRowDTO], description: 'Price history rows, newest first.' }),
+    __metadata("design:type", Array)
+], ModelPriceHistoryDTO.prototype, "items", void 0);
+__decorate([
+    ApiProperty({ type: String, nullable: true, description: 'Cursor for next page; null when no more results.' }),
+    __metadata("design:type", Object)
+], ModelPriceHistoryDTO.prototype, "nextCursor", void 0);
