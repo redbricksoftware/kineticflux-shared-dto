@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsBoolean, IsEnum, IsInt, IsObject, IsOptional, IsString, Length, Max, Min, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsEnum, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Max, Min, ValidateIf, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 
@@ -139,7 +139,8 @@ export class CreateTriggerDTO {
     description: 'Webhook-trigger config (only when kind === WEBHOOK).',
     type: WebhookTriggerConfigDTO,
   })
-  @IsOptional()
+  @ValidateIf((o: CreateTriggerDTO) => o.kind === TriggerKindENUM.WEBHOOK)
+  @IsNotEmpty()
   @IsObject()
   @ValidateNested()
   @Type(() => WebhookTriggerConfigDTO)

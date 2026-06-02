@@ -1,6 +1,6 @@
 {
   "name": "@kineticflux/shared-dto",
-  "version": "0.0.72",
+  "version": "0.0.73",
   "description": "",
   "main": "dist/index.js",
   "exports": {
