@@ -1,4 +1,5 @@
 import lib from '@kineticflux/eslint-config/lib';
+import { ipaddrRestrictedSyntaxSelectors } from '@kineticflux/eslint-config/restricted-syntax';
 
 export default [
   ...lib,
@@ -20,8 +21,12 @@ export default [
           ],
         },
       ],
+      // This block's `no-restricted-syntax` REPLACES (does not merge) the `lib`
+      // preset's ipaddr.js ESM guard for src/**, so re-include those selectors
+      // here — src/network/ imports ipaddr.js for the egress allowlist (G5).
       'no-restricted-syntax': [
         'error',
+        ...ipaddrRestrictedSyntaxSelectors,
         {
           selector:
             "Decorator[expression.callee.name='PrimaryGeneratedColumn'][expression.arguments.0.value='uuid']",
