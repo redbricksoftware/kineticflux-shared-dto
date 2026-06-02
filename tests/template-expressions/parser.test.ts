@@ -264,6 +264,23 @@ describe('parseTemplate — UUID node ids (C1)', () => {
   });
 });
 
+describe('parseTemplate — bracket index overflow (M25)', () => {
+  it('returns a TEMPLATE_PARSE_ERROR for an overflowing bracket index', () => {
+    const r = parseTemplate('{{a.items[99999999999999999999].id}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('still parses valid bracket indices correctly', () => {
+    const r = parseTemplate('{{a.items[99].id}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0] as RefSegment;
+    expect(seg.path[1]).toEqual({ kind: 'index', index: 99 });
+  });
+});
+
 describe('parseTemplate — parse errors', () => {
   it('returns error for empty ref {{}}', () => {
     const r = parseTemplate('{{}}');

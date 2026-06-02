@@ -81,13 +81,19 @@ class Scanner {
     return id.length > 0 ? id : null;
   }
 
-  readNonNegativeInt(): number | null {
+  // Max safe integer has 16 digits; cap at 15 to stay well within Number.MAX_SAFE_INTEGER.
+  // Accumulating more than 15 digit characters signals an overflow — return a sentinel
+  // that callers treat as an error.
+  static readonly MAX_INDEX_DIGITS = 15;
+
+  readNonNegativeInt(): number | 'OVERFLOW' | null {
     const ch = this.peek();
     if (ch === undefined || !isDigit(ch)) return null;
     let s = '';
     while (this.pos < this.src.length && isDigit(this.src[this.pos])) {
       s += this.advance();
     }
+    if (s.length > Scanner.MAX_INDEX_DIGITS) return 'OVERFLOW';
     return parseInt(s, 10);
   }
 
@@ -161,10 +167,14 @@ function parseRefBody(
       if (sign === '-') {
         return parseError('Negative bracket index is not allowed', scanner.position);
       }
-      const idx = scanner.readNonNegativeInt();
-      if (idx === null) {
+      const idxResult = scanner.readNonNegativeInt();
+      if (idxResult === null) {
         return parseError('Expected non-negative integer inside "["', scanner.position);
       }
+      if (idxResult === 'OVERFLOW') {
+        return parseError('Bracket index is too large (overflows safe integer range)', scanner.position);
+      }
+      const idx = idxResult;
       if (scanner.peek() !== ']') {
         return parseError('Expected "]" to close bracket index', scanner.position);
       }
