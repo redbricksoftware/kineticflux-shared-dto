@@ -1,6 +1,9 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class PublicLlmDTO {
+  @ApiProperty({ description: 'LLM id (UUID).', type: String })
+  id!: string;
+
   @ApiProperty({ description: 'Vendor slug.', example: 'anthropic', type: String })
   slug!: string;
 
@@ -9,6 +12,12 @@ export class PublicLlmDTO {
 }
 
 export class PublicModelPriceDTO {
+  @ApiProperty({ description: 'Price row id (UUID).', type: String })
+  id!: string;
+
+  @ApiProperty({ description: 'Model id (UUID).', type: String })
+  modelId!: string;
+
   @ApiProperty({ description: 'Integer micro-cents per token.', example: '300', type: String })
   inputMicroCentsPerToken!: string;
 
@@ -21,16 +30,22 @@ export class PublicModelPriceDTO {
   @ApiProperty({ description: 'Integer micro-cents per token.', example: '0', type: String })
   cacheReadMicroCentsPerToken!: string;
 
-  @ApiProperty({ description: 'ISO-4217 currency code.', example: 'USD', type: String })
-  currency!: string;
+  @ApiPropertyOptional({ description: 'ISO-4217 currency code (catalog is USD-only; wire omits it; consumers default to USD).', type: String })
+  currency?: string;
 
   @ApiProperty({ description: 'Effective-from datetime.', type: String, format: 'date-time' })
   effectiveFrom!: string;
+
+  @ApiProperty({ description: 'Effective-to datetime, null if current.', type: String, format: 'date-time', nullable: true })
+  effectiveTo!: string | null;
 }
 
 export class PublicModelDTO {
-  @ApiProperty({ description: 'Owning LLM slug.', example: 'anthropic', type: String })
-  llm!: string;
+  @ApiProperty({ description: 'Model id (UUID).', type: String })
+  id!: string;
+
+  @ApiProperty({ description: 'Owning LLM id (UUID).', type: String })
+  llmId!: string;
 
   @ApiProperty({ description: 'Model slug.', example: 'claude-sonnet-4-6', type: String })
   slug!: string;
@@ -38,6 +53,15 @@ export class PublicModelDTO {
   @ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 4.6', type: String })
   displayName!: string;
 
-  @ApiProperty({ description: 'Currently active price.', type: () => PublicModelPriceDTO })
-  currentPrice!: PublicModelPriceDTO;
+  @ApiProperty({ description: 'Whether the model is currently active.', type: Boolean })
+  isActive!: boolean;
+
+  @ApiProperty({ description: 'Retirement datetime, null if active.', type: String, format: 'date-time', nullable: true })
+  retiredAt!: string | null;
+
+  @ApiProperty({ description: 'Currently active price, null if none.', type: () => PublicModelPriceDTO, nullable: true })
+  currentPrice!: PublicModelPriceDTO | null;
+
+  @ApiProperty({ description: 'Owning LLM (id/slug/displayName), null if not joined.', type: () => PublicLlmDTO, nullable: true })
+  llm!: PublicLlmDTO | null;
 }

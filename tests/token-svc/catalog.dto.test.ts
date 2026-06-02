@@ -3,7 +3,7 @@ import { plainToInstance } from 'class-transformer';
 import { CreateLlmDTO, LlmRowDTO } from '../../src/token-svc/llm.dto.js';
 import { CreateModelDTO, ModelRowDTO } from '../../src/token-svc/model.dto.js';
 import { ModelPriceRowDTO, SetModelPriceDTO } from '../../src/token-svc/modelPrice.dto.js';
-import { PublicModelDTO } from '../../src/token-svc/catalogPublic.dto.js';
+import { PublicLlmDTO, PublicModelDTO, PublicModelPriceDTO } from '../../src/token-svc/catalogPublic.dto.js';
 
 describe('Catalog DTOs', () => {
   it('CreateLlmDTO requires slug and displayName', () => {
@@ -30,21 +30,95 @@ describe('Catalog DTOs', () => {
     expect(validateSync(ok)).toHaveLength(0);
   });
 
-  it('PublicModelDTO includes a current-price snapshot', () => {
-    const m: PublicModelDTO = {
-      llm: 'anthropic',
+  it('PublicLlmDTO includes id, slug, and displayName', () => {
+    const llm: PublicLlmDTO = {
+      id: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',
+      slug: 'anthropic',
+      displayName: 'Anthropic',
+    };
+    expect(llm.id).toBe('aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee');
+    expect(llm.slug).toBe('anthropic');
+  });
+
+  it('PublicModelPriceDTO includes id, modelId, effectiveTo; currency is optional', () => {
+    // with all fields including optional currency
+    const priceWithCurrency: PublicModelPriceDTO = {
+      id: '11111111-2222-4333-8444-555555555555',
+      modelId: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',
+      inputMicroCentsPerToken: '300',
+      outputMicroCentsPerToken: '1500',
+      cacheWriteMicroCentsPerToken: '0',
+      cacheReadMicroCentsPerToken: '0',
+      currency: 'USD',
+      effectiveFrom: '2026-05-09T00:00:00.000Z',
+      effectiveTo: null,
+    };
+    expect(priceWithCurrency.currency).toBe('USD');
+    expect(priceWithCurrency.effectiveTo).toBeNull();
+
+    // wire shape — no currency (the catalog omits it)
+    const priceWireShape: PublicModelPriceDTO = {
+      id: '11111111-2222-4333-8444-555555555555',
+      modelId: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',
+      inputMicroCentsPerToken: '300',
+      outputMicroCentsPerToken: '1500',
+      cacheWriteMicroCentsPerToken: '0',
+      cacheReadMicroCentsPerToken: '0',
+      effectiveFrom: '2026-05-09T00:00:00.000Z',
+      effectiveTo: '2026-12-31T23:59:59.000Z',
+    };
+    expect(priceWireShape.currency).toBeUndefined();
+    expect(priceWireShape.effectiveTo).toBe('2026-12-31T23:59:59.000Z');
+  });
+
+  it('PublicModelDTO has rich wire shape: id, llmId, isActive, retiredAt, nested llm, nullable currentPrice', () => {
+    const price: PublicModelPriceDTO = {
+      id: 'pppppppp-2222-4333-8444-555555555555',
+      modelId: 'mmmmmmmm-bbbb-4ccc-8ddd-eeeeeeeeeeee',
+      inputMicroCentsPerToken: '300',
+      outputMicroCentsPerToken: '1500',
+      cacheWriteMicroCentsPerToken: '0',
+      cacheReadMicroCentsPerToken: '0',
+      effectiveFrom: '2026-01-01T00:00:00.000Z',
+      effectiveTo: null,
+    };
+    const llm: PublicLlmDTO = {
+      id: 'llllllll-bbbb-4ccc-8ddd-eeeeeeeeeeee',
+      slug: 'anthropic',
+      displayName: 'Anthropic',
+    };
+    const model: PublicModelDTO = {
+      id: 'mmmmmmmm-bbbb-4ccc-8ddd-eeeeeeeeeeee',
+      llmId: 'llllllll-bbbb-4ccc-8ddd-eeeeeeeeeeee',
       slug: 'claude-sonnet-4-6',
       displayName: 'Claude Sonnet 4.6',
-      currentPrice: {
-        inputMicroCentsPerToken: '300',
-        outputMicroCentsPerToken: '1500',
-        cacheWriteMicroCentsPerToken: '0',
-        cacheReadMicroCentsPerToken: '0',
-        effectiveFrom: '2026-05-09T00:00:00.000Z',
-        currency: 'USD',
-      },
+      isActive: true,
+      retiredAt: null,
+      currentPrice: price,
+      llm,
     };
-    expect(m.currentPrice.outputMicroCentsPerToken).toBe('1500');
+    expect(model.id).toBe('mmmmmmmm-bbbb-4ccc-8ddd-eeeeeeeeeeee');
+    expect(model.llmId).toBe('llllllll-bbbb-4ccc-8ddd-eeeeeeeeeeee');
+    expect(model.isActive).toBe(true);
+    expect(model.retiredAt).toBeNull();
+    expect(model.currentPrice?.outputMicroCentsPerToken).toBe('1500');
+    expect(model.llm?.slug).toBe('anthropic');
+  });
+
+  it('PublicModelDTO allows null currentPrice and null llm', () => {
+    const model: PublicModelDTO = {
+      id: 'mmmmmmmm-bbbb-4ccc-8ddd-eeeeeeeeeeee',
+      llmId: 'llllllll-bbbb-4ccc-8ddd-eeeeeeeeeeee',
+      slug: 'claude-sonnet-4-6',
+      displayName: 'Claude Sonnet 4.6',
+      isActive: false,
+      retiredAt: '2026-06-01T00:00:00.000Z',
+      currentPrice: null,
+      llm: null,
+    };
+    expect(model.currentPrice).toBeNull();
+    expect(model.llm).toBeNull();
+    expect(model.retiredAt).toBe('2026-06-01T00:00:00.000Z');
   });
 
   it('shape compatibility for ModelPriceRowDTO', () => {
