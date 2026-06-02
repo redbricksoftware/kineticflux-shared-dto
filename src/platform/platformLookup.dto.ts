@@ -11,6 +11,7 @@ export class PlatformLookupUserDTO {
 
 export class PlatformLookupUserListDTO {
   @ApiProperty({ type: [PlatformLookupUserDTO] }) items: PlatformLookupUserDTO[];
+  @ApiProperty({ type: String, nullable: true }) nextCursor: string | null;
 }
 
 export class PlatformLookupOrgDTO {
@@ -21,6 +22,7 @@ export class PlatformLookupOrgDTO {
 
 export class PlatformLookupOrgListDTO {
   @ApiProperty({ type: [PlatformLookupOrgDTO] }) items: PlatformLookupOrgDTO[];
+  @ApiProperty({ type: String, nullable: true }) nextCursor: string | null;
 }
 
 export class PlatformLookupUserMembershipDTO {
@@ -31,4 +33,5 @@ export class PlatformLookupUserMembershipDTO {
 
 export class PlatformLookupUserMembershipListDTO {
   @ApiProperty({ type: [PlatformLookupUserMembershipDTO] }) items: PlatformLookupUserMembershipDTO[];
+  @ApiProperty({ type: String, nullable: true }) nextCursor: string | null;
 }

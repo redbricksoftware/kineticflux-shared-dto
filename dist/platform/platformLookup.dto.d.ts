@@ -8,6 +8,7 @@ export declare class PlatformLookupUserDTO {
 }
 export declare class PlatformLookupUserListDTO {
     items: PlatformLookupUserDTO[];
+    nextCursor: string | null;
 }
 export declare class PlatformLookupOrgDTO {
     organizationId: string;
@@ -16,6 +17,7 @@ export declare class PlatformLookupOrgDTO {
 }
 export declare class PlatformLookupOrgListDTO {
     items: PlatformLookupOrgDTO[];
+    nextCursor: string | null;
 }
 export declare class PlatformLookupUserMembershipDTO {
     organizationId: string;
@@ -24,4 +26,5 @@ export declare class PlatformLookupUserMembershipDTO {
 }
 export declare class PlatformLookupUserMembershipListDTO {
     items: PlatformLookupUserMembershipDTO[];
+    nextCursor: string | null;
 }

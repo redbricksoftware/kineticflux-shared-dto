@@ -42,11 +42,16 @@ __decorate([
 ], PlatformLookupUserDTO.prototype, "orgMembershipCount", void 0);
 export class PlatformLookupUserListDTO {
     items;
+    nextCursor;
 }
 __decorate([
     ApiProperty({ type: [PlatformLookupUserDTO] }),
     __metadata("design:type", Array)
 ], PlatformLookupUserListDTO.prototype, "items", void 0);
+__decorate([
+    ApiProperty({ type: String, nullable: true }),
+    __metadata("design:type", Object)
+], PlatformLookupUserListDTO.prototype, "nextCursor", void 0);
 export class PlatformLookupOrgDTO {
     organizationId;
     name;
@@ -66,11 +71,16 @@ __decorate([
 ], PlatformLookupOrgDTO.prototype, "externalOrgId", void 0);
 export class PlatformLookupOrgListDTO {
     items;
+    nextCursor;
 }
 __decorate([
     ApiProperty({ type: [PlatformLookupOrgDTO] }),
     __metadata("design:type", Array)
 ], PlatformLookupOrgListDTO.prototype, "items", void 0);
+__decorate([
+    ApiProperty({ type: String, nullable: true }),
+    __metadata("design:type", Object)
+], PlatformLookupOrgListDTO.prototype, "nextCursor", void 0);
 export class PlatformLookupUserMembershipDTO {
     organizationId;
     name;
@@ -90,8 +100,13 @@ __decorate([
 ], PlatformLookupUserMembershipDTO.prototype, "externalOrgId", void 0);
 export class PlatformLookupUserMembershipListDTO {
     items;
+    nextCursor;
 }
 __decorate([
     ApiProperty({ type: [PlatformLookupUserMembershipDTO] }),
     __metadata("design:type", Array)
 ], PlatformLookupUserMembershipListDTO.prototype, "items", void 0);
+__decorate([
+    ApiProperty({ type: String, nullable: true }),
+    __metadata("design:type", Object)
+], PlatformLookupUserMembershipListDTO.prototype, "nextCursor", void 0);
