@@ -45,8 +45,8 @@ export enum SecretAccessSourceENUM {
 @Index(['secretRefId', 'createdAt'])
 export class SecretAccessLog {
   @ApiProperty({
-    description: 'Access log entry primary key (UUID v4).',
-    example: 'cc11dd22-ee33-ff44-aa55-bb6677889900',
+    description: 'Access log entry primary key (UUID v7).',
+    example: '018f1a2b-3c4d-7e5f-8b9c-0d1e2f3a4b5c',
     type: String,
     format: 'uuid',
   })

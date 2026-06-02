@@ -29,8 +29,8 @@ let Connector = class Connector {
 };
 __decorate([
     ApiProperty({
-        description: 'Catalog connector primary key (UUID v4).',
-        example: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
+        description: 'Catalog connector primary key (UUID v7).',
+        example: '018f1a2b-3c4d-7e5f-8a9b-0c1d2e3f4a5b',
         type: String,
         format: 'uuid',
     }),

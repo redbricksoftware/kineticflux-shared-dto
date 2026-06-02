@@ -29,8 +29,8 @@ import { Connector } from '../connectors/connector.entity.js';
 @Entity('connector_rate_limits')
 export class ConnectorRateLimit {
   @ApiProperty({
-    description: 'Primary key (UUID v4).',
-    example: 'c1a2b3d4-e5f6-7890-abcd-ef1234567890',
+    description: 'Primary key (UUID v7).',
+    example: '018f1a2b-3c4d-7e5f-8c9d-0e1f2a3b4c5d',
     type: String,
     format: 'uuid',
   })

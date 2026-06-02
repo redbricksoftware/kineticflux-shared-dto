@@ -37,8 +37,8 @@ let ConnectorInstance = class ConnectorInstance {
 };
 __decorate([
     ApiProperty({
-        description: 'Connector instance primary key (UUID v4).',
-        example: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
+        description: 'Connector instance primary key (UUID v7).',
+        example: '018f1a2b-3c4d-7e5f-9a0b-1c2d3e4f5a6b',
         type: String,
         format: 'uuid',
     }),

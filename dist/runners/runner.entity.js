@@ -41,8 +41,8 @@ let Runner = class Runner {
 };
 __decorate([
     ApiProperty({
-        description: 'Runner primary key (UUID v4). Stable across restarts for on-prem agents.',
-        example: 'r1b2c3d4-e5f6-7890-abcd-ef1234567890',
+        description: 'Runner primary key (UUID v7). Stable across restarts for on-prem agents.',
+        example: '018f1a2b-3c4d-7e5f-9d0e-1f2a3b4c5d6e',
         type: String,
         format: 'uuid',
     }),

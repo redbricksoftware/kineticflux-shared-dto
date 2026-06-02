@@ -39,8 +39,8 @@ let SecretRef = class SecretRef {
 };
 __decorate([
     ApiProperty({
-        description: 'Secret reference primary key (UUID v4).',
-        example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
+        description: 'Secret reference primary key (UUID v7).',
+        example: '018f1a2b-3c4d-7e5f-9c0d-1e2f3a4b5c6d',
         type: String,
         format: 'uuid',
     }),

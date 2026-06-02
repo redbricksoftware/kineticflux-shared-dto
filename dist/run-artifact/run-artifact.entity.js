@@ -53,8 +53,8 @@ let RunArtifact = class RunArtifact {
 };
 __decorate([
     ApiProperty({
-        description: 'Artifact primary key (UUID v4).',
-        example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+        description: 'Artifact primary key (UUID v7).',
+        example: '018f1a2b-3c4d-7e5f-8a9b-0c1d2e3f4a5b',
         type: String,
         format: 'uuid',
     }),
