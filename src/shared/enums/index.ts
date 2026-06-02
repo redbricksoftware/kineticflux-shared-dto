@@ -1,3 +1,10 @@
+// N6: alert.enum, component-ai-metadata-source.enum, assist-message-role.enum, and
+// assist-tool-name.enum are co-located with their feature's entities/DTOs in their
+// respective feature dirs (alerts/, component-ai-metadata/, assist/) rather than here.
+// They are re-exported through this central barrel so every consumer has a single
+// import surface for all enums (@kineticflux/shared-dto/enums/*).
+// Moving them into src/shared/enums/ is deferred — it would require coordinated import
+// updates across runner, svc, web, and other consumers (remediation plan N6).
 export * from '../../alerts/alert.enum.js';
 export * from './componentCategory.enum.js';
 export * from './componentKind.enum.js';
@@ -12,8 +19,8 @@ export * from './secretKind.enum.js';
 export * from './secretRefMigrationState.enum.js';
 export * from './templateScope.enum.js';
 export * from './trigger.enum.js';
-export * from '../../assist/assist-message-role.enum.js';
-export * from '../../assist/assist-tool-name.enum.js';
+export * from '../../assist/assist-message-role.enum.js'; // see N6 comment above
+export * from '../../assist/assist-tool-name.enum.js'; // see N6 comment above
 export * from './assistMode.enum.js';
 export * from './assistProvider.enum.js';
 export * from './connectorAuthType.enum.js';
