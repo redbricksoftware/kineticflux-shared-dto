@@ -30,8 +30,8 @@ import { IsArray, IsString, Matches } from 'class-validator';
  */
 // Reject paths whose dotted key segments are __proto__ / constructor / prototype.
 // Bracketed indices ([0], [42]) are always safe.
-const PATH_REGEX = /^\$(\.(?!__proto__\b|constructor\b|prototype\b)[A-Za-z_$][A-Za-z0-9_$]*|\[\d+\])*$/;
-const PATH_REGEX_MESSAGE = "must be a valid JSONPath like '$' or '$.foo.bar[0]'; segments '__proto__', 'constructor', 'prototype' are forbidden";
+export const PATH_REGEX = /^\$(\.(?!__proto__\b|constructor\b|prototype\b)[A-Za-z_$][A-Za-z0-9_$]*|\[\d+\])*$/;
+export const PATH_REGEX_MESSAGE = "must be a valid JSONPath like '$' or '$.foo.bar[0]'; segments '__proto__', 'constructor', 'prototype' are forbidden";
 export class FieldMappingDTO {
     /** Stable client-generated id used by the canvas to anchor the line. */
     id;

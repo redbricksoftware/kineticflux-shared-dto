@@ -10,7 +10,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { Equals, IsArray, IsIn, IsNumber, IsOptional, IsString, Max, MaxLength, Min, ValidateNested, } from 'class-validator';
+import { Equals, IsArray, IsIn, IsNumber, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateNested, } from 'class-validator';
+import { PATH_REGEX, PATH_REGEX_MESSAGE } from './field-mapping.dto.js';
 // ---------------------------------------------------------------------------
 // Template token types
 // ---------------------------------------------------------------------------
@@ -129,6 +130,7 @@ __decorate([
     ApiProperty({ maxLength: 256 }),
     IsString(),
     MaxLength(256),
+    Matches(PATH_REGEX, { message: `scope ${PATH_REGEX_MESSAGE}` }),
     __metadata("design:type", String)
 ], DynamicFieldDTO.prototype, "scope", void 0);
 __decorate([

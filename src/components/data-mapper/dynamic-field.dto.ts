@@ -9,11 +9,13 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  Matches,
   Max,
   MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
+import { PATH_REGEX, PATH_REGEX_MESSAGE } from './field-mapping.dto.js';
 
 // ---------------------------------------------------------------------------
 // Template token types
@@ -108,6 +110,7 @@ export class DynamicFieldDTO {
   @ApiProperty({ maxLength: 256 })
   @IsString()
   @MaxLength(256)
+  @Matches(PATH_REGEX, { message: `scope ${PATH_REGEX_MESSAGE}` })
   scope!: string;
 
   @ApiProperty({ enum: ['string', 'number', 'boolean'] })

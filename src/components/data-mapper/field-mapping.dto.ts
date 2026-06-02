@@ -25,9 +25,9 @@ import type { TransformStepDTO } from './transform-step.dto.js';
 
 // Reject paths whose dotted key segments are __proto__ / constructor / prototype.
 // Bracketed indices ([0], [42]) are always safe.
-const PATH_REGEX =
+export const PATH_REGEX =
   /^\$(\.(?!__proto__\b|constructor\b|prototype\b)[A-Za-z_$][A-Za-z0-9_$]*|\[\d+\])*$/;
-const PATH_REGEX_MESSAGE =
+export const PATH_REGEX_MESSAGE =
   "must be a valid JSONPath like '$' or '$.foo.bar[0]'; segments '__proto__', 'constructor', 'prototype' are forbidden";
 
 export class FieldMappingDTO {
