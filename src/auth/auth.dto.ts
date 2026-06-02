@@ -104,7 +104,7 @@ export class UpdateProfileDTO {
   })
   @IsString()
   @IsOptional()
-  @MaxLength(32)
+  @MaxLength(5)
   preferredLanguage?: string;
 
   @ApiPropertyOptional({
@@ -114,7 +114,7 @@ export class UpdateProfileDTO {
   })
   @IsString()
   @IsOptional()
-  @MaxLength(32)
+  @MaxLength(16)
   preferredTheme?: string;
 
   @ApiPropertyOptional({

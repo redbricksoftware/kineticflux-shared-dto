@@ -135,7 +135,7 @@ __decorate([
     }),
     IsString(),
     IsOptional(),
-    MaxLength(32),
+    MaxLength(5),
     __metadata("design:type", String)
 ], UpdateProfileDTO.prototype, "preferredLanguage", void 0);
 __decorate([
@@ -146,7 +146,7 @@ __decorate([
     }),
     IsString(),
     IsOptional(),
-    MaxLength(32),
+    MaxLength(16),
     __metadata("design:type", String)
 ], UpdateProfileDTO.prototype, "preferredTheme", void 0);
 __decorate([
