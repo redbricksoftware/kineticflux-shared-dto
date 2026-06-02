@@ -23,6 +23,7 @@ export class CreateOrganizationDTO {
   })
   @IsString()
   @IsOptional()
+  @MinLength(2)
   @Matches(SLUG_REGEX, { message: 'slug must match /^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$/' })
   slug?: string;
 }
@@ -47,6 +48,7 @@ export class UpdateOrganizationDTO {
   })
   @IsString()
   @IsOptional()
+  @MinLength(2)
   @Matches(SLUG_REGEX, { message: 'slug must match /^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$/' })
   slug?: string;
 

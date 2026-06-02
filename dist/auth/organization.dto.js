@@ -35,6 +35,7 @@ __decorate([
     }),
     IsString(),
     IsOptional(),
+    MinLength(2),
     Matches(SLUG_REGEX, { message: 'slug must match /^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$/' }),
     __metadata("design:type", String)
 ], CreateOrganizationDTO.prototype, "slug", void 0);
@@ -66,6 +67,7 @@ __decorate([
     }),
     IsString(),
     IsOptional(),
+    MinLength(2),
     Matches(SLUG_REGEX, { message: 'slug must match /^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$/' }),
     __metadata("design:type", String)
 ], UpdateOrganizationDTO.prototype, "slug", void 0);
