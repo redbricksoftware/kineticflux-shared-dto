@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 export function signWebhookBody(body, secret) {
     if (!secret)
         throw new Error('signWebhookBody: secret must not be empty');
@@ -9,10 +9,11 @@ export function verifyWebhookSignature(body, header, secret) {
     if (!secret || !header)
         return false; // fail closed — empty secret already guarded here
     const expected = signWebhookBody(body, secret);
-    const a = Buffer.from(header);
-    const b = Buffer.from(expected);
-    if (a.length !== b.length)
-        return false;
+    // Double-HMAC / hash-then-compare: reduce both sides to fixed 32-byte SHA-256 digests so
+    // timingSafeEqual never receives unequal-length buffers (which would throw) and there is
+    // no length-dependent early return that leaks timing information about the expected value.
+    const a = createHash('sha256').update(header).digest();
+    const b = createHash('sha256').update(expected).digest();
     return timingSafeEqual(a, b);
 }
 /** Accepts ISO-8601 datetime OR a unix-epoch-seconds integer string. Returns epoch ms, or null. */
