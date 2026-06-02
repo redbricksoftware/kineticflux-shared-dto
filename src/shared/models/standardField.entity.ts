@@ -9,6 +9,33 @@ import { CreateDateColumn, DeleteDateColumn, JoinColumn, ManyToOne, Relation, Up
 // circular-dependency pattern).
 import type { User } from '../../auth/user.entity.js';
 
+// ─── StandardFields embedding split ─────────────────────────────────────────
+//
+// There are two ways consumers use this class, and both are intentional:
+//
+// 1. `extends StandardFields` — used ONLY by the `Agent` entity. Agent has its
+//    own dedicated table and owns the StandardFields columns at the top level of
+//    that table. This is appropriate when the entity is a first-class root and
+//    the columns must NOT be prefixed.
+//
+// 2. `@Column(() => StandardFields, { prefix: false })` — used by every other
+//    entity (Flow, FlowRun, Template, etc.). This is TypeORM's "embedded entity"
+//    pattern; the columns materialize flat into the owning table (prefix:false
+//    means no column name prefix is prepended).
+//
+// The split arose because Agent was added after the embed pattern was already
+// established and its author chose extends; they are semantically equivalent at
+// the DB level. Consistency clean-up (migrate Agent to the embed pattern) is
+// deferred — it requires a coordinated schema migration and svc query audit.
+//
+// IMPORTANT — `modifiedByUserId` FK materializes:
+// The `modifiedByUser` ManyToOne relation defines a `@JoinColumn` that causes
+// TypeORM to emit a `modifiedByUserId` UUID column in every owning table, even
+// under the embed pattern. This column is present in svc's `InitialSchema`
+// migration. A future `migration:generate` against a fresh DB SHOULD reproduce
+// it; if it does not, check that the embed `@Column(() => StandardFields, …)`
+// decorator is present and `prefix: false` is set on every affected entity.
+
 export abstract class StandardFields {
   // All audit timestamps are timestamptz (UTC instant), matching the Agent
   // entity reference shape. Bare @*DateColumn() defaults to `timestamp without
