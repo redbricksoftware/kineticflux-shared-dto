@@ -11,6 +11,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 export class EvalToolCallDTO {
     name;
     args;
+    malformed;
 }
 __decorate([
     ApiProperty({ description: 'Tool name the LLM called' }),
@@ -20,6 +21,12 @@ __decorate([
     ApiProperty({ description: 'Arguments object the LLM passed', type: 'object', additionalProperties: true }),
     __metadata("design:type", Object)
 ], EvalToolCallDTO.prototype, "args", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'True when the model emitted tool args that were unparseable JSON or a non-object (distinct from "no args" → empty object). Lets the harness flag a malformed call instead of scoring it as empty-args.',
+    }),
+    __metadata("design:type", Boolean)
+], EvalToolCallDTO.prototype, "malformed", void 0);
 export class EvalDriverTokensDTO {
     in;
     out;

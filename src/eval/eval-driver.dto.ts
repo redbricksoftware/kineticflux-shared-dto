@@ -6,6 +6,12 @@ export class EvalToolCallDTO {
 
   @ApiProperty({ description: 'Arguments object the LLM passed', type: 'object', additionalProperties: true })
   args!: Record<string, unknown>;
+
+  @ApiPropertyOptional({
+    description:
+      'True when the model emitted tool args that were unparseable JSON or a non-object (distinct from "no args" → empty object). Lets the harness flag a malformed call instead of scoring it as empty-args.',
+  })
+  malformed?: boolean;
 }
 
 export class EvalDriverTokensDTO {

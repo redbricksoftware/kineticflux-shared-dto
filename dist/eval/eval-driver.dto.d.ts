@@ -1,6 +1,7 @@
 export declare class EvalToolCallDTO {
     name: string;
     args: Record<string, unknown>;
+    malformed?: boolean;
 }
 export declare class EvalDriverTokensDTO {
     in: number;
