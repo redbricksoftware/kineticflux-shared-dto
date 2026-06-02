@@ -50,3 +50,12 @@ export declare class UpdateTestCaseDTO {
     tags?: string[];
     enabled?: boolean;
 }
+/**
+ * Body for `POST /test-cases/:id/clone`. The clone copies every field from the
+ * source case except `name`, which the caller supplies here. Validated by
+ * class-validator so an empty/whitespace/non-string name is rejected with 400
+ * rather than persisting a blank name or 500-ing on a non-string (H16).
+ */
+export declare class CloneTestCaseDTO {
+    name: string;
+}

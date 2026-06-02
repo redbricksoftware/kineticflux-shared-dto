@@ -1,10 +1,11 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   ArrayMinSize,
   IsArray,
   IsBoolean,
   IsEnum,
+  IsNotEmpty,
   IsOptional,
   IsString,
   MaxLength,
@@ -72,6 +73,7 @@ export class TestCaseDTO {
 export class CreateTestCaseDTO {
   @ApiProperty()
   @IsString()
+  @IsNotEmpty()
   @MaxLength(200)
   name!: string;
 
@@ -213,4 +215,23 @@ export class UpdateTestCaseDTO {
   @IsOptional()
   @IsBoolean()
   enabled?: boolean;
+}
+
+/**
+ * Body for `POST /test-cases/:id/clone`. The clone copies every field from the
+ * source case except `name`, which the caller supplies here. Validated by
+ * class-validator so an empty/whitespace/non-string name is rejected with 400
+ * rather than persisting a blank name or 500-ing on a non-string (H16).
+ */
+export class CloneTestCaseDTO {
+  @ApiProperty()
+  // Trim first so a whitespace-only name (`'   '`) collapses to `''` and is
+  // rejected by @IsNotEmpty (which otherwise treats whitespace as non-empty).
+  // Guarded by `typeof === 'string'` so a non-string value flows through to
+  // @IsString untouched and produces the right 400 instead of a transform throw.
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(200)
+  name!: string;
 }
