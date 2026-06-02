@@ -7,13 +7,14 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsEnum, IsObject, IsOptional } from 'class-validator';
+import { IsIn, IsObject, IsOptional } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RunStatusENUM } from '../../shared/enums/flowRun.enum.js';
-const TERMINAL_STATUSES = [
+export const TERMINAL_STATUSES = [
     RunStatusENUM.SUCCEEDED,
     RunStatusENUM.FAILED,
     RunStatusENUM.TIMED_OUT,
+    RunStatusENUM.CANCELLED,
 ];
 export class RunTerminalDto {
     status;
@@ -21,7 +22,7 @@ export class RunTerminalDto {
     error;
 }
 __decorate([
-    IsEnum(RunStatusENUM),
+    IsIn([...TERMINAL_STATUSES]),
     ApiProperty({ enum: TERMINAL_STATUSES }),
     __metadata("design:type", Object)
 ], RunTerminalDto.prototype, "status", void 0);

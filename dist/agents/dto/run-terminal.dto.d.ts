@@ -1,5 +1,5 @@
 import { RunStatusENUM } from '../../shared/enums/flowRun.enum.js';
-declare const TERMINAL_STATUSES: readonly [RunStatusENUM.SUCCEEDED, RunStatusENUM.FAILED, RunStatusENUM.TIMED_OUT];
+export declare const TERMINAL_STATUSES: readonly [RunStatusENUM.SUCCEEDED, RunStatusENUM.FAILED, RunStatusENUM.TIMED_OUT, RunStatusENUM.CANCELLED];
 export declare class RunTerminalDto {
     status: (typeof TERMINAL_STATUSES)[number];
     result?: unknown;
@@ -9,4 +9,3 @@ export declare class RunTerminalDto {
         stack?: string;
     };
 }
-export {};

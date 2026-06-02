@@ -1,15 +1,16 @@
-import { IsEnum, IsObject, IsOptional } from 'class-validator';
+import { IsIn, IsObject, IsOptional } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RunStatusENUM } from '../../shared/enums/flowRun.enum.js';
 
-const TERMINAL_STATUSES = [
+export const TERMINAL_STATUSES = [
   RunStatusENUM.SUCCEEDED,
   RunStatusENUM.FAILED,
   RunStatusENUM.TIMED_OUT,
+  RunStatusENUM.CANCELLED,
 ] as const;
 
 export class RunTerminalDto {
-  @IsEnum(RunStatusENUM)
+  @IsIn([...TERMINAL_STATUSES])
   @ApiProperty({ enum: TERMINAL_STATUSES })
   status!: (typeof TERMINAL_STATUSES)[number];
 
