@@ -17,4 +17,5 @@ export declare class ProcessHeartbeatPayload {
      * Added 2026-05-23 for the Queue & Worker Health surface.
      */
     queue: string;
+    instance?: string;
 }

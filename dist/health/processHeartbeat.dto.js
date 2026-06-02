@@ -7,8 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty } from '@nestjs/swagger';
-import { IsIn, IsInt, IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsIn, IsInt, IsOptional, IsString } from 'class-validator';
 /**
  * Process-level heartbeat payload — runner workers SETEX one of these into
  * `kf:health:worker:${workerId}` in HEALTH_REDIS_URL every 10s with a 30s TTL.
@@ -28,6 +28,7 @@ export class ProcessHeartbeatPayload {
      * Added 2026-05-23 for the Queue & Worker Health surface.
      */
     queue;
+    instance;
 }
 __decorate([
     ApiProperty(),
@@ -50,3 +51,9 @@ __decorate([
     IsIn(['runs-default', 'runs-high', 'runs-low']),
     __metadata("design:type", String)
 ], ProcessHeartbeatPayload.prototype, "queue", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Stable friendly runner instance name, e.g. "brave-amber-otter". Optional — older runners omit it.' }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", String)
+], ProcessHeartbeatPayload.prototype, "instance", void 0);
