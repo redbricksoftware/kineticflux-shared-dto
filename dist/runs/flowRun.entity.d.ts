@@ -38,6 +38,8 @@ export declare class FlowRun {
     autoRetry: boolean;
     timeoutSeconds: number | null;
     workerId: string | null;
+    runnerVersion: string | null;
+    runnerInstanceId: string | null;
     startedAt: Date | null;
     finishedAt: Date | null;
     heartbeatAt: Date | null;

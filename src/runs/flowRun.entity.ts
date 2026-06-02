@@ -169,6 +169,14 @@ export class FlowRun {
   @Column({ type: 'text', nullable: true })
   workerId: string | null;
 
+  @ApiPropertyOptional({ description: 'Runner package.json version that executed this run, e.g. "1.4.2". Null until claimed.', type: String, nullable: true })
+  @Column({ type: 'text', nullable: true })
+  runnerVersion: string | null;
+
+  @ApiPropertyOptional({ description: 'Stable friendly name of the runner process instance, e.g. "brave-amber-otter". Bridged to host/pid in the runner boot log.', type: String, nullable: true })
+  @Column({ type: 'text', nullable: true })
+  runnerInstanceId: string | null;
+
   @ApiProperty({ description: 'When the worker began executing this run', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
   startedAt: Date | null;

@@ -55,6 +55,8 @@ let FlowRun = class FlowRun {
     autoRetry;
     timeoutSeconds;
     workerId;
+    runnerVersion;
+    runnerInstanceId;
     startedAt;
     finishedAt;
     heartbeatAt;
@@ -235,6 +237,16 @@ __decorate([
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "workerId", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Runner package.json version that executed this run, e.g. "1.4.2". Null until claimed.', type: String, nullable: true }),
+    Column({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "runnerVersion", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Stable friendly name of the runner process instance, e.g. "brave-amber-otter". Bridged to host/pid in the runner boot log.', type: String, nullable: true }),
+    Column({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "runnerInstanceId", void 0);
 __decorate([
     ApiProperty({ description: 'When the worker began executing this run', example: null, type: String, format: 'date-time', nullable: true }),
     Column({ type: 'timestamptz', nullable: true }),

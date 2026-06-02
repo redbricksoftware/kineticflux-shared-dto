@@ -49,6 +49,10 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     // Manifest componentId at run time, e.g. 'slack.postMessage'. Captured here
     // (not joined live) because the manifest may evolve after the run completes.
     componentId;
+    // Manifest version of the component this vertex ran (from the frozen
+    // flowSnapshot node.data.componentVersion; absent ⇒ treated as 1, matching
+    // the executor). Null only for events with no resolvable componentId.
+    componentVersion;
     // Optional vendor extracted from componentId for cheap dashboard aggregation.
     // 'slack' for 'slack.postMessage'. The consumer splits at the first '.'.
     vendor;
@@ -157,6 +161,10 @@ __decorate([
     Column({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "componentId", void 0);
+__decorate([
+    Column({ type: 'int', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "componentVersion", void 0);
 __decorate([
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)

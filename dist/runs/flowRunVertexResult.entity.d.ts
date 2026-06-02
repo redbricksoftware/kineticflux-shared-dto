@@ -54,6 +54,7 @@ export declare class FlowRunVertexResult {
     iterationIndex: number | null;
     iterationTotal: number | null;
     componentId: string;
+    componentVersion: number | null;
     vendor: string | null;
     status: VertexResultStatusENUM;
     startedAt: Date | null;

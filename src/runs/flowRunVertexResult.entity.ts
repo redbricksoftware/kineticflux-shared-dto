@@ -118,6 +118,12 @@ export class FlowRunVertexResult {
   @Column({ type: 'text', nullable: false })
   componentId: string;
 
+  // Manifest version of the component this vertex ran (from the frozen
+  // flowSnapshot node.data.componentVersion; absent ⇒ treated as 1, matching
+  // the executor). Null only for events with no resolvable componentId.
+  @Column({ type: 'int', nullable: true })
+  componentVersion: number | null;
+
   // Optional vendor extracted from componentId for cheap dashboard aggregation.
   // 'slack' for 'slack.postMessage'. The consumer splits at the first '.'.
   @Column({ type: 'text', nullable: true })
