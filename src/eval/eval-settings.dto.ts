@@ -1,5 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
+import {
+  IsEnum,
+  IsOptional,
+  IsString,
+  IsUrl,
+  MaxLength,
+} from 'class-validator';
 import { EvalProviderENUM } from '../shared/enums/index.js';
 
 /**
@@ -49,9 +55,14 @@ export class UpdateEvalSettingsDTO {
   @MaxLength(200)
   judgeModelId?: string;
 
+  // M10: reject a non-URL at ingest (SSRF write-path). @IsOptional skips both
+  // `null` (clears the value) and `undefined` (no-op), so only a non-null string
+  // is URL-validated. require_tld:false permits bare hosts like
+  // http://localhost:11434 / http://ollama.internal:11434.
   @ApiProperty({ required: false, nullable: true })
   @IsOptional()
   @IsString()
+  @IsUrl({ protocols: ['http', 'https'], require_tld: false })
   @MaxLength(500)
   ollamaBaseUrl?: string | null;
 

@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsEnum, IsOptional, IsString, IsUrl, MaxLength, } from 'class-validator';
 import { EvalProviderENUM } from '../shared/enums/index.js';
 /**
  * Platform-wide eval-svc configuration. Singleton — one row in
@@ -62,6 +62,10 @@ __decorate([
 export class UpdateEvalSettingsDTO {
     judgeModelProvider;
     judgeModelId;
+    // M10: reject a non-URL at ingest (SSRF write-path). @IsOptional skips both
+    // `null` (clears the value) and `undefined` (no-op), so only a non-null string
+    // is URL-validated. require_tld:false permits bare hosts like
+    // http://localhost:11434 / http://ollama.internal:11434.
     ollamaBaseUrl;
     anthropicApiKey;
     openaiApiKey;
@@ -84,6 +88,7 @@ __decorate([
     ApiProperty({ required: false, nullable: true }),
     IsOptional(),
     IsString(),
+    IsUrl({ protocols: ['http', 'https'], require_tld: false }),
     MaxLength(500),
     __metadata("design:type", Object)
 ], UpdateEvalSettingsDTO.prototype, "ollamaBaseUrl", void 0);
