@@ -87,7 +87,17 @@ export class DynamicFieldTemplateConfigDTO {
     tokens;
 }
 __decorate([
-    ApiProperty({ type: () => [Object], description: 'Ordered token list (literals + field refs)' }),
+    ApiProperty({
+        description: 'Ordered token list (literals + field refs). Each element is discriminated by `kind`: "literal" (TemplateTokenLiteralDTO) or "fieldRef" (TemplateTokenFieldRefDTO).',
+        type: 'array',
+        items: {
+            oneOf: [
+                { $ref: '#/components/schemas/TemplateTokenLiteralDTO' },
+                { $ref: '#/components/schemas/TemplateTokenFieldRefDTO' },
+            ],
+            discriminator: { propertyName: 'kind' },
+        },
+    }),
     IsArray(),
     ValidateNested({ each: true }),
     Type(() => Object, {

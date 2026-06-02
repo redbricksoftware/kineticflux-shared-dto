@@ -32,7 +32,7 @@ __decorate([
     __metadata("design:type", String)
 ], TemplateStaleResponseDTO.prototype, "latestUpdatedAt", void 0);
 __decorate([
-    ApiProperty({ nullable: true }),
+    ApiProperty({ type: String, nullable: true }),
     __metadata("design:type", Object)
 ], TemplateStaleResponseDTO.prototype, "lastUpdatedByUserId", void 0);
 export class ZodIssueDTO {
@@ -41,7 +41,7 @@ export class ZodIssueDTO {
     code;
 }
 __decorate([
-    ApiProperty(),
+    ApiProperty({ type: [String] }),
     __metadata("design:type", Array)
 ], ZodIssueDTO.prototype, "path", void 0);
 __decorate([

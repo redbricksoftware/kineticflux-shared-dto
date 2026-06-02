@@ -38,9 +38,20 @@ export class FlowComponentDriftRow {
 
   @ApiProperty({
     description:
-      'All changelog entries strictly between stampedVersion (exclusive) and liveVersion (inclusive). Ascending by version.',
+      'All changelog entries strictly between stampedVersion (exclusive) and liveVersion (inclusive). Ascending by version. Each entry is a ComponentChangelogEntry: { version: number, breaking: boolean, summary: string, details?: string, releasedAt: string }.',
     type: 'array',
-    items: { type: 'object', additionalProperties: true },
+    isArray: true,
+    items: {
+      type: 'object',
+      properties: {
+        version: { type: 'number' },
+        breaking: { type: 'boolean' },
+        summary: { type: 'string' },
+        details: { type: 'string' },
+        releasedAt: { type: 'string', format: 'date' },
+      },
+      required: ['version', 'breaking', 'summary', 'releasedAt'],
+    },
   })
   entries: ComponentChangelogEntry[];
 }

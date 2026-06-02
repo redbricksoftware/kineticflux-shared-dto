@@ -13,12 +13,12 @@ export class TemplateStaleResponseDTO {
   @ApiProperty({ type: 'string', format: 'date-time' })
   latestUpdatedAt: string;
 
-  @ApiProperty({ nullable: true })
+  @ApiProperty({ type: String, nullable: true })
   lastUpdatedByUserId: string | null;
 }
 
 export class ZodIssueDTO {
-  @ApiProperty()
+  @ApiProperty({ type: [String] })
   path: string[];
 
   @ApiProperty()

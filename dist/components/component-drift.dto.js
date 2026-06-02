@@ -56,9 +56,20 @@ __decorate([
 ], FlowComponentDriftRow.prototype, "hasBreaking", void 0);
 __decorate([
     ApiProperty({
-        description: 'All changelog entries strictly between stampedVersion (exclusive) and liveVersion (inclusive). Ascending by version.',
+        description: 'All changelog entries strictly between stampedVersion (exclusive) and liveVersion (inclusive). Ascending by version. Each entry is a ComponentChangelogEntry: { version: number, breaking: boolean, summary: string, details?: string, releasedAt: string }.',
         type: 'array',
-        items: { type: 'object', additionalProperties: true },
+        isArray: true,
+        items: {
+            type: 'object',
+            properties: {
+                version: { type: 'number' },
+                breaking: { type: 'boolean' },
+                summary: { type: 'string' },
+                details: { type: 'string' },
+                releasedAt: { type: 'string', format: 'date' },
+            },
+            required: ['version', 'breaking', 'summary', 'releasedAt'],
+        },
     }),
     __metadata("design:type", Array)
 ], FlowComponentDriftRow.prototype, "entries", void 0);
