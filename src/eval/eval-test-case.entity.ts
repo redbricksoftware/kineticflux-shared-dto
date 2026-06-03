@@ -15,7 +15,13 @@ import { EvalValidationRulesDTO, EvalPayloadJudgeConfigDTO } from './eval-valida
 
 @Entity('test_cases')
 @Index('IDX_test_cases_name', ['name'], { unique: true })
-@Index('IDX_test_cases_enabled_tags', ['enabled', 'tags'])
+// M4: `tags` is text[]. The prior `(enabled, tags)` btree could not serve
+// `tags @> ARRAY[...]` containment — GIN is the right method for array search.
+// BUT as of this review eval-svc does NOT filter test_cases by tags anywhere
+// (no @>/&& query), so NO tags index is warranted yet; adding one would be
+// speculative. When tag filtering ships, add `USING gin (tags)` in eval-svc.
+// NOTE: this shared-dto class is a CONTRACT type — not materialized in any DB.
+@Index('IDX_test_cases_enabled', ['enabled'])
 export class EvalTestCase {
   // PK strategy (M24): eval-svc generates ids application-side via `uuidv7()`
   // (see eval-svc test-cases.service.ts `const id = uuidv7()`) and registers its

@@ -69,7 +69,8 @@ export class Agent extends StandardFields {
   @ApiPropertyOptional()
   lastConnectedAt?: Date | null;
 
-  @Column({ type: 'text', nullable: true })
+  // N1: inet (was text) — compact + validated; matches secret_access_logs.ipAddress.
+  @Column({ type: 'inet', nullable: true })
   @ApiPropertyOptional()
   lastConnectedFromIp?: string | null;
 
@@ -81,7 +82,9 @@ export class Agent extends StandardFields {
   @ApiProperty()
   runsMaxConcurrent!: number;
 
-  @Column({ type: 'text', array: true, nullable: true })
+  // N1: inet[] (was text[]) — validates each entry as a host/CIDR and enables
+  // network containment ops (<<=) for egress allowlist checks.
+  @Column({ type: 'inet', array: true, nullable: true })
   @ApiPropertyOptional({ type: [String] })
   egressIpAllowlist?: string[] | null;
 

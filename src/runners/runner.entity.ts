@@ -28,6 +28,8 @@ import { RunnerCapabilityENUM } from '../shared/enums/runner-capability.enum.js'
  * See: `meta/docs/superpowers/specs/2026-05-08-artifact-storage-design.md` §3.1
  */
 @Index('IDX_runners_hostname', ['hostname'])
+// M2: backs the stale-runner sweep (WHERE active = true AND lastHeartbeatAt < cutoff).
+@Index('IDX_runners_active_heartbeat', ['active', 'lastHeartbeatAt'])
 @Entity('runners')
 export class Runner {
   @ApiProperty({

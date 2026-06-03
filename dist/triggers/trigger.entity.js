@@ -166,7 +166,10 @@ __decorate([
         type: String,
         format: 'uuid',
         nullable: true,
-    }),
+    })
+    // M2: index the RESTRICT FK to secret_refs (delete-check on secret rotation/removal).
+    ,
+    Index(),
     Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], Trigger.prototype, "signingSecretRefId", void 0);
@@ -182,7 +185,10 @@ __decorate([
         type: String,
         format: 'uuid',
         nullable: true,
-    }),
+    })
+    // M2: index the SET NULL FK to secret_refs (set-null sweep on secret removal).
+    ,
+    Index(),
     Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], Trigger.prototype, "pollingSecretRefId", void 0);

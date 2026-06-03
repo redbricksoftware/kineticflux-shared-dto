@@ -52,7 +52,8 @@ export class RunArtifact {
     type: String,
     format: 'uuid',
   })
-  @Index()
+  // M5: no standalone @Index — both composites (organizationId, flowRunId) and
+  // (organizationId, createdAt) lead with organizationId, covering org-only lookups.
   @Column({ type: 'uuid', nullable: false })
   organizationId: string;
 

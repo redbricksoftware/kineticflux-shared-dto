@@ -121,7 +121,14 @@ __decorate([
 ], EvalTestCase.prototype, "tools", void 0);
 EvalTestCase = __decorate([
     Entity('test_cases'),
-    Index('IDX_test_cases_name', ['name'], { unique: true }),
-    Index('IDX_test_cases_enabled_tags', ['enabled', 'tags'])
+    Index('IDX_test_cases_name', ['name'], { unique: true })
+    // M4: `tags` is text[]. The prior `(enabled, tags)` btree could not serve
+    // `tags @> ARRAY[...]` containment — GIN is the right method for array search.
+    // BUT as of this review eval-svc does NOT filter test_cases by tags anywhere
+    // (no @>/&& query), so NO tags index is warranted yet; adding one would be
+    // speculative. When tag filtering ships, add `USING gin (tags)` in eval-svc.
+    // NOTE: this shared-dto class is a CONTRACT type — not materialized in any DB.
+    ,
+    Index('IDX_test_cases_enabled', ['enabled'])
 ], EvalTestCase);
 export { EvalTestCase };

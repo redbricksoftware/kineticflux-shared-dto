@@ -103,6 +103,15 @@ IsBoundedFlowGraphConstraint = __decorate([
 export function IsBoundedFlowGraph(opts) {
     return Validate(IsBoundedFlowGraphConstraint, opts);
 }
+// M6: the ephemeral-cleanup index is created as a PARTIAL index in the migration
+// — idx_flow_ephemeral_created ON flows ("createdDate") WHERE "isEphemeralTestRun".
+// Leading with a low-cardinality boolean wastes the index on the dominant
+// non-ephemeral rows; the partial form indexes only the handful of ephemeral
+// test-run flows the cleanup job actually scans. The main org-scoped list query
+// (WHERE organizationId = ? AND deletedAt IS NULL ORDER BY createdDate DESC) also
+// gets a partial index in the migration:
+//   idx_flows_org_created_active ON flows (organizationId, "createdDate")
+//   WHERE "deletedAt" IS NULL.
 let Flow = class Flow {
     flowId;
     organizationId;
@@ -327,7 +336,6 @@ __decorate([
     __metadata("design:type", Boolean)
 ], Flow.prototype, "proServiceQuoteActive", void 0);
 Flow = __decorate([
-    Index('idx_flow_ephemeral_created', ['isEphemeralTestRun', 'standardFields.createdDate']),
     Entity('flows')
 ], Flow);
 export { Flow };

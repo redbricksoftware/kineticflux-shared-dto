@@ -12,8 +12,9 @@ import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 
 @Entity('org_vault_recovery_shares')
+// M5: the (organizationId, shareIndex) composite serves organizationId-only
+// lookups via its leftmost prefix; the standalone (organizationId) was redundant.
 @Index(['organizationId', 'shareIndex'])
-@Index(['organizationId'])
 export class OrgVaultRecoveryShare {
   @ApiProperty({
     description: 'Recovery share primary key (UUID v7).',

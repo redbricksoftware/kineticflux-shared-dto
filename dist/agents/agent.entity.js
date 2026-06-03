@@ -31,9 +31,12 @@ let Agent = class Agent extends StandardFields {
     registrationTokenExpiresAt;
     sessionTokenHash;
     lastConnectedAt;
+    // N1: inet (was text) — compact + validated; matches secret_access_logs.ipAddress.
     lastConnectedFromIp;
     lastDisconnectedAt;
     runsMaxConcurrent;
+    // N1: inet[] (was text[]) — validates each entry as a host/CIDR and enables
+    // network containment ops (<<=) for egress allowlist checks.
     egressIpAllowlist;
     // Non-secret bearer-token lookup index. Populated at token issuance by svc
     // (Lane S `deriveLookupKey`) so the auth path can find the matching agent
@@ -102,7 +105,7 @@ __decorate([
     __metadata("design:type", Object)
 ], Agent.prototype, "lastConnectedAt", void 0);
 __decorate([
-    Column({ type: 'text', nullable: true }),
+    Column({ type: 'inet', nullable: true }),
     ApiPropertyOptional(),
     __metadata("design:type", Object)
 ], Agent.prototype, "lastConnectedFromIp", void 0);
@@ -117,7 +120,7 @@ __decorate([
     __metadata("design:type", Number)
 ], Agent.prototype, "runsMaxConcurrent", void 0);
 __decorate([
-    Column({ type: 'text', array: true, nullable: true }),
+    Column({ type: 'inet', array: true, nullable: true }),
     ApiPropertyOptional({ type: [String] }),
     __metadata("design:type", Object)
 ], Agent.prototype, "egressIpAllowlist", void 0);

@@ -97,8 +97,10 @@ __decorate([
     __metadata("design:type", StandardFields)
 ], OrgVaultRecoveryShare.prototype, "standardFields", void 0);
 OrgVaultRecoveryShare = __decorate([
-    Entity('org_vault_recovery_shares'),
-    Index(['organizationId', 'shareIndex']),
-    Index(['organizationId'])
+    Entity('org_vault_recovery_shares')
+    // M5: the (organizationId, shareIndex) composite serves organizationId-only
+    // lookups via its leftmost prefix; the standalone (organizationId) was redundant.
+    ,
+    Index(['organizationId', 'shareIndex'])
 ], OrgVaultRecoveryShare);
 export { OrgVaultRecoveryShare };

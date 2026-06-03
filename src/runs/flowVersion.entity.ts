@@ -32,7 +32,9 @@ export class FlowVersion {
   organization: Relation<Organization>;
 
   @ApiProperty({ description: 'Owning flow id', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
-  @Index()
+  // M5: no standalone @Index — @Unique(['flowId','versionNumber']) already
+  // provides a flowId-prefix btree, which serves flowId-only lookups and the
+  // CASCADE delete-check. A second flowId index would be pure write amplification.
   @Column({ type: 'uuid', nullable: false })
   flowId: string;
 

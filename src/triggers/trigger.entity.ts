@@ -133,6 +133,8 @@ export class Trigger {
     format: 'uuid',
     nullable: true,
   })
+  // M2: index the RESTRICT FK to secret_refs (delete-check on secret rotation/removal).
+  @Index()
   @Column({ type: 'uuid', nullable: true })
   signingSecretRefId: string | null;
 
@@ -154,6 +156,8 @@ export class Trigger {
     format: 'uuid',
     nullable: true,
   })
+  // M2: index the SET NULL FK to secret_refs (set-null sweep on secret removal).
+  @Index()
   @Column({ type: 'uuid', nullable: true })
   pollingSecretRefId: string | null;
 

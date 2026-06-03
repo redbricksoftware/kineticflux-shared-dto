@@ -65,7 +65,11 @@ export class Organization {
     enumName: 'RunPriorityTierENUM',
     description: 'Priority tier used by the runner queue scheduler.',
   })
-  @Column({ type: 'enum', enum: RunPriorityTierENUM, nullable: false, default: RunPriorityTierENUM.DEFAULT })
+  // M3: share the single PG enum type `run_priority_tier_enum` with
+  // flow_runs.priorityTier (same TS enum). Without enumName TypeORM mints a second
+  // per-table type (organizations_runsprioritytier_enum) that must be ALTER TYPE'd
+  // in lockstep and silently drifts.
+  @Column({ type: 'enum', enum: RunPriorityTierENUM, enumName: 'run_priority_tier_enum', nullable: false, default: RunPriorityTierENUM.DEFAULT })
   runsPriorityTier: RunPriorityTierENUM;
 
   @ApiProperty({
@@ -73,7 +77,8 @@ export class Organization {
     enumName: 'AssistModeENUM',
     description: 'Which Assist credentials this org uses (PLATFORM_KEY = shared platform key, BYOK = customer-supplied).',
   })
-  @Column({ type: 'enum', enum: AssistModeENUM, nullable: false, default: AssistModeENUM.PLATFORM_KEY })
+  // M3: explicit shared enumName (was auto-named per-table).
+  @Column({ type: 'enum', enum: AssistModeENUM, enumName: 'assist_mode_enum', nullable: false, default: AssistModeENUM.PLATFORM_KEY })
   assistMode: AssistModeENUM;
 
   /**

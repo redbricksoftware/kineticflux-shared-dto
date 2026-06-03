@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Column, Entity, Index, JoinColumn, OneToOne, Unique, } from 'typeorm';
+import { Column, Entity, JoinColumn, OneToOne, Unique, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
@@ -48,8 +48,11 @@ __decorate([
         example: '11111111-2222-3333-4444-555555555555',
         type: String,
         format: 'uuid',
-    }),
-    Index({ unique: true }),
+    })
+    // M5: no @Index here — the class-level @Unique('UQ_organization_vaults_org',
+    // ['organizationId']) already creates the unique btree on this column. The
+    // former @Index({unique:true}) was a second, identical unique index.
+    ,
     Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], OrganizationVault.prototype, "organizationId", void 0);

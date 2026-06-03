@@ -63,8 +63,10 @@ __decorate([
         example: '22222222-3333-4444-5555-666666666666',
         type: String,
         format: 'uuid',
-    }),
-    Index(),
+    })
+    // M5: no standalone @Index — @Unique(['flowId','nodeId','fieldPath']) provides a
+    // flowId-prefix btree that serves flowId lookups and the CASCADE delete-check.
+    ,
     Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], FlowSecretBinding.prototype, "flowId", void 0);
@@ -88,8 +90,11 @@ __decorate([
         example: '7f4d2a3b-9b1d-4a3b-8e2f-0a1b2c3d4e5f',
         type: String,
         format: 'uuid',
-    }),
-    Index(),
+    })
+    // M5: no standalone @Index — IX_flow_secret_bindings_secretRef_flow
+    // (secretRefId, flowId) provides a secretRefId-prefix btree that serves
+    // secretRefId lookups and the RESTRICT delete-check.
+    ,
     Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], FlowSecretBinding.prototype, "secretRefId", void 0);

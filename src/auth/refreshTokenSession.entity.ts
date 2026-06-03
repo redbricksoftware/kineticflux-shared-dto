@@ -57,6 +57,9 @@ export class RefreshTokenSession {
     type: String,
     format: 'date-time',
   })
+  // M2: backs the expiry reaper (DELETE WHERE expiresAt < now()); without it the
+  // sweep seq-scans every live session row.
+  @Index('idx_refresh_token_sessions_expires_at')
   @Column({ type: 'timestamptz', nullable: false })
   expiresAt: Date;
 

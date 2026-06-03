@@ -142,7 +142,15 @@ export function IsBoundedFlowGraph(opts?: ValidationOptions): PropertyDecorator 
   return Validate(IsBoundedFlowGraphConstraint, opts);
 }
 
-@Index('idx_flow_ephemeral_created', ['isEphemeralTestRun', 'standardFields.createdDate'])
+// M6: the ephemeral-cleanup index is created as a PARTIAL index in the migration
+// — idx_flow_ephemeral_created ON flows ("createdDate") WHERE "isEphemeralTestRun".
+// Leading with a low-cardinality boolean wastes the index on the dominant
+// non-ephemeral rows; the partial form indexes only the handful of ephemeral
+// test-run flows the cleanup job actually scans. The main org-scoped list query
+// (WHERE organizationId = ? AND deletedAt IS NULL ORDER BY createdDate DESC) also
+// gets a partial index in the migration:
+//   idx_flows_org_created_active ON flows (organizationId, "createdDate")
+//   WHERE "deletedAt" IS NULL.
 @Entity('flows')
 export class Flow {
   @ApiProperty({ description: 'Unique flow identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })

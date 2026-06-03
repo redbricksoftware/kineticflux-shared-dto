@@ -71,6 +71,9 @@ export class ConnectorInstance {
     format: 'uuid',
     nullable: true,
   })
+  // M2: index the RESTRICT FK to secret_refs so deleting a SecretRef doesn't
+  // seq-scan connector_instances on the referential-action check.
+  @Index()
   @Column({ type: 'uuid', nullable: true })
   secretRefId: string | null;
 

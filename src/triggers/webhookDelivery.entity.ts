@@ -26,6 +26,10 @@ import { Trigger } from './trigger.entity.js';
  */
 @Index('IX_webhook_deliveries_trigger_received', ['triggerId', 'receivedAt'])
 @Index('IX_webhook_deliveries_received', ['receivedAt'])
+// M6: org-scoped deliverability dashboards filter org + order by time; this
+// composite serves that and the org-only prefix, replacing the former standalone
+// (organizationId) index.
+@Index('IX_webhook_deliveries_org_received', ['organizationId', 'receivedAt'])
 @Entity('webhook_deliveries')
 export class WebhookDelivery {
   @ApiProperty({
@@ -50,7 +54,8 @@ export class WebhookDelivery {
     format: 'uuid',
     nullable: true,
   })
-  @Index()
+  // M6: no standalone @Index — covered by IX_webhook_deliveries_org_received's
+  // leftmost prefix.
   @Column({ type: 'uuid', nullable: true })
   organizationId: string | null;
 
@@ -129,7 +134,8 @@ export class WebhookDelivery {
     type: String,
     nullable: true,
   })
-  @Column({ type: 'text', nullable: true })
+  // N1: inet (was text) — matches secret_access_logs.ipAddress; compact + validated.
+  @Column({ type: 'inet', nullable: true })
   sourceIp: string | null;
 
   @ApiPropertyOptional({

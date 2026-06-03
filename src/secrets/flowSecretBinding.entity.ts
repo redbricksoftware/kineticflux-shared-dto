@@ -52,7 +52,8 @@ export class FlowSecretBinding {
     type: String,
     format: 'uuid',
   })
-  @Index()
+  // M5: no standalone @Index — @Unique(['flowId','nodeId','fieldPath']) provides a
+  // flowId-prefix btree that serves flowId lookups and the CASCADE delete-check.
   @Column({ type: 'uuid', nullable: false })
   flowId: string;
 
@@ -74,7 +75,9 @@ export class FlowSecretBinding {
     type: String,
     format: 'uuid',
   })
-  @Index()
+  // M5: no standalone @Index — IX_flow_secret_bindings_secretRef_flow
+  // (secretRefId, flowId) provides a secretRefId-prefix btree that serves
+  // secretRefId lookups and the RESTRICT delete-check.
   @Column({ type: 'uuid', nullable: false })
   secretRefId: string;
 

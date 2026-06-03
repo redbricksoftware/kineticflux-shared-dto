@@ -67,7 +67,10 @@ export class User {
     example: '110248495614130842360',
     type: String,
   })
-  @Index()
+  // H2: created as a UNIQUE PARTIAL index in the migration —
+  // ix_users_google_user_id ON users ("googleUserId") WHERE "googleUserId" IS NOT NULL.
+  // Unique prevents two accounts linking the same Google identity; partial skips
+  // the many NULL rows. TypeORM decorators can't express the partial WHERE.
   @Column({ nullable: true })
   googleUserId?: string;
 
@@ -76,7 +79,8 @@ export class User {
     example: '001234.abcdef1234567890.0123',
     type: String,
   })
-  @Index()
+  // H2: UNIQUE PARTIAL index in the migration —
+  // ix_users_apple_user_id ON users ("appleUserId") WHERE "appleUserId" IS NOT NULL.
   @Column({ nullable: true })
   appleUserId?: string;
 
@@ -85,7 +89,8 @@ export class User {
     example: '10218409123456789',
     type: String,
   })
-  @Index()
+  // H2: UNIQUE PARTIAL index in the migration —
+  // ix_users_facebook_user_id ON users ("facebookUserId") WHERE "facebookUserId" IS NOT NULL.
   @Column({ nullable: true })
   facebookUserId?: string;
 

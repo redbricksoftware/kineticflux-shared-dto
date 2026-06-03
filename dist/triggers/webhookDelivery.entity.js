@@ -80,8 +80,10 @@ __decorate([
         type: String,
         format: 'uuid',
         nullable: true,
-    }),
-    Index(),
+    })
+    // M6: no standalone @Index — covered by IX_webhook_deliveries_org_received's
+    // leftmost prefix.
+    ,
     Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "organizationId", void 0);
@@ -162,8 +164,10 @@ __decorate([
         example: '203.0.113.42',
         type: String,
         nullable: true,
-    }),
-    Column({ type: 'text', nullable: true }),
+    })
+    // N1: inet (was text) — matches secret_access_logs.ipAddress; compact + validated.
+    ,
+    Column({ type: 'inet', nullable: true }),
     __metadata("design:type", Object)
 ], WebhookDelivery.prototype, "sourceIp", void 0);
 __decorate([
@@ -241,7 +245,12 @@ __decorate([
 ], WebhookDelivery.prototype, "direction", void 0);
 WebhookDelivery = __decorate([
     Index('IX_webhook_deliveries_trigger_received', ['triggerId', 'receivedAt']),
-    Index('IX_webhook_deliveries_received', ['receivedAt']),
+    Index('IX_webhook_deliveries_received', ['receivedAt'])
+    // M6: org-scoped deliverability dashboards filter org + order by time; this
+    // composite serves that and the org-only prefix, replacing the former standalone
+    // (organizationId) index.
+    ,
+    Index('IX_webhook_deliveries_org_received', ['organizationId', 'receivedAt']),
     Entity('webhook_deliveries')
 ], WebhookDelivery);
 export { WebhookDelivery };

@@ -67,8 +67,10 @@ __decorate([
         example: '11111111-2222-3333-4444-555555555555',
         type: String,
         format: 'uuid',
-    }),
-    Index(),
+    })
+    // M5: no standalone @Index — both composites (organizationId, flowRunId) and
+    // (organizationId, createdAt) lead with organizationId, covering org-only lookups.
+    ,
     Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], RunArtifact.prototype, "organizationId", void 0);

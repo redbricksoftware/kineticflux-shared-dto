@@ -11,6 +11,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty } from '@nestjs/swagger';
 import { Check, Column, CreateDateColumn, Entity, Index } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+// N2: columns are camelCase to match the rest of the schema (this table was the
+// lone snake_case outlier). CHECK predicates quote the camelCase identifiers.
 let PlatformHealthTransition = class PlatformHealthTransition {
     id;
     entityId;
@@ -27,39 +29,39 @@ __decorate([
 ], PlatformHealthTransition.prototype, "id", void 0);
 __decorate([
     ApiProperty({ description: 'Health entity identifier (e.g., "postgres-primary").', type: String }),
-    Column({ type: 'varchar', length: 64, name: 'entity_id' }),
+    Column({ type: 'varchar', length: 64 }),
     __metadata("design:type", String)
 ], PlatformHealthTransition.prototype, "entityId", void 0);
 __decorate([
     ApiProperty({ description: 'Prior status.', enum: ['up', 'down', 'unknown'] }),
-    Column({ type: 'varchar', length: 16, name: 'from_status' }),
+    Column({ type: 'varchar', length: 16 }),
     __metadata("design:type", String)
 ], PlatformHealthTransition.prototype, "fromStatus", void 0);
 __decorate([
     ApiProperty({ description: 'New status.', enum: ['up', 'down'] }),
-    Column({ type: 'varchar', length: 16, name: 'to_status' }),
+    Column({ type: 'varchar', length: 16 }),
     __metadata("design:type", String)
 ], PlatformHealthTransition.prototype, "toStatus", void 0);
 __decorate([
     ApiProperty({ description: 'When the transition occurred (UTC).', type: String, format: 'date-time' }),
-    Column({ type: 'timestamptz', name: 'at_ts' }),
+    Column({ type: 'timestamptz' }),
     __metadata("design:type", Date)
 ], PlatformHealthTransition.prototype, "atTs", void 0);
 __decorate([
-    ApiProperty({ description: 'Error summary (truncated 200 chars) — only set when to_status=down.', type: String, nullable: true }),
-    Column({ type: 'varchar', length: 200, name: 'error_summary', nullable: true }),
+    ApiProperty({ description: 'Error summary (truncated 200 chars) — only set when toStatus=down.', type: String, nullable: true }),
+    Column({ type: 'varchar', length: 200, nullable: true }),
     __metadata("design:type", Object)
 ], PlatformHealthTransition.prototype, "errorSummary", void 0);
 __decorate([
     ApiProperty({ description: 'Row insertion timestamp.', type: String, format: 'date-time' }),
-    CreateDateColumn({ type: 'timestamptz', name: 'created_at' }),
+    CreateDateColumn({ type: 'timestamptz' }),
     __metadata("design:type", Date)
 ], PlatformHealthTransition.prototype, "createdAt", void 0);
 PlatformHealthTransition = __decorate([
     Entity('platform_health_transitions'),
     Index('idx_health_transition_at', ['atTs']),
     Index('idx_health_transition_entity_at', ['entityId', 'atTs']),
-    Check(`from_status IN ('up','down','unknown')`),
-    Check(`to_status IN ('up','down')`)
+    Check(`"fromStatus" IN ('up','down','unknown')`),
+    Check(`"toStatus" IN ('up','down')`)
 ], PlatformHealthTransition);
 export { PlatformHealthTransition };

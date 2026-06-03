@@ -2,7 +2,6 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   Column,
   Entity,
-  Index,
   JoinColumn,
   OneToOne,
   Relation,
@@ -31,7 +30,9 @@ export class OrganizationVault {
     type: String,
     format: 'uuid',
   })
-  @Index({ unique: true })
+  // M5: no @Index here — the class-level @Unique('UQ_organization_vaults_org',
+  // ['organizationId']) already creates the unique btree on this column. The
+  // former @Index({unique:true}) was a second, identical unique index.
   @Column({ type: 'uuid', nullable: false })
   organizationId: string;
 

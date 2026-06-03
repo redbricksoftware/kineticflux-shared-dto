@@ -60,7 +60,12 @@ __decorate([
         example: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
         type: String,
         format: 'uuid',
-    }),
+    })
+    // M2: index the RESTRICT FK to connector_instances — delete-check + the
+    // "where is this instance used" reverse lookup. The (organizationId,
+    // connectorInstanceId) composite leads with org, so it can't serve this.
+    ,
+    Index(),
     Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], ConnectorInstanceUsage.prototype, "connectorInstanceId", void 0);
@@ -75,7 +80,11 @@ __decorate([
         example: '22222222-3333-4444-5555-666666666666',
         type: String,
         format: 'uuid',
-    }),
+    })
+    // M2: index the CASCADE FK to flows so deleting a flow doesn't seq-scan this
+    // table on the cascade.
+    ,
+    Index(),
     Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], ConnectorInstanceUsage.prototype, "flowId", void 0);
@@ -122,8 +131,10 @@ __decorate([
     __metadata("design:type", StandardFields)
 ], ConnectorInstanceUsage.prototype, "standardFields", void 0);
 ConnectorInstanceUsage = __decorate([
-    Index('IX_connector_instance_usages_org_instance', ['organizationId', 'connectorInstanceId']),
-    Index('IX_connector_instance_usages_flowVersion', ['flowVersionId']),
+    Index('IX_connector_instance_usages_org_instance', ['organizationId', 'connectorInstanceId'])
+    // M5: standalone (flowVersionId) dropped — @Unique(['flowVersionId','vertexId'])
+    // provides a flowVersionId-prefix btree that serves lookups + the CASCADE delete-check.
+    ,
     Unique('UQ_connector_instance_usages_version_vertex', ['flowVersionId', 'vertexId']),
     Entity('connector_instance_usages')
 ], ConnectorInstanceUsage);

@@ -124,7 +124,10 @@ __decorate([
     __metadata("design:type", Date)
 ], Runner.prototype, "updatedAt", void 0);
 Runner = __decorate([
-    Index('IDX_runners_hostname', ['hostname']),
+    Index('IDX_runners_hostname', ['hostname'])
+    // M2: backs the stale-runner sweep (WHERE active = true AND lastHeartbeatAt < cutoff).
+    ,
+    Index('IDX_runners_active_heartbeat', ['active', 'lastHeartbeatAt']),
     Entity('runners')
 ], Runner);
 export { Runner };
