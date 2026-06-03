@@ -41,6 +41,9 @@ export const loopEndManifest: ComponentManifestDTO = {
       required: true,
       info: 'The paired Loop vertex id. Set by the editor on palette drop; not user-editable.',
       advanced: true,
+      // N10: editor-set wiring ref, not a connectable data input — no canvas handle.
+      // Kept in sync with runner LoopEndComponent.inputDefinitions (Input.string noHandle).
+      noHandle: true,
     },
   ],
   outputs: [],
