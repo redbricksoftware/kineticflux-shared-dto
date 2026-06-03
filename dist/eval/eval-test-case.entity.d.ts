@@ -1,6 +1,7 @@
 import { Relation } from 'typeorm';
 import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum.js';
 import { EvalTestCaseTool } from './eval-test-case-tool.entity.js';
+import { EvalValidationRulesDTO, EvalPayloadJudgeConfigDTO } from './eval-validation-rule.dto.js';
 export declare class EvalTestCase {
     id: string;
     name: string;
@@ -9,8 +10,8 @@ export declare class EvalTestCase {
     inputs: Record<string, unknown>;
     expectedToolName: string;
     expectedArgs: Record<string, unknown>;
-    validationRules: Record<string, unknown>;
-    payloadJudge: Record<string, unknown> | null;
+    validationRules: EvalValidationRulesDTO;
+    payloadJudge: EvalPayloadJudgeConfigDTO | null;
     tags: string[];
     enabled: boolean;
     createdBy: string | null;

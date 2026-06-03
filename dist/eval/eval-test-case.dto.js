@@ -298,7 +298,7 @@ export class EvalTestCaseDTO {
             expectedToolName: tc.expectedToolName,
             expectedArgs: tc.expectedArgs,
             validationRules: tc.validationRules,
-            payloadJudge: (tc.payloadJudge ?? null),
+            payloadJudge: tc.payloadJudge ?? null,
             tags: tc.tags,
             enabled: tc.enabled,
             createdBy: tc.createdBy,

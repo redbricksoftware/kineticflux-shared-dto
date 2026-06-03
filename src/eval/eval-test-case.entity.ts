@@ -11,6 +11,7 @@ import {
 } from 'typeorm';
 import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum.js';
 import { EvalTestCaseTool } from './eval-test-case-tool.entity.js';
+import { EvalValidationRulesDTO, EvalPayloadJudgeConfigDTO } from './eval-validation-rule.dto.js';
 
 @Entity('test_cases')
 @Index('IDX_test_cases_name', ['name'], { unique: true })
@@ -51,13 +52,16 @@ export class EvalTestCase {
   @Column({ type: 'jsonb' })
   expectedArgs!: Record<string, unknown>;
 
-  @ApiProperty({ description: 'Per-field validation rules envelope (see spec §6)', type: 'object', additionalProperties: true })
+  // M15: the JSONB columns carry the validation-rules / payload-judge envelopes;
+  // typing them as the concrete DTOs (instead of Record<string, unknown>) removes
+  // the two `as unknown as` casts in EvalTestCaseDTO.fromEntity.
+  @ApiProperty({ description: 'Per-field validation rules envelope (see spec §6)', type: EvalValidationRulesDTO })
   @Column({ type: 'jsonb' })
-  validationRules!: Record<string, unknown>;
+  validationRules!: EvalValidationRulesDTO;
 
-  @ApiPropertyOptional({ description: 'Optional payload-level judge fallback config', type: 'object', additionalProperties: true })
+  @ApiPropertyOptional({ description: 'Optional payload-level judge fallback config', type: EvalPayloadJudgeConfigDTO, nullable: true })
   @Column({ type: 'jsonb', nullable: true })
-  payloadJudge!: Record<string, unknown> | null;
+  payloadJudge!: EvalPayloadJudgeConfigDTO | null;
 
   @ApiProperty({ type: [String] })
   @Column({ type: 'text', array: true, default: () => "'{}'::text[]" })

@@ -11,6 +11,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Column, CreateDateColumn, Entity, Index, OneToMany, PrimaryColumn, UpdateDateColumn, } from 'typeorm';
 import { EvalInputTypeENUM } from '../shared/enums/eval-input-type.enum.js';
 import { EvalTestCaseTool } from './eval-test-case-tool.entity.js';
+import { EvalValidationRulesDTO, EvalPayloadJudgeConfigDTO } from './eval-validation-rule.dto.js';
 let EvalTestCase = class EvalTestCase {
     // PK strategy (M24): eval-svc generates ids application-side via `uuidv7()`
     // (see eval-svc test-cases.service.ts `const id = uuidv7()`) and registers its
@@ -26,6 +27,9 @@ let EvalTestCase = class EvalTestCase {
     inputs;
     expectedToolName;
     expectedArgs;
+    // M15: the JSONB columns carry the validation-rules / payload-judge envelopes;
+    // typing them as the concrete DTOs (instead of Record<string, unknown>) removes
+    // the two `as unknown as` casts in EvalTestCaseDTO.fromEntity.
     validationRules;
     payloadJudge;
     tags;
@@ -72,12 +76,12 @@ __decorate([
     __metadata("design:type", Object)
 ], EvalTestCase.prototype, "expectedArgs", void 0);
 __decorate([
-    ApiProperty({ description: 'Per-field validation rules envelope (see spec §6)', type: 'object', additionalProperties: true }),
+    ApiProperty({ description: 'Per-field validation rules envelope (see spec §6)', type: EvalValidationRulesDTO }),
     Column({ type: 'jsonb' }),
-    __metadata("design:type", Object)
+    __metadata("design:type", EvalValidationRulesDTO)
 ], EvalTestCase.prototype, "validationRules", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Optional payload-level judge fallback config', type: 'object', additionalProperties: true }),
+    ApiPropertyOptional({ description: 'Optional payload-level judge fallback config', type: EvalPayloadJudgeConfigDTO, nullable: true }),
     Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], EvalTestCase.prototype, "payloadJudge", void 0);
