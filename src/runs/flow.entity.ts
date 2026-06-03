@@ -147,10 +147,10 @@ export function IsBoundedFlowGraph(opts?: ValidationOptions): PropertyDecorator 
 // Leading with a low-cardinality boolean wastes the index on the dominant
 // non-ephemeral rows; the partial form indexes only the handful of ephemeral
 // test-run flows the cleanup job actually scans. The main org-scoped list query
-// (WHERE organizationId = ? AND deletedAt IS NULL ORDER BY createdDate DESC) also
+// (WHERE organizationId = ? AND deletedDate IS NULL ORDER BY createdDate DESC) also
 // gets a partial index in the migration:
 //   idx_flows_org_created_active ON flows (organizationId, "createdDate")
-//   WHERE "deletedAt" IS NULL.
+//   WHERE "deletedDate" IS NULL.  (repointed deletedAt → deletedDate in N3.)
 @Entity('flows')
 export class Flow {
   @ApiProperty({ description: 'Unique flow identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
@@ -281,18 +281,12 @@ export class Flow {
   webhookSecretRefId: string | null;
 
   // ─── Soft-delete fields ─────────────────────────────────────────────────
-  // See docs/run-model-notes.md#soft-delete-duplication
-  @ApiPropertyOptional({
-    description: 'When this flow was soft-deleted; null if active',
-    example: null,
-    type: String,
-    format: 'date-time',
-    nullable: true,
-  })
-  @Index()
-  @Column({ type: 'timestamptz', nullable: true })
-  deletedAt: Date | null;
-
+  // N3: soft-delete is StandardFields.deletedDate (a @DeleteDateColumn) — the
+  // single soft-delete convention. The bespoke `deletedAt` column was dropped
+  // (migration 1780235870000) in favour of deletedDate, so TypeORM's softDelete/
+  // restore + automatic `WHERE deletedDate IS NULL` filtering apply. We KEEP a
+  // dedicated `deletedByUserId` because StandardFields has no deleter identity
+  // (modifiedByUser is "last editor", not "who deleted").
   @ApiPropertyOptional({
     description: 'User who deleted this flow; null if active',
     example: null,

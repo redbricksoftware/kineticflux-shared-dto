@@ -82,7 +82,6 @@ export declare class Flow {
     flowFailureContact: string | null;
     webhookUrl: string | null;
     webhookSecretRefId: string | null;
-    deletedAt: Date | null;
     deletedByUserId: string | null;
     deletedByUser: Relation<User> | null;
     standardFields: StandardFields;
