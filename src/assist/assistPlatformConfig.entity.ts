@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, Length, MaxLength } from 'class-validator';
+import { IsEnum, IsOptional, IsString, IsUrl, Length, MaxLength } from 'class-validator';
 import { Column, Entity } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { AssistProviderENUM } from '../shared/enums/assistProvider.enum.js';
@@ -108,6 +108,10 @@ export class UpdateAssistPlatformConfigDTO {
   @IsOptional()
   @IsString()
   @MaxLength(500)
+  // Mirrors UpdateAssistOrgConfigDTO.baseUrl: shape-level URL validation only.
+  // require_tld:false permits bare hosts (Ollama is often self-hosted). The
+  // real SSRF defense is the runtime assertPublicUrlAsync(baseUrl) guard in svc.
+  @IsUrl({ require_protocol: true, protocols: ['http', 'https'], require_tld: false })
   baseUrl?: string;
 }
 
