@@ -2,6 +2,7 @@ import { Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity.js';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum.js';
+import { TemplateStatusENUM } from '../shared/enums/templateStatus.enum.js';
 import { Category, CategoryRowDTO } from './category.entity.js';
 import { GraphPayloadDTO } from './graphPayload.dto.js';
 export declare class Template {
@@ -17,8 +18,8 @@ export declare class Template {
     edges: FlowEdge[];
     createdBy: string | null;
     updatedBy: string | null;
-    archivedAt: Date | null;
-    deletedAt: Date | null;
+    status: TemplateStatusENUM;
+    deletedDate?: Date;
     aiSummary: string | null;
     aiUsageNotes: string | null;
     categories: Relation<Category[]>;
@@ -79,7 +80,7 @@ export declare class TemplateRowDTO {
     gradient: string | null;
     aiSummary: string | null;
     aiUsageNotes: string | null;
-    archivedAt: Date | null;
+    status: TemplateStatusENUM;
     categories: CategoryRowDTO[];
     createdBy: string | null;
     createdAt: Date;

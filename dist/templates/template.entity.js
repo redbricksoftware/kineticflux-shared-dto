@@ -10,10 +10,11 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { ArrayUnique, IsArray, IsEnum, IsInt, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, ValidateNested } from 'class-validator';
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, UpdateDateColumn, VersionColumn } from 'typeorm';
+import { Check, Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, UpdateDateColumn, VersionColumn } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum.js';
+import { TemplateStatusENUM } from '../shared/enums/templateStatus.enum.js';
 import { Category, CategoryRowDTO } from './category.entity.js';
 import { GraphPayloadDTO } from './graphPayload.dto.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
@@ -30,8 +31,15 @@ let Template = class Template {
     edges;
     createdBy;
     updatedBy;
-    archivedAt;
-    deletedAt;
+    status;
+    // Soft-delete via TypeORM's @DeleteDateColumn — sets `deletedDate` on
+    // softDelete() and auto-appends `WHERE deletedDate IS NULL` to find()/findOne()
+    // and entity JOINs (QueryBuilder main-entity WHERE must filter explicitly).
+    // Standalone (not the StandardFields embed) because templates carries its own
+    // bespoke createdAt/updatedAt/createdBy/updatedBy audit columns (an intentional
+    // pre-convention exception — see N4); embedding StandardFields would duplicate
+    // them. This is the one convention shared across all soft-delete: deletedDate.
+    deletedDate;
     aiSummary;
     aiUsageNotes;
     categories;
@@ -159,16 +167,15 @@ __decorate([
     __metadata("design:type", Object)
 ], Template.prototype, "updatedBy", void 0);
 __decorate([
-    ApiPropertyOptional({
-        description: 'When the template was archived; null when active.',
-        type: String,
-        format: 'date-time',
-        nullable: true,
+    ApiProperty({
+        description: 'Lifecycle status. ARCHIVED templates are hidden from the default catalog; ACTIVE are shown.',
+        enum: TemplateStatusENUM,
+        enumName: 'TemplateStatusENUM',
+        default: TemplateStatusENUM.ACTIVE,
     }),
-    Index(),
-    Column({ type: 'timestamptz', nullable: true }),
-    __metadata("design:type", Object)
-], Template.prototype, "archivedAt", void 0);
+    Column({ type: 'enum', enum: TemplateStatusENUM, enumName: 'templates_status_enum', default: TemplateStatusENUM.ACTIVE, nullable: false }),
+    __metadata("design:type", String)
+], Template.prototype, "status", void 0);
 __decorate([
     ApiPropertyOptional({
         description: 'Soft-delete timestamp; null when not deleted.',
@@ -176,9 +183,9 @@ __decorate([
         format: 'date-time',
         nullable: true,
     }),
-    Column({ type: 'timestamptz', nullable: true }),
-    __metadata("design:type", Object)
-], Template.prototype, "deletedAt", void 0);
+    DeleteDateColumn({ type: 'timestamptz' }),
+    __metadata("design:type", Date)
+], Template.prototype, "deletedDate", void 0);
 __decorate([
     ApiPropertyOptional({
         description: 'Short summary surfaced to the AI Integration Builder.',
@@ -644,7 +651,7 @@ export class TemplateRowDTO {
     gradient;
     aiSummary;
     aiUsageNotes;
-    archivedAt;
+    status;
     categories;
     createdBy;
     createdAt;
@@ -730,14 +737,13 @@ __decorate([
     __metadata("design:type", Object)
 ], TemplateRowDTO.prototype, "aiUsageNotes", void 0);
 __decorate([
-    ApiPropertyOptional({
-        description: 'When the template was archived; null when active.',
-        type: String,
-        format: 'date-time',
-        nullable: true,
+    ApiProperty({
+        description: 'Lifecycle status. ARCHIVED templates are hidden from the default catalog; ACTIVE are shown.',
+        enum: TemplateStatusENUM,
+        enumName: 'TemplateStatusENUM',
     }),
-    __metadata("design:type", Object)
-], TemplateRowDTO.prototype, "archivedAt", void 0);
+    __metadata("design:type", String)
+], TemplateRowDTO.prototype, "status", void 0);
 __decorate([
     ApiProperty({
         description: 'Categories assigned to this template.',
