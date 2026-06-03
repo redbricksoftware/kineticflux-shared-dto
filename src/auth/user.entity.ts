@@ -1,6 +1,6 @@
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { Column, Entity, Generated, Index, OneToMany, Relation } from 'typeorm';
+import { Column, Entity, Generated, OneToMany, Relation } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { RoleMembership } from './roleMembership.entity.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
@@ -22,9 +22,19 @@ export class User {
     type: String,
     format: 'email',
   })
-  // Unique (H12): the login identifier must be unique across users. Was a
-  // non-unique @Index, which allowed duplicate-account races on signup.
-  @Index({ unique: true })
+  // Unique (H12) + case-insensitive (H3): the login identifier is unique across
+  // users, case-INSENSITIVELY — Jane@acme.com and jane@acme.com are the same
+  // account (prevents duplicate-account signup races / login confusion).
+  // Enforced by a FUNCTIONAL unique index `UQ_users_emailOrUserName` on
+  // LOWER(emailOrUserName), created in migration
+  // 1780235868000-CaseInsensitiveEmailUnique. TypeORM's @Index decorator can't
+  // express a LOWER() expression index, so the unique lives in the migration,
+  // not here. citext was evaluated and rejected: a gin_trgm_ops index can't be
+  // built on citext, and an index on (citext::text) is NOT matched by the
+  // platform free-text `emailOrUserName % $1` search (verified via EXPLAIN) —
+  // it would leave that trgm index dead. Login/signup lookups query
+  // LOWER(emailOrUserName) so they hit the functional unique (see user.service /
+  // adminUser.service).
   @Column({ nullable: false })
   emailOrUserName: string;
 
