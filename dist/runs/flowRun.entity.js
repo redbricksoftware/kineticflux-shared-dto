@@ -45,6 +45,15 @@ let FlowRun = class FlowRun {
     kind;
     targetVertexId;
     inputs;
+    // H5 perf: heavy jsonb columns are `select: false` so list/grid/bulk reads
+    // never drag these off TOAST. A flowSnapshot alone can be hundreds of KB, so
+    // a 50-row page would otherwise ship megabytes of graph JSON nobody renders.
+    // Read sites that genuinely need them addSelect explicitly: the run-detail
+    // endpoint (runsQuery.get), the run inspector, the partial-run reuse preview,
+    // the webhook run-status projection, the cost sample-sizer, and the worker's
+    // FlowRunRepository.load() (the executor reads flowSnapshot + seedOutputs).
+    // `inputs` and `error` stay selected — both are small and shown in lists.
+    // Mirrors flowRunVertexResult.inputPayload/outputPayload.
     flowSnapshot;
     result;
     vertexConfigHashes;
@@ -189,22 +198,22 @@ __decorate([
         additionalProperties: true,
         example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
     }),
-    Column({ type: 'jsonb', nullable: false }),
+    Column({ type: 'jsonb', nullable: false, select: false }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "flowSnapshot", void 0);
 __decorate([
     ApiProperty({ description: 'Final result envelope from the engine; null until the run terminates', example: null, type: 'object', additionalProperties: true, nullable: true }),
-    Column({ type: 'jsonb', nullable: true }),
+    Column({ type: 'jsonb', nullable: true, select: false }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "result", void 0);
 __decorate([
     ApiProperty({ description: 'Per-vertex configuration hashes used for partial-run reuse', example: null, type: 'object', additionalProperties: { type: 'string' }, nullable: true }),
-    Column({ type: 'jsonb', nullable: true }),
+    Column({ type: 'jsonb', nullable: true, select: false }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "vertexConfigHashes", void 0);
 __decorate([
     ApiProperty({ description: 'Per-vertex outputs reused from prior runs (PARTIAL with REUSE strategy)', example: null, type: 'object', additionalProperties: true, nullable: true }),
-    Column({ type: 'jsonb', nullable: true }),
+    Column({ type: 'jsonb', nullable: true, select: false }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "seedOutputs", void 0);
 __decorate([

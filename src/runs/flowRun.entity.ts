@@ -124,25 +124,34 @@ export class FlowRun {
   @Column({ type: 'jsonb', nullable: false, default: () => `'{}'` })
   inputs: object;
 
+  // H5 perf: heavy jsonb columns are `select: false` so list/grid/bulk reads
+  // never drag these off TOAST. A flowSnapshot alone can be hundreds of KB, so
+  // a 50-row page would otherwise ship megabytes of graph JSON nobody renders.
+  // Read sites that genuinely need them addSelect explicitly: the run-detail
+  // endpoint (runsQuery.get), the run inspector, the partial-run reuse preview,
+  // the webhook run-status projection, the cost sample-sizer, and the worker's
+  // FlowRunRepository.load() (the executor reads flowSnapshot + seedOutputs).
+  // `inputs` and `error` stay selected — both are small and shown in lists.
+  // Mirrors flowRunVertexResult.inputPayload/outputPayload.
   @ApiProperty({
     description: 'Snapshot of the flow graph at enqueue time so the run is immutable to subsequent edits',
     type: 'object',
     additionalProperties: true,
     example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
   })
-  @Column({ type: 'jsonb', nullable: false })
+  @Column({ type: 'jsonb', nullable: false, select: false })
   flowSnapshot: FlowGraph;
 
   @ApiProperty({ description: 'Final result envelope from the engine; null until the run terminates', example: null, type: 'object', additionalProperties: true, nullable: true })
-  @Column({ type: 'jsonb', nullable: true })
+  @Column({ type: 'jsonb', nullable: true, select: false })
   result: object | null;
 
   @ApiProperty({ description: 'Per-vertex configuration hashes used for partial-run reuse', example: null, type: 'object', additionalProperties: { type: 'string' }, nullable: true })
-  @Column({ type: 'jsonb', nullable: true })
+  @Column({ type: 'jsonb', nullable: true, select: false })
   vertexConfigHashes: Record<string, string> | null;
 
   @ApiProperty({ description: 'Per-vertex outputs reused from prior runs (PARTIAL with REUSE strategy)', example: null, type: 'object', additionalProperties: true, nullable: true })
-  @Column({ type: 'jsonb', nullable: true })
+  @Column({ type: 'jsonb', nullable: true, select: false })
   seedOutputs: Record<string, unknown> | null;
 
   @ApiProperty({ description: 'Terminal error JSON when status is FAILED/TIMED_OUT; null otherwise', example: null, type: 'object', additionalProperties: true, nullable: true })
