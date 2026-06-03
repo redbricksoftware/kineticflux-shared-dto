@@ -30,6 +30,9 @@ import { ApiProperty } from '@nestjs/swagger';
  * Resolved envelope:
  * `{ authType: 'RINGCENTRAL_OAUTH2', creds: { environment, accountId, extensionId, accessToken, refreshToken } }`.
  */
+// Values are lowercase by vendor contract — they select the API base URL
+// (see class doc above); the runner's ringcentralBaseUrl() switches on the
+// exact literal, so do NOT uppercase these.
 export var RingcentralEnvironmentENUM;
 (function (RingcentralEnvironmentENUM) {
     RingcentralEnvironmentENUM["SANDBOX"] = "sandbox";

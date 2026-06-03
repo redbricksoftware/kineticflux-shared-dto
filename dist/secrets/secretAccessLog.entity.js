@@ -12,35 +12,9 @@ import { Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { SecretRef } from './secretRef.entity.js';
-export var SecretAccessActorTypeENUM;
-(function (SecretAccessActorTypeENUM) {
-    SecretAccessActorTypeENUM["USER"] = "USER";
-    SecretAccessActorTypeENUM["WORKER"] = "WORKER";
-    SecretAccessActorTypeENUM["SYSTEM"] = "SYSTEM";
-})(SecretAccessActorTypeENUM || (SecretAccessActorTypeENUM = {}));
-export var SecretAccessActionENUM;
-(function (SecretAccessActionENUM) {
-    SecretAccessActionENUM["READ"] = "READ";
-    SecretAccessActionENUM["WRITE"] = "WRITE";
-    SecretAccessActionENUM["DELETE"] = "DELETE";
-    SecretAccessActionENUM["AUTH_FAILED"] = "AUTH_FAILED";
-    // Phase 2 additions:
-    SecretAccessActionENUM["KEK_INIT"] = "KEK_INIT";
-    SecretAccessActionENUM["KEK_ROTATE"] = "KEK_ROTATE";
-    SecretAccessActionENUM["KEK_VERIFY"] = "KEK_VERIFY";
-    SecretAccessActionENUM["KEK_LOCK"] = "KEK_LOCK";
-    SecretAccessActionENUM["KEK_RECOVER"] = "KEK_RECOVER";
-    SecretAccessActionENUM["DEK_WRAP"] = "DEK_WRAP";
-    SecretAccessActionENUM["DEK_UNWRAP"] = "DEK_UNWRAP";
-    SecretAccessActionENUM["MIGRATION_WRAP"] = "MIGRATION_WRAP";
-    SecretAccessActionENUM["MIGRATION_ROLLBACK"] = "MIGRATION_ROLLBACK";
-    SecretAccessActionENUM["PHASE1_FALLBACK"] = "PHASE1_FALLBACK";
-})(SecretAccessActionENUM || (SecretAccessActionENUM = {}));
-export var SecretAccessSourceENUM;
-(function (SecretAccessSourceENUM) {
-    SecretAccessSourceENUM["SVC"] = "SVC";
-    SecretAccessSourceENUM["RUNNER"] = "RUNNER";
-})(SecretAccessSourceENUM || (SecretAccessSourceENUM = {}));
+// Audit enums live in ./secretAccessLog.enum.ts (M18) — imported here for the
+// column/ApiProperty decorators; the canonical import path is the enum module.
+import { SecretAccessActionENUM, SecretAccessActorTypeENUM, SecretAccessSourceENUM, } from './secretAccessLog.enum.js';
 let SecretAccessLog = class SecretAccessLog {
     accessLogId;
     // Nullable so platform-level operations (no owning org, e.g. Assist platform

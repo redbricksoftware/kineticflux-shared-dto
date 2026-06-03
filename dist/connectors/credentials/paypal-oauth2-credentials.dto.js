@@ -21,6 +21,16 @@ import { ApiProperty } from '@nestjs/swagger';
  * Resolved at runtime into { authType: 'PAYPAL_OAUTH2', creds: {
  *   environment, clientId, clientSecret, accessToken } }.
  */
+/**
+ * PayPal API environment. Values are lowercase by vendor contract — they select
+ * the API base host (sandbox vs live); the runner's token mint depends on the
+ * exact literal, so do NOT uppercase these.
+ */
+export var PaypalEnvironmentENUM;
+(function (PaypalEnvironmentENUM) {
+    PaypalEnvironmentENUM["SANDBOX"] = "sandbox";
+    PaypalEnvironmentENUM["LIVE"] = "live";
+})(PaypalEnvironmentENUM || (PaypalEnvironmentENUM = {}));
 export class PaypalOAuth2CredentialsDTO {
     environment;
     clientId;
@@ -29,10 +39,10 @@ export class PaypalOAuth2CredentialsDTO {
 __decorate([
     ApiProperty({
         description: 'PayPal API environment. Use "sandbox" for testing, "live" for production.',
-        enum: ['sandbox', 'live'],
-        example: 'sandbox',
+        enum: PaypalEnvironmentENUM,
+        example: PaypalEnvironmentENUM.SANDBOX,
     }),
-    IsEnum(['sandbox', 'live']),
+    IsEnum(PaypalEnvironmentENUM),
     __metadata("design:type", String)
 ], PaypalOAuth2CredentialsDTO.prototype, "environment", void 0);
 __decorate([

@@ -22,6 +22,9 @@ import { ApiProperty } from '@nestjs/swagger';
  * Resolved envelope:
  * `{ authType: 'RINGCENTRAL_OAUTH2', creds: { environment, accountId, extensionId, accessToken, refreshToken } }`.
  */
+// Values are lowercase by vendor contract — they select the API base URL
+// (see class doc above); the runner's ringcentralBaseUrl() switches on the
+// exact literal, so do NOT uppercase these.
 export enum RingcentralEnvironmentENUM {
   SANDBOX = 'sandbox',
   PRODUCTION = 'production',
@@ -34,7 +37,7 @@ export class RingcentralOAuth2CredentialsDTO {
     example: RingcentralEnvironmentENUM.PRODUCTION,
   })
   @IsEnum(RingcentralEnvironmentENUM)
-  environment: 'sandbox' | 'production';
+  environment: RingcentralEnvironmentENUM;
 
   @ApiProperty({
     description: 'RingCentral OAuth2 access token. Short-lived (~1 hour). Sent as Bearer token on every API call.',

@@ -24,7 +24,7 @@ export declare enum RingcentralEnvironmentENUM {
     PRODUCTION = "production"
 }
 export declare class RingcentralOAuth2CredentialsDTO {
-    environment: 'sandbox' | 'production';
+    environment: RingcentralEnvironmentENUM;
     accessToken: string;
     refreshToken: string;
     accountId: string;

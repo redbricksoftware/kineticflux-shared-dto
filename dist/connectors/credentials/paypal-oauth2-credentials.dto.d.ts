@@ -10,8 +10,17 @@
  * Resolved at runtime into { authType: 'PAYPAL_OAUTH2', creds: {
  *   environment, clientId, clientSecret, accessToken } }.
  */
+/**
+ * PayPal API environment. Values are lowercase by vendor contract — they select
+ * the API base host (sandbox vs live); the runner's token mint depends on the
+ * exact literal, so do NOT uppercase these.
+ */
+export declare enum PaypalEnvironmentENUM {
+    SANDBOX = "sandbox",
+    LIVE = "live"
+}
 export declare class PaypalOAuth2CredentialsDTO {
-    environment: 'sandbox' | 'live';
+    environment: PaypalEnvironmentENUM;
     clientId: string;
     clientSecret: string;
 }

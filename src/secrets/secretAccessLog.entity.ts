@@ -10,35 +10,13 @@ import {
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { SecretRef } from './secretRef.entity.js';
-
-export enum SecretAccessActorTypeENUM {
-  USER = 'USER',
-  WORKER = 'WORKER',
-  SYSTEM = 'SYSTEM',
-}
-
-export enum SecretAccessActionENUM {
-  READ = 'READ',
-  WRITE = 'WRITE',
-  DELETE = 'DELETE',
-  AUTH_FAILED = 'AUTH_FAILED',
-  // Phase 2 additions:
-  KEK_INIT = 'KEK_INIT',
-  KEK_ROTATE = 'KEK_ROTATE',
-  KEK_VERIFY = 'KEK_VERIFY',
-  KEK_LOCK = 'KEK_LOCK',
-  KEK_RECOVER = 'KEK_RECOVER',
-  DEK_WRAP = 'DEK_WRAP',
-  DEK_UNWRAP = 'DEK_UNWRAP',
-  MIGRATION_WRAP = 'MIGRATION_WRAP',
-  MIGRATION_ROLLBACK = 'MIGRATION_ROLLBACK',
-  PHASE1_FALLBACK = 'PHASE1_FALLBACK',
-}
-
-export enum SecretAccessSourceENUM {
-  SVC = 'SVC',
-  RUNNER = 'RUNNER',
-}
+// Audit enums live in ./secretAccessLog.enum.ts (M18) — imported here for the
+// column/ApiProperty decorators; the canonical import path is the enum module.
+import {
+  SecretAccessActionENUM,
+  SecretAccessActorTypeENUM,
+  SecretAccessSourceENUM,
+} from './secretAccessLog.enum.js';
 
 @Entity('secret_access_logs')
 @Index(['organizationId', 'createdAt'])
