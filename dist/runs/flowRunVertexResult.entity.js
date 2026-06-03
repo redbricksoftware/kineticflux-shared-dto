@@ -273,8 +273,16 @@ __decorate([
         example: 2000,
         type: Number,
         nullable: true,
-    }),
-    Column({ type: 'int', nullable: true }),
+    })
+    // P4: STORED generated column — Postgres computes this as
+    // (EXTRACT(EPOCH FROM (finishedAt - startedAt)) * 1000)::int (null until both
+    // timestamps are set). Defined in migration 1780235869000-DurationMsGeneratedColumn.
+    // insert/update:false so TypeORM never writes it (a generated column rejects
+    // writes). Previously an app-written column the RunEvents consumer always left
+    // NULL — now derived deterministically, which also fixes the dashboard
+    // p50-latency / runner-compute metrics that read it.
+    ,
+    Column({ type: 'int', nullable: true, insert: false, update: false }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "durationMs", void 0);
 __decorate([
