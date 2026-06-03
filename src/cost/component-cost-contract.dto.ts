@@ -28,7 +28,10 @@ export type ComponentCostContractDTO =
     }
   | {
       kind: 'apiCall';                              // future: paid HTTP connectors
-      pricePerCallUsd: number;                      // 0 today; extensible
+      // Integer micro-USD (USD × 1_000_000) as a BIGINT-safe string — same unit
+      // as FlowRun.totalCostMicros. String, not number, so money never rides a
+      // JSON float. '0' today; extensible when paid HTTP connectors land.
+      pricePerCallMicros: string;
       outputSize: SizeHintDTO;
     }
   | {

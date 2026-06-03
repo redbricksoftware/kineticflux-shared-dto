@@ -28,7 +28,7 @@ export type ComponentCostContractDTO = {
     outputSize: SizeHintDTO;
 } | {
     kind: 'apiCall';
-    pricePerCallUsd: number;
+    pricePerCallMicros: string;
     outputSize: SizeHintDTO;
 } | {
     kind: 'llmCall';
