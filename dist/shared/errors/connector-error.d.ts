@@ -7,10 +7,10 @@ export declare class ConnectorError extends KFError {
     readonly vendorError?: string;
     readonly retryAfterMs?: number;
     constructor(code: ConnectorErrorCodeENUM, vendor: string, message: string, opts?: {
-        retryable?: boolean;
-        userMessage?: string;
-        vendorError?: string;
-        retryAfterMs?: number;
+        retryable?: boolean | undefined;
+        userMessage?: string | undefined;
+        vendorError?: string | undefined;
+        retryAfterMs?: number | undefined;
     });
     toJSON(): KFErrorJSON & {
         vendor: string;

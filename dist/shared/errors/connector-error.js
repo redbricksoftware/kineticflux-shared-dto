@@ -12,7 +12,12 @@ export class ConnectorError extends KFError {
     vendor;
     vendorError;
     retryAfterMs;
-    constructor(code, vendor, message, opts) {
+    constructor(code, vendor, message, 
+    // Optionals accept `| undefined` so callers compiling under
+    // `exactOptionalPropertyTypes` (e.g. runner connectors' `<vendor>.errors.ts`,
+    // which pass `vendorError: safeStringify(...) ?? undefined`) can hand us a
+    // `T | undefined` value — undefined is treated as "absent" here.
+    opts) {
         super(message, {
             retryable: opts?.retryable ?? CONNECTOR_DEFAULT_RETRYABLE[code],
             userMessage: opts?.userMessage,

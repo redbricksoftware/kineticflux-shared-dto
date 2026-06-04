@@ -19,11 +19,15 @@ export class ConnectorError extends KFError {
     code: ConnectorErrorCodeENUM,
     vendor: string,
     message: string,
+    // Optionals accept `| undefined` so callers compiling under
+    // `exactOptionalPropertyTypes` (e.g. runner connectors' `<vendor>.errors.ts`,
+    // which pass `vendorError: safeStringify(...) ?? undefined`) can hand us a
+    // `T | undefined` value — undefined is treated as "absent" here.
     opts?: {
-      retryable?: boolean;
-      userMessage?: string;
-      vendorError?: string;
-      retryAfterMs?: number;
+      retryable?: boolean | undefined;
+      userMessage?: string | undefined;
+      vendorError?: string | undefined;
+      retryAfterMs?: number | undefined;
     },
   ) {
     super(message, {
