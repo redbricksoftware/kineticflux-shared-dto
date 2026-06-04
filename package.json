@@ -61,6 +61,26 @@
       "types": "./dist/env/*.d.ts",
       "default": "./dist/env/*.js"
     },
+    "./enums/alert.enum": {
+      "types": "./dist/alerts/alert.enum.d.ts",
+      "default": "./dist/alerts/alert.enum.js"
+    },
+    "./enums/assist-message-role.enum": {
+      "types": "./dist/assist/assist-message-role.enum.d.ts",
+      "default": "./dist/assist/assist-message-role.enum.js"
+    },
+    "./enums/assist-tool-name.enum": {
+      "types": "./dist/assist/assist-tool-name.enum.d.ts",
+      "default": "./dist/assist/assist-tool-name.enum.js"
+    },
+    "./enums/component-ai-metadata-source.enum": {
+      "types": "./dist/component-ai-metadata/component-ai-metadata-source.enum.d.ts",
+      "default": "./dist/component-ai-metadata/component-ai-metadata-source.enum.js"
+    },
+    "./enums/secretAccessLog.enum": {
+      "types": "./dist/secrets/secretAccessLog.enum.d.ts",
+      "default": "./dist/secrets/secretAccessLog.enum.js"
+    },
     "./enums/*": {
       "types": "./dist/shared/enums/*.d.ts",
       "default": "./dist/shared/enums/*.js"
