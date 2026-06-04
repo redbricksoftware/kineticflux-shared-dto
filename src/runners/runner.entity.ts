@@ -84,6 +84,15 @@ export class Runner {
     example: [RunnerCapabilityENUM.S3, RunnerCapabilityENUM.SFTP],
     nullable: true,
   })
+  // shared-dto-21 (DEFERRED, 2026-06-04): jsonb works correctly here. A switch to
+  // `@Column({ type: 'text', array: true })` (and a `capabilities` rename) is more
+  // type-consistent with Connector.allowedAuthTypes, but it requires a coordinated
+  // svc migration (`ALTER COLUMN "capabilitiesJson" TYPE text[]
+  // USING ARRAY(SELECT jsonb_array_elements_text("capabilitiesJson"))`) AND updates
+  // to the svc consumer (artifact-validation.service.ts `capabilitiesJson?.includes`).
+  // Not started here — no data-model consistency pass is in flight, and an
+  // entity-only change would diverge from the DB and break svc boot. Batch with a
+  // future Runner schema pass (alongside shared-dto-1 if it ever becomes Option A).
   @Column({ type: 'jsonb', nullable: true })
   capabilitiesJson!: RunnerCapabilityENUM[] | null;
 
