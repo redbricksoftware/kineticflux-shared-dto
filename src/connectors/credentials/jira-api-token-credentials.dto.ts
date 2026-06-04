@@ -11,7 +11,7 @@ export class JiraApiTokenCredentialsDTO {
     message: 'domain must be a valid *.atlassian.net hostname',
   })
   @Length(1, 128)
-  domain: string;
+  domain!: string;
 
   @ApiProperty({
     description: 'Atlassian account email address associated with the API token.',
@@ -20,7 +20,7 @@ export class JiraApiTokenCredentialsDTO {
   @IsString()
   @IsEmail()
   @Length(1, 320)
-  email: string;
+  email!: string;
 
   @ApiProperty({
     description: 'Atlassian API token. Generated at id.atlassian.com → Security → API tokens.',
@@ -28,5 +28,5 @@ export class JiraApiTokenCredentialsDTO {
   })
   @IsString()
   @Length(10, 4096)
-  apiToken: string;
+  apiToken!: string;
 }

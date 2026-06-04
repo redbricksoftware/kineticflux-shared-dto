@@ -5,7 +5,7 @@
     "moduleResolution": "nodenext",
     "resolvePackageJsonExports": true,
     "strict": true,
-    "strictPropertyInitialization": false,
+    "strictPropertyInitialization": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "declaration": true,

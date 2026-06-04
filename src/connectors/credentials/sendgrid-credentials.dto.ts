@@ -30,5 +30,5 @@ export class SendgridCredentialsDTO {
   @Matches(/^SG\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/, {
     message: 'apiKey must be a SendGrid API key in the form SG.<id>.<secret>',
   })
-  apiKey: string;
+  apiKey!: string;
 }

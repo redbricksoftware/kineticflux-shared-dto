@@ -31,7 +31,7 @@ export class GoogleOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(10, 4096)
-  refreshToken: string;
+  refreshToken!: string;
 
   @ApiPropertyOptional({
     description: 'OAuth client ID that minted the refresh token. Optional — omitted for platform-OAuth instances (which use the deployment-wide GOOGLE_CLIENT_ID env). Set for BYO Google Cloud project instances where the runner must use the user-supplied client to refresh.',
@@ -84,5 +84,5 @@ export class GoogleOAuth2CredentialsDTO {
   @IsArray()
   @ArrayMinSize(1)
   @IsString({ each: true })
-  grantedScopes: string[];
+  grantedScopes!: string[];
 }

@@ -55,7 +55,7 @@ export class Alert {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  alertId: string;
+  alertId!: string;
 
   @ApiProperty({
     description: 'Owning organization id (tenant boundary).',
@@ -64,12 +64,12 @@ export class Alert {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({ description: 'Owning organization (relation).', type: () => Organization })
   @ManyToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     enum: AlertKindENUM,
@@ -78,7 +78,7 @@ export class Alert {
     example: AlertKindENUM.RUN_FAILED,
   })
   @Column({ type: 'enum', enum: AlertKindENUM, enumName: 'alerts_kind_enum', nullable: false })
-  kind: AlertKindENUM;
+  kind!: AlertKindENUM;
 
   @ApiProperty({
     enum: AlertSeverityENUM,
@@ -87,7 +87,7 @@ export class Alert {
     example: AlertSeverityENUM.ERROR,
   })
   @Column({ type: 'enum', enum: AlertSeverityENUM, enumName: 'alerts_severity_enum', nullable: false })
-  severity: AlertSeverityENUM;
+  severity!: AlertSeverityENUM;
 
   @ApiProperty({
     description: 'Short human summary (max 200 chars).',
@@ -95,7 +95,7 @@ export class Alert {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  title: string;
+  title!: string;
 
   @ApiPropertyOptional({
     description: 'Longer human-readable description; null for kinds whose copy lives in impact/title.',
@@ -104,7 +104,7 @@ export class Alert {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  body: string | null;
+  body!: string | null;
 
   @ApiProperty({
     enum: AlertSourceENUM,
@@ -113,7 +113,7 @@ export class Alert {
     example: AlertSourceENUM.FLOW,
   })
   @Column({ type: 'enum', enum: AlertSourceENUM, enumName: 'alerts_source_enum', nullable: false })
-  source: AlertSourceENUM;
+  source!: AlertSourceENUM;
 
   @ApiPropertyOptional({
     description: 'Identifier whose type is implied by `source` (flowId, flowRunId, userId, vendor, etc.). Stored as text to allow non-UUID future identities.',
@@ -122,7 +122,7 @@ export class Alert {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  sourceId: string | null;
+  sourceId!: string | null;
 
   @ApiProperty({
     description: 'Free-form per-producer payload (count, runsAffected, errorType, ...).',
@@ -131,7 +131,7 @@ export class Alert {
     additionalProperties: true,
   })
   @Column({ type: 'jsonb', nullable: false, default: () => `'{}'` })
-  impact: Record<string, unknown>;
+  impact!: Record<string, unknown>;
 
   @ApiPropertyOptional({
     description: 'User id that acknowledged this alert; null when unacked.',
@@ -141,12 +141,12 @@ export class Alert {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  ackBy: string | null;
+  ackBy!: string | null;
 
   @ApiPropertyOptional({ description: 'User that acknowledged (relation); null when unacked.', type: () => User, nullable: true })
   @ManyToOne(() => User, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'ackBy', referencedColumnName: 'userId' })
-  ackByUser: Relation<User> | null;
+  ackByUser!: Relation<User> | null;
 
   @ApiPropertyOptional({
     description: 'When the alert was acknowledged; null when unacked.',
@@ -156,7 +156,7 @@ export class Alert {
     nullable: true,
   })
   @Column({ type: 'timestamptz', nullable: true })
-  ackAt: Date | null;
+  ackAt!: Date | null;
 
   @ApiPropertyOptional({
     description: 'When the underlying incident was resolved (auto via recovery alert, or manual for CRITICAL).',
@@ -166,7 +166,7 @@ export class Alert {
     nullable: true,
   })
   @Column({ type: 'timestamptz', nullable: true })
-  resolvedAt: Date | null;
+  resolvedAt!: Date | null;
 
   @ApiPropertyOptional({
     description: 'For recovery alerts: id of the original incident this recovers. Null for forward incidents.',
@@ -176,12 +176,12 @@ export class Alert {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  relatedAlertId: string | null;
+  relatedAlertId!: string | null;
 
   @ApiPropertyOptional({ description: 'Original incident this alert recovers (relation); only set on RUN_RECOVERED/AUTH_RECOVERED.', type: () => Alert, nullable: true })
   @ManyToOne(() => Alert, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'relatedAlertId', referencedColumnName: 'alertId' })
-  relatedAlert: Relation<Alert> | null;
+  relatedAlert!: Relation<Alert> | null;
 
   @ApiProperty({
     description: 'When the alert was created (insert) or first observed (merged rows keep their original createdAt).',
@@ -190,9 +190,9 @@ export class Alert {
     format: 'date-time',
   })
   @CreateDateColumn({ type: 'timestamptz', name: 'createdAt' })
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, modifiedByUser).', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

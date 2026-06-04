@@ -69,7 +69,7 @@ export class CreateConnectorInstanceDTO {
     format: 'uuid',
   })
   @IsUUID()
-  connectorId: string;
+  connectorId!: string;
 
   @ApiProperty({
     description: 'User-facing instance name. Unique per (organizationId, name).',
@@ -80,7 +80,7 @@ export class CreateConnectorInstanceDTO {
   })
   @IsString()
   @Length(1, 100)
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Owning org SecretRef holding the credential. Required when connector authType !== NONE.',
@@ -129,7 +129,7 @@ export class CreateConnectorInstanceDTO {
     example: ConnectorEnvironmentENUM.PRODUCTION,
   })
   @IsEnum(ConnectorEnvironmentENUM)
-  environment: ConnectorEnvironmentENUM;
+  environment!: ConnectorEnvironmentENUM;
 
 }
 
@@ -248,7 +248,7 @@ export class ConnectorInstanceRowDTO {
     type: String,
     format: 'uuid',
   })
-  connectorInstanceId: string;
+  connectorInstanceId!: string;
 
   @ApiProperty({
     description: 'Owning organization id.',
@@ -256,7 +256,7 @@ export class ConnectorInstanceRowDTO {
     type: String,
     format: 'uuid',
   })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({
     description: 'Catalog connector this instance binds to.',
@@ -264,21 +264,21 @@ export class ConnectorInstanceRowDTO {
     type: String,
     format: 'uuid',
   })
-  connectorId: string;
+  connectorId!: string;
 
   @ApiProperty({
     description: 'Vendor slug copied from the catalog Connector for display convenience.',
     example: 'slack',
     type: String,
   })
-  connectorVendor: string;
+  connectorVendor!: string;
 
   @ApiProperty({
     description: 'Display name copied from the catalog Connector for display convenience.',
     example: 'Slack',
     type: String,
   })
-  connectorDisplayName: string;
+  connectorDisplayName!: string;
 
   @ApiPropertyOptional({
     description: 'Icon copied from the catalog Connector; null if catalog has no icon.',
@@ -286,7 +286,7 @@ export class ConnectorInstanceRowDTO {
     type: String,
     nullable: true,
   })
-  connectorIcon: string | null;
+  connectorIcon!: string | null;
 
   @ApiProperty({
     description: 'Lifecycle status copied from the catalog Connector.',
@@ -294,7 +294,7 @@ export class ConnectorInstanceRowDTO {
     enumName: 'ConnectorStatusENUM',
     example: ConnectorStatusENUM.GA,
   })
-  connectorStatus: ConnectorStatusENUM;
+  connectorStatus!: ConnectorStatusENUM;
 
   @ApiProperty({
     description: 'Auth schemes permitted by the catalog connector. Copied for display convenience so the wizard can decide whether to show an auth-method picker without a second fetch.',
@@ -303,14 +303,14 @@ export class ConnectorInstanceRowDTO {
     isArray: true,
     example: [ConnectorAuthTypeENUM.BOT_TOKEN],
   })
-  connectorAllowedAuthTypes: ConnectorAuthTypeENUM[];
+  connectorAllowedAuthTypes!: ConnectorAuthTypeENUM[];
 
   @ApiProperty({
     description: 'User-facing instance name.',
     example: 'Production Slack',
     type: String,
   })
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Linked SecretRef id; null when the instance carries no sensitive credential (e.g. generic_http with authType=NONE).',
@@ -319,7 +319,7 @@ export class ConnectorInstanceRowDTO {
     format: 'uuid',
     nullable: true,
   })
-  secretRefId: string | null;
+  secretRefId!: string | null;
 
   @ApiPropertyOptional({
     description: 'Per-instance auth scheme (multi-auth vendors only). Null on instances of single-auth vendors; the runtime resolver falls back to connector.authType.',
@@ -328,14 +328,14 @@ export class ConnectorInstanceRowDTO {
     example: ConnectorAuthTypeENUM.BEARER,
     nullable: true,
   })
-  authType: ConnectorAuthTypeENUM | null;
+  authType!: ConnectorAuthTypeENUM | null;
 
   @ApiProperty({
     description: 'Soft-disable flag. Disabled instances cause runs to fail at start.',
     example: true,
     type: Boolean,
   })
-  enabled: boolean;
+  enabled!: boolean;
 
   @ApiPropertyOptional({
     description: 'ISO datetime of the most recent vertex execution that referenced this instance; null if never used.',
@@ -344,7 +344,7 @@ export class ConnectorInstanceRowDTO {
     format: 'date-time',
     nullable: true,
   })
-  lastUsedAt: string | null;
+  lastUsedAt!: string | null;
 
   @ApiProperty({
     description: 'ISO datetime when the instance was created.',
@@ -352,7 +352,7 @@ export class ConnectorInstanceRowDTO {
     type: String,
     format: 'date-time',
   })
-  createdAt: string;
+  createdAt!: string;
 
   @ApiProperty({
     description: 'ISO datetime of the most recent update.',
@@ -360,7 +360,7 @@ export class ConnectorInstanceRowDTO {
     type: String,
     format: 'date-time',
   })
-  updatedAt: string;
+  updatedAt!: string;
 
   @ApiPropertyOptional({
     description: 'User id of the creator; null if created by the system.',
@@ -369,7 +369,7 @@ export class ConnectorInstanceRowDTO {
     format: 'uuid',
     nullable: true,
   })
-  createdBy: string | null;
+  createdBy!: string | null;
 
   @ApiProperty({
     description: 'Deployment environment: SANDBOX for testing or PRODUCTION for live use.',
@@ -377,7 +377,7 @@ export class ConnectorInstanceRowDTO {
     enumName: 'ConnectorEnvironmentENUM',
     example: ConnectorEnvironmentENUM.PRODUCTION,
   })
-  environment: ConnectorEnvironmentENUM;
+  environment!: ConnectorEnvironmentENUM;
 
   @ApiPropertyOptional({
     description: 'Credential verification status; null if never tested.',
@@ -386,7 +386,7 @@ export class ConnectorInstanceRowDTO {
     example: CredentialTestStatusENUM.VERIFIED,
     nullable: true,
   })
-  lastTestStatus: CredentialTestStatusENUM | null;
+  lastTestStatus!: CredentialTestStatusENUM | null;
 
   @ApiPropertyOptional({
     description: 'ISO datetime when the credential was last tested; null if never tested.',
@@ -395,7 +395,7 @@ export class ConnectorInstanceRowDTO {
     format: 'date-time',
     nullable: true,
   })
-  lastTestedAt: string | null;
+  lastTestedAt!: string | null;
 
   @ApiPropertyOptional({
     description: 'Free-form per-vendor non-secret metadata (workspace ids, region, host/port, etc.). Mirrored from the credential split so the edit wizard can prefill non-secret fields; null if none.',
@@ -404,5 +404,5 @@ export class ConnectorInstanceRowDTO {
     nullable: true,
     example: { workspaceId: 'T01ABCDEF', region: 'us-east-1' },
   })
-  metadata: Record<string, unknown> | null;
+  metadata!: Record<string, unknown> | null;
 }

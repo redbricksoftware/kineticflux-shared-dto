@@ -34,7 +34,7 @@ export class CreateRunArtifactDTO {
     format: 'uuid',
   })
   @IsUUID()
-  flowRunId: string;
+  flowRunId!: string;
 
   @ApiProperty({
     description:
@@ -46,7 +46,7 @@ export class CreateRunArtifactDTO {
   @IsString()
   @IsNotEmpty()
   @MaxLength(64)
-  vertexId: string;
+  vertexId!: string;
 
   @ApiProperty({
     description: 'Kind of destination where bytes were written.',
@@ -55,7 +55,7 @@ export class CreateRunArtifactDTO {
     example: DestinationKindENUM.S3,
   })
   @IsEnum(DestinationKindENUM)
-  destinationKind: DestinationKindENUM;
+  destinationKind!: DestinationKindENUM;
 
   @ApiProperty({
     description:
@@ -69,7 +69,7 @@ export class CreateRunArtifactDTO {
     example: { bucketKey: 'exports/run-1/output.csv', bucket: 'acme-kf', region: 'us-east-1' },
   })
   @IsObject()
-  destinationRef: Record<string, unknown>;
+  destinationRef!: Record<string, unknown>;
 
   @ApiProperty({
     description:
@@ -89,7 +89,7 @@ export class CreateRunArtifactDTO {
   // allow-list. A discriminated @ValidateNested approach would duplicate this
   // logic and could diverge; @IsDestination() is the canonical validator.
   @IsDestination()
-  destination: Destination;
+  destination!: Destination;
 
   @ApiProperty({
     description: 'User-facing display name for the UI (not necessarily the S3 key leaf).',
@@ -99,7 +99,7 @@ export class CreateRunArtifactDTO {
   @IsString()
   @IsNotEmpty()
   @MaxLength(255)
-  filename: string;
+  filename!: string;
 
   @ApiProperty({
     description: 'MIME type of the artifact.',
@@ -109,7 +109,7 @@ export class CreateRunArtifactDTO {
   @IsString()
   @IsNotEmpty()
   @MaxLength(127)
-  mimeType: string;
+  mimeType!: string;
 
   @ApiProperty({
     description:
@@ -125,7 +125,7 @@ export class CreateRunArtifactDTO {
   @IsInt()
   @Min(0)
   @Max(Number.MAX_SAFE_INTEGER)
-  sizeBytes: number;
+  sizeBytes!: number;
 
   @ApiProperty({
     description:
@@ -136,7 +136,7 @@ export class CreateRunArtifactDTO {
   @IsString()
   @IsNotEmpty()
   @MaxLength(64)
-  checksum: string;
+  checksum!: string;
 
   @ApiPropertyOptional({
     description:

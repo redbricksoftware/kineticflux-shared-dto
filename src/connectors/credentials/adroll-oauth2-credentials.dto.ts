@@ -41,7 +41,7 @@ export class AdrollOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'OAuth2 refresh token. Long-lived (~1 year) and rotates on each refresh.',
@@ -49,5 +49,5 @@ export class AdrollOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  refreshToken: string;
+  refreshToken!: string;
 }

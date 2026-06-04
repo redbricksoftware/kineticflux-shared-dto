@@ -11,7 +11,7 @@ export class CreateUserDTO {
     format: 'email',
   })
   @IsEmail()
-  emailOrUserName: string;
+  emailOrUserName!: string;
 
   @ApiProperty({
     description: 'Display name.',
@@ -20,7 +20,7 @@ export class CreateUserDTO {
   })
   @IsString()
   @MinLength(1)
-  name: string;
+  name!: string;
 
   @ApiProperty({
     description: 'Temporary password — admin distributes out-of-band. Must be >= 12 chars; strength is additionally gated server-side (zxcvbn score >= 3).',
@@ -30,7 +30,7 @@ export class CreateUserDTO {
   })
   @IsString()
   @MinLength(12)
-  temporaryPassword: string;
+  temporaryPassword!: string;
 }
 
 export class UpdateUserDTO {
@@ -60,7 +60,7 @@ export class GrantPlatformRoleDTO {
     description: 'PLATFORM_ADMIN or SUPER_ADMIN only — org-scoped roles are rejected.',
   })
   @IsIn([RoleENUM.PLATFORM_ADMIN, RoleENUM.SUPER_ADMIN])
-  roleENUM: RoleENUM;
+  roleENUM!: RoleENUM;
 }
 
 export type UserStatusFilter = 'active' | 'inactive';
@@ -130,7 +130,7 @@ export class AdminUserSummaryDTO {
     type: String,
     format: 'uuid',
   })
-  userId: string;
+  userId!: string;
 
   @ApiProperty({
     description: 'Email address used as the login identifier.',
@@ -138,21 +138,21 @@ export class AdminUserSummaryDTO {
     type: String,
     format: 'email',
   })
-  emailOrUserName: string;
+  emailOrUserName!: string;
 
   @ApiProperty({
     description: 'Display name.',
     example: 'Jane Doe',
     type: String,
   })
-  name: string;
+  name!: string;
 
   @ApiProperty({
     description: 'Whether the account can log in.',
     example: true,
     type: Boolean,
   })
-  isAccountActive: boolean;
+  isAccountActive!: boolean;
 
   @ApiPropertyOptional({
     description: 'Preferred language code.',
@@ -174,7 +174,7 @@ export class AdminUserSummaryDTO {
     type: String,
     format: 'date-time',
   })
-  createdAt: string;
+  createdAt!: string;
 
   @ApiPropertyOptional({
     enum: RoleENUM,
@@ -182,7 +182,7 @@ export class AdminUserSummaryDTO {
     nullable: true,
     description: 'Platform-level role on this user, or null. PLATFORM_ADMIN | SUPER_ADMIN | null.',
   })
-  platformRole: RoleENUM | null;
+  platformRole!: RoleENUM | null;
 }
 
 export class ListUsersResponseDTO {
@@ -191,28 +191,28 @@ export class ListUsersResponseDTO {
     isArray: true,
     description: 'Page of users matching the query.',
   })
-  items: AdminUserSummaryDTO[];
+  items!: AdminUserSummaryDTO[];
 
   @ApiProperty({
     description: 'Total user count across all pages.',
     example: 137,
     type: Number,
   })
-  total: number;
+  total!: number;
 
   @ApiProperty({
     description: 'Current page number (echoed from query).',
     example: 1,
     type: Number,
   })
-  page: number;
+  page!: number;
 
   @ApiProperty({
     description: 'Page size used for this response.',
     example: 20,
     type: Number,
   })
-  pageSize: number;
+  pageSize!: number;
 }
 
 export class AdminUserMembershipDTO {
@@ -222,14 +222,14 @@ export class AdminUserMembershipDTO {
     type: String,
     format: 'uuid',
   })
-  roleMembershipId: string;
+  roleMembershipId!: string;
 
   @ApiProperty({
     enum: RoleENUM,
     enumName: 'RoleENUM',
     description: 'Role granted by this membership.',
   })
-  roleENUM: RoleENUM;
+  roleENUM!: RoleENUM;
 
   @ApiPropertyOptional({
     description: 'Organization scope. Null = platform-level grant.',
@@ -238,14 +238,14 @@ export class AdminUserMembershipDTO {
     format: 'uuid',
     nullable: true,
   })
-  organizationId: string | null;
+  organizationId!: string | null;
 
   @ApiProperty({
     description: 'Whether the membership is currently active.',
     example: true,
     type: Boolean,
   })
-  isActive: boolean;
+  isActive!: boolean;
 
   @ApiProperty({
     description: 'ISO timestamp from standardFields.createdDate.',
@@ -253,7 +253,7 @@ export class AdminUserMembershipDTO {
     type: String,
     format: 'date-time',
   })
-  createdAt: string;
+  createdAt!: string;
 }
 
 export class AdminUserDetailDTO extends AdminUserSummaryDTO {
@@ -262,5 +262,5 @@ export class AdminUserDetailDTO extends AdminUserSummaryDTO {
     isArray: true,
     description: 'All role memberships for the user (platform + per-organization).',
   })
-  memberships: AdminUserMembershipDTO[];
+  memberships!: AdminUserMembershipDTO[];
 }

@@ -20,7 +20,7 @@ export class ConnectorInstance {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  connectorInstanceId: string;
+  connectorInstanceId!: string;
 
   @ApiProperty({
     description: 'Owning organization id.',
@@ -31,11 +31,11 @@ export class ConnectorInstance {
   // No standalone @Index here: the composite IX_connector_instances_org_connector
   // (organizationId, connectorId) covers org-only lookups via its leftmost prefix.
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     description: 'Catalog connector this instance binds to.',
@@ -50,11 +50,11 @@ export class ConnectorInstance {
   // connector X" lookups.
   @Index()
   @Column({ type: 'uuid', nullable: false })
-  connectorId: string;
+  connectorId!: string;
 
   @ManyToOne(() => Connector, { nullable: false, onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'connectorId', referencedColumnName: 'connectorId' })
-  connector: Relation<Connector>;
+  connector!: Relation<Connector>;
 
   @ApiProperty({
     description: "User-facing instance name, e.g. 'Production Slack'. Unique per (organizationId, name).",
@@ -62,7 +62,7 @@ export class ConnectorInstance {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Linked SecretRef id. Null when the instance carries no sensitive credential (e.g. generic_http with authType=NONE).',
@@ -75,7 +75,7 @@ export class ConnectorInstance {
   // seq-scan connector_instances on the referential-action check.
   @Index()
   @Column({ type: 'uuid', nullable: true })
-  secretRefId: string | null;
+  secretRefId!: string | null;
 
   @ApiPropertyOptional({
     description: 'Per-instance auth scheme for connectors with multiple allowedAuthTypes (e.g. generic_http). Null on instances of single-auth vendors; the resolver falls back to connector.authType.',
@@ -85,11 +85,11 @@ export class ConnectorInstance {
     nullable: true,
   })
   @Column({ type: 'enum', enum: ConnectorAuthTypeENUM, enumName: 'connectors_authtype_enum', nullable: true })
-  authType: ConnectorAuthTypeENUM | null;
+  authType!: ConnectorAuthTypeENUM | null;
 
   @ManyToOne(() => SecretRef, { nullable: true, onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'secretRefId', referencedColumnName: 'secretRefId' })
-  secretRef: Relation<SecretRef> | null;
+  secretRef!: Relation<SecretRef> | null;
 
   @ApiProperty({
     description: 'Soft-disable flag. Runs that reference a disabled instance fail at start.',
@@ -98,7 +98,7 @@ export class ConnectorInstance {
     default: true,
   })
   @Column({ type: 'boolean', default: true })
-  enabled: boolean;
+  enabled!: boolean;
 
   @ApiPropertyOptional({
     description: 'Updated by the engine when a vertex referencing this instance starts a run; null if never used.',
@@ -108,7 +108,7 @@ export class ConnectorInstance {
     nullable: true,
   })
   @Column({ type: 'timestamptz', nullable: true })
-  lastUsedAt: Date | null;
+  lastUsedAt!: Date | null;
 
   @ApiPropertyOptional({
     description: 'Free-form per-vendor metadata (workspace ids, region, etc.). Stored as JSONB.',
@@ -118,7 +118,7 @@ export class ConnectorInstance {
     nullable: true,
   })
   @Column({ type: 'jsonb', nullable: true })
-  metadata: Record<string, unknown> | null;
+  metadata!: Record<string, unknown> | null;
 
   @ApiProperty({
     description: 'Label-only environment marker (Sandbox vs Production). Does not affect runtime URLs.',
@@ -134,7 +134,7 @@ export class ConnectorInstance {
     default: ConnectorEnvironmentENUM.PRODUCTION,
     nullable: false,
   })
-  environment: ConnectorEnvironmentENUM;
+  environment!: ConnectorEnvironmentENUM;
 
   @ApiPropertyOptional({
     description: 'Outcome of the most recent credential Test. Null if the instance has never been tested.',
@@ -149,7 +149,7 @@ export class ConnectorInstance {
     enumName: 'connector_instances_lastteststatus_enum',
     nullable: true,
   })
-  lastTestStatus: CredentialTestStatusENUM | null;
+  lastTestStatus!: CredentialTestStatusENUM | null;
 
   @ApiPropertyOptional({
     description: 'Timestamp of the most recent credential Test. Null if never tested.',
@@ -159,8 +159,8 @@ export class ConnectorInstance {
     nullable: true,
   })
   @Column({ type: 'timestamptz', nullable: true })
-  lastTestedAt: Date | null;
+  lastTestedAt!: Date | null;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

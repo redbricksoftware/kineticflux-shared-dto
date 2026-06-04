@@ -9,7 +9,7 @@ export class PlatformSetting {
     type: String,
   })
   @PrimaryColumn({ type: 'varchar', length: 128 })
-  key: string;
+  key!: string;
 
   @ApiProperty({
     description: 'Setting value stored as text. Interpretation is key-specific.',
@@ -17,7 +17,7 @@ export class PlatformSetting {
     type: String,
   })
   @Column({ type: 'text' })
-  value: string;
+  value!: string;
 
   @ApiPropertyOptional({
     description: 'Human-readable description of the setting purpose; null when not provided.',
@@ -26,7 +26,7 @@ export class PlatformSetting {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  description: string | null;
+  description!: string | null;
 
   @ApiProperty({
     description: 'ISO timestamp of the most recent update to this setting.',
@@ -35,7 +35,7 @@ export class PlatformSetting {
     format: 'date-time',
   })
   @UpdateDateColumn({ type: 'timestamptz' })
-  updatedAt: Date;
+  updatedAt!: Date;
 
   @ApiPropertyOptional({
     description: 'User id of the admin who last updated this setting; null for system/seed writes.',
@@ -45,5 +45,5 @@ export class PlatformSetting {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  updatedBy: string | null;
+  updatedBy!: string | null;
 }

@@ -39,7 +39,7 @@ export class WebhookDelivery {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  webhookDeliveryId: string;
+  webhookDeliveryId!: string;
 
   /**
    * Nullable to support the `NOT_FOUND` reject-path: when the URL params
@@ -57,11 +57,11 @@ export class WebhookDelivery {
   // M6: no standalone @Index — covered by IX_webhook_deliveries_org_received's
   // leftmost prefix.
   @Column({ type: 'uuid', nullable: true })
-  organizationId: string | null;
+  organizationId!: string | null;
 
   @ManyToOne(() => Organization, { nullable: true })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization> | null;
+  organization!: Relation<Organization> | null;
 
   /**
    * Nullable to support the `NOT_FOUND` reject-path: when the URL params
@@ -77,11 +77,11 @@ export class WebhookDelivery {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  triggerId: string | null;
+  triggerId!: string | null;
 
   @ManyToOne(() => Trigger, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'triggerId', referencedColumnName: 'triggerId' })
-  trigger: Relation<Trigger> | null;
+  trigger!: Relation<Trigger> | null;
 
   @ApiPropertyOptional({
     description: 'Resolved Flow id; nulls when the trigger lookup fails.',
@@ -91,11 +91,11 @@ export class WebhookDelivery {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  flowId: string | null;
+  flowId!: string | null;
 
   @ManyToOne(() => Flow, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'flowId', referencedColumnName: 'flowId' })
-  flow: Relation<Flow> | null;
+  flow!: Relation<Flow> | null;
 
   /** Set on ACCEPTED rows; null on every reject path. */
   @ApiPropertyOptional({
@@ -106,11 +106,11 @@ export class WebhookDelivery {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  flowRunId: string | null;
+  flowRunId!: string | null;
 
   @ManyToOne(() => FlowRun, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'flowRunId', referencedColumnName: 'flowRunId' })
-  flowRun: Relation<FlowRun> | null;
+  flowRun!: Relation<FlowRun> | null;
 
   @ApiProperty({
     description: 'Outcome of the ingress attempt.',
@@ -118,7 +118,7 @@ export class WebhookDelivery {
     enumName: 'WebhookDeliveryResultENUM',
   })
   @Column({ type: 'enum', enum: WebhookDeliveryResultENUM, nullable: false })
-  result: WebhookDeliveryResultENUM;
+  result!: WebhookDeliveryResultENUM;
 
   @ApiProperty({
     description: 'When the ingress request was received (server-side timestamp).',
@@ -126,7 +126,7 @@ export class WebhookDelivery {
     format: 'date-time',
   })
   @CreateDateColumn({ type: 'timestamptz', name: 'receivedAt' })
-  receivedAt: Date;
+  receivedAt!: Date;
 
   @ApiPropertyOptional({
     description: 'Caller source IP, as observed by the service.',
@@ -136,7 +136,7 @@ export class WebhookDelivery {
   })
   // N1: inet (was text) — matches secret_access_logs.ipAddress; compact + validated.
   @Column({ type: 'inet', nullable: true })
-  sourceIp: string | null;
+  sourceIp!: string | null;
 
   @ApiPropertyOptional({
     description: 'Caller User-Agent header.',
@@ -145,7 +145,7 @@ export class WebhookDelivery {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  userAgent: string | null;
+  userAgent!: string | null;
 
   /** SHA-256 hex of the raw request body — for forensic dedupe, not the body itself. */
   @ApiPropertyOptional({
@@ -155,7 +155,7 @@ export class WebhookDelivery {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  bodyHash: string | null;
+  bodyHash!: string | null;
 
   /**
    * Signature header value as received. Keep it for forensic comparison; the
@@ -168,7 +168,7 @@ export class WebhookDelivery {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  sigHeader: string | null;
+  sigHeader!: string | null;
 
   /** HTTP status code returned to the caller. */
   @ApiProperty({
@@ -177,7 +177,7 @@ export class WebhookDelivery {
     type: Number,
   })
   @Column({ type: 'int', nullable: false })
-  status: number;
+  status!: number;
 
   @ApiPropertyOptional({
     description: 'Server-side processing latency in milliseconds.',
@@ -186,7 +186,7 @@ export class WebhookDelivery {
     nullable: true,
   })
   @Column({ type: 'int', nullable: true })
-  latencyMs: number | null;
+  latencyMs!: number | null;
 
   /** Capped to 500 chars by the service before insert. */
   @ApiPropertyOptional({
@@ -195,7 +195,7 @@ export class WebhookDelivery {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  errorMessage: string | null;
+  errorMessage!: string | null;
 
   @ApiProperty({
     description: 'Whether this delivery is inbound (trigger ingress) or outbound (terminal notification)',
@@ -210,5 +210,5 @@ export class WebhookDelivery {
     nullable: false,
     default: WebhookDirectionENUM.INBOUND,
   })
-  direction: WebhookDirectionENUM;
+  direction!: WebhookDirectionENUM;
 }

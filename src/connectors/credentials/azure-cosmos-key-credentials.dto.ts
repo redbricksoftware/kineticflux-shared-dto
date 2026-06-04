@@ -31,7 +31,7 @@ export class AzureCosmosKeyCredentialsDTO {
   @Matches(/^https:\/\/.+\.documents\.azure\.com(:\d+)?\/?$/, {
     message: 'endpoint must be a valid Azure Cosmos DB account URL (https://<account>.documents.azure.com:443/)',
   })
-  endpoint: string;
+  endpoint!: string;
 
   @ApiProperty({
     description: 'Cosmos DB account primary master key (base64, ~88 chars). Find under Keys in the Azure portal.',
@@ -42,5 +42,5 @@ export class AzureCosmosKeyCredentialsDTO {
   @Matches(/^[A-Za-z0-9+/=]{32,256}$/, {
     message: 'key must be a valid base64 Cosmos DB master key',
   })
-  key: string;
+  key!: string;
 }

@@ -22,7 +22,7 @@ export class GenericHttpOAuth2ClientCredentialsCredentialsDTO {
   })
   @IsString()
   @Length(1, 512)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description: 'OAuth2 client secret.',
@@ -30,7 +30,7 @@ export class GenericHttpOAuth2ClientCredentialsCredentialsDTO {
   })
   @IsString()
   @Length(1, 1024)
-  clientSecret: string;
+  clientSecret!: string;
 
   @ApiProperty({
     description: 'OAuth2 token endpoint URL. https-only.',
@@ -38,7 +38,7 @@ export class GenericHttpOAuth2ClientCredentialsCredentialsDTO {
   })
   @IsString()
   @IsPublicUrl({ protocols: ['https'] })
-  tokenUrl: string;
+  tokenUrl!: string;
 
   @ApiPropertyOptional({
     description: 'Optional space-separated OAuth2 scopes.',

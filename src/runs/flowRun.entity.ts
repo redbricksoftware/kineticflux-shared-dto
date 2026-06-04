@@ -37,7 +37,7 @@ import { FlowVersion } from './flowVersion.entity.js';
 export class FlowRun {
   @ApiProperty({ description: 'Unique flow-run identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   @PrimaryUuidV7Column()
-  flowRunId: string;
+  flowRunId!: string;
 
   @BeforeInsert()
   ensureFlowRunId() {
@@ -48,81 +48,81 @@ export class FlowRun {
 
   @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({ description: 'Owning organization (relation)', type: () => Organization })
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({ description: 'Flow being executed', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   @Column({ type: 'uuid', nullable: false })
-  flowId: string;
+  flowId!: string;
 
   @ApiProperty({ description: 'Flow being executed (relation)', type: () => Flow })
   @ManyToOne(() => Flow, { nullable: false })
   @JoinColumn({ name: 'flowId', referencedColumnName: 'flowId' })
-  flow: Relation<Flow>;
+  flow!: Relation<Flow>;
 
   @ApiProperty({ description: 'Original flow-run id this run is a manual rerun of; null when the run is the original', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
-  parentFlowRunId: string | null;
+  parentFlowRunId!: string | null;
 
   @ApiPropertyOptional({ description: 'Original FlowRun (relation); null when not a rerun', type: () => FlowRun, nullable: true })
   @ManyToOne(() => FlowRun, { nullable: true })
   @JoinColumn({ name: 'parentFlowRunId', referencedColumnName: 'flowRunId' })
-  parentFlowRun: Relation<FlowRun> | null;
+  parentFlowRun!: Relation<FlowRun> | null;
 
   @ApiPropertyOptional({ description: 'FlowVersion used for this run; null for pre-versioning runs', example: null, type: String, format: 'uuid', nullable: true })
   @Index()
   @Column({ type: 'uuid', nullable: true })
-  flowVersionId: string | null;
+  flowVersionId!: string | null;
 
   @ManyToOne(() => FlowVersion, { nullable: true })
   @JoinColumn({ name: 'flowVersionId', referencedColumnName: 'flowVersionId' })
-  flowVersion: Relation<FlowVersion> | null;
+  flowVersion!: Relation<FlowVersion> | null;
 
   @ApiPropertyOptional({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
-  triggerId: string | null;
+  triggerId!: string | null;
 
   @ApiPropertyOptional({ description: 'Trigger (relation); null when not webhook/scheduled-triggered.', type: () => Trigger, nullable: true })
   @ManyToOne(() => Trigger, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'triggerId', referencedColumnName: 'triggerId' })
-  trigger: Relation<Trigger> | null;
+  trigger!: Relation<Trigger> | null;
 
   @ApiProperty({ enum: RunStatusENUM, enumName: 'RunStatusENUM', description: 'Current run lifecycle status', example: RunStatusENUM.QUEUED })
   @Column({ type: 'enum', enum: RunStatusENUM, enumName: 'run_status_enum', nullable: false })
-  status: RunStatusENUM;
+  status!: RunStatusENUM;
 
   @ApiProperty({ enum: RunTriggerENUM, enumName: 'RunTriggerENUM', description: 'How this run was initiated', example: RunTriggerENUM.API })
   @Column({ type: 'enum', enum: RunTriggerENUM, enumName: 'run_trigger_enum', nullable: false })
-  triggeredBy: RunTriggerENUM;
+  triggeredBy!: RunTriggerENUM;
 
   @ApiProperty({ description: 'User id that initiated this run; null for system-triggered runs', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
-  actorUserId: string | null;
+  actorUserId!: string | null;
 
   @ApiPropertyOptional({ description: 'User that initiated this run (relation); null for system-triggered runs', type: () => User, nullable: true })
   @ManyToOne(() => User, { nullable: true })
   @JoinColumn({ name: 'actorUserId', referencedColumnName: 'userId' })
-  actorUser: Relation<User> | null;
+  actorUser!: Relation<User> | null;
 
   @ApiProperty({ enum: RunPriorityTierENUM, enumName: 'RunPriorityTierENUM', description: 'Priority queue tier for this run', example: RunPriorityTierENUM.DEFAULT })
   @Column({ type: 'enum', enum: RunPriorityTierENUM, enumName: 'run_priority_tier_enum', nullable: false })
-  priorityTier: RunPriorityTierENUM;
+  priorityTier!: RunPriorityTierENUM;
 
   @ApiProperty({ enum: FlowRunKindENUM, enumName: 'FlowRunKindENUM', description: 'FULL = whole graph; PARTIAL = a subgraph rooted at targetVertexId', example: FlowRunKindENUM.FULL })
   @Column({ type: 'enum', enum: FlowRunKindENUM, enumName: 'flow_run_kind_enum', nullable: false, default: FlowRunKindENUM.FULL })
-  kind: FlowRunKindENUM;
+  kind!: FlowRunKindENUM;
 
   @ApiProperty({ description: 'Vertex id that is the target of a PARTIAL run; null for FULL runs', example: null, type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
-  targetVertexId: string | null;
+  targetVertexId!: string | null;
 
   @ApiProperty({ description: 'Input payload for the run', example: {}, type: 'object', additionalProperties: true })
   @Column({ type: 'jsonb', nullable: false, default: () => `'{}'` })
-  inputs: object;
+  inputs!: object;
 
   // H5 perf: heavy jsonb columns are `select: false` so list/grid/bulk reads
   // never drag these off TOAST. A flowSnapshot alone can be hundreds of KB, so
@@ -140,67 +140,67 @@ export class FlowRun {
     example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
   })
   @Column({ type: 'jsonb', nullable: false, select: false })
-  flowSnapshot: FlowGraph;
+  flowSnapshot!: FlowGraph;
 
   @ApiProperty({ description: 'Final result envelope from the engine; null until the run terminates', example: null, type: 'object', additionalProperties: true, nullable: true })
   @Column({ type: 'jsonb', nullable: true, select: false })
-  result: object | null;
+  result!: object | null;
 
   @ApiProperty({ description: 'Per-vertex configuration hashes used for partial-run reuse', example: null, type: 'object', additionalProperties: { type: 'string' }, nullable: true })
   @Column({ type: 'jsonb', nullable: true, select: false })
-  vertexConfigHashes: Record<string, string> | null;
+  vertexConfigHashes!: Record<string, string> | null;
 
   @ApiProperty({ description: 'Per-vertex outputs reused from prior runs (PARTIAL with REUSE strategy)', example: null, type: 'object', additionalProperties: true, nullable: true })
   @Column({ type: 'jsonb', nullable: true, select: false })
-  seedOutputs: Record<string, unknown> | null;
+  seedOutputs!: Record<string, unknown> | null;
 
   @ApiProperty({ description: 'Terminal error JSON when status is FAILED/TIMED_OUT; null otherwise', example: null, type: 'object', additionalProperties: true, nullable: true })
   @Column({ type: 'jsonb', nullable: true })
-  error: object | null;
+  error!: object | null;
 
   @ApiProperty({ description: 'Current attempt number (1-based, including the first try)', example: 1, type: Number })
   @Column({ type: 'int', nullable: false, default: 1 })
-  attempt: number;
+  attempt!: number;
 
   @ApiProperty({ description: 'Maximum retry attempts (including the first try)', example: 3, type: Number })
   @Column({ type: 'int', nullable: false, default: 3 })
-  maxRetries: number;
+  maxRetries!: number;
 
   @ApiProperty({ description: 'Whether the engine should auto-retry on transient failures', example: true, type: Boolean })
   @Column({ type: 'boolean', nullable: false, default: true })
-  autoRetry: boolean;
+  autoRetry!: boolean;
 
   @ApiProperty({ description: 'Per-run timeout in seconds; null = use default', example: null, type: Number, nullable: true })
   @Column({ type: 'int', nullable: true })
-  timeoutSeconds: number | null;
+  timeoutSeconds!: number | null;
 
   @ApiProperty({ description: 'Worker id that picked up this run; null until claimed', example: null, type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
-  workerId: string | null;
+  workerId!: string | null;
 
   @ApiPropertyOptional({ description: 'Runner package.json version that executed this run, e.g. "1.4.2". Null until claimed.', type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
-  runnerVersion: string | null;
+  runnerVersion!: string | null;
 
   @ApiPropertyOptional({ description: 'Stable friendly name of the runner process instance, e.g. "brave-amber-otter". Bridged to host/pid in the runner boot log.', type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
-  runnerInstanceId: string | null;
+  runnerInstanceId!: string | null;
 
   @ApiProperty({ description: 'When the worker began executing this run', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
-  startedAt: Date | null;
+  startedAt!: Date | null;
 
   @ApiProperty({ description: 'When the run reached a terminal state', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
-  finishedAt: Date | null;
+  finishedAt!: Date | null;
 
   @ApiProperty({ description: 'Last heartbeat from the worker; used for stuck-run detection', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
-  heartbeatAt: Date | null;
+  heartbeatAt!: Date | null;
 
   @ApiProperty({ description: 'When the run was enqueued', example: '2026-05-09T12:00:00.000Z', type: String, format: 'date-time' })
   @CreateDateColumn({ type: 'timestamptz', name: 'enqueuedAt' })
-  enqueuedAt: Date;
+  enqueuedAt!: Date;
 
   /**
    * SECURITY (audit runner-M2): per-run opaque nonce included in the BullMQ
@@ -211,11 +211,11 @@ export class FlowRun {
    */
   @ApiProperty({ description: 'Per-enqueue opaque nonce; verified by the worker.', example: '3f1a4e2b-8c91-49b7-9c1f-9a2b3c4d5e6f', type: String, nullable: true, format: 'uuid' })
   @Column({ type: 'text', nullable: true })
-  enqueueNonce: string | null;
+  enqueueNonce!: string | null;
 
   @ApiProperty({ description: 'Number of times the stuck-queued sweeper has attempted to rescue this run', example: 0, type: Number })
   @Column({ type: 'smallint', nullable: false, default: 0 })
-  rescueAttempt: number;
+  rescueAttempt!: number;
 
   @Column({ type: 'uuid', nullable: true })
   @Index()
@@ -228,25 +228,25 @@ export class FlowRun {
 
   @ApiProperty({ description: 'Sum of costMicros across all vertex rows for this run.', example: '4231', type: String })
   @Column({ type: 'bigint', nullable: false, default: 0 })
-  totalCostMicros: string;
+  totalCostMicros!: string;
 
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }
 
 export class CreateFlowRunDTO {
   @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @IsUUID()
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({ description: 'Flow to execute', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   @IsUUID()
-  flowId: string;
+  flowId!: string;
 
   @ApiProperty({ enum: RunTriggerENUM, enumName: 'RunTriggerENUM', description: 'How this run was initiated', example: RunTriggerENUM.API })
   @IsEnum(RunTriggerENUM)
-  triggeredBy: RunTriggerENUM;
+  triggeredBy!: RunTriggerENUM;
 
   @ApiPropertyOptional({ description: 'User who initiated this run', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @IsUUID()

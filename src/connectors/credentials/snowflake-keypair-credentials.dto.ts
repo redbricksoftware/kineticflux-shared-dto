@@ -22,7 +22,7 @@ export class SnowflakeKeypairCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  account: string;
+  account!: string;
 
   @ApiProperty({
     description: 'Snowflake username.',
@@ -30,7 +30,7 @@ export class SnowflakeKeypairCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'PEM-encoded RSA private key (unencrypted PKCS#8 preferred).',
@@ -38,7 +38,7 @@ export class SnowflakeKeypairCredentialsDTO {
   })
   @IsString()
   @Length(100, 16384)
-  privateKey: string;
+  privateKey!: string;
 
   @ApiProperty({
     description: 'Default Snowflake database name.',
@@ -46,7 +46,7 @@ export class SnowflakeKeypairCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  database: string;
+  database!: string;
 
   @ApiProperty({
     description: 'Snowflake virtual warehouse to use for query execution.',
@@ -54,7 +54,7 @@ export class SnowflakeKeypairCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  warehouse: string;
+  warehouse!: string;
 
   @ApiProperty({
     description: 'Default schema within the database.',
@@ -62,7 +62,7 @@ export class SnowflakeKeypairCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  schema: string;
+  schema!: string;
 
   @ApiPropertyOptional({
     description: 'Snowflake role to assume after connecting. Defaults to the user\'s default role if omitted.',

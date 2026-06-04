@@ -51,7 +51,7 @@ export class SfmcOAuth2CredentialsDTO {
     message:
       'subdomain must start with "mc" followed by alphanumeric characters only (e.g. mc0123456789)',
   })
-  subdomain: string;
+  subdomain!: string;
 
   @ApiProperty({
     description:
@@ -61,7 +61,7 @@ export class SfmcOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(1, 200)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description:
@@ -71,5 +71,5 @@ export class SfmcOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(1, 300)
-  clientSecret: string;
+  clientSecret!: string;
 }

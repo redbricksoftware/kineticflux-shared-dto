@@ -17,7 +17,7 @@ export class CreateConnectorRateLimitDTO {
     format: 'uuid',
   })
   @IsUUID()
-  connectorId: string;
+  connectorId!: string;
 
   @ApiProperty({
     description: "Denormalized vendor slug — e.g. 'adp', 'slack', 'stripe'.",
@@ -26,7 +26,7 @@ export class CreateConnectorRateLimitDTO {
   })
   @IsString()
   @MaxLength(64)
-  vendor: string;
+  vendor!: string;
 
   @ApiProperty({
     description: "Named limit bucket — e.g. 'core', 'webhooks', 'chat.postMessage'.",
@@ -35,7 +35,7 @@ export class CreateConnectorRateLimitDTO {
   })
   @IsString()
   @MaxLength(64)
-  limitName: string;
+  limitName!: string;
 
   @ApiProperty({
     description: 'Vendor-published maximum requests in the window.',
@@ -44,7 +44,7 @@ export class CreateConnectorRateLimitDTO {
   })
   @IsInt()
   @Min(1)
-  maxRequests: number;
+  maxRequests!: number;
 
   @ApiProperty({
     description: 'Window duration in seconds.',
@@ -53,7 +53,7 @@ export class CreateConnectorRateLimitDTO {
   })
   @IsInt()
   @Min(1)
-  windowSeconds: number;
+  windowSeconds!: number;
 
   @ApiPropertyOptional({
     description: 'Utilization percentage at which a RATE_LIMIT_HIGH alert fires. Default 80.',

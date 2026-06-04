@@ -37,7 +37,7 @@ export class RingcentralOAuth2CredentialsDTO {
     example: RingcentralEnvironmentENUM.PRODUCTION,
   })
   @IsEnum(RingcentralEnvironmentENUM)
-  environment: RingcentralEnvironmentENUM;
+  environment!: RingcentralEnvironmentENUM;
 
   @ApiProperty({
     description: 'RingCentral OAuth2 access token. Short-lived (~1 hour). Sent as Bearer token on every API call.',
@@ -45,7 +45,7 @@ export class RingcentralOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(10, 4000)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'RingCentral OAuth2 refresh token. Valid ~7 days; rotates on each refresh.',
@@ -53,7 +53,7 @@ export class RingcentralOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(10, 4000)
-  refreshToken: string;
+  refreshToken!: string;
 
   @ApiProperty({
     description: 'RingCentral account ID. Discovered via GET /restapi/v1.0/account/~/extension/~ after the OAuth token exchange.',
@@ -61,7 +61,7 @@ export class RingcentralOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(1, 64)
-  accountId: string;
+  accountId!: string;
 
   @ApiProperty({
     description: 'RingCentral extension ID. Discovered via GET /restapi/v1.0/account/~/extension/~ after the OAuth token exchange.',
@@ -69,5 +69,5 @@ export class RingcentralOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(1, 64)
-  extensionId: string;
+  extensionId!: string;
 }

@@ -21,7 +21,7 @@ export class ZendeskOAuth2CredentialsDTO {
     message: 'subdomain must match ^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$ — no dots, ASCII only',
   })
   @Length(1, 63)
-  subdomain: string;
+  subdomain!: string;
 
   @ApiProperty({
     description:
@@ -30,7 +30,7 @@ export class ZendeskOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description:
@@ -39,5 +39,5 @@ export class ZendeskOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  refreshToken: string;
+  refreshToken!: string;
 }

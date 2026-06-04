@@ -21,7 +21,7 @@ export class GoogleOAuth2CredentialsInputDTO {
   })
   @IsString()
   @Length(10, 256)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description: 'Google Cloud OAuth client secret.',
@@ -29,7 +29,7 @@ export class GoogleOAuth2CredentialsInputDTO {
   })
   @IsString()
   @Length(10, 256)
-  clientSecret: string;
+  clientSecret!: string;
 
   @ApiProperty({
     description: 'Refresh token minted via an external OAuth handshake (e.g. oauth2-playground or a one-off script).',
@@ -37,5 +37,5 @@ export class GoogleOAuth2CredentialsInputDTO {
   })
   @IsString()
   @Length(10, 4096)
-  refreshToken: string;
+  refreshToken!: string;
 }

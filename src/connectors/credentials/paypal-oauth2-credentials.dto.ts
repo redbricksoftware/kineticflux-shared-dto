@@ -31,7 +31,7 @@ export class PaypalOAuth2CredentialsDTO {
     example: PaypalEnvironmentENUM.SANDBOX,
   })
   @IsEnum(PaypalEnvironmentENUM)
-  environment: PaypalEnvironmentENUM;
+  environment!: PaypalEnvironmentENUM;
 
   @ApiProperty({
     description: 'PayPal application client ID.',
@@ -39,7 +39,7 @@ export class PaypalOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 200)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description: 'PayPal application client secret.',
@@ -47,5 +47,5 @@ export class PaypalOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 200)
-  clientSecret: string;
+  clientSecret!: string;
 }

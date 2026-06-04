@@ -36,7 +36,7 @@ export class AnaplanBasicCredentialsDTO {
   })
   @IsString()
   @Length(3, 256)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description:
@@ -46,5 +46,5 @@ export class AnaplanBasicCredentialsDTO {
   })
   @IsString()
   @Length(1, 512)
-  password: string;
+  password!: string;
 }

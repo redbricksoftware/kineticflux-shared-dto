@@ -23,35 +23,35 @@ export class MicrosoftOAuth2CredentialsDTO {
     example: 'aaaabbbb-cccc-dddd-eeee-ffffgggghhh',
   })
   @IsUUID()
-  tenantId: string;
+  tenantId!: string;
 
   @ApiProperty({
     description: 'Azure AD application (client) ID (UUID).',
     example: '11112222-3333-4444-5555-666677778888',
   })
   @IsUUID()
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description: 'Azure AD application client secret.',
   })
   @IsString()
   @Length(1, 1024)
-  clientSecret: string;
+  clientSecret!: string;
 
   @ApiProperty({
     description: 'Current OAuth2 access token.',
   })
   @IsString()
   @Length(1, 8192)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'OAuth2 refresh token used to obtain a new access token when expired.',
   })
   @IsString()
   @Length(1, 8192)
-  refreshToken: string;
+  refreshToken!: string;
 
   @ApiPropertyOptional({
     description: 'Space-separated list of OAuth2 scopes that were granted (as returned by Microsoft token endpoint).',

@@ -33,7 +33,7 @@ export class LdapBindCredentialsDTO {
     example: 'ldaps://ldap.jumpcloud.com:636',
   })
   @IsPublicUrl({ protocols: ['ldap', 'ldaps'] })
-  url: string;
+  url!: string;
 
   @ApiProperty({
     description:
@@ -42,7 +42,7 @@ export class LdapBindCredentialsDTO {
   })
   @IsString()
   @Length(1, 1024)
-  bindDN: string;
+  bindDN!: string;
 
   @ApiProperty({
     description:
@@ -51,5 +51,5 @@ export class LdapBindCredentialsDTO {
   })
   @IsString()
   @Length(1, 1024)
-  bindPassword: string;
+  bindPassword!: string;
 }

@@ -11,16 +11,16 @@ import { ApiProperty } from '@nestjs/swagger';
  */
 export class SuccessHeatmapCellDTO {
   @ApiProperty({ description: 'Flow id.', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
-  flowId: string;
+  flowId!: string;
 
   @ApiProperty({ description: 'Calendar day in UTC (ISO `YYYY-MM-DD`).', example: '2026-05-03', type: String })
-  bucket: string;
+  bucket!: string;
 
   @ApiProperty({ description: 'Percentage of runs in this bucket whose status is SUCCEEDED (0-100).', example: 96.5, type: Number })
-  successPct: number;
+  successPct!: number;
 
   @ApiProperty({ description: 'Total runs in this bucket.', example: 124, type: Number })
-  totalRuns: number;
+  totalRuns!: number;
 }
 
 /**
@@ -30,11 +30,11 @@ export class SuccessHeatmapCellDTO {
  */
 export class SuccessHeatmapDTO {
   @ApiProperty({ description: 'Ordered y-axis of flow ids (max 12 per spec). Names are looked up client-side via existing flow caches.', type: [String] })
-  flowIds: string[];
+  flowIds!: string[];
 
   @ApiProperty({ description: 'Human-readable name keyed by `flowId`. Included so the widget does not need a second round-trip for names.', type: 'object', additionalProperties: { type: 'string' }, example: { '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10': 'Slack Welcome' } })
-  flowNames: Record<string, string>;
+  flowNames!: Record<string, string>;
 
   @ApiProperty({ description: 'Sparse cells — only flow/hour pairs with at least one run are present.', type: [SuccessHeatmapCellDTO] })
-  cells: SuccessHeatmapCellDTO[];
+  cells!: SuccessHeatmapCellDTO[];
 }

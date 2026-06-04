@@ -40,7 +40,7 @@ export class SugarcrmOAuth2CredentialsDTO {
     example: 'https://acme.sugarondemand.com',
   })
   @IsPublicUrl({ protocols: ['https', 'http'] })
-  instanceUrl: string;
+  instanceUrl!: string;
 
   @ApiProperty({
     description: 'SugarCRM username used for the OAuth2 password grant.',
@@ -48,7 +48,7 @@ export class SugarcrmOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'SugarCRM password for the specified username (sensitive — stored in Vault).',
@@ -56,7 +56,7 @@ export class SugarcrmOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(1, 512)
-  password: string;
+  password!: string;
 
   @ApiPropertyOptional({
     description:

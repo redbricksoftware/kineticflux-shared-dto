@@ -8,7 +8,7 @@ export class JiraOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'Jira OAuth2 refresh token. Used to obtain a new access token when the current one expires.',
@@ -16,5 +16,5 @@ export class JiraOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  refreshToken: string;
+  refreshToken!: string;
 }

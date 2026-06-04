@@ -14,7 +14,7 @@ export class Permission {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  permissionId: string;
+  permissionId!: string;
 
   @ApiProperty({
     description: 'Human-readable permission name shown in the UI.',
@@ -22,7 +22,7 @@ export class Permission {
     type: String,
   })
   @Column({ nullable: false })
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Optional human-readable description of what the permission allows.',
@@ -39,11 +39,11 @@ export class Permission {
   })
   @Index({ unique: true })
   @Column({ type: 'enum', enum: PermissionENUM, enumName: 'permission_enum', nullable: false })
-  permissionENUM: PermissionENUM;
+  permissionENUM!: PermissionENUM;
 
   @OneToMany(() => RolePermission, (entity) => entity.permission)
-  rolePermissions: Relation<RolePermission[]>;
+  rolePermissions!: Relation<RolePermission[]>;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

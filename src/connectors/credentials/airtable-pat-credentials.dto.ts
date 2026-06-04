@@ -18,5 +18,5 @@ export class AirtablePatCredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  token: string;
+  token!: string;
 }

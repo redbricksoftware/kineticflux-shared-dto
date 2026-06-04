@@ -12,7 +12,7 @@ export class CreatePartialRunDTO {
   })
   @IsString()
   @IsNotEmpty()
-  targetVertexId: string;
+  targetVertexId!: string;
 
   @ApiPropertyOptional({
     enum: REUSE_STRATEGY_VALUES,

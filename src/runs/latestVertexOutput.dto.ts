@@ -20,7 +20,7 @@ export class LatestVertexOutputDTO {
     format: 'uuid',
     description: 'flowRunId of the run that produced this output. Null when no run yet.',
   })
-  flowRunId: string | null;
+  flowRunId!: string | null;
 
   @ApiPropertyOptional({
     type: Object,
@@ -29,7 +29,7 @@ export class LatestVertexOutputDTO {
       "The vertex's serializable output object, keyed by output handle name. " +
       "For Agent this is e.g. { response: '…' }. Null when no run yet.",
   })
-  output: Record<string, unknown> | null;
+  output!: Record<string, unknown> | null;
 
   @ApiPropertyOptional({
     type: String,
@@ -37,5 +37,5 @@ export class LatestVertexOutputDTO {
     format: 'date-time',
     description: 'finishedAt of the run that produced this output. Null when no run yet.',
   })
-  capturedAt: string | null;
+  capturedAt!: string | null;
 }

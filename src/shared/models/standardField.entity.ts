@@ -58,5 +58,5 @@ export abstract class StandardFields {
 
   @ManyToOne('User', (entity: User) => entity.userId)
   @JoinColumn({ name: 'modifiedByUserId', referencedColumnName: 'userId' })
-  modifiedByUser: Relation<User>;
+  modifiedByUser!: Relation<User>;
 }

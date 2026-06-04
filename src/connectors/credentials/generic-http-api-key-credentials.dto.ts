@@ -27,7 +27,7 @@ export class GenericHttpApiKeyCredentialsDTO {
   @Matches(HEADER_NAME_PATTERN, {
     message: 'headerName must be a valid HTTP header field-name (RFC 7230 token).',
   })
-  headerName: string;
+  headerName!: string;
 
   @ApiProperty({
     description: 'API key value sent verbatim as the header value.',
@@ -35,5 +35,5 @@ export class GenericHttpApiKeyCredentialsDTO {
   })
   @IsString()
   @Length(1, 8192)
-  value: string;
+  value!: string;
 }

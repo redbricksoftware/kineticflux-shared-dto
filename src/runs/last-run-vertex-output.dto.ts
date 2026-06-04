@@ -20,8 +20,8 @@ export class LastRunVertexOutputDTO {
   outputJson: unknown | null;
 
   @ApiProperty({ nullable: true, description: 'FlowRun ID, or null when no successful run exists.' })
-  runId: string | null;
+  runId!: string | null;
 
   @ApiProperty({ nullable: true, description: 'ISO timestamp of run completion, or null.' })
-  runEndedAt: string | null;
+  runEndedAt!: string | null;
 }

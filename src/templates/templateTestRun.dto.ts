@@ -7,19 +7,19 @@ import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 export class TestRunRequestDTO {
   @ApiProperty()
   @IsUUID()
-  templateId: string;
+  templateId!: string;
 
   @ApiProperty({ type: () => GraphPayloadDTO })
   @ValidateNested()
   @Type(() => GraphPayloadDTO)
   @MaxJsonSize(2 * 1024 * 1024)
-  graph: GraphPayloadDTO;
+  graph!: GraphPayloadDTO;
 }
 
 export class TestRunResponseDTO {
   @ApiProperty()
-  runId: string;
+  runId!: string;
 
   @ApiProperty()
-  ephemeralFlowId: string;
+  ephemeralFlowId!: string;
 }

@@ -15,5 +15,5 @@ export class GenericHttpBearerCredentialsDTO {
   })
   @IsString()
   @Length(1, 8192)
-  token: string;
+  token!: string;
 }

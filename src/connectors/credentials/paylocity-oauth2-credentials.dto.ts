@@ -43,7 +43,7 @@ export class PaylocityOAuth2CredentialsDTO {
   @Matches(/^[A-Za-z0-9]+$/, {
     message: 'companyId must contain only alphanumeric characters (A–Z, a–z, 0–9)',
   })
-  companyId: string;
+  companyId!: string;
 
   @ApiProperty({
     description:
@@ -53,7 +53,7 @@ export class PaylocityOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(1, 200)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description:
@@ -63,5 +63,5 @@ export class PaylocityOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(1, 300)
-  clientSecret: string;
+  clientSecret!: string;
 }

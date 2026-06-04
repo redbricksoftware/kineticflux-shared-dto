@@ -15,21 +15,21 @@ export class CurrentRateLimitDTO {
     example: 'adp',
     type: String,
   })
-  vendor: string;
+  vendor!: string;
 
   @ApiProperty({
     description: "Named limit bucket, e.g. 'core', 'webhooks', 'chat.postMessage'.",
     example: 'core',
     type: String,
   })
-  limitName: string;
+  limitName!: string;
 
   @ApiProperty({
     description: 'Window length in seconds from the catalog row.',
     example: 60,
     type: Number,
   })
-  windowSeconds: number;
+  windowSeconds!: number;
 
   @ApiPropertyOptional({
     description: 'Vendor-published maximum requests in the window; null when the catalog row is missing.',
@@ -37,14 +37,14 @@ export class CurrentRateLimitDTO {
     type: Number,
     nullable: true,
   })
-  maxRequests: number | null;
+  maxRequests!: number | null;
 
   @ApiProperty({
     description: 'Number of calls recorded in the trailing window (ZCARD over the sorted set).',
     example: 42,
     type: Number,
   })
-  current: number;
+  current!: number;
 
   @ApiPropertyOptional({
     description: 'floor(current / maxRequests * 100); null when maxRequests is null.',
@@ -52,14 +52,14 @@ export class CurrentRateLimitDTO {
     type: Number,
     nullable: true,
   })
-  utilizationPct: number | null;
+  utilizationPct!: number | null;
 
   @ApiProperty({
     description: 'Alert threshold percentage from the catalog row; defaults to 80.',
     example: 80,
     type: Number,
   })
-  alertThresholdPct: number;
+  alertThresholdPct!: number;
 
   @ApiProperty({
     description: 'ISO 8601 timestamp at the moment the reading was taken.',
@@ -67,5 +67,5 @@ export class CurrentRateLimitDTO {
     type: String,
     format: 'date-time',
   })
-  observedAt: string;
+  observedAt!: string;
 }

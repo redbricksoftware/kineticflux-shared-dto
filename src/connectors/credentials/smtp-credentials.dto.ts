@@ -31,7 +31,7 @@ export class SmtpCredentialsDTO {
   })
   @IsString()
   @Length(1, 255)
-  host: string;
+  host!: string;
 
   @ApiProperty({
     description: 'SMTP server port (1-65535).',
@@ -41,7 +41,7 @@ export class SmtpCredentialsDTO {
   @IsInt()
   @Min(1)
   @Max(65535)
-  port: number;
+  port!: number;
 
   @ApiProperty({
     description:
@@ -52,7 +52,7 @@ export class SmtpCredentialsDTO {
     example: 'true',
   })
   @IsBooleanString()
-  secure: string;
+  secure!: string;
 
   @ApiProperty({
     description: 'SMTP authentication username.',
@@ -60,7 +60,7 @@ export class SmtpCredentialsDTO {
   })
   @IsString()
   @Length(1, 320)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'SMTP authentication password. Stored as a secret.',
@@ -68,5 +68,5 @@ export class SmtpCredentialsDTO {
   })
   @IsString()
   @Length(1, 1024)
-  password: string;
+  password!: string;
 }

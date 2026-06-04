@@ -19,7 +19,7 @@ export class QuickbooksOAuth2CredentialsDTO {
   })
   @IsString()
   @Matches(/^[0-9]{6,20}$/, { message: 'realmId must be a numeric Intuit company id' })
-  realmId: string;
+  realmId!: string;
 
   @ApiProperty({
     description: 'QuickBooks OAuth2 access token. Short-lived (~1 hour).',
@@ -27,7 +27,7 @@ export class QuickbooksOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'QuickBooks OAuth2 refresh token. Long-lived (~100 days); rotates on each refresh.',
@@ -35,5 +35,5 @@ export class QuickbooksOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  refreshToken: string;
+  refreshToken!: string;
 }

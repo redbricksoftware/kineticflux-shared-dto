@@ -19,5 +19,5 @@ export class ApiKeyCredentialsDTO {
   })
   @IsString()
   @Length(1, 4096)
-  apiKey: string;
+  apiKey!: string;
 }

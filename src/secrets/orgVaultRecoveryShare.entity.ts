@@ -23,7 +23,7 @@ export class OrgVaultRecoveryShare {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  shareId: string;
+  shareId!: string;
 
   @ApiProperty({
     description: 'Owning organization id.',
@@ -32,11 +32,11 @@ export class OrgVaultRecoveryShare {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     description: '0-indexed position in the share set (0 .. totalShares-1).',
@@ -44,7 +44,7 @@ export class OrgVaultRecoveryShare {
     type: Number,
   })
   @Column({ type: 'smallint', nullable: false })
-  shareIndex: number;
+  shareIndex!: number;
 
   @ApiProperty({
     description: 'Total number of shares (n) — stored for validation on reconstruct.',
@@ -52,7 +52,7 @@ export class OrgVaultRecoveryShare {
     type: Number,
   })
   @Column({ type: 'smallint', nullable: false })
-  totalShares: number;
+  totalShares!: number;
 
   @ApiProperty({
     description: 'Required shares to reconstruct (m). Must be <= totalShares.',
@@ -60,7 +60,7 @@ export class OrgVaultRecoveryShare {
     type: Number,
   })
   @Column({ type: 'smallint', nullable: false })
-  threshold: number;
+  threshold!: number;
 
   @ApiPropertyOptional({
     description:
@@ -82,5 +82,5 @@ export class OrgVaultRecoveryShare {
     type: () => StandardFields,
   })
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

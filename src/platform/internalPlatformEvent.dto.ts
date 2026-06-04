@@ -13,7 +13,7 @@ export class InternalPlatformEventPostBodyDTO {
   @IsString()
   @Matches(EVENT_NAME_REGEX, { message: 'eventName must match <feature>.<action> or <feature>.<subject>.<action>' })
   @MaxLength(128)
-  eventName: string;
+  eventName!: string;
 
   @ApiProperty({ type: String, format: 'uuid', nullable: true, required: false })
   @IsOptional()
@@ -28,9 +28,9 @@ export class InternalPlatformEventPostBodyDTO {
   @ApiProperty({ type: Object, description: 'Pre-redaction payload, ≤ 64 KB serialized.' })
   @IsObject()
   @MaxJsonSize(64 * 1024)
-  payload: Record<string, unknown>;
+  payload!: Record<string, unknown>;
 
   @ApiProperty({ type: String, format: 'date-time', description: 'When the event occurred. Must be within ±5min of svc clock.' })
   @IsISO8601()
-  occurredAt: string;
+  occurredAt!: string;
 }

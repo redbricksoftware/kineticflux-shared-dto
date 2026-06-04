@@ -9,33 +9,33 @@ export type ImpersonationElevationOutcome = 'allowed' | 'denied';
 export class ImpersonationElevation {
   @ApiProperty({ type: String, format: 'uuid' })
   @PrimaryUuidV7Column()
-  id: string;
+  id!: string;
 
   @ApiProperty({ description: 'FK to impersonation_sessions.id.', type: String, format: 'uuid' })
   @Column({ type: 'uuid' })
-  sessionId: string;
+  sessionId!: string;
 
   @ApiProperty({ description: 'When the elevation was requested (pre-handler).', type: String, format: 'date-time' })
   @Column({ type: 'timestamptz' })
-  requestedAt: Date;
+  requestedAt!: Date;
 
   @ApiProperty({ description: 'HTTP method of the elevated request.', type: String })
   @Column({ type: 'varchar', length: 8 })
-  method: string;
+  method!: string;
 
   @ApiProperty({ description: 'Canonicalized route template (e.g. /organizations/:orgId/flows/:flowId).', type: String })
   @Column({ type: 'varchar', length: 256 })
-  route: string;
+  route!: string;
 
   @ApiPropertyOptional({ description: 'Resolved route params for the request.', type: Object, nullable: true })
   @Column({ type: 'jsonb', nullable: true })
-  routeParams: Record<string, string> | null;
+  routeParams!: Record<string, string> | null;
 
   @ApiProperty({ description: 'Reason captured for this specific write.', type: String })
   @Column({ type: 'text' })
-  reason: string;
+  reason!: string;
 
   @ApiProperty({ description: "Outcome: 'allowed' (handler reached) or 'denied' (validation failed before handler).", type: String })
   @Column({ type: 'varchar', length: 16 })
-  outcome: ImpersonationElevationOutcome;
+  outcome!: ImpersonationElevationOutcome;
 }

@@ -11,7 +11,7 @@ export class LoginDTO {
     format: 'email',
   })
   @IsEmail()
-  emailOrUserName: string;
+  emailOrUserName!: string;
 
   @ApiProperty({
     description: 'Plaintext password.',
@@ -20,7 +20,7 @@ export class LoginDTO {
   })
   @IsString()
   @MinLength(1)
-  password: string;
+  password!: string;
 }
 
 export class RefreshTokenRequestDTO {
@@ -31,7 +31,7 @@ export class RefreshTokenRequestDTO {
   })
   @IsString()
   @MinLength(1)
-  refreshToken: string;
+  refreshToken!: string;
 }
 
 export class ChangePasswordDTO {
@@ -42,7 +42,7 @@ export class ChangePasswordDTO {
   })
   @IsString()
   @MinLength(1)
-  oldPassword: string;
+  oldPassword!: string;
 
   @ApiProperty({
     description: 'The new password (>= 12 chars). Strength is additionally gated server-side (zxcvbn score >= 3).',
@@ -52,7 +52,7 @@ export class ChangePasswordDTO {
   })
   @IsString()
   @MinLength(12)
-  newPassword: string;
+  newPassword!: string;
 }
 
 export class PasswordResetRequestDTO {
@@ -63,7 +63,7 @@ export class PasswordResetRequestDTO {
     format: 'email',
   })
   @IsEmail()
-  emailOrUserName: string;
+  emailOrUserName!: string;
 }
 
 export class PasswordResetConfirmDTO {
@@ -74,7 +74,7 @@ export class PasswordResetConfirmDTO {
   })
   @IsString()
   @Matches(/^\S{8,}$/, { message: 'token must be a non-whitespace string of at least 8 characters' })
-  token: string;
+  token!: string;
 
   @ApiProperty({
     description: 'The new password (>= 12 chars). Strength is additionally gated server-side (zxcvbn score >= 3).',
@@ -84,7 +84,7 @@ export class PasswordResetConfirmDTO {
   })
   @IsString()
   @MinLength(12)
-  newPassword: string;
+  newPassword!: string;
 }
 
 export class UpdateProfileDTO {
@@ -135,7 +135,7 @@ export class UserSummaryDTO {
     type: String,
     format: 'uuid',
   })
-  userId: string;
+  userId!: string;
 
   @ApiProperty({
     description: 'Email address used as the login identifier.',
@@ -143,14 +143,14 @@ export class UserSummaryDTO {
     type: String,
     format: 'email',
   })
-  emailOrUserName: string;
+  emailOrUserName!: string;
 
   @ApiProperty({
     description: 'Display name.',
     example: 'Jane Doe',
     type: String,
   })
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Preferred language code.',
@@ -171,7 +171,7 @@ export class UserSummaryDTO {
     example: true,
     type: Boolean,
   })
-  isAccountActive: boolean;
+  isAccountActive!: boolean;
 }
 
 export class LoginResponseDTO {
@@ -180,13 +180,13 @@ export class LoginResponseDTO {
     example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
     type: String,
   })
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'Authenticated user summary.',
     type: () => UserSummaryDTO,
   })
-  user: UserSummaryDTO;
+  user!: UserSummaryDTO;
 }
 
 export class UserPermissionEntryDTO {
@@ -197,7 +197,7 @@ export class UserPermissionEntryDTO {
     format: 'uuid',
     nullable: true,
   })
-  organizationId: string | null;
+  organizationId!: string | null;
 
   @ApiProperty({
     enum: PermissionENUM,
@@ -205,7 +205,7 @@ export class UserPermissionEntryDTO {
     isArray: true,
     description: 'Permission codes granted within the scope (organizationId).',
   })
-  permissions: PermissionENUM[];
+  permissions!: PermissionENUM[];
 }
 
 export class UserAccessResponseDTO {
@@ -214,7 +214,7 @@ export class UserAccessResponseDTO {
     isArray: true,
     description: 'One entry per scope (platform + each organization the user belongs to).',
   })
-  userPermissions: UserPermissionEntryDTO[];
+  userPermissions!: UserPermissionEntryDTO[];
 }
 
 export class MembershipSummaryDTO {
@@ -224,7 +224,7 @@ export class MembershipSummaryDTO {
     type: String,
     format: 'uuid',
   })
-  roleMembershipId: string;
+  roleMembershipId!: string;
 
   @ApiProperty({
     description: 'UUID of the granted role.',
@@ -232,7 +232,7 @@ export class MembershipSummaryDTO {
     type: String,
     format: 'uuid',
   })
-  roleId: string;
+  roleId!: string;
 
   @ApiPropertyOptional({
     description: 'Organization the role applies to. Null = platform-level grant.',
@@ -241,14 +241,14 @@ export class MembershipSummaryDTO {
     format: 'uuid',
     nullable: true,
   })
-  organizationId: string | null;
+  organizationId!: string | null;
 
   @ApiProperty({
     description: 'Whether the membership is currently active.',
     example: true,
     type: Boolean,
   })
-  isActive: boolean;
+  isActive!: boolean;
 }
 
 export class ProfileResponseDTO {
@@ -256,12 +256,12 @@ export class ProfileResponseDTO {
     description: 'Authenticated user summary.',
     type: () => UserSummaryDTO,
   })
-  user: UserSummaryDTO;
+  user!: UserSummaryDTO;
 
   @ApiProperty({
     type: () => MembershipSummaryDTO,
     isArray: true,
     description: 'All role memberships for the user (platform + per-organization).',
   })
-  memberships: MembershipSummaryDTO[];
+  memberships!: MembershipSummaryDTO[];
 }

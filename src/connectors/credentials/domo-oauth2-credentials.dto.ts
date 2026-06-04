@@ -36,7 +36,7 @@ export class DomoOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(8, 256)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description:
@@ -46,5 +46,5 @@ export class DomoOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(8, 512)
-  clientSecret: string;
+  clientSecret!: string;
 }

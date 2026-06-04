@@ -5,17 +5,17 @@ import { ApiProperty } from '@nestjs/swagger';
  */
 export class ConnectorHealthDTO {
   @ApiProperty({ description: 'Connectors in the HEALTHY band.', example: 8, type: Number })
-  healthy: number;
+  healthy!: number;
 
   @ApiProperty({ description: 'Connectors in the DEGRADED band.', example: 2, type: Number })
-  degraded: number;
+  degraded!: number;
 
   @ApiProperty({ description: 'Connectors in the ERROR band.', example: 1, type: Number })
-  error: number;
+  error!: number;
 
   @ApiProperty({ description: 'Connectors in the PAUSED band.', example: 1, type: Number })
-  paused: number;
+  paused!: number;
 
   @ApiProperty({ description: 'Sum of all bands. Equals the donut center label.', example: 12, type: Number })
-  total: number;
+  total!: number;
 }

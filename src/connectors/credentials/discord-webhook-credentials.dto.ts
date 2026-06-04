@@ -31,5 +31,5 @@ export class DiscordWebhookCredentialsDTO {
   @Matches(/^https:\/\/(discord\.com|discordapp\.com)\/api\/webhooks\/[0-9]+\/[A-Za-z0-9_-]+/, {
     message: 'webhookUrl must point at the Discord webhooks endpoint',
   })
-  webhookUrl: string;
+  webhookUrl!: string;
 }

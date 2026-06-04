@@ -51,7 +51,7 @@ export class OneloginOAuth2CredentialsDTO {
       'subdomain must start and end with a letter or number, and contain only ' +
       'letters, numbers, and hyphens (2–64 chars total).',
   })
-  subdomain: string;
+  subdomain!: string;
 
   @ApiProperty({
     description:
@@ -60,7 +60,7 @@ export class OneloginOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(4, 256)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description:
@@ -70,5 +70,5 @@ export class OneloginOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(8, 512)
-  clientSecret: string;
+  clientSecret!: string;
 }

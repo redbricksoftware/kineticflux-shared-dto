@@ -6,12 +6,12 @@ export class CreateVertexPayloadDTO {
   @ApiProperty({ description: 'Author-assigned vertex ID from flow DAG', example: 'slack-post-1' })
   @IsString()
   @IsNotEmpty()
-  vertexId: string;
+  vertexId!: string;
 
   @ApiProperty({ description: 'Loop iteration index (0 for non-loop vertices)', example: 0, default: 0 })
   @IsInt()
   @Min(0)
-  iterationIndex: number;
+  iterationIndex!: number;
 
   @ApiPropertyOptional({ description: 'Resolved inputs passed to component.build(), post-Layer-3 redaction', type: Object })
   @IsOptional()

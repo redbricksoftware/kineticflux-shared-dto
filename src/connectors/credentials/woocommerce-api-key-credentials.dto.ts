@@ -27,7 +27,7 @@ export class WoocommerceApiKeyCredentialsDTO {
   })
   @IsPublicUrl({ protocols: ['https'] })
   @MaxLength(2048)
-  storeUrl: string;
+  storeUrl!: string;
 
   @ApiProperty({
     description:
@@ -36,7 +36,7 @@ export class WoocommerceApiKeyCredentialsDTO {
   })
   @IsString()
   @Length(1, 512)
-  consumerKey: string;
+  consumerKey!: string;
 
   @ApiProperty({
     description:
@@ -45,5 +45,5 @@ export class WoocommerceApiKeyCredentialsDTO {
   })
   @IsString()
   @Length(1, 512)
-  consumerSecret: string;
+  consumerSecret!: string;
 }

@@ -10,7 +10,7 @@ export class CreateMembershipDTO {
     format: 'uuid',
   })
   @IsUUID()
-  userId: string;
+  userId!: string;
 
   @ApiProperty({
     enum: RoleENUM,
@@ -18,7 +18,7 @@ export class CreateMembershipDTO {
     description: 'Org-scoped role. Service rejects platform roles (PLATFORM_ADMIN, SUPER_ADMIN).',
   })
   @IsEnum(RoleENUM)
-  roleENUM: RoleENUM;
+  roleENUM!: RoleENUM;
 }
 
 export class UpdateMembershipDTO {

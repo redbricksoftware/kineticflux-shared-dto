@@ -16,7 +16,7 @@ export class Category {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  categoryId: string;
+  categoryId!: string;
 
   @ApiProperty({
     description: 'Display label.',
@@ -25,7 +25,7 @@ export class Category {
     maxLength: 64,
   })
   @Column({ type: 'varchar', length: 64, nullable: false })
-  name: string;
+  name!: string;
 
   @ApiProperty({
     description: 'Lucide icon name.',
@@ -34,7 +34,7 @@ export class Category {
     maxLength: 64,
   })
   @Column({ type: 'varchar', length: 64, nullable: false })
-  icon: string;
+  icon!: string;
 
   @ApiProperty({
     description: 'Curated palette color key (see CATEGORY_COLOR_KEYS).',
@@ -42,7 +42,7 @@ export class Category {
     enum: CATEGORY_COLOR_KEYS,
   })
   @Column({ type: 'varchar', length: 16, nullable: false })
-  color: string;
+  color!: string;
 
   @ApiPropertyOptional({
     description: 'Optional description text.',
@@ -51,7 +51,7 @@ export class Category {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  description: string | null;
+  description!: string | null;
 
   @ApiPropertyOptional({
     description: 'User id of the creator. Null for seed/platform categories.',
@@ -62,7 +62,7 @@ export class Category {
   })
   @Index()
   @Column({ type: 'uuid', nullable: true })
-  createdBy: string | null;
+  createdBy!: string | null;
 
   @ApiProperty({
     description: 'Row creation timestamp.',
@@ -70,7 +70,7 @@ export class Category {
     format: 'date-time',
   })
   @CreateDateColumn({ type: 'timestamptz' })
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiProperty({
     description: 'Row last-updated timestamp.',
@@ -78,7 +78,7 @@ export class Category {
     format: 'date-time',
   })
   @UpdateDateColumn({ type: 'timestamptz' })
-  updatedAt: Date;
+  updatedAt!: Date;
 }
 
 export class CreateCategoryDTO {
@@ -90,7 +90,7 @@ export class CreateCategoryDTO {
   })
   @IsString()
   @MaxLength(64)
-  name: string;
+  name!: string;
 
   @ApiProperty({
     description: 'Lucide icon name.',
@@ -100,14 +100,14 @@ export class CreateCategoryDTO {
   })
   @IsString()
   @MaxLength(64)
-  icon: string;
+  icon!: string;
 
   @ApiProperty({
     description: 'Curated palette color key.',
     enum: CATEGORY_COLOR_KEYS,
   })
   @IsIn(CATEGORY_COLOR_KEYS as unknown as string[])
-  color: CategoryColorKey;
+  color!: CategoryColorKey;
 
   @ApiPropertyOptional({
     description: 'Optional description text.',
@@ -168,27 +168,27 @@ export class CategoryRowDTO {
     type: String,
     format: 'uuid',
   })
-  categoryId: string;
+  categoryId!: string;
 
   @ApiProperty({
     description: 'Display label.',
     example: 'Communication',
     type: String,
   })
-  name: string;
+  name!: string;
 
   @ApiProperty({
     description: 'Lucide icon name.',
     example: 'message-square',
     type: String,
   })
-  icon: string;
+  icon!: string;
 
   @ApiProperty({
     description: 'Curated palette color key.',
     enum: CATEGORY_COLOR_KEYS,
   })
-  color: CategoryColorKey;
+  color!: CategoryColorKey;
 
   @ApiPropertyOptional({
     description: 'Optional description text.',
@@ -196,7 +196,7 @@ export class CategoryRowDTO {
     type: String,
     nullable: true,
   })
-  description: string | null;
+  description!: string | null;
 
   @ApiPropertyOptional({
     description: 'User id of the creator. Null for seed/platform categories.',
@@ -205,21 +205,21 @@ export class CategoryRowDTO {
     format: 'uuid',
     nullable: true,
   })
-  createdBy: string | null;
+  createdBy!: string | null;
 
   @ApiProperty({
     description: 'Row creation timestamp.',
     type: String,
     format: 'date-time',
   })
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiProperty({
     description: 'Row last-updated timestamp.',
     type: String,
     format: 'date-time',
   })
-  updatedAt: Date;
+  updatedAt!: Date;
 }
 
 /** Body shape for assigning categories — used by template controllers. */
@@ -233,5 +233,5 @@ export class AssignCategoriesDTO {
   @IsArray()
   @IsUUID(undefined, { each: true })
   @ArrayUnique()
-  categoryIds: string[];
+  categoryIds!: string[];
 }

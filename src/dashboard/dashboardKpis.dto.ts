@@ -11,16 +11,16 @@ export type KpiDeltaDirection = 'UP' | 'DOWN' | 'FLAT';
  */
 export class KpiValueDTO {
   @ApiProperty({ description: 'Value over the current window.', example: 1234, type: Number })
-  current: number;
+  current!: number;
 
   @ApiPropertyOptional({ description: 'Value over the immediately preceding equal-length window; null when no prior data.', example: 1100, type: Number, nullable: true })
-  previous: number | null;
+  previous!: number | null;
 
   @ApiPropertyOptional({ description: 'Percentage change current vs previous; null when previous is 0 or null.', example: 12.18, type: Number, nullable: true })
-  deltaPct: number | null;
+  deltaPct!: number | null;
 
   @ApiProperty({ description: 'Direction summary derived from deltaPct.', example: 'UP', enum: ['UP', 'DOWN', 'FLAT'] })
-  deltaDirection: KpiDeltaDirection;
+  deltaDirection!: KpiDeltaDirection;
 }
 
 /**
@@ -32,26 +32,26 @@ export class KpiValueDTO {
  */
 export class DashboardKpisDTO {
   @ApiProperty({ description: 'Distinct connector vendors appearing in any active flow over the window.', type: () => KpiValueDTO })
-  activeConnectors: KpiValueDTO;
+  activeConnectors!: KpiValueDTO;
 
   @ApiProperty({ description: 'Average flow runs per minute over the window.', type: () => KpiValueDTO })
-  eventsPerMin: KpiValueDTO;
+  eventsPerMin!: KpiValueDTO;
 
   @ApiProperty({ description: 'Failed/timed-out runs as a percentage of total terminal runs (0-100).', type: () => KpiValueDTO })
-  errorRatePct: KpiValueDTO;
+  errorRatePct!: KpiValueDTO;
 
   @ApiProperty({ description: 'Mean (finishedAt - startedAt) in milliseconds over terminal runs in the window.', type: () => KpiValueDTO })
-  avgLatencyMs: KpiValueDTO;
+  avgLatencyMs!: KpiValueDTO;
 
   @ApiProperty({ description: 'SLA compliance percentage (0-100). v1 reduces to (100 - errorRatePct).', type: () => KpiValueDTO })
-  slaCompliancePct: KpiValueDTO;
+  slaCompliancePct!: KpiValueDTO;
 
   @ApiProperty({ description: 'ISO timestamp the snapshot was generated.', example: '2026-05-09T12:00:00.000Z', type: String, format: 'date-time' })
-  generatedAt: string;
+  generatedAt!: string;
 
   @ApiProperty({ description: 'ISO timestamp marking the start of the current window.', example: '2026-05-08T12:00:00.000Z', type: String, format: 'date-time' })
-  windowStart: string;
+  windowStart!: string;
 
   @ApiProperty({ description: 'ISO timestamp marking the end of the current window.', example: '2026-05-09T12:00:00.000Z', type: String, format: 'date-time' })
-  windowEnd: string;
+  windowEnd!: string;
 }

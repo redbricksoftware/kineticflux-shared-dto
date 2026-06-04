@@ -18,7 +18,7 @@ export class GenericHttpBasicCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'HTTP Basic auth password.',
@@ -26,5 +26,5 @@ export class GenericHttpBasicCredentialsDTO {
   })
   @IsString()
   @Length(1, 1024)
-  password: string;
+  password!: string;
 }

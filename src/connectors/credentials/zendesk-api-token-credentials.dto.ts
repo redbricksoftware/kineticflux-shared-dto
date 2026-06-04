@@ -22,7 +22,7 @@ export class ZendeskApiTokenCredentialsDTO {
     message: 'subdomain must match ^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$ — no dots, ASCII only',
   })
   @Length(1, 63)
-  subdomain: string;
+  subdomain!: string;
 
   @ApiProperty({
     description: 'Admin email associated with the API token.',
@@ -30,7 +30,7 @@ export class ZendeskApiTokenCredentialsDTO {
   })
   @IsEmail()
   @Length(3, 254)
-  email: string;
+  email!: string;
 
   @ApiProperty({
     description: 'Zendesk API token from Admin Center → Apps and integrations → APIs → Zendesk API → enable Token Access.',
@@ -38,5 +38,5 @@ export class ZendeskApiTokenCredentialsDTO {
   })
   @IsString()
   @Length(20, 2048)
-  apiToken: string;
+  apiToken!: string;
 }

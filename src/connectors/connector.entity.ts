@@ -16,7 +16,7 @@ export class Connector {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  connectorId: string;
+  connectorId!: string;
 
   @ApiProperty({
     description: "Vendor slug, e.g. 'adp', 'slack'. Matches ComponentManifestDTO.vendor.",
@@ -24,7 +24,7 @@ export class Connector {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  vendor: string;
+  vendor!: string;
 
   @ApiProperty({
     description: 'User-facing display name shown in the catalog UI.',
@@ -32,7 +32,7 @@ export class Connector {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  displayName: string;
+  displayName!: string;
 
   @ApiProperty({
     description: 'Catalog grouping for the connector picker.',
@@ -41,7 +41,7 @@ export class Connector {
     example: ConnectorCategoryENUM.COMMUNICATIONS,
   })
   @Column({ type: 'enum', enum: ConnectorCategoryENUM, enumName: 'connectors_category_enum', nullable: false })
-  category: ConnectorCategoryENUM;
+  category!: ConnectorCategoryENUM;
 
   @ApiPropertyOptional({
     description: 'Lucide icon name or vendor logo identifier; null if no icon is set.',
@@ -50,7 +50,7 @@ export class Connector {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  icon: string | null;
+  icon!: string | null;
 
   @ApiProperty({
     description: 'Default authentication scheme for this connector. For single-auth vendors this is the only value an instance can use. For multi-auth vendors (e.g. generic_http) it equals allowedAuthTypes[0] and serves as the catalog default; the resolver reads instance.authType when allowedAuthTypes.length > 1.',
@@ -59,7 +59,7 @@ export class Connector {
     example: ConnectorAuthTypeENUM.OAUTH2,
   })
   @Column({ type: 'enum', enum: ConnectorAuthTypeENUM, enumName: 'connectors_authtype_enum', nullable: false })
-  authType: ConnectorAuthTypeENUM;
+  authType!: ConnectorAuthTypeENUM;
 
   @ApiProperty({
     description: 'Auth schemes this connector permits per instance. Always non-empty. Single-auth vendors have one entry equal to authType; multi-auth vendors (e.g. generic_http) carry the full allowed set. The wizard renders an auth-method picker when length > 1.',
@@ -73,7 +73,7 @@ export class Connector {
   // former `default: []` silently allowed rows with no auth types. ConnectorSeed
   // supplies it on every row.
   @Column({ type: 'text', array: true, nullable: false })
-  allowedAuthTypes: ConnectorAuthTypeENUM[];
+  allowedAuthTypes!: ConnectorAuthTypeENUM[];
 
   @ApiPropertyOptional({
     description: 'Public docs landing page URL; null if no docs are linked.',
@@ -82,7 +82,7 @@ export class Connector {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  docsUrl: string | null;
+  docsUrl!: string | null;
 
   @ApiProperty({
     description: 'Lifecycle / readiness status of the connector in the catalog. Defaults to GA.',
@@ -92,7 +92,7 @@ export class Connector {
     example: ConnectorStatusENUM.GA,
   })
   @Column({ type: 'enum', enum: ConnectorStatusENUM, enumName: 'connectors_status_enum', nullable: false, default: ConnectorStatusENUM.GA })
-  status: ConnectorStatusENUM;
+  status!: ConnectorStatusENUM;
 
   @ApiPropertyOptional({
     description: 'Shown in UI when status = DEPRECATED; null otherwise.',
@@ -101,8 +101,8 @@ export class Connector {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  deprecationNote: string | null;
+  deprecationNote!: string | null;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

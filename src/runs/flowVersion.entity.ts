@@ -19,24 +19,24 @@ import { Flow, type FlowGraph } from './flow.entity.js';
 export class FlowVersion {
   @ApiProperty({ description: 'Unique flow-version identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   @PrimaryUuidV7Column()
-  flowVersionId: string;
+  flowVersionId!: string;
 
   @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @Index()
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({ description: 'Owning organization (relation)', type: () => Organization })
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({ description: 'Owning flow id', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   // M5: no standalone @Index — @Unique(['flowId','versionNumber']) already
   // provides a flowId-prefix btree, which serves flowId-only lookups and the
   // CASCADE delete-check. A second flowId index would be pure write amplification.
   @Column({ type: 'uuid', nullable: false })
-  flowId: string;
+  flowId!: string;
 
   // Circular flow ↔ flowVersion ref: the `() => Flow` thunk is called lazily by
   // TypeORM at metadata-build time, long after both modules finish evaluating.
@@ -46,7 +46,7 @@ export class FlowVersion {
 
   @ApiProperty({ description: 'Monotonically-increasing version number per flow (1-based)', example: 1, type: Number })
   @Column({ type: 'integer', nullable: false })
-  versionNumber: number;
+  versionNumber!: number;
 
   @ApiProperty({
     description: 'ReactFlow graph definition snapshot for this version: { nodes, edges, viewport }',
@@ -55,49 +55,49 @@ export class FlowVersion {
     example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
   })
   @Column({ type: 'jsonb', nullable: false })
-  data: FlowGraph;
+  data!: FlowGraph;
 
   @ApiProperty({ description: 'When this version was published; null for drafts', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
-  publishedAt: Date | null;
+  publishedAt!: Date | null;
 
   @ApiProperty({ description: 'User id that authored this version', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @Column({ type: 'uuid', nullable: false })
-  createdByUserId: string;
+  createdByUserId!: string;
 
   @ApiProperty({ description: 'User that authored this version (relation)', type: () => User })
   @ManyToOne(() => User, { nullable: false })
   @JoinColumn({ name: 'createdByUserId', referencedColumnName: 'userId' })
-  createdByUser: Relation<User>;
+  createdByUser!: Relation<User>;
 
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }
 
 // ─── DTOs ────────────────────────────────────────────────────────────────────
 
 export class FlowVersionRowDTO {
   @ApiProperty({ description: 'Unique flow-version identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
-  flowVersionId: string;
+  flowVersionId!: string;
 
   @ApiProperty({ description: 'Owning flow id', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
-  flowId: string;
+  flowId!: string;
 
   @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({ description: 'Monotonically-increasing version number per flow (1-based)', example: 1, type: Number })
-  versionNumber: number;
+  versionNumber!: number;
 
   @ApiPropertyOptional({ description: 'When this version was published; null for drafts', type: String, format: 'date-time', nullable: true })
-  publishedAt: Date | null;
+  publishedAt!: Date | null;
 
   @ApiProperty({ description: 'User id that authored this version', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
-  createdByUserId: string;
+  createdByUserId!: string;
 
   @ApiPropertyOptional({ description: 'Standard createdDate; ISO 8601', type: String, format: 'date-time', nullable: true })
-  createdAt: Date | null;
+  createdAt!: Date | null;
 }
 
 /** Returned by GET /versions/:versionId — adds the graph payload. */
@@ -108,5 +108,5 @@ export class FlowVersionDetailDTO extends FlowVersionRowDTO {
     additionalProperties: true,
     example: { nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } },
   })
-  data: FlowGraph;
+  data!: FlowGraph;
 }

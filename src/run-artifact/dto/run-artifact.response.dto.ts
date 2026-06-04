@@ -18,7 +18,7 @@ export class RunArtifactResponseDTO {
     type: String,
     format: 'uuid',
   })
-  runArtifactId: string;
+  runArtifactId!: string;
 
   @ApiProperty({
     description: 'Owning organization id.',
@@ -26,7 +26,7 @@ export class RunArtifactResponseDTO {
     type: String,
     format: 'uuid',
   })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({
     description: 'FK to the FlowRun that produced this artifact.',
@@ -34,14 +34,14 @@ export class RunArtifactResponseDTO {
     type: String,
     format: 'uuid',
   })
-  flowRunId: string;
+  flowRunId!: string;
 
   @ApiProperty({
     description: 'Graph vertex id of the producing component.',
     example: 'vertex-record-artifact-1',
     type: String,
   })
-  vertexId: string;
+  vertexId!: string;
 
   @ApiProperty({
     description: 'Storage backend kind.',
@@ -49,7 +49,7 @@ export class RunArtifactResponseDTO {
     enumName: 'DestinationKindENUM',
     example: DestinationKindENUM.S3,
   })
-  destinationKind: DestinationKindENUM;
+  destinationKind!: DestinationKindENUM;
 
   @ApiProperty({
     description:
@@ -57,21 +57,21 @@ export class RunArtifactResponseDTO {
     type: 'object',
     additionalProperties: true,
   })
-  destinationRef: Record<string, unknown>;
+  destinationRef!: Record<string, unknown>;
 
   @ApiProperty({
     description: 'User-facing display name.',
     example: 'orders-2026-05-08.csv',
     type: String,
   })
-  filename: string;
+  filename!: string;
 
   @ApiProperty({
     description: 'MIME type.',
     example: 'text/csv',
     type: String,
   })
-  mimeType: string;
+  mimeType!: string;
 
   @ApiProperty({
     description:
@@ -81,14 +81,14 @@ export class RunArtifactResponseDTO {
     example: '204800',
     type: String,
   })
-  sizeBytes: string;
+  sizeBytes!: string;
 
   @ApiProperty({
     description: 'SHA-256 hex checksum (lowercase, 64 chars).',
     example: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
     type: String,
   })
-  checksum: string;
+  checksum!: string;
 
   @ApiProperty({
     description: 'When the artifact row was created.',
@@ -96,7 +96,7 @@ export class RunArtifactResponseDTO {
     type: String,
     format: 'date-time',
   })
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiPropertyOptional({
     description:
@@ -107,7 +107,7 @@ export class RunArtifactResponseDTO {
     format: 'date-time',
     nullable: true,
   })
-  expiresAt: Date | null;
+  expiresAt!: Date | null;
 
   @ApiPropertyOptional({
     description: 'Component-supplied metadata (row count, page count, etc.).',
@@ -115,7 +115,7 @@ export class RunArtifactResponseDTO {
     additionalProperties: true,
     nullable: true,
   })
-  metadataJson: Record<string, unknown> | null;
+  metadataJson!: Record<string, unknown> | null;
 
   @ApiPropertyOptional({
     description:
@@ -126,5 +126,5 @@ export class RunArtifactResponseDTO {
     type: String,
     nullable: true,
   })
-  signedUrl: string | null;
+  signedUrl!: string | null;
 }

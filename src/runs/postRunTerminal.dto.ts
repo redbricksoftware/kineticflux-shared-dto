@@ -39,11 +39,11 @@ export const TERMINAL_STATUS_VALUES: readonly TerminalStatusString[] = [
 export class PostRunTerminalDTO {
   @ApiProperty({ description: 'Org of the FlowRun. Cross-checked server-side.' })
   @IsUUID()
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({ description: 'Flow the run belongs to.' })
   @IsUUID()
-  flowId: string;
+  flowId!: string;
 
   @ApiPropertyOptional({
     description: 'Denormalised flow name for human-readable alert titles.',
@@ -61,7 +61,7 @@ export class PostRunTerminalDTO {
     enum: ['FAILED', 'SUCCEEDED', 'TIMED_OUT', 'CANCELLED'],
   })
   @IsIn(TERMINAL_STATUS_VALUES as readonly string[])
-  status: TerminalStatusString;
+  status!: TerminalStatusString;
 
   @ApiPropertyOptional({
     description: 'Coarse error category, already redacted by stackRedactor.',
@@ -90,7 +90,7 @@ export class PostRunTerminalDTO {
     example: '2026-05-10T12:34:56.000Z',
   })
   @IsISO8601()
-  finishedAt: string;
+  finishedAt!: string;
 }
 
 /**

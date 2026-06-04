@@ -22,7 +22,7 @@ export class GitHubAppCredentialsDTO {
   @IsString()
   @Matches(/^\d+$/, { message: 'appId must be a numeric string' })
   @Length(1, 20)
-  appId: string;
+  appId!: string;
 
   @ApiProperty({
     description: 'PEM-encoded RSA private key generated on the GitHub App settings page.',
@@ -30,7 +30,7 @@ export class GitHubAppCredentialsDTO {
   })
   @IsString()
   @Length(100, 16384)
-  privateKey: string;
+  privateKey!: string;
 
   @ApiProperty({
     description: 'GitHub App installation ID for the target org/user. Stored as a string.',
@@ -39,5 +39,5 @@ export class GitHubAppCredentialsDTO {
   @IsString()
   @Matches(/^\d+$/, { message: 'installationId must be a numeric string' })
   @Length(1, 20)
-  installationId: string;
+  installationId!: string;
 }

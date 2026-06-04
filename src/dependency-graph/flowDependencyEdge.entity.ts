@@ -22,49 +22,49 @@ export interface FlowDependencyEdgeSourceLocation {
 export class FlowDependencyEdge {
   @ApiProperty({ type: String, format: 'uuid' })
   @PrimaryUuidV7Column()
-  flowDependencyEdgeId: string;
+  flowDependencyEdgeId!: string;
 
   @ApiProperty({ type: String, format: 'uuid' })
   @Column('uuid')
-  organizationId: string;
+  organizationId!: string;
 
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({ enum: NodeTypeENUM, enumName: 'NodeTypeENUM' })
   @Column({ type: 'enum', enum: NodeTypeENUM, enumName: 'flow_dependency_edges_sourcetype_enum' })
-  sourceType: NodeTypeENUM;
+  sourceType!: NodeTypeENUM;
 
   @ApiProperty({ type: String, format: 'uuid' })
   @Column('uuid')
-  sourceId: string;
+  sourceId!: string;
 
   @ApiProperty({ type: String, format: 'uuid' })
   @Column('uuid')
-  sourceFlowVersionId: string;
+  sourceFlowVersionId!: string;
 
   @ApiProperty({ enum: NodeTypeENUM, enumName: 'NodeTypeENUM' })
   @Column({ type: 'enum', enum: NodeTypeENUM, enumName: 'flow_dependency_edges_targettype_enum' })
-  targetType: NodeTypeENUM;
+  targetType!: NodeTypeENUM;
 
   @ApiProperty({ type: String, format: 'uuid' })
   @Column('uuid')
-  targetId: string;
+  targetId!: string;
 
   @ApiProperty({ enum: EdgeKindENUM, enumName: 'EdgeKindENUM' })
   @Column({ type: 'enum', enum: EdgeKindENUM, enumName: 'flow_dependency_edges_edgekind_enum' })
-  edgeKind: EdgeKindENUM;
+  edgeKind!: EdgeKindENUM;
 
   @ApiProperty({ type: String, format: 'uuid', nullable: true, description: 'Denormalized vertex id from sourceLocation, present in the partial unique constraint to allow N edges per (flow, instance) when multiple vertices reference the same target.' })
   @Column('uuid', { nullable: true })
-  sourceVertexId: string | null;
+  sourceVertexId!: string | null;
 
   @ApiProperty({ type: 'object', additionalProperties: true })
   @Column('jsonb')
-  sourceLocation: FlowDependencyEdgeSourceLocation;
+  sourceLocation!: FlowDependencyEdgeSourceLocation;
 
   @ApiProperty({ type: String, format: 'date-time' })
   @Column({ type: 'timestamptz', default: () => 'CURRENT_TIMESTAMP' })
-  computedAt: Date;
+  computedAt!: Date;
 }

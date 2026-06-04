@@ -53,7 +53,7 @@ export class Runner {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  runnerId: string;
+  runnerId!: string;
 
   @ApiProperty({
     description: 'Hostname of the runner / agent host. Not unique — a host may register multiple times.',
@@ -61,7 +61,7 @@ export class Runner {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  hostname: string;
+  hostname!: string;
 
   @ApiProperty({
     description:
@@ -72,7 +72,7 @@ export class Runner {
     default: false,
   })
   @Column({ type: 'boolean', nullable: false, default: false })
-  selfHosted: boolean;
+  selfHosted!: boolean;
 
   @ApiPropertyOptional({
     description:
@@ -85,7 +85,7 @@ export class Runner {
     nullable: true,
   })
   @Column({ type: 'jsonb', nullable: true })
-  capabilitiesJson: RunnerCapabilityENUM[] | null;
+  capabilitiesJson!: RunnerCapabilityENUM[] | null;
 
   @ApiProperty({
     description: 'Last heartbeat timestamp from the runner.',
@@ -95,7 +95,7 @@ export class Runner {
     nullable: true,
   })
   @Column({ type: 'timestamptz', nullable: true })
-  lastHeartbeatAt: Date | null;
+  lastHeartbeatAt!: Date | null;
 
   @ApiProperty({
     description: 'Whether the runner is currently considered online / active.',
@@ -104,7 +104,7 @@ export class Runner {
     default: true,
   })
   @Column({ type: 'boolean', nullable: false, default: true })
-  active: boolean;
+  active!: boolean;
 
   @ApiProperty({
     description: 'When the runner first registered.',
@@ -113,7 +113,7 @@ export class Runner {
     format: 'date-time',
   })
   @CreateDateColumn({ type: 'timestamptz', name: 'createdAt' })
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiProperty({
     description: 'When the runner row was last updated (registration refresh or heartbeat).',
@@ -122,5 +122,5 @@ export class Runner {
     format: 'date-time',
   })
   @UpdateDateColumn({ type: 'timestamptz', name: 'updatedAt' })
-  updatedAt: Date;
+  updatedAt!: Date;
 }

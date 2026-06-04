@@ -34,7 +34,7 @@ export class PinterestOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(1, 100)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'Pinterest OAuth2 access token. Valid for ~30 days.',
@@ -42,7 +42,7 @@ export class PinterestOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(10, 4000)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'Pinterest OAuth2 refresh token. Rolls forward on each use when continuous_refresh=true; stays valid ~1 year while actively refreshed.',
@@ -50,5 +50,5 @@ export class PinterestOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(10, 4000)
-  refreshToken: string;
+  refreshToken!: string;
 }

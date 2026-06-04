@@ -22,7 +22,7 @@ export class RoleMembership {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  roleMembershipId: string;
+  roleMembershipId!: string;
 
   @ApiProperty({
     description: 'UUID of the granted role.',
@@ -31,11 +31,11 @@ export class RoleMembership {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  roleId: string;
+  roleId!: string;
 
   @ManyToOne(() => Role, (role) => role.roleMemberships, { nullable: false })
   @JoinColumn({ name: 'roleId', referencedColumnName: 'roleId' })
-  role: Relation<Role>;
+  role!: Relation<Role>;
 
   @ApiProperty({
     description: 'UUID of the user who holds this role.',
@@ -44,11 +44,11 @@ export class RoleMembership {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  userId: string;
+  userId!: string;
 
   @ManyToOne(() => User, (entity) => entity.roleMemberships, { nullable: false })
   @JoinColumn({ name: 'userId', referencedColumnName: 'userId' })
-  user: Relation<User>;
+  user!: Relation<User>;
 
   @ApiPropertyOptional({
     description: 'Organization scope for this grant. Null = platform-level grant.',
@@ -70,7 +70,7 @@ export class RoleMembership {
     type: Boolean,
   })
   @Column({ type: 'boolean', default: true })
-  isActive: boolean;
+  isActive!: boolean;
 
   @ApiPropertyOptional({
     description: 'When the membership was deactivated, if any.',
@@ -83,5 +83,5 @@ export class RoleMembership {
   deactivatedAt?: Date;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

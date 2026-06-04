@@ -17,5 +17,5 @@ export class SlackBotTokenCredentialsDTO {
   @IsString()
   @Matches(/^xoxb-[A-Za-z0-9-]+$/, { message: 'botToken must look like "xoxb-…"' })
   @Length(20, 2048)
-  botToken: string;
+  botToken!: string;
 }

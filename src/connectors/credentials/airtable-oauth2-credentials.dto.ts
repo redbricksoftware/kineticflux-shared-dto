@@ -19,7 +19,7 @@ export class AirtableOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'OAuth2 refresh token from Airtable. Rotated on each use — store the fresh value immediately after every token refresh.',
@@ -27,5 +27,5 @@ export class AirtableOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  refreshToken: string;
+  refreshToken!: string;
 }

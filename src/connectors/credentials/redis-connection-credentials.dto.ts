@@ -18,7 +18,7 @@ export class RedisConnectionCredentialsDTO {
   })
   @IsString()
   @Length(1, 255)
-  host: string;
+  host!: string;
 
   @ApiProperty({
     description: 'Redis server port.',
@@ -27,7 +27,7 @@ export class RedisConnectionCredentialsDTO {
   @IsInt()
   @Min(1)
   @Max(65535)
-  port: number;
+  port!: number;
 
   @ApiPropertyOptional({
     description: 'Redis ACL username (Redis 6+). Leave empty for legacy AUTH (password-only).',
@@ -53,14 +53,14 @@ export class RedisConnectionCredentialsDTO {
   @IsInt()
   @Min(0)
   @Max(15)
-  db: number;
+  db!: number;
 
   @ApiProperty({
     description: 'Whether to use TLS/SSL for the Redis connection.',
     example: false,
   })
   @IsBoolean()
-  ssl: boolean;
+  ssl!: boolean;
 
   @ApiPropertyOptional({
     description: 'PEM-encoded CA certificate bundle for self-signed or private CA certificates.',

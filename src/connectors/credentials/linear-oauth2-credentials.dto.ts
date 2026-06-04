@@ -15,7 +15,7 @@ export class LinearOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(10, 4096)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'Linear OAuth2 refresh token. Long-lived; used to obtain a new access token when the current one expires.',
@@ -23,5 +23,5 @@ export class LinearOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(10, 4096)
-  refreshToken: string;
+  refreshToken!: string;
 }

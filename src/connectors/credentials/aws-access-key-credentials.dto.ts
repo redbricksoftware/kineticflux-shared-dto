@@ -20,14 +20,14 @@ export class AwsAccessKeyCredentialsDTO {
   })
   @IsString()
   @Matches(/^[A-Z0-9]{16,128}$/, { message: 'accessKeyId must be uppercase alphanumeric, 16-128 chars' })
-  accessKeyId: string;
+  accessKeyId!: string;
 
   @ApiProperty({
     description: 'AWS secret access key.',
   })
   @IsString()
   @Length(16, 256)
-  secretAccessKey: string;
+  secretAccessKey!: string;
 
   @ApiProperty({
     description: 'AWS region (lowercase letters, numbers, hyphens; 1-64 chars).',
@@ -35,7 +35,7 @@ export class AwsAccessKeyCredentialsDTO {
   })
   @IsString()
   @Matches(/^[a-z0-9-]{1,64}$/, { message: 'region must be lowercase letters, numbers, and hyphens (1-64 chars)' })
-  region: string;
+  region!: string;
 
   @ApiProperty({
     description: 'Full SQS queue URL as returned by the AWS Console or CreateQueue API.',
@@ -43,5 +43,5 @@ export class AwsAccessKeyCredentialsDTO {
   })
   @IsPublicUrl({ protocols: ['https'] })
   @MaxLength(1024)
-  queueUrl: string;
+  queueUrl!: string;
 }

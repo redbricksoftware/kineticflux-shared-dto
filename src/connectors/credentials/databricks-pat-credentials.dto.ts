@@ -21,7 +21,7 @@ export class DatabricksPatCredentialsDTO {
   })
   @IsPublicUrl({ protocols: ['https'] })
   @MaxLength(512)
-  host: string;
+  host!: string;
 
   @ApiProperty({
     description: 'Databricks personal access token (dapi* format).',
@@ -32,7 +32,7 @@ export class DatabricksPatCredentialsDTO {
   @Matches(/^dapi[a-f0-9]{32,}$/, {
     message: 'token must be a Databricks personal access token (dapi followed by 32+ lowercase hex chars)',
   })
-  token: string;
+  token!: string;
 
   @ApiProperty({
     description: 'HTTP path for the SQL warehouse or cluster endpoint.',
@@ -40,5 +40,5 @@ export class DatabricksPatCredentialsDTO {
   })
   @IsString()
   @Length(1, 512)
-  httpPath: string;
+  httpPath!: string;
 }

@@ -78,7 +78,7 @@ export class FlowRunVertexResult {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  flowRunVertexResultId: string;
+  flowRunVertexResultId!: string;
 
   // PK strategy is uuidv7 to match FlowRun (time-ordered ids, better index
   // locality). The column's DB-side default is `uuidv7()` via
@@ -99,11 +99,11 @@ export class FlowRunVertexResult {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ManyToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     description: 'FK to the parent FlowRun.',
@@ -112,11 +112,11 @@ export class FlowRunVertexResult {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  flowRunId: string;
+  flowRunId!: string;
 
   @ManyToOne(() => FlowRun, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'flowRunId', referencedColumnName: 'flowRunId' })
-  flowRun: Relation<FlowRun>;
+  flowRun!: Relation<FlowRun>;
 
   // Graph vertex id from flow.data — NOT a uuid. Vertex ids are author-assigned
   // strings in the flow's JSON DAG. Stored as text to match the source.
@@ -126,7 +126,7 @@ export class FlowRunVertexResult {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  vertexId: string;
+  vertexId!: string;
 
   // Loop support — null for non-loop vertices.
   @ApiPropertyOptional({
@@ -136,7 +136,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  loopVertexId: string | null;
+  loopVertexId!: string | null;
 
   @ApiPropertyOptional({
     description: 'Zero-based iteration index within the loop; null for non-loop vertices.',
@@ -145,7 +145,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'int', nullable: true })
-  iterationIndex: number | null;
+  iterationIndex!: number | null;
 
   @ApiPropertyOptional({
     description: 'Total iteration count for the loop; null for non-loop vertices.',
@@ -154,7 +154,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'int', nullable: true })
-  iterationTotal: number | null;
+  iterationTotal!: number | null;
 
   // Manifest componentId at run time, e.g. 'slack.postMessage'. Captured here
   // (not joined live) because the manifest may evolve after the run completes.
@@ -164,7 +164,7 @@ export class FlowRunVertexResult {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  componentId: string;
+  componentId!: string;
 
   // Manifest version of the component this vertex ran (from the frozen
   // flowSnapshot node.data.componentVersion; absent ⇒ treated as 1, matching
@@ -176,7 +176,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'int', nullable: true })
-  componentVersion: number | null;
+  componentVersion!: number | null;
 
   // Optional vendor extracted from componentId for cheap dashboard aggregation.
   // 'slack' for 'slack.postMessage'. The consumer splits at the first '.'.
@@ -187,7 +187,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  vendor: string | null;
+  vendor!: string | null;
 
   @ApiProperty({
     description: 'Execution status of this vertex.',
@@ -196,7 +196,7 @@ export class FlowRunVertexResult {
     example: VertexResultStatusENUM.BUILT,
   })
   @Column({ type: 'enum', enum: VertexResultStatusENUM, enumName: 'vertex_result_status_enum', nullable: false })
-  status: VertexResultStatusENUM;
+  status!: VertexResultStatusENUM;
 
   @ApiPropertyOptional({
     description: 'ISO timestamp when the vertex started executing; null until the runner emits vertex-started.',
@@ -206,7 +206,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'timestamptz', nullable: true })
-  startedAt: Date | null;
+  startedAt!: Date | null;
 
   @ApiPropertyOptional({
     description: 'ISO timestamp when the vertex finished executing; null until the runner emits vertex-built or vertex-failed.',
@@ -216,7 +216,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'timestamptz', nullable: true })
-  finishedAt: Date | null;
+  finishedAt!: Date | null;
 
   @ApiPropertyOptional({
     description: 'Wall-clock duration in milliseconds; null until both startedAt and finishedAt are known.',
@@ -232,7 +232,7 @@ export class FlowRunVertexResult {
   // NULL — now derived deterministically, which also fixes the dashboard
   // p50-latency / runner-compute metrics that read it.
   @Column({ type: 'int', nullable: true, insert: false, update: false })
-  durationMs: number | null;
+  durationMs!: number | null;
 
   // Compact summary of the resolved input. NULL until the runner emits
   // inputSummary on vertex-started (see spec §10.2). Schema is here so the
@@ -245,7 +245,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'jsonb', nullable: true })
-  inputSummary: VertexIOSummary | null;
+  inputSummary!: VertexIOSummary | null;
 
   // Compact summary of the output. Comes from the `vertex-built` event's
   // outputSummary. Full output payload remains on FlowRun.result.outputs.
@@ -257,24 +257,24 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'jsonb', nullable: true })
-  outputSummary: VertexIOSummary | null;
+  outputSummary!: VertexIOSummary | null;
 
   // Full resolved inputs passed to component.build(), post-Layer-3 redaction.
   // select:false prevents the list endpoint from loading TOAST pages.
   // DB-internal; not in API responses (select:false — loaded only by detail endpoints)
   @Column({ type: 'jsonb', nullable: true, select: false })
-  inputPayload: Record<string, unknown> | null;
+  inputPayload!: Record<string, unknown> | null;
 
   // Full outputs returned by component.build(), post-stripHandleOutputs.
   // select:false prevents the list endpoint from loading TOAST pages.
   // DB-internal; not in API responses (select:false — loaded only by detail endpoints)
   @Column({ type: 'jsonb', nullable: true, select: false })
-  outputPayload: Record<string, unknown> | null;
+  outputPayload!: Record<string, unknown> | null;
 
   // Set when payload data is purged by the retention worker.
   // DB-internal; not in API responses
   @Column({ type: 'timestamptz', nullable: true })
-  payloadPurgedAt: Date | null;
+  payloadPurgedAt!: Date | null;
 
   // null when status is BUILT, CACHED, or SKIPPED (without error). Populated
   // for FAILED, FAILED_HANDLED, TIMED_OUT, and CANCELLED-with-error.
@@ -286,7 +286,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'jsonb', nullable: true })
-  error: VertexErrorPayload | null;
+  error!: VertexErrorPayload | null;
 
   // Skip context — only populated when status === SKIPPED or CACHED.
   @ApiPropertyOptional({
@@ -296,7 +296,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  skipReason: VertexSkipReason | null;
+  skipReason!: VertexSkipReason | null;
 
   @ApiPropertyOptional({
     description: 'FlowRun id this vertex result was reused from (CACHED status); null when not a cache hit.',
@@ -306,7 +306,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  reusedFromRunId: string | null;
+  reusedFromRunId!: string | null;
 
   // Monotonic per-run sequence used for deterministic ordering of multiple
   // updates to the same row. Derived from the Redis stream entry id timestamp
@@ -315,7 +315,7 @@ export class FlowRunVertexResult {
   // bigint is serialized as a string per pg-bigint convention.
   // DB-internal; not in API responses
   @Column({ type: 'bigint', nullable: false })
-  eventSeq: string;
+  eventSeq!: string;
 
   // === Cost tracking — added 2026-05-21 ===
 
@@ -325,7 +325,7 @@ export class FlowRunVertexResult {
     type: String,
   })
   @Column({ type: 'bigint', nullable: false, default: 0 })
-  inputTokens: string;          // pg-bigint serialized as string
+  inputTokens!: string;          // pg-bigint serialized as string
 
   @ApiProperty({
     description: 'LLM output tokens produced by this vertex. pg-bigint serialized as string.',
@@ -333,7 +333,7 @@ export class FlowRunVertexResult {
     type: String,
   })
   @Column({ type: 'bigint', nullable: false, default: 0 })
-  outputTokens: string;
+  outputTokens!: string;
 
   @ApiProperty({
     description: 'Prompt-cache creation tokens consumed by this vertex. pg-bigint serialized as string.',
@@ -341,7 +341,7 @@ export class FlowRunVertexResult {
     type: String,
   })
   @Column({ type: 'bigint', nullable: false, default: 0 })
-  cacheCreationTokens: string;
+  cacheCreationTokens!: string;
 
   @ApiProperty({
     description: 'Prompt-cache read tokens consumed by this vertex. pg-bigint serialized as string.',
@@ -349,7 +349,7 @@ export class FlowRunVertexResult {
     type: String,
   })
   @Column({ type: 'bigint', nullable: false, default: 0 })
-  cacheReadTokens: string;
+  cacheReadTokens!: string;
 
   /** Authoritative for display. Computed locally from PricingCacheService — 1e-6 USD precision. */
   @ApiProperty({
@@ -358,12 +358,12 @@ export class FlowRunVertexResult {
     type: String,
   })
   @Column({ type: 'bigint', nullable: false, default: 0 })
-  costMicros: string;
+  costMicros!: string;
 
   /** token-svc usage_events.id. NULL when the token-svc record failed and retry cron has not yet succeeded. */
   // DB-internal; not in API responses
   @Column({ type: 'uuid', nullable: true })
-  usageEventId: string | null;
+  usageEventId!: string | null;
 
   @ApiPropertyOptional({
     description: 'LLM model slug used by this vertex, e.g. "claude-sonnet-4-6"; null for non-LLM vertices.',
@@ -372,7 +372,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  modelSlug: string | null;
+  modelSlug!: string | null;
 
   @ApiPropertyOptional({
     description: 'LLM provider slug used by this vertex, e.g. "anthropic"; null for non-LLM vertices.',
@@ -381,7 +381,7 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  providerSlug: string | null;
+  providerSlug!: string | null;
 
   /**
    * Original event.ts of the LLM call — used by the retry cron to pass the real
@@ -390,7 +390,7 @@ export class FlowRunVertexResult {
    */
   // DB-internal; not in API responses
   @Column({ type: 'timestamptz', nullable: true })
-  usageOccurredAt: Date | null;
+  usageOccurredAt!: Date | null;
 
   /**
    * Set of eventSeq values that have already contributed to tokens / cost.
@@ -398,7 +398,7 @@ export class FlowRunVertexResult {
    */
   // DB-internal; not in API responses
   @Column({ type: 'bigint', array: true, nullable: false, default: () => "'{}'::bigint[]" })
-  appliedEventSeqs: string[];
+  appliedEventSeqs!: string[];
 
   @ApiProperty({
     description: 'ISO timestamp when this vertex result row was created.',
@@ -407,7 +407,7 @@ export class FlowRunVertexResult {
     format: 'date-time',
   })
   @CreateDateColumn({ type: 'timestamptz', name: 'createdAt' })
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiPropertyOptional({
     description: 'ISO timestamp of the most recent update to this vertex result; null for rows not yet updated.',
@@ -417,8 +417,8 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   @Column({ type: 'timestamptz', nullable: true })
-  updatedAt: Date | null;
+  updatedAt!: Date | null;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

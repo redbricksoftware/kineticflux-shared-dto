@@ -15,7 +15,7 @@ export class RolePermission {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  rolePermissionId: string;
+  rolePermissionId!: string;
 
   @ApiProperty({
     description: 'UUID of the role this row links.',
@@ -32,11 +32,11 @@ export class RolePermission {
   // in trigger.entity.ts / connectorInstanceUsage.entity.ts (FK @Column + relation
   // over the same column name).
   @Column({ type: 'uuid', nullable: false })
-  roleId: string;
+  roleId!: string;
 
   @ManyToOne(() => Role, (role) => role.rolePermissions, { nullable: false })
   @JoinColumn({ name: 'roleId', referencedColumnName: 'roleId' })
-  role: Relation<Role>;
+  role!: Relation<Role>;
 
   @ApiProperty({
     description: 'UUID of the permission this row links.',
@@ -45,12 +45,12 @@ export class RolePermission {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  permissionId: string;
+  permissionId!: string;
 
   @ManyToOne(() => Permission, (entity) => entity.rolePermissions, { nullable: false })
   @JoinColumn({ name: 'permissionId', referencedColumnName: 'permissionId' })
-  permission: Relation<Permission>;
+  permission!: Relation<Permission>;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

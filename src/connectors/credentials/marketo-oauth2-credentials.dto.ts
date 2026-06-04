@@ -34,7 +34,7 @@ export class MarketoOAuth2CredentialsDTO {
   @Matches(/^[0-9]{3}-[A-Z]{3}-[0-9]{3}$/, {
     message: 'munchkinId must be in 123-ABC-456 format (3 digits, dash, 3 uppercase letters, dash, 3 digits)',
   })
-  munchkinId: string;
+  munchkinId!: string;
 
   @ApiProperty({
     description:
@@ -44,7 +44,7 @@ export class MarketoOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 200)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description:
@@ -54,5 +54,5 @@ export class MarketoOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 200)
-  clientSecret: string;
+  clientSecret!: string;
 }

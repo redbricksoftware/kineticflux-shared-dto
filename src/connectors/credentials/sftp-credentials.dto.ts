@@ -23,7 +23,7 @@ export class SftpCredentialsDTO {
   @ApiProperty({ description: 'Hostname or IPv4 address of the SFTP server.', example: 'sftp.partner.example.com' })
   @IsString()
   @Matches(/^[A-Za-z0-9.-]{1,253}$/, { message: 'host must be a valid hostname or IPv4 (max 253 chars)' })
-  host: string;
+  host!: string;
 
   @ApiPropertyOptional({ description: 'TCP port. Default 22.', example: 22 })
   @IsOptional()
@@ -35,7 +35,7 @@ export class SftpCredentialsDTO {
   @ApiProperty({ description: 'SFTP username.', example: 'svc_kineticflux' })
   @IsString()
   @Length(1, 128)
-  username: string;
+  username!: string;
 
   @ApiPropertyOptional({
     description: 'Pinned SHA256 fingerprint of the server host key. When null/omitted, the runner connects without host verification and logs an audit line. Strongly recommended in production.',
@@ -50,7 +50,7 @@ export class SftpCredentialsDTO {
 
   @ApiProperty({ description: 'Auth mode discriminator.', enum: SFTP_AUTH_MODES })
   @IsEnum(['password', 'ssh_key', 'ssh_key_with_passphrase'])
-  authMode: SftpAuthMode;
+  authMode!: SftpAuthMode;
 
   @ApiPropertyOptional({ description: "Password. Required when authMode='password'." })
   @ValidateIf((o) => o.authMode === 'password')

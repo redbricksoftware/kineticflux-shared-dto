@@ -11,7 +11,7 @@ export class ShopifyAccessTokenCredentialsDTO {
     message: 'shop must be a valid *.myshopify.com domain',
   })
   @Length(1, 128)
-  shop: string;
+  shop!: string;
 
   @ApiProperty({
     description: 'Shopify Admin API access token (private app or custom app). Sent as the X-Shopify-Access-Token header.',
@@ -19,5 +19,5 @@ export class ShopifyAccessTokenCredentialsDTO {
   })
   @IsString()
   @Length(10, 4096)
-  accessToken: string;
+  accessToken!: string;
 }

@@ -30,7 +30,7 @@ export class TwilioCredentialsDTO {
   @IsString()
   @Length(34, 34)
   @Matches(/^AC[0-9a-fA-F]{32}$/, { message: 'accountSid must be the literal "AC" prefix followed by 32 hex chars' })
-  accountSid: string;
+  accountSid!: string;
 
   @ApiProperty({
     description: 'Twilio Auth Token (32 hex chars). Stored as a secret.',
@@ -38,5 +38,5 @@ export class TwilioCredentialsDTO {
   })
   @IsString()
   @Length(32, 64)
-  authToken: string;
+  authToken!: string;
 }

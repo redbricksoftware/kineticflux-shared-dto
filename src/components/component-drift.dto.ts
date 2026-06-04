@@ -10,31 +10,31 @@ import type { ComponentChangelogEntry } from './component-changelog.dto.js';
  */
 export class FlowComponentDriftRow {
   @ApiProperty({ description: 'xyflow node.id of the vertex with drift.', type: String })
-  vertexId: string;
+  vertexId!: string;
 
   @ApiProperty({ description: 'componentId from the vertex node.data.', type: String, example: 'http.request' })
-  componentId: string;
+  componentId!: string;
 
   @ApiProperty({
     description: 'Version stamped on the vertex (treat-as-1 if absent on the row).',
     type: Number,
     example: 1,
   })
-  stampedVersion: number;
+  stampedVersion!: number;
 
   @ApiProperty({
     description: 'Current manifest version of that component in the registry.',
     type: Number,
     example: 3,
   })
-  liveVersion: number;
+  liveVersion!: number;
 
   @ApiProperty({
     description:
       'True iff any changelog entry strictly after stampedVersion and ≤ liveVersion has breaking=true.',
     type: Boolean,
   })
-  hasBreaking: boolean;
+  hasBreaking!: boolean;
 
   @ApiProperty({
     description:
@@ -53,7 +53,7 @@ export class FlowComponentDriftRow {
       required: ['version', 'breaking', 'summary', 'releasedAt'],
     },
   })
-  entries: ComponentChangelogEntry[];
+  entries!: ComponentChangelogEntry[];
 }
 
 /**
@@ -67,18 +67,18 @@ export class FlowComponentDriftDTO {
     format: 'uuid',
     nullable: true,
   })
-  flowVersionId: string | null;
+  flowVersionId!: string | null;
 
   @ApiProperty({
     description: 'When the drift snapshot was computed; clients use this to cache-bust.',
     type: String,
     format: 'date-time',
   })
-  computedAt: string;
+  computedAt!: string;
 
   @ApiProperty({
     description: 'Empty array iff the flow is fully up-to-date.',
     type: () => [FlowComponentDriftRow],
   })
-  drift: FlowComponentDriftRow[];
+  drift!: FlowComponentDriftRow[];
 }

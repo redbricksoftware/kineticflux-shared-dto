@@ -18,7 +18,7 @@ export class RabbitMqUserpassCredentialsDTO {
   })
   @IsString()
   @Length(1, 255)
-  host: string;
+  host!: string;
 
   @ApiProperty({
     description: 'RabbitMQ AMQP port (5672 for plain, 5671 for TLS).',
@@ -27,7 +27,7 @@ export class RabbitMqUserpassCredentialsDTO {
   @IsInt()
   @Min(1)
   @Max(65535)
-  port: number;
+  port!: number;
 
   @ApiProperty({
     description: 'RabbitMQ username.',
@@ -35,14 +35,14 @@ export class RabbitMqUserpassCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'RabbitMQ password.',
   })
   @IsString()
   @Length(1, 1024)
-  password: string;
+  password!: string;
 
   @ApiProperty({
     description: 'RabbitMQ virtual host. Use "/" for the default vhost.',
@@ -50,14 +50,14 @@ export class RabbitMqUserpassCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  vhost: string;
+  vhost!: string;
 
   @ApiProperty({
     description: 'Whether to use TLS/SSL (AMQPS) for the RabbitMQ connection.',
     example: false,
   })
   @IsBoolean()
-  ssl: boolean;
+  ssl!: boolean;
 
   @ApiPropertyOptional({
     description: 'PEM-encoded CA certificate bundle for self-signed or private CA certificates.',

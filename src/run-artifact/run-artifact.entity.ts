@@ -44,7 +44,7 @@ export class RunArtifact {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  runArtifactId: string;
+  runArtifactId!: string;
 
   @ApiProperty({
     description: 'Owning organization id. All reads are filtered by this column.',
@@ -55,11 +55,11 @@ export class RunArtifact {
   // M5: no standalone @Index — both composites (organizationId, flowRunId) and
   // (organizationId, createdAt) lead with organizationId, covering org-only lookups.
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ManyToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     description: 'FK to the FlowRun that produced this artifact.',
@@ -69,11 +69,11 @@ export class RunArtifact {
   })
   @Index()
   @Column({ type: 'uuid', nullable: false })
-  flowRunId: string;
+  flowRunId!: string;
 
   @ManyToOne(() => FlowRun, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'flowRunId', referencedColumnName: 'flowRunId' })
-  flowRun: Relation<FlowRun>;
+  flowRun!: Relation<FlowRun>;
 
   @ApiProperty({
     description:
@@ -82,7 +82,7 @@ export class RunArtifact {
     type: String,
   })
   @Column({ type: 'varchar', length: 64, nullable: false })
-  vertexId: string;
+  vertexId!: string;
 
   @ApiProperty({
     description: 'Storage backend kind.',
@@ -96,7 +96,7 @@ export class RunArtifact {
     enumName: 'destination_kind_enum',
     nullable: false,
   })
-  destinationKind: DestinationKindENUM;
+  destinationKind!: DestinationKindENUM;
 
   @ApiProperty({
     description:
@@ -111,7 +111,7 @@ export class RunArtifact {
     example: { bucketKey: 'exports/run-1/output.csv', bucket: 'acme-kf', region: 'us-east-1' },
   })
   @Column({ type: 'jsonb', nullable: false })
-  destinationRef: Record<string, unknown>;
+  destinationRef!: Record<string, unknown>;
 
   @ApiProperty({
     description: 'User-facing display name for the artifact (not necessarily the S3 key leaf).',
@@ -119,7 +119,7 @@ export class RunArtifact {
     type: String,
   })
   @Column({ type: 'varchar', length: 255, nullable: false })
-  filename: string;
+  filename!: string;
 
   @ApiProperty({
     description: 'MIME type of the artifact.',
@@ -127,7 +127,7 @@ export class RunArtifact {
     type: String,
   })
   @Column({ type: 'varchar', length: 127, nullable: false })
-  mimeType: string;
+  mimeType!: string;
 
   @ApiProperty({
     description: 'Total bytes written to the destination. bigint in Postgres; serialized as string.',
@@ -135,7 +135,7 @@ export class RunArtifact {
     type: Number,
   })
   @Column({ type: 'bigint', nullable: false })
-  sizeBytes: string;
+  sizeBytes!: string;
 
   @ApiProperty({
     description:
@@ -145,7 +145,7 @@ export class RunArtifact {
     type: String,
   })
   @Column({ type: 'varchar', length: 64, nullable: false })
-  checksum: string;
+  checksum!: string;
 
   @ApiProperty({
     description: 'When this artifact row was created.',
@@ -154,7 +154,7 @@ export class RunArtifact {
     format: 'date-time',
   })
   @CreateDateColumn({ type: 'timestamptz', name: 'createdAt' })
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiPropertyOptional({
     description:
@@ -172,7 +172,7 @@ export class RunArtifact {
   //   CREATE INDEX run_artifact_expires_idx ON run_artifact (expires_at)
   //   WHERE expires_at IS NOT NULL;
   @Column({ type: 'timestamptz', nullable: true })
-  expiresAt: Date | null;
+  expiresAt!: Date | null;
 
   @ApiPropertyOptional({
     description:
@@ -184,12 +184,12 @@ export class RunArtifact {
     nullable: true,
   })
   @Column({ type: 'jsonb', nullable: true })
-  metadataJson: Record<string, unknown> | null;
+  metadataJson!: Record<string, unknown> | null;
 
   @ApiProperty({
     description: 'Standard audit fields (createdDate, updatedDate, modifiedByUser).',
     type: () => StandardFields,
   })
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

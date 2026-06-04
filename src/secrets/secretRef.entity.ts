@@ -42,7 +42,7 @@ export class SecretRef {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  secretRefId: string;
+  secretRefId!: string;
 
   @ApiProperty({
     description: 'Owning organization id.',
@@ -53,11 +53,11 @@ export class SecretRef {
   // No standalone @Index here: the unique index UQ_secret_refs_org_name
   // (organizationId, name) covers org-only lookups via its leftmost prefix.
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     description: 'User-facing label for the secret. Unique per (organizationId, name).',
@@ -65,7 +65,7 @@ export class SecretRef {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  name: string;
+  name!: string;
 
   @ApiProperty({
     description: 'Secret category. Used by pickers to filter to compatible kinds.',
@@ -74,13 +74,13 @@ export class SecretRef {
     example: SecretKindENUM.OAUTH_TOKEN,
   })
   @Column({ type: 'enum', enum: SecretKindENUM, enumName: 'secret_kind_enum', nullable: false })
-  kind: SecretKindENUM;
+  kind!: SecretKindENUM;
 
   // Vault-routing internals — never serialized in responses.
   @Exclude()
   @ApiHideProperty()
   @Column({ type: 'text', nullable: false })
-  vaultPath: string;
+  vaultPath!: string;
 
   @ApiProperty({
     description: 'Soft-disable flag. Inactive refs cannot be resolved by the runner; defaults to true on create.',
@@ -89,10 +89,10 @@ export class SecretRef {
     default: true,
   })
   @Column({ type: 'boolean', default: true })
-  isActive: boolean;
+  isActive!: boolean;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 
   // Vault-routing internals — never serialized in responses.
   @Exclude()
@@ -120,5 +120,5 @@ export class SecretRef {
     nullable: false,
     default: SecretRefMigrationStateENUM.PHASE1,
   })
-  migrationState: SecretRefMigrationStateENUM;
+  migrationState!: SecretRefMigrationStateENUM;
 }

@@ -9,7 +9,7 @@ export class PartialRunPreviewRequestDTO {
   })
   @IsString()
   @IsNotEmpty()
-  targetVertexId: string;
+  targetVertexId!: string;
 }
 
 export class PartialRunPreviewResponseDTO {
@@ -18,14 +18,14 @@ export class PartialRunPreviewResponseDTO {
     description: 'Vertex IDs whose outputs can be reused from prior runs (config-hash match)',
     example: ['fetch-user-1', 'transform-1'],
   })
-  reusable: string[];
+  reusable!: string[];
 
   @ApiProperty({
     type: [String],
     description: 'Vertex IDs that must re-execute because their config changed or no prior run exists',
     example: ['http-request-1'],
   })
-  mustReExecute: string[];
+  mustReExecute!: string[];
 
   @ApiPropertyOptional({
     type: String,

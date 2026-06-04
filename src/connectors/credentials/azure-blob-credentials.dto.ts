@@ -19,7 +19,7 @@ export class AzureBlobCredentialsDTO {
   @Matches(/^[a-z0-9]{3,24}$/, {
     message: 'accountName must be 3-24 lowercase alphanumeric characters (Azure storage account naming rules)',
   })
-  accountName: string;
+  accountName!: string;
 
   @ApiProperty({
     description: 'Azure Storage Account shared key (base64). Find under Storage Account → Access Keys.',
@@ -27,5 +27,5 @@ export class AzureBlobCredentialsDTO {
   })
   @IsString()
   @Length(1, 1024)
-  accountKey: string;
+  accountKey!: string;
 }

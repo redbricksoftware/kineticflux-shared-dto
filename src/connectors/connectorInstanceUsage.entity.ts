@@ -20,7 +20,7 @@ export class ConnectorInstanceUsage {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  connectorInstanceUsageId: string;
+  connectorInstanceUsageId!: string;
 
   @ApiProperty({
     description: 'Owning organization id (denormalized from ConnectorInstance.organizationId for tenant scoping).',
@@ -29,11 +29,11 @@ export class ConnectorInstanceUsage {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     description: 'Connector instance referenced by the vertex.',
@@ -46,11 +46,11 @@ export class ConnectorInstanceUsage {
   // connectorInstanceId) composite leads with org, so it can't serve this.
   @Index()
   @Column({ type: 'uuid', nullable: false })
-  connectorInstanceId: string;
+  connectorInstanceId!: string;
 
   @ManyToOne(() => ConnectorInstance, { nullable: false, onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'connectorInstanceId', referencedColumnName: 'connectorInstanceId' })
-  connectorInstance: Relation<ConnectorInstance>;
+  connectorInstance!: Relation<ConnectorInstance>;
 
   @ApiProperty({
     description: 'Flow that contains the vertex.',
@@ -62,11 +62,11 @@ export class ConnectorInstanceUsage {
   // table on the cascade.
   @Index()
   @Column({ type: 'uuid', nullable: false })
-  flowId: string;
+  flowId!: string;
 
   @ManyToOne(() => Flow, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'flowId', referencedColumnName: 'flowId' })
-  flow: Relation<Flow>;
+  flow!: Relation<Flow>;
 
   @ApiProperty({
     description: 'Flow version that contains the vertex. Junction rows are immutable per version — a new draft save inserts new rows.',
@@ -75,11 +75,11 @@ export class ConnectorInstanceUsage {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  flowVersionId: string;
+  flowVersionId!: string;
 
   @ManyToOne(() => FlowVersion, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'flowVersionId', referencedColumnName: 'flowVersionId' })
-  flowVersion: Relation<FlowVersion>;
+  flowVersion!: Relation<FlowVersion>;
 
   @ApiProperty({
     description: 'xyflow node id of the vertex that references the connector instance.',
@@ -87,7 +87,7 @@ export class ConnectorInstanceUsage {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  vertexId: string;
+  vertexId!: string;
 
   @ApiProperty({
     description: 'Vertex display label (data.label) captured at sync time; falls back to vertexId when label is absent.',
@@ -95,8 +95,8 @@ export class ConnectorInstanceUsage {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  vertexName: string;
+  vertexName!: string;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

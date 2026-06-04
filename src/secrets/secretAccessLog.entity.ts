@@ -29,7 +29,7 @@ export class SecretAccessLog {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  accessLogId: string;
+  accessLogId!: string;
 
   // Nullable so platform-level operations (no owning org, e.g. Assist platform
   // API-key writes) can still be audited.
@@ -42,7 +42,7 @@ export class SecretAccessLog {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  organizationId: string | null;
+  organizationId!: string | null;
 
   @ManyToOne(() => Organization, { nullable: true })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
@@ -76,7 +76,7 @@ export class SecretAccessLog {
     example: SecretAccessActorTypeENUM.USER,
   })
   @Column({ type: 'enum', enum: SecretAccessActorTypeENUM, nullable: false })
-  actorType: SecretAccessActorTypeENUM;
+  actorType!: SecretAccessActorTypeENUM;
 
   @ApiProperty({
     description:
@@ -85,7 +85,7 @@ export class SecretAccessLog {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  actorId: string;
+  actorId!: string;
 
   @ApiProperty({
     description: 'Action performed against the secret store.',
@@ -94,7 +94,7 @@ export class SecretAccessLog {
     example: SecretAccessActionENUM.READ,
   })
   @Column({ type: 'enum', enum: SecretAccessActionENUM, nullable: false })
-  action: SecretAccessActionENUM;
+  action!: SecretAccessActionENUM;
 
   @ApiProperty({
     description: 'Process that recorded the event.',
@@ -103,7 +103,7 @@ export class SecretAccessLog {
     example: SecretAccessSourceENUM.SVC,
   })
   @Column({ type: 'enum', enum: SecretAccessSourceENUM, nullable: false })
-  source: SecretAccessSourceENUM;
+  source!: SecretAccessSourceENUM;
 
   @ApiPropertyOptional({
     description: 'Source IP address of the request, when available.',
@@ -120,7 +120,7 @@ export class SecretAccessLog {
     type: Boolean,
   })
   @Column({ type: 'boolean', nullable: false })
-  succeeded: boolean;
+  succeeded!: boolean;
 
   @ApiPropertyOptional({
     description: 'Free-form failure reason; populated when succeeded = false.',
@@ -138,5 +138,5 @@ export class SecretAccessLog {
     format: 'date-time',
   })
   @Column({ type: 'timestamptz', nullable: false, default: () => 'NOW()' })
-  createdAt: Date;
+  createdAt!: Date;
 }

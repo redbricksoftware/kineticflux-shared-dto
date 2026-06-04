@@ -14,7 +14,7 @@ export class User {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  userId: string;
+  userId!: string;
 
   @ApiProperty({
     description: 'Email address used as the login identifier.',
@@ -36,7 +36,7 @@ export class User {
   // LOWER(emailOrUserName) so they hit the functional unique (see user.service /
   // adminUser.service).
   @Column({ nullable: false })
-  emailOrUserName: string;
+  emailOrUserName!: string;
 
   @ApiProperty({
     description: 'Display name.',
@@ -44,7 +44,7 @@ export class User {
     type: String,
   })
   @Column({ nullable: false })
-  name: string;
+  name!: string;
 
   // Sensitive — never serialized in responses.
   @Exclude()
@@ -56,7 +56,7 @@ export class User {
   @ApiHideProperty()
   @Column({ nullable: false })
   @Generated('uuid')
-  verificationCode: string;
+  verificationCode!: string;
 
   // Sensitive — never serialized in responses.
   @Exclude()
@@ -70,7 +70,7 @@ export class User {
     type: Boolean,
   })
   @Column({ type: 'boolean', nullable: false, default: false })
-  userVerified: boolean;
+  userVerified!: boolean;
 
   @ApiPropertyOptional({
     description: 'Linked Google account subject ID.',
@@ -110,7 +110,7 @@ export class User {
     type: Number,
   })
   @Column({ type: 'int', nullable: false, default: 0 })
-  tokenVersion: number;
+  tokenVersion!: number;
 
   // Sensitive — never serialized in responses.
   @Exclude()
@@ -154,11 +154,11 @@ export class User {
     type: Boolean,
   })
   @Column({ type: 'boolean', default: true })
-  isAccountActive: boolean;
+  isAccountActive!: boolean;
 
   @OneToMany(() => RoleMembership, (entity) => entity.user)
-  roleMemberships: Relation<RoleMembership[]>;
+  roleMemberships!: Relation<RoleMembership[]>;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

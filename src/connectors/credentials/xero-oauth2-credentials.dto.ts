@@ -19,7 +19,7 @@ export class XeroOAuth2CredentialsDTO {
   })
   @IsString()
   @Matches(/^[0-9a-f-]{36}$/i, { message: 'tenantId must be a Xero organisation UUID' })
-  tenantId: string;
+  tenantId!: string;
 
   @ApiProperty({
     description: 'Xero OAuth2 access token. Short-lived (~30 minutes).',
@@ -27,7 +27,7 @@ export class XeroOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'Xero OAuth2 refresh token. Long-lived (~60 days); rotates on each refresh.',
@@ -35,5 +35,5 @@ export class XeroOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  refreshToken: string;
+  refreshToken!: string;
 }

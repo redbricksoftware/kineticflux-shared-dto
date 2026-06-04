@@ -36,5 +36,5 @@ export class OllamaCredentialsDTO {
   // adds DNS-based SSRF protection at fetch time.
   @IsPublicUrl({ protocols: ['http', 'https'] })
   @Length(1, 2048)
-  baseUrl: string;
+  baseUrl!: string;
 }

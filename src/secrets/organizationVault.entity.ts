@@ -22,7 +22,7 @@ export class OrganizationVault {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  orgVaultId: string;
+  orgVaultId!: string;
 
   @ApiProperty({
     description: 'Owning organization id. One vault per organization.',
@@ -34,11 +34,11 @@ export class OrganizationVault {
   // ['organizationId']) already creates the unique btree on this column. The
   // former @Index({unique:true}) was a second, identical unique index.
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @OneToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     description:
@@ -47,7 +47,7 @@ export class OrganizationVault {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  transitKeyName: string;
+  transitKeyName!: string;
 
   @ApiProperty({
     description:
@@ -57,7 +57,7 @@ export class OrganizationVault {
     default: 1,
   })
   @Column({ type: 'integer', nullable: false, default: 1 })
-  kekVersion: number;
+  kekVersion!: number;
 
   @ApiProperty({
     description: 'Vault lifecycle status for this org.',
@@ -73,7 +73,7 @@ export class OrganizationVault {
     nullable: false,
     default: OrgVaultStatusENUM.UNINITIALIZED,
   })
-  status: OrgVaultStatusENUM;
+  status!: OrgVaultStatusENUM;
 
   @ApiPropertyOptional({
     description:
@@ -93,7 +93,7 @@ export class OrganizationVault {
     default: 'kf-canary-v1',
   })
   @Column({ type: 'text', nullable: false, default: 'kf-canary-v1' })
-  canaryExpected: string;
+  canaryExpected!: string;
 
   @ApiPropertyOptional({
     description: 'Vault entity ID created at initialize for entity-templated policies.',
@@ -142,5 +142,5 @@ export class OrganizationVault {
     type: () => StandardFields,
   })
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

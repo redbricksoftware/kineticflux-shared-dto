@@ -11,21 +11,21 @@ export class CatalogConnectorDTO {
     type: String,
     format: 'uuid',
   })
-  connectorId: string;
+  connectorId!: string;
 
   @ApiProperty({
     description: "Vendor slug. Lowercase, kebab/snake; matches ComponentManifestDTO.vendor (e.g. 'adp', 'slack').",
     example: 'slack',
     type: String,
   })
-  vendor: string;
+  vendor!: string;
 
   @ApiProperty({
     description: 'User-facing display name shown in the catalog UI.',
     example: 'Slack',
     type: String,
   })
-  displayName: string;
+  displayName!: string;
 
   @ApiProperty({
     description: 'Catalog grouping for the connector picker.',
@@ -33,7 +33,7 @@ export class CatalogConnectorDTO {
     enumName: 'ConnectorCategoryENUM',
     example: ConnectorCategoryENUM.COMMUNICATIONS,
   })
-  category: ConnectorCategoryENUM;
+  category!: ConnectorCategoryENUM;
 
   @ApiPropertyOptional({
     description: 'Lucide icon name or vendor logo identifier; null if no icon is set.',
@@ -41,7 +41,7 @@ export class CatalogConnectorDTO {
     type: String,
     nullable: true,
   })
-  icon: string | null;
+  icon!: string | null;
 
   @ApiProperty({
     description: 'Default authentication scheme for this connector. For single-auth vendors this is the only value an instance can use. For multi-auth vendors (e.g. generic_http) it equals allowedAuthTypes[0]; the wizard reads allowedAuthTypes to render the auth-method picker.',
@@ -49,7 +49,7 @@ export class CatalogConnectorDTO {
     enumName: 'ConnectorAuthTypeENUM',
     example: ConnectorAuthTypeENUM.OAUTH2,
   })
-  authType: ConnectorAuthTypeENUM;
+  authType!: ConnectorAuthTypeENUM;
 
   @ApiProperty({
     description: 'Auth schemes this connector permits per instance. Always non-empty. Single-auth vendors have one entry equal to authType; multi-auth vendors (e.g. generic_http) carry the full allowed set. The wizard renders an auth-method picker when length > 1.',
@@ -58,7 +58,7 @@ export class CatalogConnectorDTO {
     isArray: true,
     example: [ConnectorAuthTypeENUM.BOT_TOKEN],
   })
-  allowedAuthTypes: ConnectorAuthTypeENUM[];
+  allowedAuthTypes!: ConnectorAuthTypeENUM[];
 
   @ApiProperty({
     description: 'Lifecycle / readiness status of the connector in the catalog.',
@@ -66,7 +66,7 @@ export class CatalogConnectorDTO {
     enumName: 'ConnectorStatusENUM',
     example: ConnectorStatusENUM.GA,
   })
-  status: ConnectorStatusENUM;
+  status!: ConnectorStatusENUM;
 
   @ApiPropertyOptional({
     description: 'Public docs landing page URL; null if no docs are linked.',
@@ -74,7 +74,7 @@ export class CatalogConnectorDTO {
     type: String,
     nullable: true,
   })
-  docsUrl: string | null;
+  docsUrl!: string | null;
 
   @ApiPropertyOptional({
     description: 'User-facing message shown when status = DEPRECATED; null otherwise.',
@@ -82,7 +82,7 @@ export class CatalogConnectorDTO {
     type: String,
     nullable: true,
   })
-  deprecationNote: string | null;
+  deprecationNote!: string | null;
 }
 
 export class CreateCatalogConnectorDTO {
@@ -93,7 +93,7 @@ export class CreateCatalogConnectorDTO {
   })
   @IsString()
   @MaxLength(64)
-  vendor: string;
+  vendor!: string;
 
   @ApiProperty({
     description: 'User-facing display name shown in the catalog UI.',
@@ -102,7 +102,7 @@ export class CreateCatalogConnectorDTO {
   })
   @IsString()
   @MaxLength(255)
-  displayName: string;
+  displayName!: string;
 
   @ApiProperty({
     description: 'Catalog grouping for the connector picker.',
@@ -111,7 +111,7 @@ export class CreateCatalogConnectorDTO {
     example: ConnectorCategoryENUM.HRIS,
   })
   @IsEnum(ConnectorCategoryENUM)
-  category: ConnectorCategoryENUM;
+  category!: ConnectorCategoryENUM;
 
   @ApiPropertyOptional({
     description: 'Lucide icon name or vendor logo identifier.',
@@ -130,7 +130,7 @@ export class CreateCatalogConnectorDTO {
     example: ConnectorAuthTypeENUM.OAUTH2,
   })
   @IsEnum(ConnectorAuthTypeENUM)
-  authType: ConnectorAuthTypeENUM;
+  authType!: ConnectorAuthTypeENUM;
 
   @ApiProperty({
     description: 'Auth schemes this connector permits per instance. Always non-empty. Single-auth vendors have one entry equal to authType; multi-auth vendors (e.g. generic_http) carry the full allowed set. The wizard renders an auth-method picker when length > 1.',
@@ -142,7 +142,7 @@ export class CreateCatalogConnectorDTO {
   @IsArray()
   @ArrayMinSize(1)
   @IsEnum(ConnectorAuthTypeENUM, { each: true })
-  allowedAuthTypes: ConnectorAuthTypeENUM[];
+  allowedAuthTypes!: ConnectorAuthTypeENUM[];
 
   @ApiPropertyOptional({
     description: 'Public docs landing page URL.',

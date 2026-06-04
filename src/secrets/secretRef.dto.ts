@@ -17,7 +17,7 @@ export class CreateSecretRefDTO {
   })
   @IsString()
   @Length(1, 100)
-  name: string;
+  name!: string;
 
   @ApiProperty({
     description: 'Secret category. Used by pickers to filter to compatible kinds.',
@@ -26,7 +26,7 @@ export class CreateSecretRefDTO {
     example: SecretKindENUM.API_KEY,
   })
   @IsEnum(SecretKindENUM)
-  kind: SecretKindENUM;
+  kind!: SecretKindENUM;
 
   @ApiProperty({
     description:
@@ -38,7 +38,7 @@ export class CreateSecretRefDTO {
   })
   @IsString()
   @Length(1, 65536)
-  value: string;
+  value!: string;
 }
 
 export class UpdateSecretRefDTO {

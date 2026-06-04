@@ -33,7 +33,7 @@ export class MssqlCredentialsDTO {
   })
   @IsString()
   @Length(1, 255)
-  server: string;
+  server!: string;
 
   @ApiProperty({
     description: 'SQL Server TCP port (1-65535). Stored as a numeric string in the form.',
@@ -42,7 +42,7 @@ export class MssqlCredentialsDTO {
   @IsString()
   @Length(1, 5)
   @IsValidTcpPort()
-  port: string;
+  port!: string;
 
   @ApiProperty({
     description: 'SQL Server database name.',
@@ -50,7 +50,7 @@ export class MssqlCredentialsDTO {
   })
   @IsString()
   @Length(1, 128)
-  database: string;
+  database!: string;
 
   @ApiProperty({
     description: 'SQL Server login.',
@@ -58,7 +58,7 @@ export class MssqlCredentialsDTO {
   })
   @IsString()
   @Length(1, 128)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'SQL Server password. Stored as a secret.',
@@ -66,7 +66,7 @@ export class MssqlCredentialsDTO {
   })
   @IsString()
   @Length(1, 1024)
-  password: string;
+  password!: string;
 
   @ApiProperty({
     description: 'Encrypt the connection (TLS). "true" enables TLS; "false" allows plaintext.',
@@ -74,5 +74,5 @@ export class MssqlCredentialsDTO {
   })
   @IsString()
   @IsIn(['true', 'false'])
-  encrypt: string;
+  encrypt!: string;
 }

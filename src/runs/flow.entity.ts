@@ -155,53 +155,53 @@ export function IsBoundedFlowGraph(opts?: ValidationOptions): PropertyDecorator 
 export class Flow {
   @ApiProperty({ description: 'Unique flow identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
   @PrimaryUuidV7Column()
-  flowId: string;
+  flowId!: string;
 
   @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
   @Index()
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({ description: 'Owning organization (relation)', type: () => Organization })
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String })
   @Column({ nullable: false })
-  name: string;
+  name!: string;
 
   @ApiProperty({ description: 'Whether the flow may be triggered', example: true, type: Boolean })
   @Column({ type: 'boolean', default: true })
-  isActive: boolean;
+  isActive!: boolean;
 
   @ApiProperty({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
-  description: string | null;
+  description!: string | null;
 
   @ApiProperty({ description: 'Lucide icon name (e.g. "Workflow", "Mail")', example: 'Workflow', type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
-  icon: string | null;
+  icon!: string | null;
 
   @ApiProperty({ description: 'Gradient index string from gradients.ts', example: '5', type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
-  gradient: string | null;
+  gradient!: string | null;
 
   @ApiProperty({ description: 'Source template id this flow was cloned from (lineage); null if authored from scratch', example: null, type: String, format: 'uuid', nullable: true })
   @Index()
   @Column({ type: 'uuid', nullable: true })
-  basedOnTemplateId: string | null;
+  basedOnTemplateId!: string | null;
 
   @ApiPropertyOptional({ description: 'Source template (relation); null if authored from scratch', type: () => Template, nullable: true })
   @ManyToOne(() => Template, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'basedOnTemplateId', referencedColumnName: 'templateId' })
-  basedOnTemplate: Relation<Template> | null;
+  basedOnTemplate!: Relation<Template> | null;
 
   // ─── Version pointers ────────────────────────────────────────────────────
 
   @ApiProperty({ description: 'Currently published FlowVersion id; null until first publish', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
-  publishedVersionId: string | null;
+  publishedVersionId!: string | null;
 
   // Circular flow ↔ flowVersion ref: `() => FlowVersion` is called lazily by
   // TypeORM at metadata-build time, after both modules finish evaluating.
@@ -211,7 +211,7 @@ export class Flow {
 
   @ApiProperty({ description: 'Working draft FlowVersion id; null when no edits since last publish', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
-  draftVersionId: string | null;
+  draftVersionId!: string | null;
 
   @ManyToOne(() => FlowVersion, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'draftVersionId', referencedColumnName: 'flowVersionId' })
@@ -221,26 +221,26 @@ export class Flow {
 
   @ApiProperty({ description: 'True when this flow was scaffolded as a temporary test-run target for a template edit session; purged by a scheduled cleanup job.', example: false, type: Boolean })
   @Column({ type: 'boolean', nullable: false, default: false })
-  isEphemeralTestRun: boolean;
+  isEphemeralTestRun!: boolean;
 
   // ─── Lock fields ─────────────────────────────────────────────────────────
 
   @ApiProperty({ description: 'Whether the flow is currently locked for editing by another user', example: false, type: Boolean })
   @Column({ type: 'boolean', default: false })
-  isLocked: boolean;
+  isLocked!: boolean;
 
   @ApiProperty({ description: 'User id holding the editor lock; null when unlocked', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
-  lockedByUserId: string | null;
+  lockedByUserId!: string | null;
 
   @ApiPropertyOptional({ description: 'User holding the editor lock (relation)', type: () => User, nullable: true })
   @ManyToOne(() => User, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'lockedByUserId', referencedColumnName: 'userId' })
-  lockedByUser: Relation<User> | null;
+  lockedByUser!: Relation<User> | null;
 
   @ApiProperty({ description: 'When the editor lock was acquired', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
-  lockedAt: Date | null;
+  lockedAt!: Date | null;
 
   /**
    * Optional per-flow failure-notification recipient.
@@ -259,7 +259,7 @@ export class Flow {
     nullable: true,
   })
   @Column({ type: 'varchar', length: 255, nullable: true })
-  flowFailureContact: string | null;
+  flowFailureContact!: string | null;
 
   @ApiPropertyOptional({
     description: 'Outbound webhook URL — POST on terminal run status. Null = no webhook.',
@@ -268,7 +268,7 @@ export class Flow {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  webhookUrl: string | null;
+  webhookUrl!: string | null;
 
   @ApiPropertyOptional({
     description: 'SecretRef id for HMAC signing of outbound webhook payloads. Null = unsigned.',
@@ -278,7 +278,7 @@ export class Flow {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  webhookSecretRefId: string | null;
+  webhookSecretRefId!: string | null;
 
   // ─── Soft-delete fields ─────────────────────────────────────────────────
   // N3: soft-delete is StandardFields.deletedDate (a @DeleteDateColumn) — the
@@ -295,18 +295,18 @@ export class Flow {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  deletedByUserId: string | null;
+  deletedByUserId!: string | null;
 
   @ApiPropertyOptional({ description: 'User who deleted this flow (relation)', type: () => User, nullable: true })
   @ManyToOne(() => User, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'deletedByUserId', referencedColumnName: 'userId' })
-  deletedByUser: Relation<User> | null;
+  deletedByUser!: Relation<User> | null;
 
   // ─── Standard audit fields ───────────────────────────────────────────────
 
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 
   @Column({ type: 'uuid', nullable: true })
   @Index()
@@ -322,7 +322,7 @@ export class CreateFlowDTO {
   @ApiProperty({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String })
   @IsString()
   @MaxLength(255)
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String })
   @IsString()
@@ -441,41 +441,41 @@ export class UpdateFlowDTO {
 
 export class FlowRowDTO {
   @ApiProperty({ description: 'Unique flow identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
-  flowId: string;
+  flowId!: string;
 
   @ApiProperty({ description: 'Owning organization id', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid' })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String })
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String, nullable: true })
-  description: string | null;
+  description!: string | null;
 
   @ApiPropertyOptional({ description: 'Lucide icon name', example: 'Workflow', type: String, nullable: true })
-  icon: string | null;
+  icon!: string | null;
 
   @ApiPropertyOptional({ description: 'Gradient index string', example: '5', type: String, nullable: true })
-  gradient: string | null;
+  gradient!: string | null;
 
   @ApiProperty({ description: 'Whether the flow may be triggered', example: true, type: Boolean })
-  isActive: boolean;
+  isActive!: boolean;
 
   @ApiPropertyOptional({ description: 'Source template id this flow was cloned from', example: null, type: String, format: 'uuid', nullable: true })
-  basedOnTemplateId: string | null;
+  basedOnTemplateId!: string | null;
 
   @ApiPropertyOptional({ description: 'Standard createdDate; ISO 8601', type: String, format: 'date-time', nullable: true })
-  createdAt: Date | null;
+  createdAt!: Date | null;
 
   @ApiPropertyOptional({ description: 'Standard updatedDate; ISO 8601', type: String, format: 'date-time', nullable: true })
-  updatedAt: Date | null;
+  updatedAt!: Date | null;
 
   @ApiProperty({
     type: [String],
     description: 'Unique componentId values of every component vertex in the flow graph',
     example: ['http.request', 'slack.postMessage'],
   })
-  componentIds: string[];
+  componentIds!: string[];
 
   @ApiPropertyOptional({
     description: 'Optional per-flow failure recipient',
@@ -483,5 +483,5 @@ export class FlowRowDTO {
     type: String,
     nullable: true,
   })
-  flowFailureContact: string | null;
+  flowFailureContact!: string | null;
 }

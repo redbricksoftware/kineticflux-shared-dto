@@ -16,5 +16,5 @@ export class LinearApiKeyCredentialsDTO {
   @IsString()
   @Matches(/^lin_api_/, { message: 'API key must start with lin_api_' })
   @Length(20, 4096)
-  apiKey: string;
+  apiKey!: string;
 }

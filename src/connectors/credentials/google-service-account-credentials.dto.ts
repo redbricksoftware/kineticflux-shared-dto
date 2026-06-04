@@ -24,7 +24,7 @@ export class GoogleServiceAccountCredentialsDTO {
   })
   @IsString()
   @Length(6, 30)
-  projectId: string;
+  projectId!: string;
 
   @ApiProperty({
     description: 'Full service account key JSON as a string, downloaded from Google Cloud Console → IAM → Service Accounts → Keys.',
@@ -32,7 +32,7 @@ export class GoogleServiceAccountCredentialsDTO {
   })
   @IsString()
   @Length(100, 65536)
-  serviceAccountJson: string;
+  serviceAccountJson!: string;
 
   @ApiPropertyOptional({
     description: 'GCP region for region-scoped APIs (e.g., Vertex AI). Required for vertex-ai; unused by GCS / BigQuery / Pub/Sub.',

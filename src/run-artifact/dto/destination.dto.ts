@@ -27,7 +27,7 @@ export class S3DestinationDTO {
     type: String,
   })
   @IsIn([DestinationKindENUM.S3])
-  kind: 'S3';
+  kind!: 'S3';
 
   @ApiProperty({
     description:
@@ -37,7 +37,7 @@ export class S3DestinationDTO {
     format: 'uuid',
   })
   @IsUUID()
-  connectorInstanceId: string;
+  connectorInstanceId!: string;
 
   @ApiProperty({
     description:
@@ -48,7 +48,7 @@ export class S3DestinationDTO {
   })
   @IsString()
   @IsNotEmpty()
-  bucketKey: string;
+  bucketKey!: string;
 
   @ApiPropertyOptional({
     description:
@@ -75,7 +75,7 @@ export class SftpDestinationDTO {
     type: String,
   })
   @IsIn([DestinationKindENUM.SFTP])
-  kind: 'SFTP';
+  kind!: 'SFTP';
 
   @ApiProperty({
     description:
@@ -85,7 +85,7 @@ export class SftpDestinationDTO {
     format: 'uuid',
   })
   @IsUUID()
-  connectorInstanceId: string;
+  connectorInstanceId!: string;
 
   @ApiProperty({
     description:
@@ -95,7 +95,7 @@ export class SftpDestinationDTO {
   })
   @IsString()
   @IsNotEmpty()
-  remotePath: string;
+  remotePath!: string;
 }
 
 export class LocalFsDestinationDTO {
@@ -106,7 +106,7 @@ export class LocalFsDestinationDTO {
     type: String,
   })
   @IsIn([DestinationKindENUM.LOCAL_FS])
-  kind: 'LOCAL_FS';
+  kind!: 'LOCAL_FS';
 
   @ApiProperty({
     description:
@@ -117,7 +117,7 @@ export class LocalFsDestinationDTO {
   })
   @IsString()
   @IsNotEmpty()
-  path: string;
+  path!: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -160,7 +160,7 @@ export class DestinationDTO {
     },
     keepDiscriminatorProperty: true,
   })
-  destination: S3DestinationDTO | SftpDestinationDTO | LocalFsDestinationDTO;
+  destination!: S3DestinationDTO | SftpDestinationDTO | LocalFsDestinationDTO;
 }
 
 // ---------------------------------------------------------------------------

@@ -28,7 +28,7 @@ export class MongoDbConnectionStringCredentialsDTO {
   })
   @IsString()
   @Length(1, 2048)
-  connectionString: string;
+  connectionString!: string;
 
   @ApiPropertyOptional({
     description:

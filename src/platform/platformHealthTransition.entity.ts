@@ -15,29 +15,29 @@ export type HealthStatus = 'up' | 'down' | 'unknown';
 export class PlatformHealthTransition {
   @ApiProperty({ description: 'Stable UUID for the transition row.', type: String, format: 'uuid' })
   @PrimaryUuidV7Column()
-  id: string;
+  id!: string;
 
   @ApiProperty({ description: 'Health entity identifier (e.g., "postgres-primary").', type: String })
   @Column({ type: 'varchar', length: 64 })
-  entityId: string;
+  entityId!: string;
 
   @ApiProperty({ description: 'Prior status.', enum: ['up', 'down', 'unknown'] })
   @Column({ type: 'varchar', length: 16 })
-  fromStatus: HealthStatus;
+  fromStatus!: HealthStatus;
 
   @ApiProperty({ description: 'New status.', enum: ['up', 'down'] })
   @Column({ type: 'varchar', length: 16 })
-  toStatus: 'up' | 'down';
+  toStatus!: 'up' | 'down';
 
   @ApiProperty({ description: 'When the transition occurred (UTC).', type: String, format: 'date-time' })
   @Column({ type: 'timestamptz' })
-  atTs: Date;
+  atTs!: Date;
 
   @ApiProperty({ description: 'Error summary (truncated 200 chars) — only set when toStatus=down.', type: String, nullable: true })
   @Column({ type: 'varchar', length: 200, nullable: true })
-  errorSummary: string | null;
+  errorSummary!: string | null;
 
   @ApiProperty({ description: 'Row insertion timestamp.', type: String, format: 'date-time' })
   @CreateDateColumn({ type: 'timestamptz' })
-  createdAt: Date;
+  createdAt!: Date;
 }

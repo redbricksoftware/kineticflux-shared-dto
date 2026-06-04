@@ -18,23 +18,23 @@ export class S3CredentialsDTO {
   @ApiProperty({ description: 'AWS access key ID.', example: 'AKIAIOSFODNN7EXAMPLE' })
   @IsString()
   @Matches(/^[A-Z0-9]{16,128}$/, { message: 'accessKeyId must be uppercase alphanumeric, 16-128 chars' })
-  accessKeyId: string;
+  accessKeyId!: string;
 
   @ApiProperty({ description: 'AWS secret access key.' })
   @IsString()
   @Length(16, 256)
-  secretAccessKey: string;
+  secretAccessKey!: string;
 
   @ApiProperty({ description: 'AWS region. Required even for custom endpoints.', example: 'us-east-1' })
   @IsString()
   @Length(1, 64)
   @Matches(/^[a-z0-9-]{1,64}$/, { message: 'region must be lowercase letters, numbers, and hyphens (1-64 chars)' })
-  region: string;
+  region!: string;
 
   @ApiProperty({ description: 'Default S3 bucket. May be overridden per-component.', example: 'my-data' })
   @IsString()
   @Matches(/^[a-z0-9][a-z0-9.-]{2,62}$/, { message: 'bucket must match S3 naming rules' })
-  bucket: string;
+  bucket!: string;
 
   @ApiPropertyOptional({
     description: 'Custom endpoint URL for Minio / Cloudflare R2 / MinIO-compatible storage. SSRF-checked at use.',

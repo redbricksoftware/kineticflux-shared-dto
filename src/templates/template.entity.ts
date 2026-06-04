@@ -25,7 +25,7 @@ export class Template {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  templateId: string;
+  templateId!: string;
 
   @ApiProperty({
     description: 'Visibility scope. PLATFORM templates are visible to every org; ORG templates only to their owning org.',
@@ -33,7 +33,7 @@ export class Template {
     enumName: 'TemplateScopeENUM',
   })
   @Column({ type: 'enum', enum: TemplateScopeENUM, nullable: false })
-  scope: TemplateScopeENUM;
+  scope!: TemplateScopeENUM;
 
   @ApiPropertyOptional({
     description: 'Owning organization id; null for PLATFORM-scoped templates.',
@@ -44,11 +44,11 @@ export class Template {
   })
   @Index()
   @Column({ type: 'uuid', nullable: true })
-  organizationId: string | null;
+  organizationId!: string | null;
 
   @ManyToOne(() => Organization, { nullable: true, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization> | null;
+  organization!: Relation<Organization> | null;
 
   @ApiProperty({
     description: 'Display name shown in the templates catalog.',
@@ -57,7 +57,7 @@ export class Template {
     maxLength: 255,
   })
   @Column({ type: 'varchar', length: 255, nullable: false })
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Long-form description.',
@@ -66,7 +66,7 @@ export class Template {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  description: string | null;
+  description!: string | null;
 
   @ApiPropertyOptional({
     description: 'Lucide icon name shown on the template card.',
@@ -76,7 +76,7 @@ export class Template {
     nullable: true,
   })
   @Column({ type: 'varchar', length: 64, nullable: true })
-  icon: string | null;
+  icon!: string | null;
 
   @ApiPropertyOptional({
     description: 'Tailwind gradient key shown on the template card.',
@@ -86,7 +86,7 @@ export class Template {
     nullable: true,
   })
   @Column({ type: 'varchar', length: 32, nullable: true })
-  gradient: string | null;
+  gradient!: string | null;
 
   @ApiProperty({
     description: 'ReactFlow node array snapshot at template-publish time.',
@@ -94,7 +94,7 @@ export class Template {
     items: { type: 'object', additionalProperties: true },
   })
   @Column({ type: 'jsonb', nullable: false })
-  nodes: FlowNode[];
+  nodes!: FlowNode[];
 
   @ApiProperty({
     description: 'ReactFlow edge array snapshot at template-publish time.',
@@ -102,7 +102,7 @@ export class Template {
     items: { type: 'object', additionalProperties: true },
   })
   @Column({ type: 'jsonb', nullable: false })
-  edges: FlowEdge[];
+  edges!: FlowEdge[];
 
   @ApiPropertyOptional({
     description: 'User id of the creator.',
@@ -113,7 +113,7 @@ export class Template {
   })
   @Index()
   @Column({ type: 'uuid', nullable: true })
-  createdBy: string | null;
+  createdBy!: string | null;
 
   @ApiPropertyOptional({
     description: 'User id of the most recent editor.',
@@ -123,7 +123,7 @@ export class Template {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  updatedBy: string | null;
+  updatedBy!: string | null;
 
   @ApiProperty({
     description: 'Lifecycle status. ARCHIVED templates are hidden from the default catalog; ACTIVE are shown.',
@@ -132,7 +132,7 @@ export class Template {
     default: TemplateStatusENUM.ACTIVE,
   })
   @Column({ type: 'enum', enum: TemplateStatusENUM, enumName: 'templates_status_enum', default: TemplateStatusENUM.ACTIVE, nullable: false })
-  status: TemplateStatusENUM;
+  status!: TemplateStatusENUM;
 
   // Soft-delete via TypeORM's @DeleteDateColumn — sets `deletedDate` on
   // softDelete() and auto-appends `WHERE deletedDate IS NULL` to find()/findOne()
@@ -156,7 +156,7 @@ export class Template {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  aiSummary: string | null;
+  aiSummary!: string | null;
 
   @ApiPropertyOptional({
     description: 'Longer notes surfaced to the AI Integration Builder.',
@@ -164,7 +164,7 @@ export class Template {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  aiUsageNotes: string | null;
+  aiUsageNotes!: string | null;
 
   @ApiProperty({
     description: 'Categories assigned to this template (via template_categories join table).',
@@ -176,14 +176,14 @@ export class Template {
     joinColumn: { name: 'templateId', referencedColumnName: 'templateId' },
     inverseJoinColumn: { name: 'categoryId', referencedColumnName: 'categoryId' },
   })
-  categories: Relation<Category[]>;
+  categories!: Relation<Category[]>;
 
   @ApiProperty({
     description: 'Optimistic-lock version. Pass this back in UpdateTemplateDTO.lockVersion to prevent concurrent edit conflicts.',
     type: Number,
   })
   @VersionColumn()
-  lockVersion: number;
+  lockVersion!: number;
 
   @ApiProperty({
     description: 'Row creation timestamp.',
@@ -191,7 +191,7 @@ export class Template {
     format: 'date-time',
   })
   @CreateDateColumn({ type: 'timestamptz' })
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiProperty({
     description: 'Row last-updated timestamp.',
@@ -199,7 +199,7 @@ export class Template {
     format: 'date-time',
   })
   @UpdateDateColumn({ type: 'timestamptz' })
-  updatedAt: Date;
+  updatedAt!: Date;
 }
 
 // ----------------------------- DTOs -----------------------------
@@ -212,7 +212,7 @@ export class BlankedFieldDTO {
   })
   @IsString()
   @MaxLength(128)
-  nodeId: string;
+  nodeId!: string;
 
   @ApiProperty({
     description: 'Name of the input field on that node to blank.',
@@ -221,7 +221,7 @@ export class BlankedFieldDTO {
   })
   @IsString()
   @MaxLength(255)
-  fieldName: string;
+  fieldName!: string;
 }
 
 export class CreateTemplateDTO {
@@ -232,7 +232,7 @@ export class CreateTemplateDTO {
     format: 'uuid',
   })
   @IsUUID()
-  sourceFlowId: string;
+  sourceFlowId!: string;
 
   @ApiProperty({
     description: 'Display name shown in the templates catalog.',
@@ -242,7 +242,7 @@ export class CreateTemplateDTO {
   })
   @IsString()
   @MaxLength(255)
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Long-form description.',
@@ -322,7 +322,7 @@ export class CreateTemplateDTO {
     enumName: 'TemplateScopeENUM',
   })
   @IsEnum(TemplateScopeENUM)
-  scope: TemplateScopeENUM;
+  scope!: TemplateScopeENUM;
 
   @ApiPropertyOptional({
     description: 'Owning organization id; required when scope === ORG and must match `:orgId`.',
@@ -362,7 +362,7 @@ export class UpdateTemplateDTO {
 
   @ApiProperty({ type: Number, description: 'Optimistic-lock version loaded with the template. Server returns 409 on mismatch.' })
   @IsInt()
-  lockVersion: number;
+  lockVersion!: number;
 
   @ApiProperty({
     description: 'Display name shown in the templates catalog.',
@@ -372,7 +372,7 @@ export class UpdateTemplateDTO {
   })
   @IsString()
   @MaxLength(255)
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Long-form description.',
@@ -540,14 +540,14 @@ export class TemplateRowDTO {
     type: String,
     format: 'uuid',
   })
-  templateId: string;
+  templateId!: string;
 
   @ApiProperty({
     description: 'Visibility scope.',
     enum: TemplateScopeENUM,
     enumName: 'TemplateScopeENUM',
   })
-  scope: TemplateScopeENUM;
+  scope!: TemplateScopeENUM;
 
   @ApiPropertyOptional({
     description: 'Owning organization id; null for PLATFORM-scoped templates.',
@@ -556,21 +556,21 @@ export class TemplateRowDTO {
     format: 'uuid',
     nullable: true,
   })
-  organizationId: string | null;
+  organizationId!: string | null;
 
   @ApiProperty({
     description: 'Display name.',
     example: 'Stripe → Slack: payment alerts',
     type: String,
   })
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Long-form description.',
     type: String,
     nullable: true,
   })
-  description: string | null;
+  description!: string | null;
 
   @ApiPropertyOptional({
     description: 'Lucide icon name.',
@@ -578,7 +578,7 @@ export class TemplateRowDTO {
     type: String,
     nullable: true,
   })
-  icon: string | null;
+  icon!: string | null;
 
   @ApiPropertyOptional({
     description: 'Gradient key.',
@@ -586,34 +586,34 @@ export class TemplateRowDTO {
     type: String,
     nullable: true,
   })
-  gradient: string | null;
+  gradient!: string | null;
 
   @ApiPropertyOptional({
     description: 'AI summary text.',
     type: String,
     nullable: true,
   })
-  aiSummary: string | null;
+  aiSummary!: string | null;
 
   @ApiPropertyOptional({
     description: 'AI usage-notes text.',
     type: String,
     nullable: true,
   })
-  aiUsageNotes: string | null;
+  aiUsageNotes!: string | null;
 
   @ApiProperty({
     description: 'Lifecycle status. ARCHIVED templates are hidden from the default catalog; ACTIVE are shown.',
     enum: TemplateStatusENUM,
     enumName: 'TemplateStatusENUM',
   })
-  status: TemplateStatusENUM;
+  status!: TemplateStatusENUM;
 
   @ApiProperty({
     description: 'Categories assigned to this template.',
     type: [CategoryRowDTO],
   })
-  categories: CategoryRowDTO[];
+  categories!: CategoryRowDTO[];
 
   @ApiPropertyOptional({
     description: 'User id of the creator.',
@@ -622,21 +622,21 @@ export class TemplateRowDTO {
     format: 'uuid',
     nullable: true,
   })
-  createdBy: string | null;
+  createdBy!: string | null;
 
   @ApiProperty({
     description: 'Row creation timestamp.',
     type: String,
     format: 'date-time',
   })
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiProperty({
     description:
       'Optimistic-lock version. Pass this back in UpdateTemplateDTO.lockVersion to prevent concurrent edit conflicts.',
     type: Number,
   })
-  lockVersion: number;
+  lockVersion!: number;
 
   @ApiPropertyOptional({
     description: 'User id of the most recent editor.',
@@ -645,14 +645,14 @@ export class TemplateRowDTO {
     format: 'uuid',
     nullable: true,
   })
-  updatedBy: string | null;
+  updatedBy!: string | null;
 
   @ApiProperty({
     description: 'Row last-updated timestamp.',
     type: String,
     format: 'date-time',
   })
-  updatedAt: Date;
+  updatedAt!: Date;
 }
 
 export class TemplateDetailDTO extends TemplateRowDTO {
@@ -661,14 +661,14 @@ export class TemplateDetailDTO extends TemplateRowDTO {
     type: 'array',
     items: { type: 'object', additionalProperties: true },
   })
-  nodes: FlowNode[];
+  nodes!: FlowNode[];
 
   @ApiProperty({
     description: 'ReactFlow edge array snapshot.',
     type: 'array',
     items: { type: 'object', additionalProperties: true },
   })
-  edges: FlowEdge[];
+  edges!: FlowEdge[];
 }
 
 export class HardDeleteConflictDTO {
@@ -678,5 +678,5 @@ export class HardDeleteConflictDTO {
     format: 'uuid',
     example: ['33333333-3333-3333-3333-333333333333'],
   })
-  referencingFlowIds: string[];
+  referencingFlowIds!: string[];
 }

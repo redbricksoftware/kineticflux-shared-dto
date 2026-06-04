@@ -25,7 +25,7 @@ export class FlowSecretBinding {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  flowSecretBindingId: string;
+  flowSecretBindingId!: string;
 
   // Denormalized from flows.organizationId. Populated on insert and kept in
   // sync via the rebuildBindings flow path; flows are not reassigned across
@@ -40,11 +40,11 @@ export class FlowSecretBinding {
   })
   @Index()
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     description: 'Flow that contains the binding.',
@@ -55,11 +55,11 @@ export class FlowSecretBinding {
   // M5: no standalone @Index — @Unique(['flowId','nodeId','fieldPath']) provides a
   // flowId-prefix btree that serves flowId lookups and the CASCADE delete-check.
   @Column({ type: 'uuid', nullable: false })
-  flowId: string;
+  flowId!: string;
 
   @ManyToOne(() => Flow, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'flowId', referencedColumnName: 'flowId' })
-  flow: Relation<Flow>;
+  flow!: Relation<Flow>;
 
   @ApiProperty({
     description: 'xyflow node id within Flow.data that holds the secret reference.',
@@ -67,7 +67,7 @@ export class FlowSecretBinding {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  nodeId: string;
+  nodeId!: string;
 
   @ApiProperty({
     description: 'SecretRef referenced by this node/field pair.',
@@ -79,11 +79,11 @@ export class FlowSecretBinding {
   // (secretRefId, flowId) provides a secretRefId-prefix btree that serves
   // secretRefId lookups and the RESTRICT delete-check.
   @Column({ type: 'uuid', nullable: false })
-  secretRefId: string;
+  secretRefId!: string;
 
   @ManyToOne(() => SecretRef, { nullable: false, onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'secretRefId', referencedColumnName: 'secretRefId' })
-  secretRef: Relation<SecretRef>;
+  secretRef!: Relation<SecretRef>;
 
   @ApiProperty({
     description: 'Dotted field path inside the node component inputs that holds the secret ref.',
@@ -91,8 +91,8 @@ export class FlowSecretBinding {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  fieldPath: string;
+  fieldPath!: string;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

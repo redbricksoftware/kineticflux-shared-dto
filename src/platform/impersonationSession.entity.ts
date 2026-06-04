@@ -16,41 +16,41 @@ export type ImpersonationEndReason = 'user' | 'idle' | 'hard_cap' | 'revoked';
 export class ImpersonationSession {
   @ApiProperty({ description: 'Stable UUID for the impersonation session.', type: String, format: 'uuid' })
   @PrimaryUuidV7Column()
-  id: string;
+  id!: string;
 
   @ApiProperty({ description: 'Platform admin who initiated the session.', type: String, format: 'uuid' })
   @Column({ type: 'uuid' })
-  adminUserId: string;
+  adminUserId!: string;
 
   @ApiProperty({ description: 'User being impersonated.', type: String, format: 'uuid' })
   @Column({ type: 'uuid' })
-  targetUserId: string;
+  targetUserId!: string;
 
   @ApiProperty({ description: 'Organization context of the impersonation.', type: String, format: 'uuid' })
   @Column({ type: 'uuid' })
-  targetOrgId: string;
+  targetOrgId!: string;
 
   @ApiProperty({ description: 'Free-form reason captured at session start (10-500 chars).', type: String })
   @Column({ type: 'text' })
-  reason: string;
+  reason!: string;
 
   @ApiProperty({ description: 'When the session started.', type: String, format: 'date-time' })
   @Column({ type: 'timestamptz' })
-  startedAt: Date;
+  startedAt!: Date;
 
   @ApiProperty({ description: 'When the session expires absent further activity.', type: String, format: 'date-time' })
   @Column({ type: 'timestamptz' })
-  expiresAt: Date;
+  expiresAt!: Date;
 
   @ApiProperty({ description: 'Last request activity timestamp; used by the sweeper to detect idle sessions.', type: String, format: 'date-time' })
   @Column({ type: 'timestamptz' })
-  lastActivityAt: Date;
+  lastActivityAt!: Date;
 
   @ApiPropertyOptional({ description: 'When the session ended (NULL while active).', type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
-  endedAt: Date | null;
+  endedAt!: Date | null;
 
   @ApiPropertyOptional({ description: "Why the session ended: 'user' | 'idle' | 'hard_cap' | 'revoked'.", type: String, nullable: true })
   @Column({ type: 'varchar', length: 16, nullable: true })
-  endReason: ImpersonationEndReason | null;
+  endReason!: ImpersonationEndReason | null;
 }

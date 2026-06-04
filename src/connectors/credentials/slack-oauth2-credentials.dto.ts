@@ -18,7 +18,7 @@ export class SlackOAuth2CredentialsDTO {
   @IsString()
   @Matches(/^xoxb-[A-Za-z0-9-]+$/, { message: 'accessToken must look like "xoxb-…"' })
   @Length(20, 2048)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'Slack workspace (team) id the access token authorizes.',
@@ -26,7 +26,7 @@ export class SlackOAuth2CredentialsDTO {
   })
   @IsString()
   @MinLength(3)
-  workspaceId: string;
+  workspaceId!: string;
 
   @ApiProperty({
     description: 'Workspace display name captured at OAuth time. Surfaced as the instance label.',
@@ -34,7 +34,7 @@ export class SlackOAuth2CredentialsDTO {
   })
   @IsString()
   @MinLength(1)
-  workspaceName: string;
+  workspaceName!: string;
 
   @ApiPropertyOptional({
     description: 'Bot user id within the workspace, as returned by oauth.v2.access. Used to scope future bot-message lookups.',

@@ -24,7 +24,7 @@ export class ZoomOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(8, 64)
-  userId: string;
+  userId!: string;
 
   @ApiProperty({
     description: 'Zoom account ID. Discovered via GET https://api.zoom.us/v2/users/me after the token exchange. Stored in instance.metadata (non-secret).',
@@ -32,7 +32,7 @@ export class ZoomOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(4, 64)
-  accountId: string;
+  accountId!: string;
 
   @ApiProperty({
     description: 'Zoom OAuth2 access token. Short-lived (1 hour). Sent as Bearer token on every API call.',
@@ -40,7 +40,7 @@ export class ZoomOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     description: 'Zoom OAuth2 refresh token. 90-day rolling; rotates on each refresh.',
@@ -48,5 +48,5 @@ export class ZoomOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(20, 4096)
-  refreshToken: string;
+  refreshToken!: string;
 }

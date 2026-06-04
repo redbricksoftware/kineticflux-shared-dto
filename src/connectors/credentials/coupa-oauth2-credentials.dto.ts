@@ -50,7 +50,7 @@ export class CoupaOAuth2CredentialsDTO {
       'instanceName must start and end with a letter or number, and contain only ' +
       'letters, numbers, and hyphens (2–64 chars total).',
   })
-  instanceName: string;
+  instanceName!: string;
 
   @ApiProperty({
     description:
@@ -60,7 +60,7 @@ export class CoupaOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(4, 256)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description:
@@ -70,5 +70,5 @@ export class CoupaOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(8, 512)
-  clientSecret: string;
+  clientSecret!: string;
 }

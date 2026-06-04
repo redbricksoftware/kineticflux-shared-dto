@@ -21,5 +21,5 @@ export class NotionInternalCredentialsDTO {
   @IsString()
   @Matches(/^(secret_|ntn_)/, { message: 'Token must start with secret_ or ntn_' })
   @Length(20, 4096)
-  token: string;
+  token!: string;
 }

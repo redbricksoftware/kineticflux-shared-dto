@@ -19,12 +19,12 @@ export class AdpMTLSOAuth2CredentialsDTO {
   @ApiProperty({ description: 'ADP OAuth2 client ID.' })
   @IsString()
   @Length(1, 256)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({ description: 'ADP OAuth2 client secret.' })
   @IsString()
   @Length(1, 512)
-  clientSecret: string;
+  clientSecret!: string;
 
   @ApiProperty({
     description: 'PEM-encoded client certificate used for ADP mTLS.',
@@ -34,7 +34,7 @@ export class AdpMTLSOAuth2CredentialsDTO {
   @Matches(PEM_CERT_PATTERN, {
     message: 'certificatePem must be a PEM-encoded certificate',
   })
-  certificatePem: string;
+  certificatePem!: string;
 
   @ApiProperty({
     description: 'PEM-encoded private key for the client certificate.',
@@ -44,7 +44,7 @@ export class AdpMTLSOAuth2CredentialsDTO {
   @Matches(PEM_KEY_PATTERN, {
     message: 'privateKeyPem must be a PEM-encoded private key',
   })
-  privateKeyPem: string;
+  privateKeyPem!: string;
 
   @ApiPropertyOptional({
     description:

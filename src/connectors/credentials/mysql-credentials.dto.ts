@@ -35,7 +35,7 @@ export class MysqlCredentialsDTO {
   })
   @IsString()
   @Length(1, 255)
-  host: string;
+  host!: string;
 
   @ApiProperty({
     description: 'MySQL TCP port (1-65535). Stored as a numeric string in the form.',
@@ -44,7 +44,7 @@ export class MysqlCredentialsDTO {
   @IsString()
   @Length(1, 5)
   @IsValidTcpPort()
-  port: string;
+  port!: string;
 
   @ApiProperty({
     description: 'MySQL database name.',
@@ -52,7 +52,7 @@ export class MysqlCredentialsDTO {
   })
   @IsString()
   @Length(1, 128)
-  database: string;
+  database!: string;
 
   @ApiProperty({
     description: 'MySQL user.',
@@ -60,7 +60,7 @@ export class MysqlCredentialsDTO {
   })
   @IsString()
   @Length(1, 128)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'MySQL user password. Stored as a secret.',
@@ -68,7 +68,7 @@ export class MysqlCredentialsDTO {
   })
   @IsString()
   @Length(1, 1024)
-  password: string;
+  password!: string;
 
   @ApiProperty({
     description: 'TLS connection mode. "require" enforces TLS; "disable" allows plaintext.',
@@ -76,5 +76,5 @@ export class MysqlCredentialsDTO {
   })
   @IsString()
   @IsIn(['require', 'disable'])
-  ssl: string;
+  ssl!: string;
 }

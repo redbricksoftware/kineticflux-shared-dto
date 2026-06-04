@@ -11,5 +11,5 @@ export class ListRunArtifactsResponseDTO {
     description: 'All artifacts produced by the run, ordered by createdAt ascending.',
     type: [RunArtifactResponseDTO],
   })
-  artifacts: RunArtifactResponseDTO[];
+  artifacts!: RunArtifactResponseDTO[];
 }

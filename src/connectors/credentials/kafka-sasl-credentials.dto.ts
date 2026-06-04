@@ -21,7 +21,7 @@ export class KafkaSaslCredentialsDTO {
   })
   @IsString()
   @Length(1, 4096)
-  brokers: string;
+  brokers!: string;
 
   @ApiProperty({
     description: 'SASL authentication mechanism.',
@@ -29,7 +29,7 @@ export class KafkaSaslCredentialsDTO {
     example: 'PLAIN',
   })
   @IsIn(['PLAIN', 'SCRAM-SHA-256', 'SCRAM-SHA-512'])
-  saslMechanism: 'PLAIN' | 'SCRAM-SHA-256' | 'SCRAM-SHA-512';
+  saslMechanism!: 'PLAIN' | 'SCRAM-SHA-256' | 'SCRAM-SHA-512';
 
   @ApiProperty({
     description: 'SASL username.',
@@ -37,21 +37,21 @@ export class KafkaSaslCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'SASL password.',
   })
   @IsString()
   @Length(1, 1024)
-  password: string;
+  password!: string;
 
   @ApiProperty({
     description: 'Whether to use TLS/SSL for the broker connection.',
     example: true,
   })
   @IsBoolean()
-  ssl: boolean;
+  ssl!: boolean;
 
   @ApiPropertyOptional({
     description: 'PEM-encoded CA certificate bundle for self-signed or private CA certificates.',

@@ -19,5 +19,5 @@ export class GitHubPatCredentialsDTO {
   })
   @IsString()
   @Length(10, 256)
-  token: string;
+  token!: string;
 }

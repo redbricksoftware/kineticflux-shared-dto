@@ -14,7 +14,7 @@ export class CreateOrganizationDTO {
   @IsString()
   @MinLength(1)
   @MaxLength(255)
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'URL-safe slug. Lowercase letters, digits, hyphens. Auto-derived from name if omitted.',
@@ -142,35 +142,35 @@ export class OrganizationSummaryDTO {
     type: String,
     format: 'uuid',
   })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({
     description: 'Display name.',
     example: 'Acme Inc.',
     type: String,
   })
-  name: string;
+  name!: string;
 
   @ApiProperty({
     description: 'URL-safe slug, unique across all organizations.',
     example: 'acme-inc',
     type: String,
   })
-  slug: string;
+  slug!: string;
 
   @ApiProperty({
     description: 'Whether the organization is active.',
     example: true,
     type: Boolean,
   })
-  isActive: boolean;
+  isActive!: boolean;
 
   @ApiProperty({
     description: 'Count of active memberships.',
     example: 12,
     type: Number,
   })
-  memberCount: number;
+  memberCount!: number;
 
   @ApiProperty({
     description: 'ISO timestamp from standardFields.createdDate.',
@@ -178,7 +178,7 @@ export class OrganizationSummaryDTO {
     type: String,
     format: 'date-time',
   })
-  createdAt: string;
+  createdAt!: string;
 }
 
 export class ListOrgsResponseDTO {
@@ -187,26 +187,26 @@ export class ListOrgsResponseDTO {
     isArray: true,
     description: 'Page of organizations matching the query.',
   })
-  items: OrganizationSummaryDTO[];
+  items!: OrganizationSummaryDTO[];
 
   @ApiProperty({
     description: 'Total org count across all pages.',
     example: 42,
     type: Number,
   })
-  total: number;
+  total!: number;
 
   @ApiProperty({
     description: 'Current page number (echoed from query).',
     example: 1,
     type: Number,
   })
-  page: number;
+  page!: number;
 
   @ApiProperty({
     description: 'Page size used for this response.',
     example: 20,
     type: Number,
   })
-  pageSize: number;
+  pageSize!: number;
 }

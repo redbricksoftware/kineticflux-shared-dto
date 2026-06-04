@@ -41,7 +41,7 @@ export class Trigger {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  triggerId: string;
+  triggerId!: string;
 
   @ApiProperty({
     description: 'Owning organization id (tenant scope).',
@@ -52,11 +52,11 @@ export class Trigger {
   // No standalone @Index here: the composite IX_triggers_org_kind
   // (organizationId, kind) covers org-only lookups via its leftmost prefix.
   @Column({ type: 'uuid', nullable: false })
-  organizationId: string;
+  organizationId!: string;
 
   @ManyToOne(() => Organization, { nullable: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
-  organization: Relation<Organization>;
+  organization!: Relation<Organization>;
 
   @ApiProperty({
     description: 'Owning flow id; deletes cascade.',
@@ -65,11 +65,11 @@ export class Trigger {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  flowId: string;
+  flowId!: string;
 
   @ManyToOne(() => Flow, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'flowId', referencedColumnName: 'flowId' })
-  flow: Relation<Flow>;
+  flow!: Relation<Flow>;
 
   /** The in-flow vertex this trigger materializes (matches `node.id` in `Flow.data`). */
   @ApiProperty({
@@ -78,7 +78,7 @@ export class Trigger {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  vertexId: string;
+  vertexId!: string;
 
   @ApiProperty({
     description: 'Discriminator for trigger kind; only WEBHOOK is persisted in Phase 1.',
@@ -86,7 +86,7 @@ export class Trigger {
     enumName: 'TriggerKindENUM',
   })
   @Column({ type: 'enum', enum: TriggerKindENUM, nullable: false })
-  kind: TriggerKindENUM;
+  kind!: TriggerKindENUM;
 
   /** Human-friendly label for the trigger; optional, free-form. */
   @ApiPropertyOptional({
@@ -96,7 +96,7 @@ export class Trigger {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  name: string | null;
+  name!: string | null;
 
   @ApiProperty({
     description: 'Whether the trigger is currently active. Disabled triggers reject ingress with 410.',
@@ -104,7 +104,7 @@ export class Trigger {
     type: Boolean,
   })
   @Column({ type: 'boolean', nullable: false, default: true })
-  enabled: boolean;
+  enabled!: boolean;
 
   /**
    * Kind-specific configuration. For `kind === WEBHOOK`, see
@@ -118,7 +118,7 @@ export class Trigger {
     additionalProperties: true,
   })
   @Column({ type: 'jsonb', nullable: false, default: () => `'{}'` })
-  config: Record<string, unknown>;
+  config!: Record<string, unknown>;
 
   /**
    * Reference to the SecretRef that holds the signing secret plaintext in
@@ -136,11 +136,11 @@ export class Trigger {
   // M2: index the RESTRICT FK to secret_refs (delete-check on secret rotation/removal).
   @Index()
   @Column({ type: 'uuid', nullable: true })
-  signingSecretRefId: string | null;
+  signingSecretRefId!: string | null;
 
   @ManyToOne(() => SecretRef, { nullable: true, onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'signingSecretRefId', referencedColumnName: 'secretRefId' })
-  signingSecretRef: Relation<SecretRef> | null;
+  signingSecretRef!: Relation<SecretRef> | null;
 
   /**
    * Reference to the SecretRef that holds the polling API key plaintext in
@@ -159,7 +159,7 @@ export class Trigger {
   // M2: index the SET NULL FK to secret_refs (set-null sweep on secret removal).
   @Index()
   @Column({ type: 'uuid', nullable: true })
-  pollingSecretRefId: string | null;
+  pollingSecretRefId!: string | null;
 
   @ApiPropertyOptional({
     description: 'Polling SecretRef relation; null when the trigger has no polling credential.',
@@ -168,7 +168,7 @@ export class Trigger {
   })
   @ManyToOne(() => SecretRef, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'pollingSecretRefId', referencedColumnName: 'secretRefId' })
-  pollingSecretRef: Relation<SecretRef> | null;
+  pollingSecretRef!: Relation<SecretRef> | null;
 
   /**
    * Last time a request hit this trigger and was accepted. Used by the
@@ -183,8 +183,8 @@ export class Trigger {
     nullable: true,
   })
   @Column({ type: 'timestamptz', nullable: true })
-  lastTriggeredAt: Date | null;
+  lastTriggeredAt!: Date | null;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

@@ -16,7 +16,7 @@ export class Role {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  roleId: string;
+  roleId!: string;
 
   @ApiProperty({
     description: 'Human-readable role name shown in the UI.',
@@ -24,7 +24,7 @@ export class Role {
     type: String,
   })
   @Column({ nullable: false })
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Optional human-readable description of the role.',
@@ -41,16 +41,16 @@ export class Role {
     description: 'Stable enum identifier for built-in roles. Null for custom roles.',
   })
   @Column({ type: 'enum', enum: RoleENUM, enumName: 'role_enum', nullable: true })
-  roleENUM: RoleENUM | null;
+  roleENUM!: RoleENUM | null;
 
   @OneToMany(() => RolePermission, (entity) => entity.role)
-  rolePermissions: Relation<RolePermission[]>;
+  rolePermissions!: Relation<RolePermission[]>;
 
   @OneToMany(() => RoleMembership, (entity) => entity.role)
-  roleMemberships: Relation<RoleMembership[]>;
+  roleMemberships!: Relation<RoleMembership[]>;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }
 
 export class CreateRoleDTO {
@@ -62,7 +62,7 @@ export class CreateRoleDTO {
   })
   @IsString()
   @MaxLength(255)
-  name: string;
+  name!: string;
 
   @ApiPropertyOptional({
     description: 'Optional role description.',
@@ -106,5 +106,5 @@ export class BulkSetRolePermissionsDTO {
   })
   @IsArray()
   @IsUUID('all', { each: true })
-  permissionIds: string[];
+  permissionIds!: string[];
 }

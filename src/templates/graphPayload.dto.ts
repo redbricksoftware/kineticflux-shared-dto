@@ -9,10 +9,10 @@ export class GraphPayloadDTO {
   @ApiProperty({ type: 'array', items: { type: 'object' }, maxItems: GRAPH_PAYLOAD_MAX_NODES })
   @IsArray()
   @ArrayMaxSize(GRAPH_PAYLOAD_MAX_NODES)
-  nodes: FlowNode[];
+  nodes!: FlowNode[];
 
   @ApiProperty({ type: 'array', items: { type: 'object' }, maxItems: GRAPH_PAYLOAD_MAX_EDGES })
   @IsArray()
   @ArrayMaxSize(GRAPH_PAYLOAD_MAX_EDGES)
-  edges: FlowEdge[];
+  edges!: FlowEdge[];
 }

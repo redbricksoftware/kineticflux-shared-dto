@@ -7,21 +7,21 @@ export class ConnectorInstanceUsageFlowDTO {
     type: String,
     format: 'uuid',
   })
-  flowId: string;
+  flowId!: string;
 
   @ApiProperty({
     description: 'Display name of the flow at the time of the usage query.',
     example: 'Daily report exports',
     type: String,
   })
-  flowName: string;
+  flowName!: string;
 
   @ApiProperty({
     description: 'Vertex display names within the flow that reference this connector instance.',
     type: [String],
     example: ['Compress and upload', 'Generate signed URL'],
   })
-  vertexNames: string[];
+  vertexNames!: string[];
 }
 
 export class ConnectorInstanceUsageDTO {
@@ -31,18 +31,18 @@ export class ConnectorInstanceUsageDTO {
     type: String,
     format: 'uuid',
   })
-  connectorInstanceId: string;
+  connectorInstanceId!: string;
 
   @ApiProperty({
     description: 'Number of distinct flows referencing this instance (across draft + published versions).',
     type: Number,
     example: 3,
   })
-  flowCount: number;
+  flowCount!: number;
 
   @ApiProperty({
     description: 'Per-flow detail. Empty array when flowCount is 0.',
     type: [ConnectorInstanceUsageFlowDTO],
   })
-  flows: ConnectorInstanceUsageFlowDTO[];
+  flows!: ConnectorInstanceUsageFlowDTO[];
 }

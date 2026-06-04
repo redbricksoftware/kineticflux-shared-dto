@@ -21,7 +21,7 @@ export class SnowflakePasswordCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  account: string;
+  account!: string;
 
   @ApiProperty({
     description: 'Snowflake username.',
@@ -29,14 +29,14 @@ export class SnowflakePasswordCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'Snowflake account password.',
   })
   @IsString()
   @Length(1, 1024)
-  password: string;
+  password!: string;
 
   @ApiProperty({
     description: 'Default Snowflake database name.',
@@ -44,7 +44,7 @@ export class SnowflakePasswordCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  database: string;
+  database!: string;
 
   @ApiProperty({
     description: 'Snowflake virtual warehouse to use for query execution.',
@@ -52,7 +52,7 @@ export class SnowflakePasswordCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  warehouse: string;
+  warehouse!: string;
 
   @ApiProperty({
     description: 'Default schema within the database.',
@@ -60,7 +60,7 @@ export class SnowflakePasswordCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  schema: string;
+  schema!: string;
 
   @ApiPropertyOptional({
     description: 'Snowflake role to assume after connecting. Defaults to the user\'s default role if omitted.',

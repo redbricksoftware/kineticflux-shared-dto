@@ -35,7 +35,7 @@ export class ConnectorRateLimit {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  connectorRateLimitId: string;
+  connectorRateLimitId!: string;
 
   @ApiProperty({
     description: 'FK to the parent Connector catalog row.',
@@ -44,12 +44,12 @@ export class ConnectorRateLimit {
     format: 'uuid',
   })
   @Column({ type: 'uuid', nullable: false })
-  connectorId: string;
+  connectorId!: string;
 
   @ApiProperty({ description: 'Parent connector (relation).', type: () => Connector })
   @ManyToOne(() => Connector, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'connectorId', referencedColumnName: 'connectorId' })
-  connector: Relation<Connector>;
+  connector!: Relation<Connector>;
 
   @ApiProperty({
     description: "Denormalized vendor slug for fast reads without a JOIN — e.g. 'adp', 'slack', 'stripe'. Matches ComponentManifestDTO.vendor.",
@@ -57,7 +57,7 @@ export class ConnectorRateLimit {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  vendor: string;
+  vendor!: string;
 
   @ApiProperty({
     description: "Named limit bucket — e.g. 'core', 'webhooks', 'chat.postMessage'. Identifies which of the vendor's rate-limit tiers this row covers.",
@@ -65,7 +65,7 @@ export class ConnectorRateLimit {
     type: String,
   })
   @Column({ type: 'text', nullable: false })
-  limitName: string;
+  limitName!: string;
 
   @ApiProperty({
     description: "Vendor-published maximum requests allowed in one window (e.g. 60 calls per 60 s).",
@@ -73,7 +73,7 @@ export class ConnectorRateLimit {
     type: Number,
   })
   @Column({ type: 'integer', nullable: false })
-  maxRequests: number;
+  maxRequests!: number;
 
   @ApiProperty({
     description: 'Window duration in seconds (e.g. 60 = 1 minute, 3600 = 1 hour).',
@@ -81,7 +81,7 @@ export class ConnectorRateLimit {
     type: Number,
   })
   @Column({ type: 'integer', nullable: false })
-  windowSeconds: number;
+  windowSeconds!: number;
 
   @ApiProperty({
     description: 'Utilization percentage at which a RATE_LIMIT_HIGH alert fires. Integer 1–99, default 80.',
@@ -90,7 +90,7 @@ export class ConnectorRateLimit {
     default: 80,
   })
   @Column({ type: 'integer', nullable: false, default: 80 })
-  alertThresholdPct: number;
+  alertThresholdPct!: number;
 
   @ApiPropertyOptional({
     description: 'Source reference for the limit value (vendor docs URL, ticket reference, etc.). Helps future maintainers verify the catalog row.',
@@ -99,7 +99,7 @@ export class ConnectorRateLimit {
     nullable: true,
   })
   @Column({ type: 'text', nullable: true })
-  notes: string | null;
+  notes!: string | null;
 
   @ApiPropertyOptional({
     description: 'Owning organization id for per-org overrides; NULL = global default. v1 rows are always NULL.',
@@ -109,9 +109,9 @@ export class ConnectorRateLimit {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  organizationId: string | null;
+  organizationId!: string | null;
 
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, modifiedByUser).', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

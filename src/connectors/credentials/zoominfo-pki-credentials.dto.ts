@@ -39,7 +39,7 @@ export class ZoominfoPkiCredentialsDTO {
   @IsString()
   @IsEmail()
   @Length(3, 256)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description:
@@ -49,7 +49,7 @@ export class ZoominfoPkiCredentialsDTO {
   })
   @IsString()
   @Length(1, 256)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description:
@@ -60,5 +60,5 @@ export class ZoominfoPkiCredentialsDTO {
   })
   @IsString()
   @Length(100, 32768)
-  privateKey: string;
+  privateKey!: string;
 }

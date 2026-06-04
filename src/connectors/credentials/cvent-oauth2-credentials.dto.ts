@@ -36,7 +36,7 @@ export class CventOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(8, 128)
-  clientId: string;
+  clientId!: string;
 
   @ApiProperty({
     description:
@@ -46,5 +46,5 @@ export class CventOAuth2CredentialsDTO {
   })
   @IsString()
   @Length(8, 256)
-  clientSecret: string;
+  clientSecret!: string;
 }

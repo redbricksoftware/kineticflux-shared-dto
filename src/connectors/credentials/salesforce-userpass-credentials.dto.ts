@@ -16,7 +16,7 @@ export class SalesforceUserpassCredentialsDTO {
     example: 'https://login.salesforce.com',
   })
   @IsPublicUrl({ protocols: ['https'] })
-  loginUrl: string;
+  loginUrl!: string;
 
   @ApiProperty({
     description: 'Salesforce username (typically an email).',
@@ -24,7 +24,7 @@ export class SalesforceUserpassCredentialsDTO {
   })
   @IsString()
   @Length(1, 320)
-  username: string;
+  username!: string;
 
   @ApiProperty({
     description: 'Salesforce password (sensitive).',
@@ -32,7 +32,7 @@ export class SalesforceUserpassCredentialsDTO {
   })
   @IsString()
   @Length(1, 1024)
-  password: string;
+  password!: string;
 
   @ApiProperty({
     description: 'Per-user security token (sensitive). Set up under Personal Settings → Reset My Security Token.',
@@ -40,5 +40,5 @@ export class SalesforceUserpassCredentialsDTO {
   })
   @IsString()
   @Length(1, 1024)
-  securityToken: string;
+  securityToken!: string;
 }

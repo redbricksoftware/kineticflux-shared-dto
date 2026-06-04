@@ -106,7 +106,7 @@ export class CreateTriggerDTO {
   })
   @IsString()
   @Length(1, 128)
-  vertexId: string;
+  vertexId!: string;
 
   @ApiPropertyOptional({
     description: 'Human-friendly label.',
@@ -124,7 +124,7 @@ export class CreateTriggerDTO {
     enumName: 'TriggerKindENUM',
   })
   @IsEnum(TriggerKindENUM)
-  kind: TriggerKindENUM;
+  kind!: TriggerKindENUM;
 
   @ApiPropertyOptional({
     description: 'Whether the trigger is active (defaults true).',
@@ -208,7 +208,7 @@ export class TriggerWithSecretDTO {
     type: String,
     format: 'uuid',
   })
-  triggerId: string;
+  triggerId!: string;
 
   @ApiProperty({
     description: 'Owning organization id.',
@@ -216,7 +216,7 @@ export class TriggerWithSecretDTO {
     type: String,
     format: 'uuid',
   })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({
     description: 'Owning flow id.',
@@ -224,21 +224,21 @@ export class TriggerWithSecretDTO {
     type: String,
     format: 'uuid',
   })
-  flowId: string;
+  flowId!: string;
 
   @ApiProperty({
     description: 'In-flow vertex id this trigger materializes.',
     example: 'node-webhook-1',
     type: String,
   })
-  vertexId: string;
+  vertexId!: string;
 
   @ApiProperty({
     description: 'Trigger kind discriminator.',
     enum: TriggerKindENUM,
     enumName: 'TriggerKindENUM',
   })
-  kind: TriggerKindENUM;
+  kind!: TriggerKindENUM;
 
   @ApiProperty({
     description: 'Human-friendly label, or null when unset.',
@@ -246,21 +246,21 @@ export class TriggerWithSecretDTO {
     type: String,
     nullable: true,
   })
-  name: string | null;
+  name!: string | null;
 
   @ApiProperty({
     description: 'Whether the trigger is active.',
     example: true,
     type: Boolean,
   })
-  enabled: boolean;
+  enabled!: boolean;
 
   @ApiProperty({
     description: 'Stored config JSON (kind-specific).',
     type: 'object',
     additionalProperties: true,
   })
-  config: Record<string, unknown>;
+  config!: Record<string, unknown>;
 
   @ApiProperty({
     description: 'SecretRef id holding the signing secret; null when strategy is NONE.',
@@ -269,7 +269,7 @@ export class TriggerWithSecretDTO {
     format: 'uuid',
     nullable: true,
   })
-  signingSecretRefId: string | null;
+  signingSecretRefId!: string | null;
 
   @ApiProperty({
     description:
@@ -278,7 +278,7 @@ export class TriggerWithSecretDTO {
     type: String,
     nullable: true,
   })
-  signingSecret: string | null;
+  signingSecret!: string | null;
 
   @ApiPropertyOptional({
     description: 'Plaintext polling API key. Returned ONCE on create or after `rotatePollingSecret`; never on subsequent reads.',
@@ -286,7 +286,7 @@ export class TriggerWithSecretDTO {
     type: String,
     nullable: true,
   })
-  pollingSecret: string | null;
+  pollingSecret!: string | null;
 
   @ApiPropertyOptional({
     description: 'SecretRef id holding the polling key; null when the trigger has no polling credential.',
@@ -295,5 +295,5 @@ export class TriggerWithSecretDTO {
     format: 'uuid',
     nullable: true,
   })
-  pollingSecretRefId: string | null;
+  pollingSecretRefId!: string | null;
 }

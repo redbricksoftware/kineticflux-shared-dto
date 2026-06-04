@@ -13,7 +13,7 @@ export class RefreshTokenSession {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  refreshTokenSessionId: string;
+  refreshTokenSessionId!: string;
 
   // Indexed sha256(jti) digest — never serialized in responses. Replaces the
   // previous bcrypt(jti) column which forced refresh validation into an
@@ -24,7 +24,7 @@ export class RefreshTokenSession {
   @ApiHideProperty()
   @Index({ unique: true })
   @Column({ type: 'varchar', length: 64, nullable: false })
-  jtiSha256: string;
+  jtiSha256!: string;
 
   @ApiProperty({
     description: 'Client platform identifier ("web", "ios", "android", etc.).',
@@ -32,7 +32,7 @@ export class RefreshTokenSession {
     type: String,
   })
   @Column({ type: 'varchar', length: 16, nullable: false, default: 'web' })
-  platform: string;
+  platform!: string;
 
   @ApiPropertyOptional({
     description: 'Free-form device/user-agent description, capped at 512 chars.',
@@ -49,7 +49,7 @@ export class RefreshTokenSession {
     format: 'date-time',
   })
   @Column({ type: 'timestamptz', nullable: false, default: () => 'CURRENT_TIMESTAMP' })
-  lastUsed: Date;
+  lastUsed!: Date;
 
   @ApiProperty({
     description: 'When this session expires and must re-authenticate.',
@@ -61,11 +61,11 @@ export class RefreshTokenSession {
   // sweep seq-scans every live session row.
   @Index('idx_refresh_token_sessions_expires_at')
   @Column({ type: 'timestamptz', nullable: false })
-  expiresAt: Date;
+  expiresAt!: Date;
 
   @ManyToOne(() => User, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'userId', referencedColumnName: 'userId' })
-  user: Relation<User>;
+  user!: Relation<User>;
 
   // M16: a real, writable @Column (was a read-only @RelationId). The physical
   // `userId` FK column is the same one the @JoinColumn above binds to, so this
@@ -79,8 +79,8 @@ export class RefreshTokenSession {
   })
   @Index('idx_refresh_token_sessions_user_id')
   @Column({ type: 'uuid', nullable: false })
-  userId: string;
+  userId!: string;
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

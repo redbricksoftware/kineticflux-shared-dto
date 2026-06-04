@@ -26,7 +26,7 @@ export class AwsSnsCredentialsDTO {
   @IsString()
   @Length(20, 20)
   @Matches(/^AKIA[0-9A-Z]{16}$/, { message: 'accessKeyId must be the literal "AKIA" prefix followed by 16 uppercase alphanumerics' })
-  accessKeyId: string;
+  accessKeyId!: string;
 
   @ApiProperty({
     description: 'AWS secret access key (40 base64-ish chars). Stored as a secret.',
@@ -34,7 +34,7 @@ export class AwsSnsCredentialsDTO {
   })
   @IsString()
   @Length(40, 64)
-  secretAccessKey: string;
+  secretAccessKey!: string;
 
   @ApiProperty({
     description: 'AWS region for the SNS endpoint (e.g. us-east-1). SNS endpoints are region-scoped.',
@@ -42,5 +42,5 @@ export class AwsSnsCredentialsDTO {
   })
   @IsString()
   @Length(1, 64)
-  region: string;
+  region!: string;
 }

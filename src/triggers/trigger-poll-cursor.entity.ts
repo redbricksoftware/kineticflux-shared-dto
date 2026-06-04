@@ -23,36 +23,36 @@ export class TriggerPollCursor {
   // uuidv7() on trigger_poll_cursors.id).
   // DB-internal; not in API responses
   @PrimaryUuidV7Column()
-  id: string;
+  id!: string;
 
   // DB-internal; not in API responses
   @Column({ type: 'uuid' })
-  triggerId: string;
+  triggerId!: string;
 
   // L18: real FK to triggers with cascade delete — a poll cursor is meaningless
   // without its trigger; deleting the trigger removes the cursor. Previously
   // triggerId was an unconstrained uuid column (orphan risk).
   @ManyToOne(() => Trigger, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'triggerId', referencedColumnName: 'triggerId' })
-  trigger: Relation<Trigger>;
+  trigger!: Relation<Trigger>;
 
   // DB-internal; not in API responses
   @Column({ type: 'text', nullable: true })
-  cursorValue: string | null;
+  cursorValue!: string | null;
 
   // L18: index the org filter used by the org-scoped poll-cursor sweeps.
   // DB-internal; not in API responses
   @Index()
   @Column({ type: 'uuid' })
-  organizationId: string;
+  organizationId!: string;
 
   // timestamptz to match the Agent reference shape; bare @CreateDateColumn
   // defaults to `timestamp without time zone`. Migration owner: Lane S.
   // DB-internal; not in API responses
   @CreateDateColumn({ type: 'timestamptz' })
-  createdAt: Date;
+  createdAt!: Date;
 
   // DB-internal; not in API responses
   @UpdateDateColumn({ type: 'timestamptz' })
-  updatedAt: Date;
+  updatedAt!: Date;
 }

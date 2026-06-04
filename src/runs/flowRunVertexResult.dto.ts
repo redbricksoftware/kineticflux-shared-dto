@@ -12,93 +12,93 @@ import type {
  */
 export class FlowRunVertexResultDTO {
   @ApiProperty({ format: 'uuid' })
-  flowRunVertexResultId: string;
+  flowRunVertexResultId!: string;
 
   @ApiProperty({ format: 'uuid' })
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({ format: 'uuid' })
-  flowRunId: string;
+  flowRunId!: string;
 
   @ApiProperty({ description: 'Author-assigned vertex id from the flow DAG' })
-  vertexId: string;
+  vertexId!: string;
 
   @ApiPropertyOptional({ description: 'Loop vertex that owns this iteration; null for non-loop vertices', nullable: true })
-  loopVertexId: string | null;
+  loopVertexId!: string | null;
 
   @ApiPropertyOptional({ description: 'Zero-based iteration index within the loop; null for non-loop vertices', nullable: true, type: Number })
-  iterationIndex: number | null;
+  iterationIndex!: number | null;
 
   @ApiPropertyOptional({ description: 'Total iterations in the loop run; null for non-loop vertices', nullable: true, type: Number })
-  iterationTotal: number | null;
+  iterationTotal!: number | null;
 
   @ApiProperty({ description: 'Manifest componentId at run time, e.g. "slack.postMessage"' })
-  componentId: string;
+  componentId!: string;
 
   @ApiPropertyOptional({ description: 'Vendor extracted from componentId, e.g. "slack"', nullable: true })
-  vendor: string | null;
+  vendor!: string | null;
 
   @ApiProperty({ enum: VertexResultStatusENUM })
-  status: VertexResultStatusENUM;
+  status!: VertexResultStatusENUM;
 
   @ApiPropertyOptional({ type: String, nullable: true, format: 'date-time' })
-  startedAt: string | null;
+  startedAt!: string | null;
 
   @ApiPropertyOptional({ type: String, nullable: true, format: 'date-time' })
-  finishedAt: string | null;
+  finishedAt!: string | null;
 
   @ApiPropertyOptional({ type: Number, nullable: true })
-  durationMs: number | null;
+  durationMs!: number | null;
 
   @ApiPropertyOptional({ type: Object, nullable: true })
-  inputSummary: VertexIOSummary | null;
+  inputSummary!: VertexIOSummary | null;
 
   @ApiPropertyOptional({ type: Object, nullable: true })
-  outputSummary: VertexIOSummary | null;
+  outputSummary!: VertexIOSummary | null;
 
   @ApiPropertyOptional({ type: Object, nullable: true })
-  error: VertexErrorPayload | null;
+  error!: VertexErrorPayload | null;
 
   @ApiPropertyOptional({ type: String, nullable: true })
-  skipReason: VertexSkipReason | null;
+  skipReason!: VertexSkipReason | null;
 
   @ApiPropertyOptional({ type: String, nullable: true, format: 'uuid' })
-  reusedFromRunId: string | null;
+  reusedFromRunId!: string | null;
 
   @ApiProperty({ description: 'Monotonic per-run sequence; ORDER BY this for deterministic ordering' })
-  eventSeq: string;
+  eventSeq!: string;
 
   @ApiProperty({ type: String, format: 'date-time' })
-  createdAt: string;
+  createdAt!: string;
 
   // === Cost tracking fields (added 2026-05-21) ===
 
   @ApiProperty({ type: String, example: '0', description: 'LLM input tokens consumed (bigint serialized as string)' })
-  inputTokens: string;
+  inputTokens!: string;
 
   @ApiProperty({ type: String, example: '0', description: 'LLM output tokens consumed (bigint serialized as string)' })
-  outputTokens: string;
+  outputTokens!: string;
 
   @ApiProperty({ type: String, example: '0', description: 'Prompt cache creation tokens (bigint serialized as string)' })
-  cacheCreationTokens: string;
+  cacheCreationTokens!: string;
 
   @ApiProperty({ type: String, example: '0', description: 'Prompt cache read tokens (bigint serialized as string)' })
-  cacheReadTokens: string;
+  cacheReadTokens!: string;
 
   @ApiProperty({ type: String, example: '0', description: 'Total cost in micros-USD (bigint serialized as string; 1e-6 USD precision)' })
-  costMicros: string;
+  costMicros!: string;
 
   @ApiPropertyOptional({ type: String, format: 'uuid', nullable: true, description: 'token-svc usage_events.id; null when the record has not yet been confirmed by token-svc' })
-  usageEventId: string | null;
+  usageEventId!: string | null;
 
   @ApiPropertyOptional({ type: String, nullable: true, description: 'LLM model slug at time of call, e.g. "claude-sonnet-4-5"' })
-  modelSlug: string | null;
+  modelSlug!: string | null;
 
   @ApiPropertyOptional({ type: String, nullable: true, description: 'LLM provider slug at time of call, e.g. "anthropic"' })
-  providerSlug: string | null;
+  providerSlug!: string | null;
 
   @ApiPropertyOptional({ type: String, format: 'date-time', nullable: true, description: 'Original timestamp of the LLM call; null for rows predating the column' })
-  usageOccurredAt: string | null;
+  usageOccurredAt!: string | null;
 
   @ApiPropertyOptional({ description: 'When payload data was purged by retention worker', type: String, format: 'date-time', nullable: true })
   payloadPurgedAt?: string | null;

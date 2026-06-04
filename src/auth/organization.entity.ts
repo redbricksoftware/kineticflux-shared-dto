@@ -14,7 +14,7 @@ export class Organization {
     format: 'uuid',
   })
   @PrimaryUuidV7Column()
-  organizationId: string;
+  organizationId!: string;
 
   @ApiProperty({
     description: 'Display name shown in the UI.',
@@ -22,7 +22,7 @@ export class Organization {
     type: String,
   })
   @Column({ nullable: false })
-  name: string;
+  name!: string;
 
   @ApiProperty({
     description: 'URL-safe slug, unique across all organizations. Lowercase letters, digits, hyphens.',
@@ -31,7 +31,7 @@ export class Organization {
   })
   @Index({ unique: true })
   @Column({ nullable: false })
-  slug: string;
+  slug!: string;
 
   @ApiProperty({
     description: 'Whether the organization is active. Inactive orgs are read-only.',
@@ -39,7 +39,7 @@ export class Organization {
     type: Boolean,
   })
   @Column({ type: 'boolean', default: true })
-  isActive: boolean;
+  isActive!: boolean;
 
   @ApiProperty({
     description:
@@ -50,7 +50,7 @@ export class Organization {
     nullable: true,
   })
   @Column({ type: 'varchar', length: 128, nullable: true })
-  externalOrgId: string | null;
+  externalOrgId!: string | null;
 
   @ApiProperty({
     description: 'Maximum concurrent flow runs allowed for this organization.',
@@ -58,7 +58,7 @@ export class Organization {
     type: Number,
   })
   @Column({ type: 'int', nullable: false, default: 5 })
-  runsMaxConcurrent: number;
+  runsMaxConcurrent!: number;
 
   @ApiProperty({
     enum: RunPriorityTierENUM,
@@ -70,7 +70,7 @@ export class Organization {
   // per-table type (organizations_runsprioritytier_enum) that must be ALTER TYPE'd
   // in lockstep and silently drifts.
   @Column({ type: 'enum', enum: RunPriorityTierENUM, enumName: 'run_priority_tier_enum', nullable: false, default: RunPriorityTierENUM.DEFAULT })
-  runsPriorityTier: RunPriorityTierENUM;
+  runsPriorityTier!: RunPriorityTierENUM;
 
   @ApiProperty({
     enum: AssistModeENUM,
@@ -79,7 +79,7 @@ export class Organization {
   })
   // M3: explicit shared enumName (was auto-named per-table).
   @Column({ type: 'enum', enum: AssistModeENUM, enumName: 'assist_mode_enum', nullable: false, default: AssistModeENUM.PLATFORM_KEY })
-  assistMode: AssistModeENUM;
+  assistMode!: AssistModeENUM;
 
   /**
    * Email addresses notified when any flow in this org fails.
@@ -98,8 +98,8 @@ export class Organization {
     default: [],
   })
   @Column({ type: 'text', array: true, nullable: false, default: () => "'{}'" })
-  flowFailureContacts: string[];
+  flowFailureContacts!: string[];
 
   @Column(() => StandardFields, { prefix: false })
-  standardFields: StandardFields;
+  standardFields!: StandardFields;
 }

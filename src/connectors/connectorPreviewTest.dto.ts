@@ -10,7 +10,7 @@ export class PreviewConnectorTestDTO {
     format: 'uuid',
   })
   @IsUUID()
-  connectorId: string;
+  connectorId!: string;
 
   @ApiPropertyOptional({
     description: 'Connector credentials JSON, same shape as CreateConnectorInstanceDTO.credsJson. Validated per connector.authType.',
@@ -49,7 +49,7 @@ export class PreviewConnectorTestResultDTO {
     type: Boolean,
     example: true,
   })
-  ok: boolean;
+  ok!: boolean;
 
   @ApiPropertyOptional({
     description: 'Vendor-specific failure detail when ok=false. Omitted on success.',
