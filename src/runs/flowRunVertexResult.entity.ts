@@ -63,6 +63,12 @@ export type VertexSkipReason =
  * (see spec §8.4 Option C).
  */
 @Entity('flow_run_vertex_results')
+// FK-cascade coverage (shared-dto-6, verified 2026-06-04): the `flowRunId`
+// FK (onDelete: CASCADE) needs an index whose LEADING column is `flowRunId`
+// for the child-table cascade scan. The `(flowRunId, eventSeq)` composite
+// below satisfies this — `EXPLAIN` of `WHERE "flowRunId" = $1` chooses
+// `Index ... Scan using ..._flowRunId_eventSeq_idx`. No standalone
+// `flowRunId` index is required (it would be redundant).
 @Index(['flowRunId', 'eventSeq'])
 @Index(['organizationId', 'createdAt'])
 @Index(['componentId', 'status', 'createdAt'])
