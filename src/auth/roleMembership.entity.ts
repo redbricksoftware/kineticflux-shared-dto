@@ -58,7 +58,7 @@ export class RoleMembership {
     nullable: true,
   })
   @Column({ type: 'uuid', nullable: true })
-  organizationId?: string;
+  organizationId?: string | null;
 
   @ManyToOne(() => Organization, { nullable: true })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })

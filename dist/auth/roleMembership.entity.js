@@ -80,7 +80,7 @@ __decorate([
         nullable: true,
     }),
     Column({ type: 'uuid', nullable: true }),
-    __metadata("design:type", String)
+    __metadata("design:type", Object)
 ], RoleMembership.prototype, "organizationId", void 0);
 __decorate([
     ManyToOne(() => Organization, { nullable: true }),

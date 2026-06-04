@@ -9,7 +9,7 @@ export declare class RoleMembership {
     role: Relation<Role>;
     userId: string;
     user: Relation<User>;
-    organizationId?: string;
+    organizationId?: string | null;
     organization?: Relation<Organization>;
     isActive: boolean;
     deactivatedAt?: Date;
