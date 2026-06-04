@@ -71,6 +71,7 @@ export class UpdateOrganizationDTO {
   @IsArray()
   @ArrayMaxSize(20)
   @IsEmail({}, { each: true })
+  @MaxLength(254, { each: true })
   flowFailureContacts?: string[];
 
   @ApiPropertyOptional({

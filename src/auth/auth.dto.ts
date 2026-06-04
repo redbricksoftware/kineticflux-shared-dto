@@ -95,6 +95,7 @@ export class UpdateProfileDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(255)
   name?: string;
 
   @ApiPropertyOptional({

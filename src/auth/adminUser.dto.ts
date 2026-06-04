@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsBoolean, IsEmail, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsEmail, IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min, MinLength } from 'class-validator';
 import { RoleENUM } from '../shared/enums/role.enum.js';
 
 export class CreateUserDTO {
@@ -20,6 +20,7 @@ export class CreateUserDTO {
   })
   @IsString()
   @MinLength(1)
+  @MaxLength(255)
   name!: string;
 
   @ApiProperty({
@@ -41,6 +42,7 @@ export class UpdateUserDTO {
   })
   @IsString()
   @IsOptional()
+  @MaxLength(255)
   name?: string;
 
   @ApiPropertyOptional({
