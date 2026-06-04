@@ -19,7 +19,7 @@ import { SecretRef } from './secretRef.entity.js';
 @Entity('flow_secret_bindings')
 export class FlowSecretBinding {
   @ApiProperty({
-    description: 'Flow secret binding primary key (UUID v4).',
+    description: 'Flow secret binding primary key (UUID v7).',
     example: 'aa11bb22-cc33-dd44-ee55-ff6677889900',
     type: String,
     format: 'uuid',

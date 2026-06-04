@@ -6,7 +6,7 @@ import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum.js';
 
 export class CatalogConnectorDTO {
   @ApiProperty({
-    description: 'Catalog connector primary key (UUID v4).',
+    description: 'Catalog connector primary key (UUID v7).',
     example: 'b6c7e3f0-1d4f-4a3b-9b1d-0a8e9f2c1234',
     type: String,
     format: 'uuid',
