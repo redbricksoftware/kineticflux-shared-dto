@@ -20,7 +20,7 @@ import { uuidv7 } from '../shared/uuid.js';
 // (organizationId, status) below serves org-only lookups via its leftmost prefix.
 @Index(['organizationId', 'status'])
 @Index(['status'])
-export class Agent extends StandardFields {
+export class Agent {
   @PrimaryUuidV7Column()
   @ApiProperty()
   agentId!: string;
@@ -99,4 +99,16 @@ export class Agent extends StandardFields {
   @Index()
   @ApiHideProperty()
   tokenLookupKey?: string | null;
+
+  // shared-dto-7: Agent now uses the embedded StandardFields pattern
+  // (`@Column(() => StandardFields, { prefix: false })`) like every other
+  // entity, instead of `extends StandardFields`. With `prefix: false` the
+  // audit columns (deletedDate, createdDate, updatedDate) and the
+  // `modifiedByUserId` FK land FLAT on the `agents` table — the column layout
+  // is identical to the prior `extends` shape, so this is a no-op at the DB
+  // level (no migration needed). Consumers must now reach the audit fields via
+  // `agent.standardFields.createdDate` (was `agent.createdDate`).
+  @Column(() => StandardFields, { prefix: false })
+  @ApiProperty({ type: () => StandardFields })
+  standardFields!: StandardFields;
 }
