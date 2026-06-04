@@ -1,5 +1,6 @@
 import { IsBoolean, IsIn, IsOptional, IsString, Length } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsPublicBrokerList } from '../../validators/isPublicBrokerList.validator.js';
 
 /**
  * Credentials for a Kafka SASL ConnectorInstance (authType=KAFKA_SASL).
@@ -21,6 +22,7 @@ export class KafkaSaslCredentialsDTO {
   })
   @IsString()
   @Length(1, 4096)
+  @IsPublicBrokerList()
   brokers!: string;
 
   @ApiProperty({
