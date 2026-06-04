@@ -1,6 +1,6 @@
 {
   "name": "@kineticflux/shared-dto",
-  "version": "0.0.116",
+  "version": "0.0.117",
   "description": "",
   "main": "dist/index.js",
   "exports": {
@@ -80,6 +80,10 @@
     "./enums/secretAccessLog.enum": {
       "types": "./dist/secrets/secretAccessLog.enum.d.ts",
       "default": "./dist/secrets/secretAccessLog.enum.js"
+    },
+    "./enums/evalErrorCode.enum": {
+      "types": "./dist/eval/evalErrorCode.enum.d.ts",
+      "default": "./dist/eval/evalErrorCode.enum.js"
     },
     "./enums/*": {
       "types": "./dist/shared/enums/*.d.ts",

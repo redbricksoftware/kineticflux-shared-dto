@@ -28,12 +28,12 @@ let FlowDependencyEdge = class FlowDependencyEdge {
     computedAt;
 };
 __decorate([
-    ApiProperty({ type: String, format: 'uuid' }),
+    ApiProperty({ type: String, format: 'uuid', description: 'Dependency edge primary key (UUID v7).' }),
     PrimaryUuidV7Column(),
     __metadata("design:type", String)
 ], FlowDependencyEdge.prototype, "flowDependencyEdgeId", void 0);
 __decorate([
-    ApiProperty({ type: String, format: 'uuid' }),
+    ApiProperty({ type: String, format: 'uuid', description: 'Owning organization id. All dependency-graph queries are scoped by this.' }),
     Column('uuid'),
     __metadata("design:type", String)
 ], FlowDependencyEdge.prototype, "organizationId", void 0);
@@ -43,32 +43,32 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowDependencyEdge.prototype, "organization", void 0);
 __decorate([
-    ApiProperty({ enum: NodeTypeENUM, enumName: 'NodeTypeENUM' }),
+    ApiProperty({ enum: NodeTypeENUM, enumName: 'NodeTypeENUM', description: 'Type of the source node (e.g. FLOW, CONNECTOR_INSTANCE) that depends on the target.' }),
     Column({ type: 'enum', enum: NodeTypeENUM, enumName: 'flow_dependency_edges_sourcetype_enum' }),
     __metadata("design:type", String)
 ], FlowDependencyEdge.prototype, "sourceType", void 0);
 __decorate([
-    ApiProperty({ type: String, format: 'uuid' }),
+    ApiProperty({ type: String, format: 'uuid', description: 'Id of the source node (interpreted per sourceType) — the dependent entity.' }),
     Column('uuid'),
     __metadata("design:type", String)
 ], FlowDependencyEdge.prototype, "sourceId", void 0);
 __decorate([
-    ApiProperty({ type: String, format: 'uuid' }),
+    ApiProperty({ type: String, format: 'uuid', description: 'FlowVersion id the source vertex/location was computed from (the snapshot this edge reflects).' }),
     Column('uuid'),
     __metadata("design:type", String)
 ], FlowDependencyEdge.prototype, "sourceFlowVersionId", void 0);
 __decorate([
-    ApiProperty({ enum: NodeTypeENUM, enumName: 'NodeTypeENUM' }),
+    ApiProperty({ enum: NodeTypeENUM, enumName: 'NodeTypeENUM', description: 'Type of the target node (e.g. CONNECTOR_INSTANCE, SECRET) that the source depends on.' }),
     Column({ type: 'enum', enum: NodeTypeENUM, enumName: 'flow_dependency_edges_targettype_enum' }),
     __metadata("design:type", String)
 ], FlowDependencyEdge.prototype, "targetType", void 0);
 __decorate([
-    ApiProperty({ type: String, format: 'uuid' }),
+    ApiProperty({ type: String, format: 'uuid', description: 'Id of the target node (interpreted per targetType) — the depended-upon entity.' }),
     Column('uuid'),
     __metadata("design:type", String)
 ], FlowDependencyEdge.prototype, "targetId", void 0);
 __decorate([
-    ApiProperty({ enum: EdgeKindENUM, enumName: 'EdgeKindENUM' }),
+    ApiProperty({ enum: EdgeKindENUM, enumName: 'EdgeKindENUM', description: 'Semantic kind of dependency this edge represents.' }),
     Column({ type: 'enum', enum: EdgeKindENUM, enumName: 'flow_dependency_edges_edgekind_enum' }),
     __metadata("design:type", String)
 ], FlowDependencyEdge.prototype, "edgeKind", void 0);
@@ -78,12 +78,12 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowDependencyEdge.prototype, "sourceVertexId", void 0);
 __decorate([
-    ApiProperty({ type: 'object', additionalProperties: true }),
+    ApiProperty({ type: 'object', additionalProperties: true, description: 'Where in the source graph the dependency originates: { vertexId, inputName, componentName, componentVersion }.' }),
     Column('jsonb'),
     __metadata("design:type", Object)
 ], FlowDependencyEdge.prototype, "sourceLocation", void 0);
 __decorate([
-    ApiProperty({ type: String, format: 'date-time' }),
+    ApiProperty({ type: String, format: 'date-time', description: 'When this dependency edge was last (re)computed.' }),
     Column({ type: 'timestamptz', default: () => 'CURRENT_TIMESTAMP' }),
     __metadata("design:type", Date)
 ], FlowDependencyEdge.prototype, "computedAt", void 0);

@@ -15,6 +15,10 @@ let ImpersonationSession = class ImpersonationSession {
     adminUserId;
     targetUserId;
     targetOrgId;
+    // shared-dto-15: varchar(500) mirrors the documented 10-500 char contract at
+    // the DB layer (the 10-char floor stays in the svc ImpersonationSessionCreateDTO).
+    // svc needs a migration: ALTER TABLE impersonation_sessions ALTER COLUMN "reason"
+    // TYPE varchar(500) (no existing rows exceed 500 — svc DTO already capped them).
     reason;
     startedAt;
     expiresAt;
@@ -43,8 +47,8 @@ __decorate([
     __metadata("design:type", String)
 ], ImpersonationSession.prototype, "targetOrgId", void 0);
 __decorate([
-    ApiProperty({ description: 'Free-form reason captured at session start (10-500 chars).', type: String }),
-    Column({ type: 'text' }),
+    ApiProperty({ description: 'Free-form reason captured at session start (10-500 chars).', type: String, maxLength: 500 }),
+    Column({ type: 'varchar', length: 500 }),
     __metadata("design:type", String)
 ], ImpersonationSession.prototype, "reason", void 0);
 __decorate([

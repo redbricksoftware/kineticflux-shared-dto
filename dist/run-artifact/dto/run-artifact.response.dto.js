@@ -37,7 +37,7 @@ export class RunArtifactResponseDTO {
 }
 __decorate([
     ApiProperty({
-        description: 'Artifact primary key (UUID v4).',
+        description: 'Artifact primary key (UUID v7).',
         example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         type: String,
         format: 'uuid',

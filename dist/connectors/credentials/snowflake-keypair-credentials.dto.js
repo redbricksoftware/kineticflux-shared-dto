@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsOptional, IsString, Length } from 'class-validator';
+import { IsOptional, IsString, Length, Matches } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 /**
  * Credentials for a Snowflake key-pair ConnectorInstance
@@ -57,6 +57,7 @@ __decorate([
     }),
     IsString(),
     Length(100, 16384),
+    Matches(/^-----BEGIN /m, { message: 'privateKey must be a PEM-encoded key' }),
     __metadata("design:type", String)
 ], SnowflakeKeypairCredentialsDTO.prototype, "privateKey", void 0);
 __decorate([

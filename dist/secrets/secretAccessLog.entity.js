@@ -86,8 +86,10 @@ __decorate([
         enum: SecretAccessActorTypeENUM,
         enumName: 'SecretAccessActorTypeENUM',
         example: SecretAccessActorTypeENUM.USER,
-    }),
-    Column({ type: 'enum', enum: SecretAccessActorTypeENUM, nullable: false }),
+    })
+    // enumName pinned to the InitialSchema baseline name. Zero schema delta.
+    ,
+    Column({ type: 'enum', enum: SecretAccessActorTypeENUM, nullable: false, enumName: 'secret_access_logs_actortype_enum' }),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "actorType", void 0);
 __decorate([
@@ -106,7 +108,7 @@ __decorate([
         enumName: 'SecretAccessActionENUM',
         example: SecretAccessActionENUM.READ,
     }),
-    Column({ type: 'enum', enum: SecretAccessActionENUM, nullable: false }),
+    Column({ type: 'enum', enum: SecretAccessActionENUM, nullable: false, enumName: 'secret_access_logs_action_enum' }),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "action", void 0);
 __decorate([
@@ -116,7 +118,7 @@ __decorate([
         enumName: 'SecretAccessSourceENUM',
         example: SecretAccessSourceENUM.SVC,
     }),
-    Column({ type: 'enum', enum: SecretAccessSourceENUM, nullable: false }),
+    Column({ type: 'enum', enum: SecretAccessSourceENUM, nullable: false, enumName: 'secret_access_logs_source_enum' }),
     __metadata("design:type", String)
 ], SecretAccessLog.prototype, "source", void 0);
 __decorate([

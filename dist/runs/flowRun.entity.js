@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsInt, IsObject, IsOptional, IsUUID, Min } from 'class-validator';
+import { IsEnum, IsInt, IsObject, IsOptional, IsUUID, Max, Min } from 'class-validator';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 import { BeforeInsert, Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
@@ -363,16 +363,18 @@ __decorate([
     __metadata("design:type", Object)
 ], CreateFlowRunDTO.prototype, "inputs", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Per-run timeout in seconds; clamped to global ceiling', example: 600, type: Number }),
+    ApiPropertyOptional({ description: 'Per-run timeout in seconds; clamped to global ceiling. DTO hard cap: 86400 (1 day).', example: 600, type: Number }),
     IsInt(),
     Min(1),
+    Max(86400),
     IsOptional(),
     __metadata("design:type", Number)
 ], CreateFlowRunDTO.prototype, "timeoutSeconds", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Maximum retry attempts (including the first)', example: 3, type: Number }),
+    ApiPropertyOptional({ description: 'Maximum retry attempts (including the first). DTO hard cap: 10.', example: 3, type: Number }),
     IsInt(),
     Min(1),
+    Max(10),
     IsOptional(),
     __metadata("design:type", Number)
 ], CreateFlowRunDTO.prototype, "maxRetries", void 0);

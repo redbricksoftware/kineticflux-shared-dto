@@ -91,6 +91,7 @@ __decorate([
     IsArray(),
     ArrayMaxSize(20),
     IsEmail({}, { each: true }),
+    MaxLength(254, { each: true }),
     __metadata("design:type", Array)
 ], UpdateOrganizationDTO.prototype, "flowFailureContacts", void 0);
 __decorate([

@@ -145,8 +145,10 @@ __decorate([
         description: 'Outcome of the ingress attempt.',
         enum: WebhookDeliveryResultENUM,
         enumName: 'WebhookDeliveryResultENUM',
-    }),
-    Column({ type: 'enum', enum: WebhookDeliveryResultENUM, nullable: false }),
+    })
+    // enumName pinned to the InitialSchema baseline name. Zero schema delta.
+    ,
+    Column({ type: 'enum', enum: WebhookDeliveryResultENUM, nullable: false, enumName: 'webhook_deliveries_result_enum' }),
     __metadata("design:type", String)
 ], WebhookDelivery.prototype, "result", void 0);
 __decorate([

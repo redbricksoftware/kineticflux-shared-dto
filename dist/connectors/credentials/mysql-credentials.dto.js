@@ -7,8 +7,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsIn, IsString, Length, Matches } from 'class-validator';
+import { IsIn, IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsValidTcpPort } from '../../validators/isValidTcpPort.validator.js';
 /**
  * Credentials for a MySQL ConnectorInstance (authType=MYSQL_USERPASS).
  *
@@ -59,7 +60,7 @@ __decorate([
     }),
     IsString(),
     Length(1, 5),
-    Matches(/^\d{1,5}$/, { message: 'port must be a numeric string (1-65535)' }),
+    IsValidTcpPort(),
     __metadata("design:type", String)
 ], MysqlCredentialsDTO.prototype, "port", void 0);
 __decorate([

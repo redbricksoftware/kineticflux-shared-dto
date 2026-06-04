@@ -125,6 +125,7 @@ __decorate([
     }),
     IsString(),
     IsOptional(),
+    MaxLength(255),
     __metadata("design:type", String)
 ], UpdateProfileDTO.prototype, "name", void 0);
 __decorate([

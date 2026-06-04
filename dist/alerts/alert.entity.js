@@ -31,6 +31,11 @@ import { StandardFields } from '../shared/models/standardField.entity.js';
 // INSERT-side intent (no resolved-on-insert) is already maintained by app code
 // in `insertFresh` and `insertRecoveryAndResolveIncident`, both of which hard-
 // code `resolvedAt: null` on the INSERT.
+// SYNC with AlertKindENUM (shared-dto-23): the 'RUN_RECOVERED'/'AUTH_RECOVERED'
+// literals below are raw SQL — Postgres @Check() constraints cannot reference TS
+// enum values, so if AlertKindENUM.RUN_RECOVERED / AUTH_RECOVERED are ever
+// renamed, this CHECK string AND a migration to recreate the constraint must be
+// updated manually or the constraint silently drifts.
 let Alert = class Alert {
     alertId;
     organizationId;

@@ -127,8 +127,12 @@ __decorate([
         description: 'Discriminator for trigger kind; only WEBHOOK is persisted in Phase 1.',
         enum: TriggerKindENUM,
         enumName: 'TriggerKindENUM',
-    }),
-    Column({ type: 'enum', enum: TriggerKindENUM, nullable: false }),
+    })
+    // enumName pinned to the InitialSchema baseline (TypeORM's auto-generated
+    // `triggers_kind_enum`) — explicit so the type name is deterministic and won't
+    // drift if TriggerKindENUM is later reused on another entity. Zero schema delta.
+    ,
+    Column({ type: 'enum', enum: TriggerKindENUM, nullable: false, enumName: 'triggers_kind_enum' }),
     __metadata("design:type", String)
 ], Trigger.prototype, "kind", void 0);
 __decorate([

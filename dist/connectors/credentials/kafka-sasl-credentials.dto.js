@@ -9,6 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { IsBoolean, IsIn, IsOptional, IsString, Length } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsPublicBrokerList } from '../../validators/isPublicBrokerList.validator.js';
 /**
  * Credentials for a Kafka SASL ConnectorInstance (authType=KAFKA_SASL).
  *
@@ -37,6 +38,7 @@ __decorate([
     }),
     IsString(),
     Length(1, 4096),
+    IsPublicBrokerList(),
     __metadata("design:type", String)
 ], KafkaSaslCredentialsDTO.prototype, "brokers", void 0);
 __decorate([

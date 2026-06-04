@@ -21,19 +21,33 @@ import { RunnerCapabilityENUM } from '../shared/enums/runner-capability.enum.js'
  * create the `runners` table when this entity is consumed.
  *
  * Cloud workers register via their startup RPC; on-prem agents register via
- * `runner agent register`. Both paths set `capabilitiesJson` at registration
+ * `runner agent register`. Both paths set `capabilities` at registration
  * and refresh it on each heartbeat.
  *
  * Cloud workers: selfHosted = false, capabilities = [S3, SFTP]
  * On-prem agents: selfHosted = true,  capabilities = [S3, SFTP, LOCAL_FS]
  *
  * See: `meta/docs/superpowers/specs/2026-05-08-artifact-storage-design.md` §3.1
+ *
+ * TENANCY — runners are PLATFORM-GLOBAL by design; there is NO `organizationId`
+ * column, and this is intentional (audit ref: shared-dto-1, 2026-06-04 review).
+ * A Runner row is a worker/agent registration record, not a tenant entity.
+ * Cloud workers are shared across all orgs; on-prem agents belong to a customer
+ * deployment but register against the shared control plane. The `MissingOrgFilterGuard`
+ * does NOT apply to `runners` queries — there is no org column for it to require.
+ *
+ * Dispatch authorization is enforced on the OWNING `FlowRun`, never on the Runner:
+ * a run is org-scoped via `FlowRun.organizationId`, the dispatch path verifies the
+ * caller's org owns the FlowRun, and only THEN is a runner selected by capability
+ * (`selfHosted` + `capabilities`). The Runner lookup is a capability match, not
+ * a tenant-data read, so it carries no cross-org leakage risk. Do NOT add a guard or
+ * ESLint rule that expects `runners.organizationId` to exist.
  */
 let Runner = class Runner {
     runnerId;
     hostname;
     selfHosted;
-    capabilitiesJson;
+    capabilities;
     lastHeartbeatAt;
     active;
     createdAt;
@@ -78,10 +92,17 @@ __decorate([
         items: { type: 'string', enum: Object.values(RunnerCapabilityENUM) },
         example: [RunnerCapabilityENUM.S3, RunnerCapabilityENUM.SFTP],
         nullable: true,
-    }),
-    Column({ type: 'jsonb', nullable: true }),
+    })
+    // shared-dto-21 (DONE, 2026-06-04): stored as a native Postgres `text[]` (not
+    // jsonb) for type-consistency with Connector.allowedAuthTypes, and renamed
+    // `capabilitiesJson` → `capabilities` (it is an array, not a JSON blob). The svc
+    // consumer (artifact-validation.service.ts) and the InitialSchema baseline DDL
+    // were updated in the same change. Pre-launch: no data to migrate — the baseline
+    // creates the column as `text[]` directly, no ALTER needed.
+    ,
+    Column({ type: 'text', array: true, nullable: true }),
     __metadata("design:type", Object)
-], Runner.prototype, "capabilitiesJson", void 0);
+], Runner.prototype, "capabilities", void 0);
 __decorate([
     ApiProperty({
         description: 'Last heartbeat timestamp from the runner.',

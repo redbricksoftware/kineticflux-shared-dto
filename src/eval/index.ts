@@ -34,3 +34,4 @@ export * from './run-cell.dto.js';
 export * from './catalog.dto.js';
 export * from './eval-settings.dto.js';
 export * from './create-cell-on-run.dto.js';
+export * from './evalErrorCode.enum.js';

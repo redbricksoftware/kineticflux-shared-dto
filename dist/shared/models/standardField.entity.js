@@ -8,24 +8,24 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { CreateDateColumn, DeleteDateColumn, JoinColumn, ManyToOne, UpdateDateColumn } from 'typeorm';
-// ─── StandardFields embedding split ─────────────────────────────────────────
+// ─── StandardFields embedding ───────────────────────────────────────────────
 //
-// There are two ways consumers use this class, and both are intentional:
+// EVERY entity (Flow, FlowRun, Template, Agent, …) now embeds StandardFields via
+// the `@Column(() => StandardFields, { prefix: false })` pattern. This is
+// TypeORM's "embedded entity" pattern; the columns materialize flat into the
+// owning table (`prefix: false` means no column-name prefix is prepended), so
+// they appear as bare `createdDate` / `updatedDate` / `deletedDate` /
+// `modifiedByUserId` columns.
 //
-// 1. `extends StandardFields` — used ONLY by the `Agent` entity. Agent has its
-//    own dedicated table and owns the StandardFields columns at the top level of
-//    that table. This is appropriate when the entity is a first-class root and
-//    the columns must NOT be prefixed.
+// Consumers read the audit fields via `entity.standardFields.createdDate` (etc.).
 //
-// 2. `@Column(() => StandardFields, { prefix: false })` — used by every other
-//    entity (Flow, FlowRun, Template, etc.). This is TypeORM's "embedded entity"
-//    pattern; the columns materialize flat into the owning table (prefix:false
-//    means no column name prefix is prepended).
-//
-// The split arose because Agent was added after the embed pattern was already
-// established and its author chose extends; they are semantically equivalent at
-// the DB level. Consistency clean-up (migrate Agent to the embed pattern) is
-// deferred — it requires a coordinated schema migration and svc query audit.
+// HISTORY (shared-dto-7, 2026-06-04): the `Agent` entity previously used
+// `extends StandardFields` (the only entity that did). It was migrated to the
+// embed pattern for consistency. The column layout is byte-identical between the
+// two patterns under `prefix: false` — verified by dumping TypeORM's resolved
+// `agents` column set before/after (no delta), so NO schema migration was
+// required. The only consumer-visible change is field access:
+// `agent.createdDate` → `agent.standardFields.createdDate`.
 //
 // IMPORTANT — `modifiedByUserId` FK materializes:
 // The `modifiedByUser` ManyToOne relation defines a `@JoinColumn` that causes

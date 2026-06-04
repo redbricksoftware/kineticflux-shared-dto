@@ -47,3 +47,64 @@ describe('ComponentCostContractDTO — agent cache fields', () => {
     expect(json.providerCacheable).toBeUndefined();
   });
 });
+
+describe('ComponentCostContractDTO — llmCall arm (RC-15)', () => {
+  it('accepts the full single-shot shape (LlmExtract)', () => {
+    const contract: ComponentCostContractDTO = {
+      kind: 'llmCall',
+      modelFrom: { handleInput: 'llm' },
+      promptInputs: ['data', 'instructions'],
+      schemaInput: 'schema',
+      retryFactor: 2,
+    };
+    const json = JSON.parse(JSON.stringify(contract));
+    expect(json.retryFactor).toBe(2);
+    expect(json.promptInputs).toEqual(['data', 'instructions']);
+  });
+
+  it('accepts the model-handle-router shape (LlmRouter) with only modelFrom', () => {
+    const contract: ComponentCostContractDTO = {
+      kind: 'llmCall',
+      modelFrom: { handleInput: 'llm' },
+    };
+    const json = JSON.parse(JSON.stringify(contract));
+    expect(json.kind).toBe('llmCall');
+    expect(json.promptInputs).toBeUndefined();
+    expect(json.schemaInput).toBeUndefined();
+    expect(json.retryFactor).toBeUndefined();
+  });
+});
+
+describe('ComponentCostContractDTO — dbCall/embeddingCall/ragCall arms (RC-15)', () => {
+  it('round-trips a dbCall contract', () => {
+    const contract: ComponentCostContractDTO = {
+      kind: 'dbCall',
+      outputSize: { kind: 'unknown' },
+    };
+    const json = JSON.parse(JSON.stringify(contract));
+    expect(json.kind).toBe('dbCall');
+    expect(json.outputSize.kind).toBe('unknown');
+  });
+
+  it('round-trips an embeddingCall contract with modelFrom', () => {
+    const contract: ComponentCostContractDTO = {
+      kind: 'embeddingCall',
+      modelFrom: 'model',
+      outputSize: { kind: 'unknown' },
+    };
+    const json = JSON.parse(JSON.stringify(contract));
+    expect(json.kind).toBe('embeddingCall');
+    expect(json.modelFrom).toBe('model');
+  });
+
+  it('round-trips a ragCall contract with modelFrom', () => {
+    const contract: ComponentCostContractDTO = {
+      kind: 'ragCall',
+      modelFrom: 'embeddingModel',
+      outputSize: { kind: 'unknown' },
+    };
+    const json = JSON.parse(JSON.stringify(contract));
+    expect(json.kind).toBe('ragCall');
+    expect(json.modelFrom).toBe('embeddingModel');
+  });
+});

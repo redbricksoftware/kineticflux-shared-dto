@@ -20,6 +20,11 @@ let PlatformAuditLog = class PlatformAuditLog {
     targetResourceType;
     targetResourceId;
     metadata;
+    // shared-dto-16 (decision, 2026-06-04): impersonationSessionId is INTENTIONALLY
+    // visible — `platform_audit_logs` is a PLATFORM-ADMIN-only surface (gated by
+    // PlatformAdminGuard, never serialized to org-facing APIs), and surfacing the
+    // impersonation session is the whole point of this audit trail: impersonation
+    // transparency for platform auditors. No @Exclude / @ApiHideProperty by design.
     impersonationSessionId;
 };
 __decorate([

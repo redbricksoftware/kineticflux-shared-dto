@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { BeforeInsert, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
+import { BeforeInsert, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, UpdateDateColumn, } from 'typeorm';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
@@ -449,8 +449,14 @@ __decorate([
         type: String,
         format: 'date-time',
         nullable: true,
-    }),
-    Column({ type: 'timestamptz', nullable: true }),
+    })
+    // shared-dto-9: @UpdateDateColumn so TypeORM auto-stamps this on any ORM
+    // save()/update(). The svc consumer's raw-SQL upsert path sets "updatedAt" =
+    // NOW() explicitly (TypeORM lifecycle columns do NOT fire on raw queries), so
+    // that path is unaffected; this keeps the entity definition correct for any
+    // ORM write and removes the need to manually assign updatedAt there.
+    ,
+    UpdateDateColumn({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "updatedAt", void 0);
 __decorate([
@@ -458,7 +464,14 @@ __decorate([
     __metadata("design:type", StandardFields)
 ], FlowRunVertexResult.prototype, "standardFields", void 0);
 FlowRunVertexResult = __decorate([
-    Entity('flow_run_vertex_results'),
+    Entity('flow_run_vertex_results')
+    // FK-cascade coverage (shared-dto-6, verified 2026-06-04): the `flowRunId`
+    // FK (onDelete: CASCADE) needs an index whose LEADING column is `flowRunId`
+    // for the child-table cascade scan. The `(flowRunId, eventSeq)` composite
+    // below satisfies this — `EXPLAIN` of `WHERE "flowRunId" = $1` chooses
+    // `Index ... Scan using ..._flowRunId_eventSeq_idx`. No standalone
+    // `flowRunId` index is required (it would be redundant).
+    ,
     Index(['flowRunId', 'eventSeq']),
     Index(['organizationId', 'createdAt']),
     Index(['componentId', 'status', 'createdAt'])

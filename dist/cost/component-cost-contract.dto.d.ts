@@ -35,9 +35,20 @@ export type ComponentCostContractDTO = {
     modelFrom: {
         handleInput: string;
     };
-    promptInputs: readonly string[];
-    schemaInput: string;
-    retryFactor: number;
+    promptInputs?: readonly string[];
+    schemaInput?: string;
+    retryFactor?: number;
+} | {
+    kind: 'dbCall';
+    outputSize: SizeHintDTO;
+} | {
+    kind: 'embeddingCall';
+    modelFrom: string;
+    outputSize: SizeHintDTO;
+} | {
+    kind: 'ragCall';
+    modelFrom: string;
+    outputSize: SizeHintDTO;
 } | {
     kind: 'loop';
     itemsInput: string;

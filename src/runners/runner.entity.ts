@@ -19,7 +19,7 @@ import { RunnerCapabilityENUM } from '../shared/enums/runner-capability.enum.js'
  * create the `runners` table when this entity is consumed.
  *
  * Cloud workers register via their startup RPC; on-prem agents register via
- * `runner agent register`. Both paths set `capabilitiesJson` at registration
+ * `runner agent register`. Both paths set `capabilities` at registration
  * and refresh it on each heartbeat.
  *
  * Cloud workers: selfHosted = false, capabilities = [S3, SFTP]
@@ -37,7 +37,7 @@ import { RunnerCapabilityENUM } from '../shared/enums/runner-capability.enum.js'
  * Dispatch authorization is enforced on the OWNING `FlowRun`, never on the Runner:
  * a run is org-scoped via `FlowRun.organizationId`, the dispatch path verifies the
  * caller's org owns the FlowRun, and only THEN is a runner selected by capability
- * (`selfHosted` + `capabilitiesJson`). The Runner lookup is a capability match, not
+ * (`selfHosted` + `capabilities`). The Runner lookup is a capability match, not
  * a tenant-data read, so it carries no cross-org leakage risk. Do NOT add a guard or
  * ESLint rule that expects `runners.organizationId` to exist.
  */
@@ -84,17 +84,14 @@ export class Runner {
     example: [RunnerCapabilityENUM.S3, RunnerCapabilityENUM.SFTP],
     nullable: true,
   })
-  // shared-dto-21 (DEFERRED, 2026-06-04): jsonb works correctly here. A switch to
-  // `@Column({ type: 'text', array: true })` (and a `capabilities` rename) is more
-  // type-consistent with Connector.allowedAuthTypes, but it requires a coordinated
-  // svc migration (`ALTER COLUMN "capabilitiesJson" TYPE text[]
-  // USING ARRAY(SELECT jsonb_array_elements_text("capabilitiesJson"))`) AND updates
-  // to the svc consumer (artifact-validation.service.ts `capabilitiesJson?.includes`).
-  // Not started here — no data-model consistency pass is in flight, and an
-  // entity-only change would diverge from the DB and break svc boot. Batch with a
-  // future Runner schema pass (alongside shared-dto-1 if it ever becomes Option A).
-  @Column({ type: 'jsonb', nullable: true })
-  capabilitiesJson!: RunnerCapabilityENUM[] | null;
+  // shared-dto-21 (DONE, 2026-06-04): stored as a native Postgres `text[]` (not
+  // jsonb) for type-consistency with Connector.allowedAuthTypes, and renamed
+  // `capabilitiesJson` → `capabilities` (it is an array, not a JSON blob). The svc
+  // consumer (artifact-validation.service.ts) and the InitialSchema baseline DDL
+  // were updated in the same change. Pre-launch: no data to migrate — the baseline
+  // creates the column as `text[]` directly, no ALTER needed.
+  @Column({ type: 'text', array: true, nullable: true })
+  capabilities!: RunnerCapabilityENUM[] | null;
 
   @ApiProperty({
     description: 'Last heartbeat timestamp from the runner.',

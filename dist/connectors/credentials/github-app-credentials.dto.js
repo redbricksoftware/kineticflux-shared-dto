@@ -44,6 +44,7 @@ __decorate([
     }),
     IsString(),
     Length(100, 16384),
+    Matches(/^-----BEGIN /m, { message: 'privateKey must be a PEM-encoded key' }),
     __metadata("design:type", String)
 ], GitHubAppCredentialsDTO.prototype, "privateKey", void 0);
 __decorate([

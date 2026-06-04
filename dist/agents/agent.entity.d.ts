@@ -2,7 +2,7 @@ import { Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { AgentStatusENUM } from '../shared/enums/agent-status.enum.js';
-export declare class Agent extends StandardFields {
+export declare class Agent {
     agentId: string;
     ensureAgentId(): void;
     organizationId: string;
@@ -19,4 +19,5 @@ export declare class Agent extends StandardFields {
     runsMaxConcurrent: number;
     egressIpAllowlist?: string[] | null;
     tokenLookupKey?: string | null;
+    standardFields: StandardFields;
 }

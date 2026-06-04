@@ -5,7 +5,7 @@
  * future runner capabilities that are not destination kinds (e.g. GPU_INFERENCE,
  * BROWSER_AUTOMATION) have a home without colliding with destination semantics.
  *
- * Stored as a jsonb array on `Runner.capabilitiesJson`.
+ * Stored as a `text[]` array on `Runner.capabilities`.
  *
  * See: `meta/docs/superpowers/specs/2026-05-08-artifact-storage-design.md` §3
  */

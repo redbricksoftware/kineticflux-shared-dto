@@ -17,15 +17,21 @@ describe('ComponentCostContractDTO', () => {
     expect(c.kind).toBe('agent');
   });
 
-  it('accepts all five kinds at compile time', () => {
+  it('accepts every contract kind at compile time', () => {
     const kinds: ComponentCostContractDTO[] = [
       { kind: 'agent', modelFrom: { handleInput: 'llm' }, promptInputs: ['x'], iterationsFrom: 'n', expectedIterations: 1, toolGrowthFactor: 0 },
       { kind: 'llmHandle', modelFrom: 'model' },
       { kind: 'tool', outputSize: { kind: 'fixed', chars: 100 } },
       { kind: 'passthrough', outputSize: { kind: 'echoInput' } },
-      { kind: 'apiCall', pricePerCallUsd: 0, outputSize: { kind: 'unknown' } },
+      { kind: 'apiCall', pricePerCallMicros: '0', outputSize: { kind: 'unknown' } },
+      { kind: 'llmCall', modelFrom: { handleInput: 'llm' }, promptInputs: ['data'], schemaInput: 'schema', retryFactor: 2 },
+      { kind: 'llmCall', modelFrom: { handleInput: 'llm' } },
+      { kind: 'dbCall', outputSize: { kind: 'unknown' } },
+      { kind: 'embeddingCall', modelFrom: 'model', outputSize: { kind: 'unknown' } },
+      { kind: 'ragCall', modelFrom: 'embeddingModel', outputSize: { kind: 'unknown' } },
+      { kind: 'loop', itemsInput: 'items', itemsPath: 'p', bodyVertexEndIdInput: 'end', defaultIterations: 1 },
     ];
-    expect(kinds).toHaveLength(5);
+    expect(kinds).toHaveLength(11);
   });
 });
 

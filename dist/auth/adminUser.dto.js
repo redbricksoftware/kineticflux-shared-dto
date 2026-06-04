@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsBoolean, IsEmail, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsEmail, IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min, MinLength } from 'class-validator';
 import { RoleENUM } from '../shared/enums/role.enum.js';
 export class CreateUserDTO {
     emailOrUserName;
@@ -34,6 +34,7 @@ __decorate([
     }),
     IsString(),
     MinLength(1),
+    MaxLength(255),
     __metadata("design:type", String)
 ], CreateUserDTO.prototype, "name", void 0);
 __decorate([
@@ -59,6 +60,7 @@ __decorate([
     }),
     IsString(),
     IsOptional(),
+    MaxLength(255),
     __metadata("design:type", String)
 ], UpdateUserDTO.prototype, "name", void 0);
 __decorate([
