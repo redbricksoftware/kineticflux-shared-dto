@@ -56,7 +56,13 @@ __decorate([
 ], CrossOrgCostRowDTO.prototype, "lastEventAt", void 0);
 /** token-svc envelope. */
 export class CrossOrgCostSummaryDTO {
-    rows;
+    items;
+    /**
+     * Opaque base64url cursor for the next page; null when this is the last page.
+     * The cross-org cost summary is backed by usage_rollups and returns at most
+     * `limit` (default 100) rows per call — paginate with nextCursor.
+     */
+    nextCursor;
     asOf;
 }
 __decorate([
@@ -65,7 +71,13 @@ __decorate([
     ValidateNested({ each: true }),
     Type(() => CrossOrgCostRowDTO),
     __metadata("design:type", Array)
-], CrossOrgCostSummaryDTO.prototype, "rows", void 0);
+], CrossOrgCostSummaryDTO.prototype, "items", void 0);
+__decorate([
+    ApiPropertyOptional({ nullable: true, type: String }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", Object)
+], CrossOrgCostSummaryDTO.prototype, "nextCursor", void 0);
 __decorate([
     ApiProperty({ description: 'Echoes the request asOf (defaulted to "now" when omitted).' }),
     IsString(),

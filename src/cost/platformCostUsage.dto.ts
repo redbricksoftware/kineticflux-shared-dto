@@ -25,7 +25,17 @@ export class CrossOrgCostSummaryDTO {
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => CrossOrgCostRowDTO)
-  rows!: CrossOrgCostRowDTO[];
+  items!: CrossOrgCostRowDTO[];
+
+  /**
+   * Opaque base64url cursor for the next page; null when this is the last page.
+   * The cross-org cost summary is backed by usage_rollups and returns at most
+   * `limit` (default 100) rows per call — paginate with nextCursor.
+   */
+  @ApiPropertyOptional({ nullable: true, type: String })
+  @IsOptional()
+  @IsString()
+  nextCursor!: string | null;
 
   @ApiProperty({ description: 'Echoes the request asOf (defaulted to "now" when omitted).' })
   @IsString()

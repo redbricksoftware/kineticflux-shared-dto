@@ -12,7 +12,13 @@ export declare class CrossOrgCostRowDTO {
 }
 /** token-svc envelope. */
 export declare class CrossOrgCostSummaryDTO {
-    rows: CrossOrgCostRowDTO[];
+    items: CrossOrgCostRowDTO[];
+    /**
+     * Opaque base64url cursor for the next page; null when this is the last page.
+     * The cross-org cost summary is backed by usage_rollups and returns at most
+     * `limit` (default 100) rows per call — paginate with nextCursor.
+     */
+    nextCursor: string | null;
     asOf: string;
 }
 /** svc → web KPI region. */
