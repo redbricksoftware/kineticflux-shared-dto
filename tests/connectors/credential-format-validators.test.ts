@@ -145,6 +145,22 @@ describe('PostgresCredentialsDTO.port — digit-only string', () => {
     });
     expect(await fieldErrors(inst)).toBe(0);
   });
+
+  it.each(['0', '00000', '65536', '99999'])(
+    'rejects out-of-range port %s (shared-dto-2)',
+    async (port) => {
+      const inst = plainToInstance(PostgresCredentialsDTO, { ...base, port });
+      expect(await fieldErrors(inst)).toBeGreaterThan(0);
+    },
+  );
+
+  it.each(['1', '65535'])(
+    'accepts boundary port %s (shared-dto-2)',
+    async (port) => {
+      const inst = plainToInstance(PostgresCredentialsDTO, { ...base, port });
+      expect(await fieldErrors(inst)).toBe(0);
+    },
+  );
 });
 
 // ── MysqlCredentialsDTO.port — digit-only string ──────────────────────────────
@@ -173,6 +189,22 @@ describe('MysqlCredentialsDTO.port — digit-only string', () => {
     });
     expect(await fieldErrors(inst)).toBe(0);
   });
+
+  it.each(['0', '00000', '65536', '99999'])(
+    'rejects out-of-range port %s (shared-dto-2)',
+    async (port) => {
+      const inst = plainToInstance(MysqlCredentialsDTO, { ...base, port });
+      expect(await fieldErrors(inst)).toBeGreaterThan(0);
+    },
+  );
+
+  it.each(['1', '65535'])(
+    'accepts boundary port %s (shared-dto-2)',
+    async (port) => {
+      const inst = plainToInstance(MysqlCredentialsDTO, { ...base, port });
+      expect(await fieldErrors(inst)).toBe(0);
+    },
+  );
 });
 
 // ── MssqlCredentialsDTO.port — digit-only string ──────────────────────────────
@@ -201,6 +233,22 @@ describe('MssqlCredentialsDTO.port — digit-only string', () => {
     });
     expect(await fieldErrors(inst)).toBe(0);
   });
+
+  it.each(['0', '00000', '65536', '99999'])(
+    'rejects out-of-range port %s (shared-dto-2)',
+    async (port) => {
+      const inst = plainToInstance(MssqlCredentialsDTO, { ...base, port });
+      expect(await fieldErrors(inst)).toBeGreaterThan(0);
+    },
+  );
+
+  it.each(['1', '65535'])(
+    'accepts boundary port %s (shared-dto-2)',
+    async (port) => {
+      const inst = plainToInstance(MssqlCredentialsDTO, { ...base, port });
+      expect(await fieldErrors(inst)).toBe(0);
+    },
+  );
 });
 
 // ── SftpCredentialsDTO.host — hostname format (regression guard) ──────────────

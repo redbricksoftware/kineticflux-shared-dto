@@ -1,5 +1,6 @@
-import { IsIn, IsString, Length, Matches } from 'class-validator';
+import { IsIn, IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsValidTcpPort } from '../../validators/isValidTcpPort.validator.js';
 
 /**
  * Credentials for a MySQL ConnectorInstance (authType=MYSQL_USERPASS).
@@ -42,7 +43,7 @@ export class MysqlCredentialsDTO {
   })
   @IsString()
   @Length(1, 5)
-  @Matches(/^\d{1,5}$/, { message: 'port must be a numeric string (1-65535)' })
+  @IsValidTcpPort()
   port: string;
 
   @ApiProperty({
