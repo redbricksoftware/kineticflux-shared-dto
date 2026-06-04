@@ -1,4 +1,4 @@
-import { IsString, Length } from 'class-validator';
+import { IsString, Length, MaxLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
@@ -16,6 +16,7 @@ export class SalesforceUserpassCredentialsDTO {
     example: 'https://login.salesforce.com',
   })
   @IsPublicUrl({ protocols: ['https'] })
+  @MaxLength(2048)
   loginUrl!: string;
 
   @ApiProperty({

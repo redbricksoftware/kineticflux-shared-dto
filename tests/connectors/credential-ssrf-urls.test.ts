@@ -211,6 +211,15 @@ describe('SalesforceUserpassCredentialsDTO.loginUrl — SSRF guard', () => {
     });
     expect(await fieldErrors(inst)).toBe(0);
   });
+
+  it('rejects a loginUrl longer than 2048 chars (shared-dto-4)', async () => {
+    const inst = plainToInstance(SalesforceUserpassCredentialsDTO, {
+      ...base,
+      // valid public https URL whose total length exceeds the 2048 cap
+      loginUrl: 'https://login.salesforce.com/' + 'a'.repeat(2049),
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
 });
 
 // ── SugarcrmOAuth2CredentialsDTO.instanceUrl ──────────────────────────────────
@@ -324,6 +333,15 @@ describe('LdapBindCredentialsDTO.url — SSRF guard', () => {
     const inst = plainToInstance(LdapBindCredentialsDTO, {
       ...base,
       url: 'https://ldap.example.com:636',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects a url longer than 2048 chars (shared-dto-4)', async () => {
+    const inst = plainToInstance(LdapBindCredentialsDTO, {
+      ...base,
+      // valid public ldaps URL whose total length exceeds the 2048 cap
+      url: 'ldaps://ldap.jumpcloud.com:636/' + 'a'.repeat(2049),
     });
     expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });

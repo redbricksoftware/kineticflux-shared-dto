@@ -30,6 +30,7 @@ export class GitHubAppCredentialsDTO {
   })
   @IsString()
   @Length(100, 16384)
+  @Matches(/^-----BEGIN /m, { message: 'privateKey must be a PEM-encoded key' })
   privateKey!: string;
 
   @ApiProperty({

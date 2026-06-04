@@ -1,4 +1,4 @@
-import { IsString, Length } from 'class-validator';
+import { IsString, Length, MaxLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
@@ -33,6 +33,7 @@ export class LdapBindCredentialsDTO {
     example: 'ldaps://ldap.jumpcloud.com:636',
   })
   @IsPublicUrl({ protocols: ['ldap', 'ldaps'] })
+  @MaxLength(2048)
   url!: string;
 
   @ApiProperty({

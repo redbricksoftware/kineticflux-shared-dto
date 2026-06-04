@@ -26,6 +26,8 @@ import { PostgresCredentialsDTO } from '../../src/connectors/credentials/postgre
 import { MysqlCredentialsDTO } from '../../src/connectors/credentials/mysql-credentials.dto.js';
 import { MssqlCredentialsDTO } from '../../src/connectors/credentials/mssql-credentials.dto.js';
 import { SftpCredentialsDTO } from '../../src/connectors/credentials/sftp-credentials.dto.js';
+import { SnowflakeKeypairCredentialsDTO } from '../../src/connectors/credentials/snowflake-keypair-credentials.dto.js';
+import { GitHubAppCredentialsDTO } from '../../src/connectors/credentials/github-app-credentials.dto.js';
 
 async function fieldErrors(instance: object): Promise<number> {
   const errs = await validate(instance);
@@ -280,6 +282,59 @@ describe('SftpCredentialsDTO.host — hostname format (already validated)', () =
     const inst = plainToInstance(SftpCredentialsDTO, {
       ...base,
       host: '192.168.1.1',
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── SnowflakeKeypairCredentialsDTO.privateKey — PEM guard (shared-dto-5) ───────
+
+describe('SnowflakeKeypairCredentialsDTO.privateKey — PEM format guard', () => {
+  const base = {
+    account: 'acme-us-east-1',
+    username: 'KINETICFLUX_SVC',
+    database: 'MY_DATABASE',
+    warehouse: 'COMPUTE_WH',
+    schema: 'PUBLIC',
+  };
+
+  it('rejects a base64-only privateKey with no PEM header', async () => {
+    const inst = plainToInstance(SnowflakeKeypairCredentialsDTO, {
+      ...base,
+      privateKey: 'M'.repeat(200),
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('accepts a PEM-headed privateKey', async () => {
+    const inst = plainToInstance(SnowflakeKeypairCredentialsDTO, {
+      ...base,
+      privateKey: '-----BEGIN PRIVATE KEY-----\n' + 'M'.repeat(120) + '\n-----END PRIVATE KEY-----',
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── GitHubAppCredentialsDTO.privateKey — PEM guard (shared-dto-5) ──────────────
+
+describe('GitHubAppCredentialsDTO.privateKey — PEM format guard', () => {
+  const base = {
+    appId: '123456',
+    installationId: '78901234',
+  };
+
+  it('rejects a base64-only privateKey with no PEM header', async () => {
+    const inst = plainToInstance(GitHubAppCredentialsDTO, {
+      ...base,
+      privateKey: 'M'.repeat(200),
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('accepts a PEM-headed privateKey', async () => {
+    const inst = plainToInstance(GitHubAppCredentialsDTO, {
+      ...base,
+      privateKey: '-----BEGIN RSA PRIVATE KEY-----\n' + 'M'.repeat(120) + '\n-----END RSA PRIVATE KEY-----',
     });
     expect(await fieldErrors(inst)).toBe(0);
   });

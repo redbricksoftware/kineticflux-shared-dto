@@ -1,4 +1,4 @@
-import { IsOptional, IsString, Length } from 'class-validator';
+import { IsOptional, IsString, Length, Matches } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /**
@@ -38,6 +38,7 @@ export class SnowflakeKeypairCredentialsDTO {
   })
   @IsString()
   @Length(100, 16384)
+  @Matches(/^-----BEGIN /m, { message: 'privateKey must be a PEM-encoded key' })
   privateKey!: string;
 
   @ApiProperty({
