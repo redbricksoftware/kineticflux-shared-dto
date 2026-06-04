@@ -88,16 +88,20 @@ export class Agent {
   @ApiPropertyOptional({ type: [String] })
   egressIpAllowlist?: string[] | null;
 
-  // Non-secret bearer-token lookup index. Populated at token issuance by svc
+  // Bearer-token lookup index. Populated at token issuance by svc
   // (Lane S `deriveLookupKey`) so the auth path can find the matching agent
   // row by an indexed equality predicate instead of an O(N) argon2 scan over
   // every active agent. This is a token *prefix* / HMAC index, NOT the token
-  // hash, so it carries no @Exclude — but @ApiHideProperty keeps it out of the
-  // Swagger surface. Migration owner: Lane S MIG-5
-  // (CREATE INDEX CONCURRENTLY ix_agents_token_lookup ... WHERE status='ACTIVE').
+  // hash. shared-dto-19: it now carries @Exclude({ toPlainOnly: true }) to match
+  // registrationTokenHash / sessionTokenHash — even though it's a derived index
+  // and not the hash itself, keeping it out of serialized output is the safe
+  // default and removes the inconsistency with the other hidden token fields.
+  // @ApiHideProperty keeps it off the Swagger surface. Migration owner: Lane S
+  // MIG-5 (CREATE INDEX CONCURRENTLY ix_agents_token_lookup ... WHERE status='ACTIVE').
   @Column({ type: 'text', nullable: true })
   @Index()
   @ApiHideProperty()
+  @Exclude({ toPlainOnly: true })
   tokenLookupKey?: string | null;
 
   // shared-dto-7: Agent now uses the embedded StandardFields pattern

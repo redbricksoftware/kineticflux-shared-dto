@@ -3,6 +3,7 @@
  * Audit ref: 2026-05-29-shared-dto.md HIGH-2
  */
 import 'reflect-metadata';
+import { instanceToPlain } from 'class-transformer';
 import { Agent } from '../../src/agents/agent.entity.js';
 
 describe('Agent entity @BeforeInsert', () => {
@@ -23,5 +24,25 @@ describe('Agent entity @BeforeInsert', () => {
     agent.agentId = preassigned;
     agent.ensureAgentId();
     expect(agent.agentId).toBe(preassigned);
+  });
+});
+
+describe('Agent entity serialization excludes token fields (shared-dto-19)', () => {
+  it('omits tokenLookupKey, registrationTokenHash and sessionTokenHash from instanceToPlain', () => {
+    const agent = new Agent();
+    agent.agentId = '01900000-0000-7000-8000-000000000002';
+    agent.organizationId = '01900000-0000-7000-8000-0000000000aa';
+    agent.name = 'CI Agent';
+    agent.tokenLookupKey = 'lookup-prefix-abc';
+    agent.registrationTokenHash = 'reg-hash';
+    agent.sessionTokenHash = 'sess-hash';
+
+    const plain = instanceToPlain(agent);
+
+    expect(plain).not.toHaveProperty('tokenLookupKey');
+    expect(plain).not.toHaveProperty('registrationTokenHash');
+    expect(plain).not.toHaveProperty('sessionTokenHash');
+    // sanity: non-sensitive fields survive
+    expect(plain).toHaveProperty('name', 'CI Agent');
   });
 });
