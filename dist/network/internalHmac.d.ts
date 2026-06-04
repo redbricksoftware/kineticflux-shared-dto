@@ -10,11 +10,11 @@
  * That is the boundary-drift class that bit bug #48; this module removes the
  * duplication so signer and verifier can never diverge (security review SEC-3).
  *
- * Scope: this covers the **v1** canonical string only — `method\npath\ntimestamp`.
- * The runner additionally defines a v2 form (`…\nnonce\nsha256hex(body)`), but
- * v2 lives only in the runner today (svc does not yet verify it), so there is no
- * cross-package duplication to centralize. When svc gains a v2 verifier, add a
- * `internalHmacCanonicalStringV2` here and migrate both arms together.
+ * Scope: this covers BOTH the v1 canonical string (`method\npath\ntimestamp`)
+ * and the v2 form (`method\npath\ntimestamp\nnonce\nsha256hex(body)`). As of the
+ * 2026-06-04 cutover, svc verifies v2 and the runner + gateway sign v2, so both
+ * helpers are the cross-package single source of truth — signer and verifier
+ * recompute the same string and can never drift (security review SEC-3).
  */
 /** Max age (seconds) a signed timestamp may be in the past before it is rejected as EXPIRED. */
 export declare const INTERNAL_HMAC_MAX_AGE_SEC = 30;
@@ -30,3 +30,15 @@ export declare const INTERNAL_HMAC_MAX_FUTURE_SEC = 5;
  * verifier recomputes it from the same inputs and compares in constant time.
  */
 export declare function internalHmacCanonicalString(method: string, path: string, timestampSec: string): string;
+/**
+ * v2 canonical signed string: `method\npath\ntimestamp\nnonce\nsha256hex(body)`.
+ *
+ * Extends the v1 base with a per-request `nonce` and the lowercase hex SHA-256 of
+ * the exact request body bytes (`''` for bodyless GETs ⇒ sha256 of empty string).
+ * Binding the body hash means a captured signature cannot be replayed against a
+ * different payload on the same method+path; the nonce makes each request's
+ * signed material unique. `bodyHashHex` is computed by the caller (signer and
+ * verifier each `createHash('sha256').update(body).digest('hex')` over the bytes
+ * they hold) so this module stays crypto-free and usable on every runtime.
+ */
+export declare function internalHmacCanonicalStringV2(method: string, path: string, timestampSec: string, nonce: string, bodyHashHex: string): string;

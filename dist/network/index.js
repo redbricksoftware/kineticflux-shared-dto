@@ -5,4 +5,4 @@ export { normalizeNumericHost } from './normalizeHost.js';
 export { signWebhookBody, verifyWebhookSignature, parseWebhookTimestamp } from './webhookSignature.js';
 // Internal HMAC canonical string + skew constants (SEC-3 — single source of truth
 // for the runner/gateway signers and the svc verifier):
-export { internalHmacCanonicalString, INTERNAL_HMAC_MAX_AGE_SEC, INTERNAL_HMAC_MAX_FUTURE_SEC } from './internalHmac.js';
+export { internalHmacCanonicalString, internalHmacCanonicalStringV2, INTERNAL_HMAC_MAX_AGE_SEC, INTERNAL_HMAC_MAX_FUTURE_SEC } from './internalHmac.js';
