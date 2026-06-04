@@ -85,7 +85,10 @@ export class Trigger {
     enum: TriggerKindENUM,
     enumName: 'TriggerKindENUM',
   })
-  @Column({ type: 'enum', enum: TriggerKindENUM, nullable: false })
+  // enumName pinned to the InitialSchema baseline (TypeORM's auto-generated
+  // `triggers_kind_enum`) — explicit so the type name is deterministic and won't
+  // drift if TriggerKindENUM is later reused on another entity. Zero schema delta.
+  @Column({ type: 'enum', enum: TriggerKindENUM, nullable: false, enumName: 'triggers_kind_enum' })
   kind!: TriggerKindENUM;
 
   /** Human-friendly label for the trigger; optional, free-form. */

@@ -117,7 +117,8 @@ export class WebhookDelivery {
     enum: WebhookDeliveryResultENUM,
     enumName: 'WebhookDeliveryResultENUM',
   })
-  @Column({ type: 'enum', enum: WebhookDeliveryResultENUM, nullable: false })
+  // enumName pinned to the InitialSchema baseline name. Zero schema delta.
+  @Column({ type: 'enum', enum: WebhookDeliveryResultENUM, nullable: false, enumName: 'webhook_deliveries_result_enum' })
   result!: WebhookDeliveryResultENUM;
 
   @ApiProperty({
