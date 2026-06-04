@@ -7,6 +7,7 @@ import {
   JoinColumn,
   ManyToOne,
   Relation,
+  UpdateDateColumn,
 } from 'typeorm';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Organization } from '../auth/organization.entity.js';
@@ -422,7 +423,12 @@ export class FlowRunVertexResult {
     format: 'date-time',
     nullable: true,
   })
-  @Column({ type: 'timestamptz', nullable: true })
+  // shared-dto-9: @UpdateDateColumn so TypeORM auto-stamps this on any ORM
+  // save()/update(). The svc consumer's raw-SQL upsert path sets "updatedAt" =
+  // NOW() explicitly (TypeORM lifecycle columns do NOT fire on raw queries), so
+  // that path is unaffected; this keeps the entity definition correct for any
+  // ORM write and removes the need to manually assign updatedAt there.
+  @UpdateDateColumn({ type: 'timestamptz', nullable: true })
   updatedAt!: Date | null;
 
   @Column(() => StandardFields, { prefix: false })
