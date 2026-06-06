@@ -1,4 +1,4 @@
-import { AssistFormDescriptor, AssistFormSubmissionValues } from './assist-message-block.dto.js';
+import { AssistConfirmationSubmission, AssistFormDescriptor, AssistFormSubmissionValues } from './assist-message-block.dto.js';
 import { AssistToolNameENUM } from './assist-tool-name.enum.js';
 import type { FlowGraph } from '../runs/flow.entity.js';
 
@@ -23,7 +23,8 @@ export type AssistStreamEvent =
   | { type: 'tool-result'; messageId: string; callId: string; result: unknown }
   | { type: 'flow-snapshot'; messageId: string; graph: FlowGraph }
   | { type: 'form-prompt'; messageId: string; callId: string; form: AssistFormDescriptor }
-  | { type: 'form-submission'; messageId: string; callId: string; values: AssistFormSubmissionValues }
+  | { type: 'form-submission'; messageId: string; callId: string; values: AssistFormSubmissionValues | AssistConfirmationSubmission }
+  | { type: 'confirmation-required'; messageId: string; callId: string; toolName: string; summary: { title: string; detail: string } }
   | { type: 'usage';
       messageId: string;
       inputTokens: number;

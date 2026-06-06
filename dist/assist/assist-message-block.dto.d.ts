@@ -41,6 +41,24 @@ export type AssistFormSubmissionValue = string | number | boolean | {
     variableName: string;
 };
 export type AssistFormSubmissionValues = Record<string, AssistFormSubmissionValue>;
+export interface AssistConfirmationBlock {
+    kind: 'confirmation-required';
+    callId: string;
+    toolName: string;
+    summary: {
+        title: string;
+        detail: string;
+    };
+}
+/**
+ * Sent through the existing formSubmission body when the user confirms or
+ * cancels a confirmation-required prompt. The `__confirmation` discriminant
+ * distinguishes it from a regular field-value map.
+ */
+export interface AssistConfirmationSubmission {
+    __confirmation: true;
+    confirmed: boolean;
+}
 export type AssistMessageBlock = {
     kind: 'text';
     text: string;
@@ -60,8 +78,8 @@ export type AssistMessageBlock = {
 } | {
     kind: 'form-submission';
     callId: string;
-    values: AssistFormSubmissionValues;
-} | {
+    values: AssistFormSubmissionValues | AssistConfirmationSubmission;
+} | AssistConfirmationBlock | {
     kind: 'error';
     code: string;
     message: string;

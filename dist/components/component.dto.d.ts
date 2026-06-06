@@ -268,4 +268,14 @@ export interface ComponentManifestDTO {
      *  but should not be draggable by the user (e.g. LoopEnd, which is auto-
      *  placed by the Loop paired-drop). */
     paletteHidden?: boolean;
+    /** True when invoking this component mutates external state (creates/updates/
+     *  deletes). Surfaced as a write badge when the component is exposed as an
+     *  agent tool. Manifest emits `mutating: c.mutating ?? true` (fail-safe: an
+     *  unmarked action is treated as a write). Spec: 2026-06-06-connector-toolset-bridge-design.md §6 */
+    mutating?: boolean;
+    /** False when this action component must NOT be auto-exposed as an agent tool
+     *  (streaming components, tool/connection emitters, auth-handle producers).
+     *  Computed at manifest build time from shape + an explicit `static toolEligible`
+     *  opt-out. Spec: 2026-06-06-connector-toolset-bridge-design.md §4.1 */
+    toolEligible?: boolean;
 }
