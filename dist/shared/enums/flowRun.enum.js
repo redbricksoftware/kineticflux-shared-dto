@@ -17,6 +17,7 @@ export var RunTriggerENUM;
     RunTriggerENUM["MCP"] = "MCP";
     RunTriggerENUM["TEMPLATE_TEST"] = "TEMPLATE_TEST";
     RunTriggerENUM["POLLING"] = "POLLING";
+    RunTriggerENUM["ASSIST"] = "ASSIST";
 })(RunTriggerENUM || (RunTriggerENUM = {}));
 export var RunPriorityTierENUM;
 (function (RunPriorityTierENUM) {

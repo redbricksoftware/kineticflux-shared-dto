@@ -14,7 +14,8 @@ export declare enum RunTriggerENUM {
     SCHEDULE = "SCHEDULE",
     MCP = "MCP",
     TEMPLATE_TEST = "TEMPLATE_TEST",
-    POLLING = "POLLING"
+    POLLING = "POLLING",
+    ASSIST = "ASSIST"
 }
 export declare enum RunPriorityTierENUM {
     HIGH = "HIGH",

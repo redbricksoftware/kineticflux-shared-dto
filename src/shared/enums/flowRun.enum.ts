@@ -16,6 +16,7 @@ export enum RunTriggerENUM {
   MCP = 'MCP',
   TEMPLATE_TEST = 'TEMPLATE_TEST',
   POLLING = 'POLLING',
+  ASSIST = 'ASSIST',
 }
 
 export enum RunPriorityTierENUM {
