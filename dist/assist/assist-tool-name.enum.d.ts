@@ -24,5 +24,7 @@ export declare enum AssistToolNameENUM {
     GET_RUN_ERROR = "get_run_error",
     GET_VERTEX_OUTPUT = "get_vertex_output",
     RERUN_RUN = "rerun_run",
-    CANCEL_RUN = "cancel_run"
+    CANCEL_RUN = "cancel_run",
+    WAIT_FOR_RUN = "wait_for_run",
+    PROPOSE_FLOW_FIX = "propose_flow_fix"
 }

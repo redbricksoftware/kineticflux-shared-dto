@@ -27,4 +27,6 @@ export var AssistToolNameENUM;
     AssistToolNameENUM["GET_VERTEX_OUTPUT"] = "get_vertex_output";
     AssistToolNameENUM["RERUN_RUN"] = "rerun_run";
     AssistToolNameENUM["CANCEL_RUN"] = "cancel_run";
+    AssistToolNameENUM["WAIT_FOR_RUN"] = "wait_for_run";
+    AssistToolNameENUM["PROPOSE_FLOW_FIX"] = "propose_flow_fix";
 })(AssistToolNameENUM || (AssistToolNameENUM = {}));
