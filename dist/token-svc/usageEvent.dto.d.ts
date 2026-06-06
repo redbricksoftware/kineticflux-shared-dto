@@ -8,6 +8,8 @@ export declare class PostUsageDTO {
     outputTokens: string;
     cacheWriteTokens?: string;
     cacheReadTokens?: string;
+    durationSec?: string;
+    characterCount?: string;
     idempotencyKey?: string;
     metadata?: Record<string, unknown>;
 }

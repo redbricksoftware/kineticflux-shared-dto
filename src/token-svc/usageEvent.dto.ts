@@ -63,6 +63,26 @@ export class PostUsageDTO {
   @MaxLength(18)
   cacheReadTokens?: string;
 
+  @ApiPropertyOptional({
+    description: 'Audio duration in seconds (decimal allowed) for per-second-billed STT models. Non-token billable unit.',
+    type: String,
+    example: '12.5',
+  })
+  @IsOptional()
+  @IsNumberString({ no_symbols: false }) // decimals allowed (e.g. "12.5"); no leading sign
+  @MaxLength(18)
+  durationSec?: string;
+
+  @ApiPropertyOptional({
+    description: 'Character count for per-character-billed TTS models. Non-token billable unit.',
+    type: String,
+    example: '1840',
+  })
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  @MaxLength(18)
+  characterCount?: string;
+
   @ApiPropertyOptional({ description: 'Caller-supplied idempotency key.', type: String, maxLength: 200 })
   @IsOptional()
   @IsString()

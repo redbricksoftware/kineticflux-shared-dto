@@ -43,6 +43,20 @@ export interface LlmUsageWireDTO {
     provider: string;
     /** Model slug, e.g. 'claude-sonnet-4-6' — pass-through to token-svc `model` field. */
     model: string;
+    /**
+     * Audio duration in seconds — populated by speech-to-text records. STT bills
+     * per audio-second rather than per token, so `inputTokens`/`outputTokens` are
+     * 0 and this carries the billable unit. token-svc costs it via the model's
+     * per-second rate. Omitted for token-billed records.
+     */
+    durationSec?: number;
+    /**
+     * Character count — populated by text-to-speech records. TTS bills per
+     * character; `inputTokens`/`outputTokens` are 0 and this carries the billable
+     * unit. token-svc costs it via the model's per-character rate. Omitted for
+     * token-billed records.
+     */
+    characterCount?: number;
 }
 export declare const RUN_EVENT_TYPES: readonly ["run-started", "vertex-started", "vertex-built", "vertex-failed", "vertex-failed-handled", "vertex-cancelled", "vertex-skipped", "loop-iteration-started", "loop-iteration-finished", "run-finished", "log", "log_truncated", "vertex-content-block"];
 export type RunEventType = typeof RUN_EVENT_TYPES[number];
@@ -88,7 +102,7 @@ export type RunEvent = ({
     vertexId: string;
     ts: string;
     outputSummary?: VertexOutputSummary;
-    usage?: LlmUsageWireDTO;
+    usage?: LlmUsageWireDTO[];
     connectorApiCalls?: ConnectorApiCallWireDTO[];
 } & LoopIterationFields) & {
     category: 'terminal';
@@ -98,7 +112,7 @@ export type RunEvent = ({
     vertexId: string;
     ts: string;
     error: RunErrorSummary;
-    usage?: LlmUsageWireDTO;
+    usage?: LlmUsageWireDTO[];
     connectorApiCalls?: ConnectorApiCallWireDTO[];
 } & LoopIterationFields) & {
     category: 'terminal';
