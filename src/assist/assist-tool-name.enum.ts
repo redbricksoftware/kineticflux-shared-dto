@@ -19,4 +19,11 @@ export enum AssistToolNameENUM {
   TEST_CREDENTIALS = 'test_credentials',
   UPDATE_CONNECTOR_INSTANCE = 'update_connector_instance',
   DELETE_CONNECTOR_INSTANCE = 'delete_connector_instance',
+  RUN_FLOW = 'run_flow',
+  GET_RUN_STATUS = 'get_run_status',
+  LIST_RUNS = 'list_runs',
+  GET_RUN_ERROR = 'get_run_error',
+  GET_VERTEX_OUTPUT = 'get_vertex_output',
+  RERUN_RUN = 'rerun_run',
+  CANCEL_RUN = 'cancel_run',
 }
