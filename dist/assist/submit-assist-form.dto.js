@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty } from '@nestjs/swagger';
-import { IsObject, IsString, IsUUID } from 'class-validator';
+import { IsObject, IsString, Matches, MaxLength } from 'class-validator';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 export class SubmitAssistFormDTO {
     callId;
@@ -16,12 +16,12 @@ export class SubmitAssistFormDTO {
 }
 __decorate([
     IsString(),
-    IsUUID(),
+    MaxLength(128),
+    Matches(/^[A-Za-z0-9_-]+$/, { message: 'callId must be alphanumeric/underscore/hyphen' }),
     ApiProperty({
-        description: 'callId from the form-prompt block being resumed.',
-        example: '6c2f1a8e-4b21-4d2a-9f33-1a2b3c4d5e6f',
+        description: 'callId from the form-prompt or confirmation-required block being resumed (a uuid for forms, or an Anthropic tool_use id like "toolu_..." for confirmations).',
+        example: 'toolu_01A09q90qw90lq917835lq9',
         type: String,
-        format: 'uuid',
     }),
     __metadata("design:type", String)
 ], SubmitAssistFormDTO.prototype, "callId", void 0);

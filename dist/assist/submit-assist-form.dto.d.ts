@@ -1,5 +1,5 @@
-import { AssistFormSubmissionValues } from './assist-message-block.dto.js';
+import { AssistConfirmationSubmission, AssistFormSubmissionValues } from './assist-message-block.dto.js';
 export declare class SubmitAssistFormDTO {
     callId: string;
-    values: AssistFormSubmissionValues;
+    values: AssistFormSubmissionValues | AssistConfirmationSubmission;
 }
