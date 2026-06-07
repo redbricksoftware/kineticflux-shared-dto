@@ -3,6 +3,7 @@ import { Organization } from '../auth/organization.entity.js';
 import { User } from '../auth/user.entity.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { type FlowGraph } from './flow.entity.js';
+import type { FlowInterfaceDTO } from './flowInterface.dto.js';
 export declare class FlowVersion {
     flowVersionId: string;
     organizationId: string;
@@ -11,6 +12,7 @@ export declare class FlowVersion {
     flow: Relation<unknown>;
     versionNumber: number;
     data: FlowGraph;
+    flowInterface: FlowInterfaceDTO | null;
     publishedAt: Date | null;
     createdByUserId: string;
     createdByUser: Relation<User>;

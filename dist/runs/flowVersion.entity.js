@@ -24,6 +24,7 @@ let FlowVersion = class FlowVersion {
     flow;
     versionNumber;
     data;
+    flowInterface;
     publishedAt;
     createdByUserId;
     createdByUser;
@@ -75,6 +76,16 @@ __decorate([
     Column({ type: 'jsonb', nullable: false }),
     __metadata("design:type", Object)
 ], FlowVersion.prototype, "data", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Typed I/O contract derived from the FlowInputTrigger on save; null for legacy/non-callable versions.',
+        type: 'object',
+        additionalProperties: true,
+        nullable: true,
+    }),
+    Column({ name: 'interface', type: 'jsonb', nullable: true }),
+    __metadata("design:type", Object)
+], FlowVersion.prototype, "flowInterface", void 0);
 __decorate([
     ApiProperty({ description: 'When this version was published; null for drafts', example: null, type: String, format: 'date-time', nullable: true }),
     Column({ type: 'timestamptz', nullable: true }),
