@@ -120,6 +120,19 @@ export class FlowRun {
   @Column({ type: 'text', nullable: true })
   targetVertexId!: string | null;
 
+  @ApiPropertyOptional({ description: 'Conversation session key for chat-triggered runs; null otherwise', type: String, nullable: true })
+  @Index()
+  @Column({ type: 'text', nullable: true })
+  sessionId!: string | null;
+
+  @ApiPropertyOptional({ description: 'Conversation this run belongs to; null for non-chat runs', type: String, format: 'uuid', nullable: true })
+  @Column({ type: 'uuid', nullable: true })
+  conversationId!: string | null;
+
+  @ApiPropertyOptional({ description: 'Interacting principal (external chatter); NOT a kineticflux user', type: String, nullable: true })
+  @Column({ type: 'text', nullable: true })
+  principalId!: string | null;
+
   @ApiProperty({ description: 'Input payload for the run', example: {}, type: 'object', additionalProperties: true })
   @Column({ type: 'jsonb', nullable: false, default: () => `'{}'` })
   inputs!: object;
