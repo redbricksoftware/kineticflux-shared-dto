@@ -9,6 +9,8 @@ export * from './connectors/index.js';
 export * from './cost/index.js';
 export * from './dashboard/index.js';
 export * from './runs/index.js';
+export * from './runs/flowInterface.dto.js';
+export * from './runs/flowResult.js';
 export * from './component-ai-metadata/index.js';
 export * from './components/index.js';
 export * from './secrets/index.js';
