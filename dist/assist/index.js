@@ -1,4 +1,5 @@
 export * from './assist-conversation.dto.js';
+export * from './assistUserConfig.dto.js';
 export * from './assist-fix.dto.js';
 export * from './assist-message.dto.js';
 export * from './assist-message-block.dto.js';
