@@ -17,15 +17,15 @@ export class NewConversationMessageDTO {
 
 export class ConversationWindowRequestDTO {
   @ApiProperty() @IsString() sessionId!: string;
-  @ApiProperty({ format: 'uuid' }) @IsUUID('loose') flowId!: string;
+  @ApiProperty({ format: 'uuid' }) @IsUUID() flowId!: string;
   @ApiProperty() @IsInt() @Min(1) n!: number;
   @ApiProperty({ enum: ['ASC', 'DESC'] }) @IsIn(['ASC', 'DESC']) order!: 'ASC' | 'DESC';
 }
 
 export class ConversationAppendRequestDTO {
   @ApiProperty() @IsString() sessionId!: string;
-  @ApiProperty({ format: 'uuid' }) @IsUUID('loose') flowId!: string;
-  @ApiProperty({ format: 'uuid' }) @IsUUID('loose') flowRunId!: string;
+  @ApiProperty({ format: 'uuid' }) @IsUUID() flowId!: string;
+  @ApiProperty({ format: 'uuid' }) @IsUUID() flowRunId!: string;
   @ApiProperty({ enum: ChannelKindENUM }) @IsEnum(ChannelKindENUM) channelKind!: ChannelKindENUM;
   @ApiProperty({ type: 'object', additionalProperties: true }) @IsObject() channelRef!: Record<string, unknown>;
   @ApiProperty({ type: [NewConversationMessageDTO] })
@@ -34,7 +34,7 @@ export class ConversationAppendRequestDTO {
 }
 
 export class ConversationSummaryRequestDTO {
-  @ApiProperty({ format: 'uuid' }) @IsUUID('loose') conversationId!: string;
+  @ApiProperty({ format: 'uuid' }) @IsUUID() conversationId!: string;
   @ApiProperty() @IsString() @MaxLength(100_000) summary!: string;
   @ApiProperty() @IsInt() @Min(0) summarizedThroughSeq!: number;
 }
