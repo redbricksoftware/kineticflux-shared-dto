@@ -1,6 +1,6 @@
 {
   "name": "@kineticflux/shared-dto",
-  "version": "0.0.127",
+  "version": "0.0.128",
   "description": "",
   "main": "dist/index.js",
   "exports": {
@@ -218,7 +218,8 @@
     "ipaddr.js": "^2.4.0",
     "reflect-metadata": "^0.2.2",
     "typeorm": "^1.0.0",
-    "uuid": "^14.0.0"
+    "uuid": "^14.0.0",
+    "zod": "^4.4.3"
   },
   "type": "module"
 }
