@@ -1,6 +1,6 @@
 {
   "name": "@kineticflux/shared-dto",
-  "version": "0.0.135",
+  "version": "0.0.136",
   "description": "",
   "main": "dist/index.js",
   "exports": {
@@ -36,6 +36,10 @@
     "./components/*": {
       "types": "./dist/components/*.d.ts",
       "default": "./dist/components/*.js"
+    },
+    "./conversations/*": {
+      "types": "./dist/conversations/*.d.ts",
+      "default": "./dist/conversations/*.js"
     },
     "./connectors/*": {
       "types": "./dist/connectors/*.d.ts",

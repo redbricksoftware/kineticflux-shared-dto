@@ -27,6 +27,9 @@ export declare class FlowRun {
     priorityTier: RunPriorityTierENUM;
     kind: FlowRunKindENUM;
     targetVertexId: string | null;
+    sessionId: string | null;
+    conversationId: string | null;
+    principalId: string | null;
     inputs: object;
     flowSnapshot: FlowGraph;
     result: object | null;

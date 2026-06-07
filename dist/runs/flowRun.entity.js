@@ -44,6 +44,9 @@ let FlowRun = class FlowRun {
     priorityTier;
     kind;
     targetVertexId;
+    sessionId;
+    conversationId;
+    principalId;
     inputs;
     // H5 perf: heavy jsonb columns are `select: false` so list/grid/bulk reads
     // never drag these off TOAST. A flowSnapshot alone can be hundreds of KB, so
@@ -186,6 +189,22 @@ __decorate([
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "targetVertexId", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Conversation session key for chat-triggered runs; null otherwise', type: String, nullable: true }),
+    Index(),
+    Column({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "sessionId", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Conversation this run belongs to; null for non-chat runs', type: String, format: 'uuid', nullable: true }),
+    Column({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "conversationId", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Interacting principal (external chatter); NOT a kineticflux user', type: String, nullable: true }),
+    Column({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "principalId", void 0);
 __decorate([
     ApiProperty({ description: 'Input payload for the run', example: {}, type: 'object', additionalProperties: true }),
     Column({ type: 'jsonb', nullable: false, default: () => `'{}'` }),
