@@ -49,7 +49,8 @@ export type ValidationError =
   // Flow-interface (typed I/O contract) declaration errors
   | { code: 'FLOW_INTERFACE_INVALID_FIELD_NAME'; nodeId: string; fieldName: string }
   | { code: 'FLOW_INTERFACE_DUPLICATE_FIELD'; nodeId: string; fieldName: string }
-  | { code: 'FLOW_INTERFACE_ENUM_MISSING_VALUES'; nodeId: string; fieldName: string };
+  | { code: 'FLOW_INTERFACE_ENUM_MISSING_VALUES'; nodeId: string; fieldName: string }
+  | { code: 'FLOW_INTERFACE_MULTIPLE_TRIGGERS'; nodeId: string };
 
 export interface SecretRefRow {
   secretRefId: string;

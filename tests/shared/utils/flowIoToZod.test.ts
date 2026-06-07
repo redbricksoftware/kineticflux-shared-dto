@@ -28,4 +28,68 @@ describe('flowIoFieldToZod', () => {
     const schema = flowInterfaceInputsToZod([f({ name: 'id', required: true })]);
     expect(schema.safeParse({}).success).toBe(false);
   });
+
+  // --- NUMBER tightened coercion ---
+  it('NUMBER rejects empty string', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.NUMBER })).safeParse('').success).toBe(false);
+  });
+  it('NUMBER rejects null', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.NUMBER })).safeParse(null).success).toBe(false);
+  });
+  it('NUMBER rejects array', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.NUMBER })).safeParse([]).success).toBe(false);
+  });
+  it('NUMBER rejects boolean true', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.NUMBER })).safeParse(true).success).toBe(false);
+  });
+
+  // --- STRING tightened coercion ---
+  it('STRING rejects object', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.STRING })).safeParse({ a: 1 }).success).toBe(false);
+  });
+  it('STRING rejects array', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.STRING })).safeParse([1]).success).toBe(false);
+  });
+  it('STRING rejects null', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.STRING })).safeParse(null).success).toBe(false);
+  });
+  it('STRING passes "hi" unchanged', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.STRING })).parse('hi')).toBe('hi');
+  });
+  it('STRING coerces number 5 to "5"', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.STRING })).parse(5)).toBe('5');
+  });
+  it('STRING coerces boolean true to "true"', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.STRING })).parse(true)).toBe('true');
+  });
+
+  // --- default applied THROUGH schema (prefault) ---
+  it('NUMBER default "99" (string) is parsed to number 99 via prefault', () => {
+    const result = flowInterfaceInputsToZod([f({ name: 'x', type: FlowIoTypeENUM.NUMBER, required: false, default: '99' })]).parse({});
+    expect(result).toEqual({ x: 99 });
+    expect(typeof result.x).toBe('number');
+  });
+
+  // --- ENUM bad default behavior with prefault ---
+  // .prefault(x) sets the fallback value and then parses it through the schema.
+  // An out-of-enum default ('zzz' not in ['a','b']) will fail the enum parse.
+  it('ENUM bad default "zzz" (not in enumValues) fails safeParse when field is absent', () => {
+    const schema = flowInterfaceInputsToZod([
+      f({ name: 'e', type: FlowIoTypeENUM.ENUM, required: false, default: 'zzz', enumValues: ['a', 'b'] }),
+    ]);
+    // .prefault('zzz') substitutes 'zzz' on absent, then parses through z.enum(['a','b']) — FAILS
+    expect(schema.safeParse({}).success).toBe(false);
+  });
+
+  // --- optional-absent passes for NUMBER and STRING ---
+  it('optional NUMBER absent resolves to undefined without error', () => {
+    const result = flowInterfaceInputsToZod([f({ name: 'n', type: FlowIoTypeENUM.NUMBER, required: false })]).safeParse({});
+    expect(result.success).toBe(true);
+    if (result.success) expect(result.data.n).toBeUndefined();
+  });
+  it('optional STRING absent resolves to undefined without error', () => {
+    const result = flowInterfaceInputsToZod([f({ name: 's', type: FlowIoTypeENUM.STRING, required: false })]).safeParse({});
+    expect(result.success).toBe(true);
+    if (result.success) expect(result.data.s).toBeUndefined();
+  });
 });

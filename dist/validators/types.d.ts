@@ -159,6 +159,9 @@ export type ValidationError = {
     code: 'FLOW_INTERFACE_ENUM_MISSING_VALUES';
     nodeId: string;
     fieldName: string;
+} | {
+    code: 'FLOW_INTERFACE_MULTIPLE_TRIGGERS';
+    nodeId: string;
 };
 export interface SecretRefRow {
     secretRefId: string;
