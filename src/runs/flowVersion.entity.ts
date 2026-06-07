@@ -13,6 +13,7 @@ import { User } from '../auth/user.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Flow, type FlowGraph } from './flow.entity.js';
+import type { FlowInterfaceDTO } from './flowInterface.dto.js';
 
 @Entity('flow_versions')
 @Unique(['flowId', 'versionNumber'])
@@ -56,6 +57,15 @@ export class FlowVersion {
   })
   @Column({ type: 'jsonb', nullable: false })
   data!: FlowGraph;
+
+  @ApiPropertyOptional({
+    description: 'Typed I/O contract derived from the FlowInputTrigger on save; null for legacy/non-callable versions.',
+    type: 'object',
+    additionalProperties: true,
+    nullable: true,
+  })
+  @Column({ name: 'interface', type: 'jsonb', nullable: true })
+  flowInterface!: FlowInterfaceDTO | null;
 
   @ApiProperty({ description: 'When this version was published; null for drafts', example: null, type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
