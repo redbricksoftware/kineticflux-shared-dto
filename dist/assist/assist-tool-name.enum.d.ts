@@ -26,5 +26,8 @@ export declare enum AssistToolNameENUM {
     RERUN_RUN = "rerun_run",
     CANCEL_RUN = "cancel_run",
     WAIT_FOR_RUN = "wait_for_run",
-    PROPOSE_FLOW_FIX = "propose_flow_fix"
+    PROPOSE_FLOW_FIX = "propose_flow_fix",
+    PUBLISH_FLOW = "publish_flow",
+    LIST_TRIGGERS = "list_triggers",
+    ADD_TRIGGER = "add_trigger"
 }

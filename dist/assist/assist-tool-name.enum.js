@@ -29,4 +29,7 @@ export var AssistToolNameENUM;
     AssistToolNameENUM["CANCEL_RUN"] = "cancel_run";
     AssistToolNameENUM["WAIT_FOR_RUN"] = "wait_for_run";
     AssistToolNameENUM["PROPOSE_FLOW_FIX"] = "propose_flow_fix";
+    AssistToolNameENUM["PUBLISH_FLOW"] = "publish_flow";
+    AssistToolNameENUM["LIST_TRIGGERS"] = "list_triggers";
+    AssistToolNameENUM["ADD_TRIGGER"] = "add_trigger";
 })(AssistToolNameENUM || (AssistToolNameENUM = {}));
