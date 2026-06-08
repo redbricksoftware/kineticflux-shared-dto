@@ -29,5 +29,6 @@ export declare enum AssistToolNameENUM {
     PROPOSE_FLOW_FIX = "propose_flow_fix",
     PUBLISH_FLOW = "publish_flow",
     LIST_TRIGGERS = "list_triggers",
-    ADD_TRIGGER = "add_trigger"
+    ADD_TRIGGER = "add_trigger",
+    GENERATE_FLOW = "generate_flow"
 }
