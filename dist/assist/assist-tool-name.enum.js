@@ -33,4 +33,5 @@ export var AssistToolNameENUM;
     AssistToolNameENUM["LIST_TRIGGERS"] = "list_triggers";
     AssistToolNameENUM["ADD_TRIGGER"] = "add_trigger";
     AssistToolNameENUM["GENERATE_FLOW"] = "generate_flow";
+    AssistToolNameENUM["CHECK_FLOW_READINESS"] = "check_flow_readiness";
 })(AssistToolNameENUM || (AssistToolNameENUM = {}));
