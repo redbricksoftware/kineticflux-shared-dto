@@ -34,4 +34,5 @@ export var AssistToolNameENUM;
     AssistToolNameENUM["ADD_TRIGGER"] = "add_trigger";
     AssistToolNameENUM["GENERATE_FLOW"] = "generate_flow";
     AssistToolNameENUM["CHECK_FLOW_READINESS"] = "check_flow_readiness";
+    AssistToolNameENUM["BEGIN_AUTONOMOUS_FIX"] = "begin_autonomous_fix";
 })(AssistToolNameENUM || (AssistToolNameENUM = {}));
