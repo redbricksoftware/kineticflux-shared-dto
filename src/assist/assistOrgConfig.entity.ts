@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, IsUrl, Length, MaxLength } from 'class-validator';
+import { IsEnum, IsInt, IsOptional, IsString, IsUrl, Length, Max, MaxLength, Min, ValidateIf } from 'class-validator';
 import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn, Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { AssistModeENUM } from '../shared/enums/assistMode.enum.js';
@@ -56,6 +56,24 @@ export class AssistOrgConfig {
   })
   @Column({ type: 'text', nullable: true })
   baseUrl!: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Per-org override for the max self-driven test runs in an autonomous fix loop (1..10). Null = platform default (3).',
+    example: 5,
+    type: Number,
+    nullable: true,
+  })
+  @Column({ type: 'int', nullable: true })
+  autonomyMaxSelfDrivenRuns!: number | null;
+
+  @ApiPropertyOptional({
+    description: 'Per-org override for the max wall-clock (ms) of an autonomous fix loop (30000..300000). Null = platform default (120000).',
+    example: 180000,
+    type: Number,
+    nullable: true,
+  })
+  @Column({ type: 'int', nullable: true })
+  autonomyMaxLoopWallClockMs!: number | null;
 
   @ApiPropertyOptional({
     description: 'User who last updated this config.',
@@ -132,6 +150,36 @@ export class UpdateAssistOrgConfigDTO {
   @MaxLength(500)
   @IsUrl({ require_protocol: true, protocols: ['http', 'https'], require_tld: false })
   baseUrl?: string;
+
+  @ApiPropertyOptional({
+    description: 'Max self-driven test runs in an autonomous fix loop (1..10). Omit to leave unchanged; send null to clear back to platform default.',
+    example: 5,
+    type: Number,
+    minimum: 1,
+    maximum: 10,
+    nullable: true,
+  })
+  @IsOptional()
+  @ValidateIf((_, v) => v !== null)
+  @IsInt()
+  @Min(1)
+  @Max(10)
+  autonomyMaxSelfDrivenRuns?: number | null;
+
+  @ApiPropertyOptional({
+    description: 'Max wall-clock (ms) of an autonomous fix loop (30000..300000). Omit to leave unchanged; send null to clear back to platform default.',
+    example: 180000,
+    type: Number,
+    minimum: 30000,
+    maximum: 300000,
+    nullable: true,
+  })
+  @IsOptional()
+  @ValidateIf((_, v) => v !== null)
+  @IsInt()
+  @Min(30000)
+  @Max(300000)
+  autonomyMaxLoopWallClockMs?: number | null;
 }
 
 export class AssistOrgConfigViewDTO {
@@ -183,4 +231,20 @@ export class AssistOrgConfigViewDTO {
     nullable: true,
   })
   baseUrl!: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Per-org autonomous-fix max test runs (null = platform default).',
+    example: 5,
+    type: Number,
+    nullable: true,
+  })
+  autonomyMaxSelfDrivenRuns!: number | null;
+
+  @ApiPropertyOptional({
+    description: 'Per-org autonomous-fix max loop wall-clock ms (null = platform default).',
+    example: 180000,
+    type: Number,
+    nullable: true,
+  })
+  autonomyMaxLoopWallClockMs!: number | null;
 }

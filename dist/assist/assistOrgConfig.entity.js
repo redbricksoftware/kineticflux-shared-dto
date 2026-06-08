@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, IsUrl, Length, MaxLength } from 'class-validator';
+import { IsEnum, IsInt, IsOptional, IsString, IsUrl, Length, Max, MaxLength, Min, ValidateIf } from 'class-validator';
 import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { AssistModeENUM } from '../shared/enums/assistMode.enum.js';
@@ -21,6 +21,8 @@ let AssistOrgConfig = class AssistOrgConfig {
     modelId;
     apiKeySecretRefId;
     baseUrl;
+    autonomyMaxSelfDrivenRuns;
+    autonomyMaxLoopWallClockMs;
     updatedByUserId;
     standardFields;
 };
@@ -81,6 +83,26 @@ __decorate([
 ], AssistOrgConfig.prototype, "baseUrl", void 0);
 __decorate([
     ApiPropertyOptional({
+        description: 'Per-org override for the max self-driven test runs in an autonomous fix loop (1..10). Null = platform default (3).',
+        example: 5,
+        type: Number,
+        nullable: true,
+    }),
+    Column({ type: 'int', nullable: true }),
+    __metadata("design:type", Object)
+], AssistOrgConfig.prototype, "autonomyMaxSelfDrivenRuns", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Per-org override for the max wall-clock (ms) of an autonomous fix loop (30000..300000). Null = platform default (120000).',
+        example: 180000,
+        type: Number,
+        nullable: true,
+    }),
+    Column({ type: 'int', nullable: true }),
+    __metadata("design:type", Object)
+], AssistOrgConfig.prototype, "autonomyMaxLoopWallClockMs", void 0);
+__decorate([
+    ApiPropertyOptional({
         description: 'User who last updated this config.',
         example: 'c1c1c1c1-2222-3333-4444-555555555555',
         type: String,
@@ -110,6 +132,8 @@ export class UpdateAssistOrgConfigDTO {
     modelId;
     apiKey;
     baseUrl;
+    autonomyMaxSelfDrivenRuns;
+    autonomyMaxLoopWallClockMs;
 }
 __decorate([
     ApiPropertyOptional({
@@ -171,6 +195,38 @@ __decorate([
     IsUrl({ require_protocol: true, protocols: ['http', 'https'], require_tld: false }),
     __metadata("design:type", String)
 ], UpdateAssistOrgConfigDTO.prototype, "baseUrl", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Max self-driven test runs in an autonomous fix loop (1..10). Omit to leave unchanged; send null to clear back to platform default.',
+        example: 5,
+        type: Number,
+        minimum: 1,
+        maximum: 10,
+        nullable: true,
+    }),
+    IsOptional(),
+    ValidateIf((_, v) => v !== null),
+    IsInt(),
+    Min(1),
+    Max(10),
+    __metadata("design:type", Object)
+], UpdateAssistOrgConfigDTO.prototype, "autonomyMaxSelfDrivenRuns", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Max wall-clock (ms) of an autonomous fix loop (30000..300000). Omit to leave unchanged; send null to clear back to platform default.',
+        example: 180000,
+        type: Number,
+        minimum: 30000,
+        maximum: 300000,
+        nullable: true,
+    }),
+    IsOptional(),
+    ValidateIf((_, v) => v !== null),
+    IsInt(),
+    Min(30000),
+    Max(300000),
+    __metadata("design:type", Object)
+], UpdateAssistOrgConfigDTO.prototype, "autonomyMaxLoopWallClockMs", void 0);
 export class AssistOrgConfigViewDTO {
     mode;
     provider;
@@ -178,6 +234,8 @@ export class AssistOrgConfigViewDTO {
     hasApiKey;
     updatedAt;
     baseUrl;
+    autonomyMaxSelfDrivenRuns;
+    autonomyMaxLoopWallClockMs;
 }
 __decorate([
     ApiProperty({
@@ -234,3 +292,21 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], AssistOrgConfigViewDTO.prototype, "baseUrl", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Per-org autonomous-fix max test runs (null = platform default).',
+        example: 5,
+        type: Number,
+        nullable: true,
+    }),
+    __metadata("design:type", Object)
+], AssistOrgConfigViewDTO.prototype, "autonomyMaxSelfDrivenRuns", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Per-org autonomous-fix max loop wall-clock ms (null = platform default).',
+        example: 180000,
+        type: Number,
+        nullable: true,
+    }),
+    __metadata("design:type", Object)
+], AssistOrgConfigViewDTO.prototype, "autonomyMaxLoopWallClockMs", void 0);

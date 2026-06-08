@@ -10,6 +10,8 @@ export declare class AssistOrgConfig {
     modelId: string;
     apiKeySecretRefId: string | null;
     baseUrl: string | null;
+    autonomyMaxSelfDrivenRuns: number | null;
+    autonomyMaxLoopWallClockMs: number | null;
     updatedByUserId: string | null;
     standardFields: StandardFields;
 }
@@ -25,6 +27,8 @@ export declare class UpdateAssistOrgConfigDTO {
     modelId?: string;
     apiKey?: string;
     baseUrl?: string;
+    autonomyMaxSelfDrivenRuns?: number | null;
+    autonomyMaxLoopWallClockMs?: number | null;
 }
 export declare class AssistOrgConfigViewDTO {
     mode: AssistModeENUM;
@@ -33,4 +37,6 @@ export declare class AssistOrgConfigViewDTO {
     hasApiKey: boolean;
     updatedAt: string | null;
     baseUrl: string | null;
+    autonomyMaxSelfDrivenRuns: number | null;
+    autonomyMaxLoopWallClockMs: number | null;
 }
