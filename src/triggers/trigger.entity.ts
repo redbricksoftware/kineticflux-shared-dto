@@ -188,6 +188,15 @@ export class Trigger {
   @Column({ type: 'timestamptz', nullable: true })
   lastTriggeredAt!: Date | null;
 
+  /**
+   * For kind === SCHEDULE only: the next instant this trigger is due to fire (UTC).
+   * The scheduler claims a fire by advancing this value inside the claim transaction
+   * — the advance IS the per-fire lease (exactly-once). Null for non-SCHEDULE triggers.
+   */
+  @ApiPropertyOptional({ description: 'Next scheduled fire time (UTC); SCHEDULE triggers only. Null otherwise.', type: String, format: 'date-time', nullable: true })
+  @Column({ type: 'timestamptz', nullable: true })
+  nextFireAt!: Date | null;
+
   @Column(() => StandardFields, { prefix: false })
   standardFields!: StandardFields;
 }

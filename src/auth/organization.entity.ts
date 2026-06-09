@@ -60,6 +60,10 @@ export class Organization {
   @Column({ type: 'int', nullable: false, default: 5 })
   runsMaxConcurrent!: number;
 
+  @ApiProperty({ description: "Minimum allowed interval (seconds) between scheduled flow runs for this org. Platform-admin controlled. Default 900 (15 min).", example: 900, type: Number })
+  @Column({ type: 'int', nullable: false, default: 900 })
+  runsMinScheduleIntervalSeconds!: number;
+
   @ApiProperty({
     enum: RunPriorityTierENUM,
     enumName: 'RunPriorityTierENUM',

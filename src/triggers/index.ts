@@ -6,6 +6,8 @@ export {
   TriggerWithSecretDTO,
   UpdateTriggerDTO,
   WebhookTriggerConfigDTO,
+  ScheduleTriggerConfigDTO,
+  ScheduleSpecDTO,
 } from './triggerCreate.dto.js';
 export {
   DEFAULT_WEBHOOK_TRIGGER_CONFIG,

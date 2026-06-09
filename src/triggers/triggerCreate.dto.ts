@@ -98,6 +98,54 @@ export class WebhookTriggerConfigDTO {
   captureBody?: boolean;
 }
 
+export class ScheduleSpecDTO {
+  @ApiProperty({ enum: ['minutes', 'hourly', 'daily', 'weekly', 'monthly'] })
+  @IsEnum({ minutes: 'minutes', hourly: 'hourly', daily: 'daily', weekly: 'weekly', monthly: 'monthly' } as Record<string, string>)
+  frequency!: 'minutes' | 'hourly' | 'daily' | 'weekly' | 'monthly';
+
+  @ApiPropertyOptional({ type: Number, example: 1 })
+  @IsOptional() @IsInt() @Min(1) @Max(1000)
+  interval?: number;
+
+  @ApiPropertyOptional({ type: String, example: '09:00' })
+  @IsOptional() @IsString() @Length(3, 5)
+  atTime?: string;
+
+  @ApiPropertyOptional({ type: [String], example: ['MON', 'TUE'] })
+  @IsOptional() @IsArray() @IsString({ each: true })
+  daysOfWeek?: string[];
+
+  @ApiPropertyOptional({ type: Number, example: 1 })
+  @IsOptional() @IsInt() @Min(1) @Max(31)
+  dayOfMonth?: number;
+}
+
+export class ScheduleTriggerConfigDTO {
+  @ApiPropertyOptional({ enum: ['structured', 'cron'], default: 'structured' })
+  @IsOptional() @IsString()
+  mode?: 'structured' | 'cron';
+
+  @ApiPropertyOptional({ type: ScheduleSpecDTO })
+  @IsOptional() @IsObject() @ValidateNested() @Type(() => ScheduleSpecDTO)
+  spec?: ScheduleSpecDTO;
+
+  @ApiPropertyOptional({ type: String, example: '0 9 * * *', description: 'Raw cron (power-user escape hatch). Required when mode === cron.' })
+  @IsOptional() @IsString() @Length(1, 256)
+  cron?: string;
+
+  @ApiPropertyOptional({ type: String, example: 'America/New_York', default: 'UTC' })
+  @IsOptional() @IsString() @Length(1, 64)
+  timezone?: string;
+
+  @ApiPropertyOptional({ enum: ['SKIP', 'ALLOW'], default: 'SKIP' })
+  @IsOptional() @IsString()
+  overlapPolicy?: 'SKIP' | 'ALLOW';
+
+  @ApiPropertyOptional({ enum: ['HIGH', 'DEFAULT', 'LOW'] })
+  @IsOptional() @IsString()
+  priorityTier?: 'HIGH' | 'DEFAULT' | 'LOW';
+}
+
 export class CreateTriggerDTO {
   @ApiProperty({
     description: 'In-flow vertex id (matches node.id in Flow.data).',
@@ -145,6 +193,11 @@ export class CreateTriggerDTO {
   @ValidateNested()
   @Type(() => WebhookTriggerConfigDTO)
   config?: WebhookTriggerConfigDTO;
+
+  @ApiPropertyOptional({ description: 'Schedule config (kind === SCHEDULE).', type: ScheduleTriggerConfigDTO })
+  @ValidateIf((o: CreateTriggerDTO) => o.kind === TriggerKindENUM.SCHEDULE)
+  @IsNotEmpty() @IsObject() @ValidateNested() @Type(() => ScheduleTriggerConfigDTO)
+  scheduleConfig?: ScheduleTriggerConfigDTO;
 }
 
 export class UpdateTriggerDTO {
@@ -194,6 +247,10 @@ export class UpdateTriggerDTO {
   @IsBoolean()
   @IsOptional()
   rotatePollingSecret?: boolean;
+
+  @ApiPropertyOptional({ description: 'Schedule config patch (kind === SCHEDULE).', type: ScheduleTriggerConfigDTO })
+  @IsOptional() @IsObject() @ValidateNested() @Type(() => ScheduleTriggerConfigDTO)
+  scheduleConfig?: ScheduleTriggerConfigDTO;
 }
 
 /**
