@@ -8,6 +8,7 @@ export declare class Organization {
     isActive: boolean;
     externalOrgId: string | null;
     runsMaxConcurrent: number;
+    runsMinScheduleIntervalSeconds: number;
     runsPriorityTier: RunPriorityTierENUM;
     assistMode: AssistModeENUM;
     /**

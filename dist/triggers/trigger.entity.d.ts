@@ -57,5 +57,11 @@ export declare class Trigger {
      * for any execution decision.
      */
     lastTriggeredAt: Date | null;
+    /**
+     * For kind === SCHEDULE only: the next instant this trigger is due to fire (UTC).
+     * The scheduler claims a fire by advancing this value inside the claim transaction
+     * — the advance IS the per-fire lease (exactly-once). Null for non-SCHEDULE triggers.
+     */
+    nextFireAt: Date | null;
     standardFields: StandardFields;
 }

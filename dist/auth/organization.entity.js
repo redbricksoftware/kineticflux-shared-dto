@@ -20,6 +20,7 @@ let Organization = class Organization {
     isActive;
     externalOrgId;
     runsMaxConcurrent;
+    runsMinScheduleIntervalSeconds;
     runsPriorityTier;
     assistMode;
     /**
@@ -92,6 +93,11 @@ __decorate([
     Column({ type: 'int', nullable: false, default: 5 }),
     __metadata("design:type", Number)
 ], Organization.prototype, "runsMaxConcurrent", void 0);
+__decorate([
+    ApiProperty({ description: "Minimum allowed interval (seconds) between scheduled flow runs for this org. Platform-admin controlled. Default 900 (15 min).", example: 900, type: Number }),
+    Column({ type: 'int', nullable: false, default: 900 }),
+    __metadata("design:type", Number)
+], Organization.prototype, "runsMinScheduleIntervalSeconds", void 0);
 __decorate([
     ApiProperty({
         enum: RunPriorityTierENUM,

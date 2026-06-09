@@ -122,12 +122,103 @@ __decorate([
     IsBoolean(),
     __metadata("design:type", Boolean)
 ], WebhookTriggerConfigDTO.prototype, "captureBody", void 0);
+export class ScheduleSpecDTO {
+    frequency;
+    interval;
+    atTime;
+    daysOfWeek;
+    dayOfMonth;
+}
+__decorate([
+    ApiProperty({ enum: ['minutes', 'hourly', 'daily', 'weekly', 'monthly'] }),
+    IsEnum({ minutes: 'minutes', hourly: 'hourly', daily: 'daily', weekly: 'weekly', monthly: 'monthly' }),
+    __metadata("design:type", String)
+], ScheduleSpecDTO.prototype, "frequency", void 0);
+__decorate([
+    ApiPropertyOptional({ type: Number, example: 1 }),
+    IsOptional(),
+    IsInt(),
+    Min(1),
+    Max(1000),
+    __metadata("design:type", Number)
+], ScheduleSpecDTO.prototype, "interval", void 0);
+__decorate([
+    ApiPropertyOptional({ type: String, example: '09:00' }),
+    IsOptional(),
+    IsString(),
+    Length(3, 5),
+    __metadata("design:type", String)
+], ScheduleSpecDTO.prototype, "atTime", void 0);
+__decorate([
+    ApiPropertyOptional({ type: [String], example: ['MON', 'TUE'] }),
+    IsOptional(),
+    IsArray(),
+    IsString({ each: true }),
+    __metadata("design:type", Array)
+], ScheduleSpecDTO.prototype, "daysOfWeek", void 0);
+__decorate([
+    ApiPropertyOptional({ type: Number, example: 1 }),
+    IsOptional(),
+    IsInt(),
+    Min(1),
+    Max(31),
+    __metadata("design:type", Number)
+], ScheduleSpecDTO.prototype, "dayOfMonth", void 0);
+export class ScheduleTriggerConfigDTO {
+    mode;
+    spec;
+    cron;
+    timezone;
+    overlapPolicy;
+    priorityTier;
+}
+__decorate([
+    ApiPropertyOptional({ enum: ['structured', 'cron'], default: 'structured' }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", String)
+], ScheduleTriggerConfigDTO.prototype, "mode", void 0);
+__decorate([
+    ApiPropertyOptional({ type: ScheduleSpecDTO }),
+    IsOptional(),
+    IsObject(),
+    ValidateNested(),
+    Type(() => ScheduleSpecDTO),
+    __metadata("design:type", ScheduleSpecDTO)
+], ScheduleTriggerConfigDTO.prototype, "spec", void 0);
+__decorate([
+    ApiPropertyOptional({ type: String, example: '0 9 * * *', description: 'Raw cron (power-user escape hatch). Required when mode === cron.' }),
+    IsOptional(),
+    IsString(),
+    Length(1, 256),
+    __metadata("design:type", String)
+], ScheduleTriggerConfigDTO.prototype, "cron", void 0);
+__decorate([
+    ApiPropertyOptional({ type: String, example: 'America/New_York', default: 'UTC' }),
+    IsOptional(),
+    IsString(),
+    Length(1, 64),
+    __metadata("design:type", String)
+], ScheduleTriggerConfigDTO.prototype, "timezone", void 0);
+__decorate([
+    ApiPropertyOptional({ enum: ['SKIP', 'ALLOW'], default: 'SKIP' }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", String)
+], ScheduleTriggerConfigDTO.prototype, "overlapPolicy", void 0);
+__decorate([
+    ApiPropertyOptional({ enum: ['HIGH', 'DEFAULT', 'LOW'] }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", String)
+], ScheduleTriggerConfigDTO.prototype, "priorityTier", void 0);
 export class CreateTriggerDTO {
     vertexId;
     name;
     kind;
     enabled;
     config;
+    scheduleConfig;
 }
 __decorate([
     ApiProperty({
@@ -181,12 +272,22 @@ __decorate([
     Type(() => WebhookTriggerConfigDTO),
     __metadata("design:type", WebhookTriggerConfigDTO)
 ], CreateTriggerDTO.prototype, "config", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Schedule config (kind === SCHEDULE).', type: ScheduleTriggerConfigDTO }),
+    ValidateIf((o) => o.kind === TriggerKindENUM.SCHEDULE),
+    IsNotEmpty(),
+    IsObject(),
+    ValidateNested(),
+    Type(() => ScheduleTriggerConfigDTO),
+    __metadata("design:type", ScheduleTriggerConfigDTO)
+], CreateTriggerDTO.prototype, "scheduleConfig", void 0);
 export class UpdateTriggerDTO {
     name;
     enabled;
     config;
     rotateSecret;
     rotatePollingSecret;
+    scheduleConfig;
 }
 __decorate([
     ApiPropertyOptional({
@@ -240,6 +341,14 @@ __decorate([
     IsOptional(),
     __metadata("design:type", Boolean)
 ], UpdateTriggerDTO.prototype, "rotatePollingSecret", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Schedule config patch (kind === SCHEDULE).', type: ScheduleTriggerConfigDTO }),
+    IsOptional(),
+    IsObject(),
+    ValidateNested(),
+    Type(() => ScheduleTriggerConfigDTO),
+    __metadata("design:type", ScheduleTriggerConfigDTO)
+], UpdateTriggerDTO.prototype, "scheduleConfig", void 0);
 /**
  * Response shape for `POST /organizations/:orgId/flows/:flowId/triggers` and
  * for `PATCH ... { rotateSecret: true }`. The `signingSecret` field is the

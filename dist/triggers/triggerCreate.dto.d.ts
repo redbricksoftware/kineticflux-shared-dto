@@ -14,12 +14,28 @@ export declare class WebhookTriggerConfigDTO {
     eventTypes?: string[];
     captureBody?: boolean;
 }
+export declare class ScheduleSpecDTO {
+    frequency: 'minutes' | 'hourly' | 'daily' | 'weekly' | 'monthly';
+    interval?: number;
+    atTime?: string;
+    daysOfWeek?: string[];
+    dayOfMonth?: number;
+}
+export declare class ScheduleTriggerConfigDTO {
+    mode?: 'structured' | 'cron';
+    spec?: ScheduleSpecDTO;
+    cron?: string;
+    timezone?: string;
+    overlapPolicy?: 'SKIP' | 'ALLOW';
+    priorityTier?: 'HIGH' | 'DEFAULT' | 'LOW';
+}
 export declare class CreateTriggerDTO {
     vertexId: string;
     name?: string;
     kind: TriggerKindENUM;
     enabled?: boolean;
     config?: WebhookTriggerConfigDTO;
+    scheduleConfig?: ScheduleTriggerConfigDTO;
 }
 export declare class UpdateTriggerDTO {
     name?: string;
@@ -27,6 +43,7 @@ export declare class UpdateTriggerDTO {
     config?: WebhookTriggerConfigDTO;
     rotateSecret?: boolean;
     rotatePollingSecret?: boolean;
+    scheduleConfig?: ScheduleTriggerConfigDTO;
 }
 /**
  * Response shape for `POST /organizations/:orgId/flows/:flowId/triggers` and

@@ -68,6 +68,12 @@ let Trigger = class Trigger {
      * for any execution decision.
      */
     lastTriggeredAt;
+    /**
+     * For kind === SCHEDULE only: the next instant this trigger is due to fire (UTC).
+     * The scheduler claims a fire by advancing this value inside the claim transaction
+     * — the advance IS the per-fire lease (exactly-once). Null for non-SCHEDULE triggers.
+     */
+    nextFireAt;
     standardFields;
 };
 __decorate([
@@ -216,6 +222,11 @@ __decorate([
     Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], Trigger.prototype, "lastTriggeredAt", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Next scheduled fire time (UTC); SCHEDULE triggers only. Null otherwise.', type: String, format: 'date-time', nullable: true }),
+    Column({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], Trigger.prototype, "nextFireAt", void 0);
 __decorate([
     Column(() => StandardFields, { prefix: false }),
     __metadata("design:type", StandardFields)
