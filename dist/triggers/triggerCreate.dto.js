@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsBoolean, IsEnum, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Max, Min, ValidateIf, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsEnum, IsIn, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Matches, Max, Min, ValidateIf, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 /**
@@ -122,6 +122,8 @@ __decorate([
     IsBoolean(),
     __metadata("design:type", Boolean)
 ], WebhookTriggerConfigDTO.prototype, "captureBody", void 0);
+const SCHEDULE_FREQUENCY_VALUES = ['minutes', 'hourly', 'daily', 'weekly', 'monthly'];
+const SCHEDULE_WEEKDAY_VALUES = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 export class ScheduleSpecDTO {
     frequency;
     interval;
@@ -130,8 +132,8 @@ export class ScheduleSpecDTO {
     dayOfMonth;
 }
 __decorate([
-    ApiProperty({ enum: ['minutes', 'hourly', 'daily', 'weekly', 'monthly'] }),
-    IsEnum({ minutes: 'minutes', hourly: 'hourly', daily: 'daily', weekly: 'weekly', monthly: 'monthly' }),
+    ApiProperty({ enum: SCHEDULE_FREQUENCY_VALUES }),
+    IsIn(SCHEDULE_FREQUENCY_VALUES),
     __metadata("design:type", String)
 ], ScheduleSpecDTO.prototype, "frequency", void 0);
 __decorate([
@@ -146,14 +148,14 @@ __decorate([
     ApiPropertyOptional({ type: String, example: '09:00' }),
     IsOptional(),
     IsString(),
-    Length(3, 5),
+    Matches(/^\d{1,2}:\d{2}$/),
     __metadata("design:type", String)
 ], ScheduleSpecDTO.prototype, "atTime", void 0);
 __decorate([
-    ApiPropertyOptional({ type: [String], example: ['MON', 'TUE'] }),
+    ApiPropertyOptional({ type: [String], enum: SCHEDULE_WEEKDAY_VALUES, isArray: true, example: ['MON', 'TUE'] }),
     IsOptional(),
     IsArray(),
-    IsString({ each: true }),
+    IsIn(SCHEDULE_WEEKDAY_VALUES, { each: true }),
     __metadata("design:type", Array)
 ], ScheduleSpecDTO.prototype, "daysOfWeek", void 0);
 __decorate([
@@ -175,7 +177,7 @@ export class ScheduleTriggerConfigDTO {
 __decorate([
     ApiPropertyOptional({ enum: ['structured', 'cron'], default: 'structured' }),
     IsOptional(),
-    IsString(),
+    IsIn(['structured', 'cron']),
     __metadata("design:type", String)
 ], ScheduleTriggerConfigDTO.prototype, "mode", void 0);
 __decorate([
@@ -203,13 +205,13 @@ __decorate([
 __decorate([
     ApiPropertyOptional({ enum: ['SKIP', 'ALLOW'], default: 'SKIP' }),
     IsOptional(),
-    IsString(),
+    IsIn(['SKIP', 'ALLOW']),
     __metadata("design:type", String)
 ], ScheduleTriggerConfigDTO.prototype, "overlapPolicy", void 0);
 __decorate([
     ApiPropertyOptional({ enum: ['HIGH', 'DEFAULT', 'LOW'] }),
     IsOptional(),
-    IsString(),
+    IsIn(['HIGH', 'DEFAULT', 'LOW']),
     __metadata("design:type", String)
 ], ScheduleTriggerConfigDTO.prototype, "priorityTier", void 0);
 export class CreateTriggerDTO {

@@ -8,4 +8,9 @@ describe('compileScheduleSpec', () => {
   it('monthly on the 1st at 06:00 -> "0 6 1 * *"', () => { expect(compileScheduleSpec({ frequency: 'monthly', dayOfMonth: 1, atTime: '06:00' }).cron).toBe('0 6 1 * *'); });
   it('rejects an out-of-range time', () => { expect(() => compileScheduleSpec({ frequency: 'daily', atTime: '25:00' } as ScheduleSpec)).toThrow(); });
   it('DEFAULT config is structured SKIP daily', () => { expect(DEFAULT_SCHEDULE_TRIGGER_CONFIG.overlapPolicy).toBe('SKIP'); expect(DEFAULT_SCHEDULE_TRIGGER_CONFIG.mode).toBe('structured'); });
+  it('weekly single day ["SUN"] at 09:00 -> "0 9 * * 0"', () => { expect(compileScheduleSpec({ frequency: 'weekly', atTime: '09:00', daysOfWeek: ['SUN'] }).cron).toBe('0 9 * * 0'); });
+  it('weekly unsorted ["FRI","MON"] at 09:00 -> "0 9 * * 1,5"', () => { expect(compileScheduleSpec({ frequency: 'weekly', atTime: '09:00', daysOfWeek: ['FRI', 'MON'] }).cron).toBe('0 9 * * 1,5'); });
+  it('daily with atTime omitted -> "0 0 * * *" (midnight default)', () => { expect(compileScheduleSpec({ frequency: 'daily' }).cron).toBe('0 0 * * *'); });
+  it('monthly with dayOfMonth omitted -> defaults to day 1', () => { expect(compileScheduleSpec({ frequency: 'monthly', atTime: '06:00' }).cron).toBe('0 6 1 * *'); });
+  it('DEFAULT spec compiles to DEFAULT cron', () => { expect(compileScheduleSpec(DEFAULT_SCHEDULE_TRIGGER_CONFIG.spec!).cron).toBe(DEFAULT_SCHEDULE_TRIGGER_CONFIG.cron); });
 });

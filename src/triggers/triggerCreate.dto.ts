@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsBoolean, IsEnum, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Max, Min, ValidateIf, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsEnum, IsIn, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Matches, Max, Min, ValidateIf, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 
@@ -98,9 +98,12 @@ export class WebhookTriggerConfigDTO {
   captureBody?: boolean;
 }
 
+const SCHEDULE_FREQUENCY_VALUES = ['minutes', 'hourly', 'daily', 'weekly', 'monthly'] as const;
+const SCHEDULE_WEEKDAY_VALUES = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'] as const;
+
 export class ScheduleSpecDTO {
-  @ApiProperty({ enum: ['minutes', 'hourly', 'daily', 'weekly', 'monthly'] })
-  @IsEnum({ minutes: 'minutes', hourly: 'hourly', daily: 'daily', weekly: 'weekly', monthly: 'monthly' } as Record<string, string>)
+  @ApiProperty({ enum: SCHEDULE_FREQUENCY_VALUES })
+  @IsIn(SCHEDULE_FREQUENCY_VALUES)
   frequency!: 'minutes' | 'hourly' | 'daily' | 'weekly' | 'monthly';
 
   @ApiPropertyOptional({ type: Number, example: 1 })
@@ -108,11 +111,11 @@ export class ScheduleSpecDTO {
   interval?: number;
 
   @ApiPropertyOptional({ type: String, example: '09:00' })
-  @IsOptional() @IsString() @Length(3, 5)
+  @IsOptional() @IsString() @Matches(/^\d{1,2}:\d{2}$/)
   atTime?: string;
 
-  @ApiPropertyOptional({ type: [String], example: ['MON', 'TUE'] })
-  @IsOptional() @IsArray() @IsString({ each: true })
+  @ApiPropertyOptional({ type: [String], enum: SCHEDULE_WEEKDAY_VALUES, isArray: true, example: ['MON', 'TUE'] })
+  @IsOptional() @IsArray() @IsIn(SCHEDULE_WEEKDAY_VALUES, { each: true })
   daysOfWeek?: string[];
 
   @ApiPropertyOptional({ type: Number, example: 1 })
@@ -122,7 +125,7 @@ export class ScheduleSpecDTO {
 
 export class ScheduleTriggerConfigDTO {
   @ApiPropertyOptional({ enum: ['structured', 'cron'], default: 'structured' })
-  @IsOptional() @IsString()
+  @IsOptional() @IsIn(['structured', 'cron'])
   mode?: 'structured' | 'cron';
 
   @ApiPropertyOptional({ type: ScheduleSpecDTO })
@@ -138,11 +141,11 @@ export class ScheduleTriggerConfigDTO {
   timezone?: string;
 
   @ApiPropertyOptional({ enum: ['SKIP', 'ALLOW'], default: 'SKIP' })
-  @IsOptional() @IsString()
+  @IsOptional() @IsIn(['SKIP', 'ALLOW'])
   overlapPolicy?: 'SKIP' | 'ALLOW';
 
   @ApiPropertyOptional({ enum: ['HIGH', 'DEFAULT', 'LOW'] })
-  @IsOptional() @IsString()
+  @IsOptional() @IsIn(['HIGH', 'DEFAULT', 'LOW'])
   priorityTier?: 'HIGH' | 'DEFAULT' | 'LOW';
 }
 
