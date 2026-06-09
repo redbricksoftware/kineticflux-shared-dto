@@ -12,3 +12,5 @@ export {
 } from './webhookTriggerConfig.js';
 export type { WebhookTriggerConfig } from './webhookTriggerConfig.js';
 export { WebhookRunStatusLinksDTO, WebhookRunStatusResponseDTO } from './webhookRunStatus.response.js';
+export { compileScheduleSpec, DEFAULT_SCHEDULE_TRIGGER_CONFIG } from './scheduleTriggerConfig.js';
+export type { ScheduleTriggerConfig, ScheduleSpec, ScheduleFrequency, Weekday, OverlapPolicy, SchedulePriorityTier } from './scheduleTriggerConfig.js';
