@@ -106,20 +106,27 @@ const CRON_FIELD = String.raw`(\*|(\*\/\d+)|\d+(-\d+)?(,\d+(-\d+)?)*)`;
 const CRON_REGEX = new RegExp(`^${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD}$`);
 
 /**
- * shared-dto-13-F1: Validate that a timezone string is a recognized IANA timezone
- * name. Uses Intl.supportedValuesOf('timeZone') which is available in Node ≥ 18.
+ * shared-dto-13-F1: Validate that a timezone string is accepted by the runtime's
+ * IANA timezone database.
+ *
+ * Uses an `Intl.DateTimeFormat` construction probe rather than
+ * `Intl.supportedValuesOf('timeZone')`. The enumeration API omits well-known
+ * IANA link aliases — 'UTC', 'GMT', 'Etc/UTC', etc. — on Node 22+, so a
+ * set-membership check would reject the field's documented default ('UTC').
+ * `Intl.DateTimeFormat` accepts all canonical zones AND all valid link aliases
+ * and throws a `RangeError` for anything the engine does not recognise, making
+ * it the correct runtime gate.
  */
 @ValidatorConstraint({ name: 'isIanaTimezone', async: false })
 class IsIanaTimezoneConstraint implements ValidatorConstraintInterface {
-  private static readonly ZONES: ReadonlySet<string> = new Set(
-    typeof Intl !== 'undefined' && typeof (Intl as unknown as Record<string, unknown>).supportedValuesOf === 'function'
-      ? (Intl as unknown as { supportedValuesOf(key: string): string[] }).supportedValuesOf('timeZone')
-      : [],
-  );
-
   validate(value: unknown, _args: ValidationArguments): boolean {
-    if (typeof value !== 'string') return false;
-    return IsIanaTimezoneConstraint.ZONES.has(value);
+    if (typeof value !== 'string' || value.length === 0) return false;
+    try {
+      new Intl.DateTimeFormat('en-US', { timeZone: value });
+      return true;
+    } catch {
+      return false; // RangeError: invalid time zone
+    }
   }
   defaultMessage(_args: ValidationArguments): string {
     return 'timezone must be a valid IANA timezone name (e.g. "America/New_York", "UTC")';

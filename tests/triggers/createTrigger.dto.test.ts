@@ -1,11 +1,15 @@
 import 'reflect-metadata';
 import { validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CreateTriggerDTO } from '../../src/triggers/triggerCreate.dto.js';
+import { CreateTriggerDTO, ScheduleTriggerConfigDTO } from '../../src/triggers/triggerCreate.dto.js';
 import { TriggerKindENUM } from '../../src/shared/enums/trigger.enum.js';
 
 function validate(payload: Record<string, unknown>) {
   return validateSync(plainToInstance(CreateTriggerDTO, payload));
+}
+
+function validateScheduleConfig(payload: Record<string, unknown>) {
+  return validateSync(plainToInstance(ScheduleTriggerConfigDTO, payload));
 }
 
 describe('CreateTriggerDTO — config conditional requirement (N14)', () => {
@@ -47,5 +51,64 @@ describe('CreateTriggerDTO — config conditional requirement (N14)', () => {
   it('MANUAL kind without config passes validation', () => {
     const errors = validate({ vertexId: 'v1', kind: TriggerKindENUM.MANUAL });
     expect(errors).toHaveLength(0);
+  });
+});
+
+// shared-dto-13-F1: ScheduleTriggerConfigDTO timezone + cron validation.
+// Previously zero test coverage; the IsIanaTimezoneConstraint defect (UTC rejected)
+// would have been caught immediately had these cases existed.
+describe('ScheduleTriggerConfigDTO — timezone validation (shared-dto-13-F1)', () => {
+  it.each(['UTC', 'GMT', 'Etc/UTC', 'America/New_York', 'Europe/London', 'Asia/Tokyo'])(
+    'accepts valid timezone: %s',
+    (tz) => {
+      const errors = validateScheduleConfig({ mode: 'structured', timezone: tz });
+      expect(errors.filter((e) => e.property === 'timezone')).toHaveLength(0);
+    },
+  );
+
+  it.each(['Not/AZone', 'Mars/Phobos', 'INVALID', 'UTC+99'])(
+    'rejects invalid timezone: %s',
+    (tz) => {
+      const errors = validateScheduleConfig({ mode: 'structured', timezone: tz });
+      const tzErrors = errors.filter((e) => e.property === 'timezone');
+      expect(tzErrors.length).toBeGreaterThan(0);
+      expect(Object.keys(tzErrors[0]?.constraints ?? {})).toContain('isIanaTimezone');
+    },
+  );
+
+  it('accepts omitted timezone (optional)', () => {
+    const errors = validateScheduleConfig({ mode: 'structured' });
+    expect(errors.filter((e) => e.property === 'timezone')).toHaveLength(0);
+  });
+});
+
+describe('ScheduleTriggerConfigDTO — cron validation (shared-dto-13-F1)', () => {
+  it.each(['0 9 * * *', '*/5 * * * *', '0 0 1 1 *', '30 6 * * 1,5'])(
+    'accepts valid cron expression: %s',
+    (cron) => {
+      const errors = validateScheduleConfig({ mode: 'cron', cron });
+      expect(errors.filter((e) => e.property === 'cron')).toHaveLength(0);
+    },
+  );
+
+  it('requires cron when mode === cron (isNotEmpty)', () => {
+    const errors = validateScheduleConfig({ mode: 'cron' });
+    const cronErrors = errors.filter((e) => e.property === 'cron');
+    expect(cronErrors.length).toBeGreaterThan(0);
+    expect(Object.keys(cronErrors[0]?.constraints ?? {})).toContain('isNotEmpty');
+  });
+
+  it.each(['not a cron', '* * * *', 'every day', '0 9 * * * *'])(
+    'rejects malformed cron: %s',
+    (cron) => {
+      const errors = validateScheduleConfig({ mode: 'cron', cron });
+      const cronErrors = errors.filter((e) => e.property === 'cron');
+      expect(cronErrors.length).toBeGreaterThan(0);
+    },
+  );
+
+  it('accepts omitted cron when mode !== cron (optional)', () => {
+    const errors = validateScheduleConfig({ mode: 'structured' });
+    expect(errors.filter((e) => e.property === 'cron')).toHaveLength(0);
   });
 });

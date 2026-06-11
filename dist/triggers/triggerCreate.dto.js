@@ -7,7 +7,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-var IsIanaTimezoneConstraint_1;
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsArray, IsBoolean, IsEnum, IsIn, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Matches, Max, Min, Validate, ValidateIf, ValidateNested, ValidatorConstraint } from 'class-validator';
 import { Type } from 'class-transformer';
@@ -130,24 +129,34 @@ __decorate([
 const CRON_FIELD = String.raw `(\*|(\*\/\d+)|\d+(-\d+)?(,\d+(-\d+)?)*)`;
 const CRON_REGEX = new RegExp(`^${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD}$`);
 /**
- * shared-dto-13-F1: Validate that a timezone string is a recognized IANA timezone
- * name. Uses Intl.supportedValuesOf('timeZone') which is available in Node ≥ 18.
+ * shared-dto-13-F1: Validate that a timezone string is accepted by the runtime's
+ * IANA timezone database.
+ *
+ * Uses an `Intl.DateTimeFormat` construction probe rather than
+ * `Intl.supportedValuesOf('timeZone')`. The enumeration API omits well-known
+ * IANA link aliases — 'UTC', 'GMT', 'Etc/UTC', etc. — on Node 22+, so a
+ * set-membership check would reject the field's documented default ('UTC').
+ * `Intl.DateTimeFormat` accepts all canonical zones AND all valid link aliases
+ * and throws a `RangeError` for anything the engine does not recognise, making
+ * it the correct runtime gate.
  */
 let IsIanaTimezoneConstraint = class IsIanaTimezoneConstraint {
-    static { IsIanaTimezoneConstraint_1 = this; }
-    static ZONES = new Set(typeof Intl !== 'undefined' && typeof Intl.supportedValuesOf === 'function'
-        ? Intl.supportedValuesOf('timeZone')
-        : []);
     validate(value, _args) {
-        if (typeof value !== 'string')
+        if (typeof value !== 'string' || value.length === 0)
             return false;
-        return IsIanaTimezoneConstraint_1.ZONES.has(value);
+        try {
+            new Intl.DateTimeFormat('en-US', { timeZone: value });
+            return true;
+        }
+        catch {
+            return false; // RangeError: invalid time zone
+        }
     }
     defaultMessage(_args) {
         return 'timezone must be a valid IANA timezone name (e.g. "America/New_York", "UTC")';
     }
 };
-IsIanaTimezoneConstraint = IsIanaTimezoneConstraint_1 = __decorate([
+IsIanaTimezoneConstraint = __decorate([
     ValidatorConstraint({ name: 'isIanaTimezone', async: false })
 ], IsIanaTimezoneConstraint);
 const SCHEDULE_FREQUENCY_VALUES = ['minutes', 'hourly', 'daily', 'weekly', 'monthly'];
