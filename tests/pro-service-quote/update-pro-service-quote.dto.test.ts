@@ -2,6 +2,7 @@ import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { UpdateProServiceQuoteDTO } from '../../src/pro-service-quote/dto/update-pro-service-quote.dto.js';
 import { UpdateProServiceQuoteSettingsDTO } from '../../src/pro-service-quote/dto/update-settings.dto.js';
+import { UpdateOrgProServiceConfigDTO } from '../../src/pro-service-quote/dto/update-org-pro-service-config.dto.js';
 
 describe('UpdateProServiceQuoteDTO — notes length caps', () => {
   const LIMIT = 10000;
@@ -52,6 +53,30 @@ describe('UpdateProServiceQuoteDTO — notes length caps', () => {
       const fieldErrors = errors.filter((e) => e.property === 'orgNotes');
       expect(fieldErrors).toHaveLength(0);
     });
+  });
+});
+
+// shared-dto-08-F1: @IsNumberString({ no_symbols: true }) rejected decimals like '99.99'
+// because it treats the decimal point as a symbol. But the DB column is numeric(10,2).
+describe('UpdateOrgProServiceConfigDTO — rate decimal acceptance (shared-dto-08-F1)', () => {
+  function validate(payload: Record<string, unknown>) {
+    return validateSync(plainToInstance(UpdateOrgProServiceConfigDTO, payload));
+  }
+
+  it.each(['99.99', '150.50', '0.01', '1234.56', '100'])('accepts valid rate: %s', (rate) => {
+    const errors = validate({ rateLowPerHour: rate, rateHighPerHour: rate });
+    expect(errors.filter((e) => e.property === 'rateLowPerHour')).toHaveLength(0);
+    expect(errors.filter((e) => e.property === 'rateHighPerHour')).toHaveLength(0);
+  });
+
+  it.each(['-10', '1.234', 'abc', '1.2.3'])('rejects invalid rate: %s', (rate) => {
+    const errors = validate({ rateLowPerHour: rate });
+    expect(errors.filter((e) => e.property === 'rateLowPerHour').length).toBeGreaterThan(0);
+  });
+
+  it('passes when both rate fields are omitted (optional)', () => {
+    const errors = validate({});
+    expect(errors).toHaveLength(0);
   });
 });
 

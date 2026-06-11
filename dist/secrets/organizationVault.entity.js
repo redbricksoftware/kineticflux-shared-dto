@@ -7,7 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude } from 'class-transformer';
 import { Column, Entity, JoinColumn, OneToOne, Unique, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
@@ -17,12 +18,21 @@ let OrganizationVault = class OrganizationVault {
     orgVaultId;
     organizationId;
     organization;
+    // shared-dto-10-F1: transitKeyName is a crypto internal — mirrors SecretRef's
+    // @Exclude()/@ApiHideProperty() discipline to prevent it from leaking into API
+    // responses or the OpenAPI schema when the global ClassSerializerInterceptor runs.
     transitKeyName;
     kekVersion;
     status;
+    // shared-dto-10-F1: canaryCiphertext is a crypto internal — never expose in API
+    // responses or the OpenAPI schema.
     canaryCiphertext;
     canaryExpected;
+    // shared-dto-10-F1: vaultEntityId is a crypto internal — never expose in API
+    // responses or the OpenAPI schema.
     vaultEntityId;
+    // shared-dto-10-F1: pendingCanaryCiphertext is a crypto internal — never expose in
+    // API responses or the OpenAPI schema.
     pendingCanaryCiphertext;
     pendingKekVersion;
     rotatedAt;
@@ -62,11 +72,8 @@ __decorate([
     __metadata("design:type", Object)
 ], OrganizationVault.prototype, "organization", void 0);
 __decorate([
-    ApiProperty({
-        description: 'The per-org Vault Transit key name, e.g. "org-kek-<organizationId>". Created once at initialize; never changes for the life of the org.',
-        example: 'org-kek-11111111-2222-3333-4444-555555555555',
-        type: String,
-    }),
+    ApiHideProperty(),
+    Exclude(),
     Column({ type: 'text', nullable: false }),
     __metadata("design:type", String)
 ], OrganizationVault.prototype, "transitKeyName", void 0);
@@ -98,12 +105,8 @@ __decorate([
     __metadata("design:type", String)
 ], OrganizationVault.prototype, "status", void 0);
 __decorate([
-    ApiPropertyOptional({
-        description: 'Canary ciphertext: AES-256-GCM-encrypted under K_derived at initialization. Used by /verify-token to prove a supplied T_org derives to the expected K_derived. Stored as base64( nonce || ct || tag ).',
-        example: 'base64encodedciphertexthere==',
-        type: String,
-        nullable: true,
-    }),
+    ApiHideProperty(),
+    Exclude(),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", String)
 ], OrganizationVault.prototype, "canaryCiphertext", void 0);
@@ -118,22 +121,14 @@ __decorate([
     __metadata("design:type", String)
 ], OrganizationVault.prototype, "canaryExpected", void 0);
 __decorate([
-    ApiPropertyOptional({
-        description: 'Vault entity ID created at initialize for entity-templated policies.',
-        example: 'vault-entity-id-here',
-        type: String,
-        nullable: true,
-    }),
+    ApiHideProperty(),
+    Exclude(),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", String)
 ], OrganizationVault.prototype, "vaultEntityId", void 0);
 __decorate([
-    ApiPropertyOptional({
-        description: 'Pending canary ciphertext set at rotation start. Lets /resume-rotation verify a supplied newToken matches the original rotation attempt K_derived_new. Cleared on completion.',
-        example: 'base64encodedpendingciphertexthere==',
-        type: String,
-        nullable: true,
-    }),
+    ApiHideProperty(),
+    Exclude(),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", String)
 ], OrganizationVault.prototype, "pendingCanaryCiphertext", void 0);

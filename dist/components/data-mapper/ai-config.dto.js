@@ -9,7 +9,30 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsIn, IsNumber, IsOptional, IsString, Max, MaxLength, Min, ValidateIf } from 'class-validator';
+import { IsNumber, IsOptional, IsString, Max, MaxLength, Min, ValidatorConstraint, Validate } from 'class-validator';
+/**
+ * shared-dto-03-F1: The previous dual-@ValidateIf pattern was broken — class-validator
+ * AND-combines every @ValidateIf on a property, so `bindings !== 'wholePayload'` AND
+ * `bindings === 'wholePayload'` can never both be true, making the AND always false and
+ * skipping ALL validators. Replaced with a single custom constraint that validates both
+ * branches correctly.
+ */
+let IsBindingsConstraint = class IsBindingsConstraint {
+    validate(value, _args) {
+        if (value === 'wholePayload')
+            return true;
+        if (Array.isArray(value) && value.every((v) => typeof v === 'string'))
+            return true;
+        return false;
+    }
+    defaultMessage(_args) {
+        return "bindings must be the literal 'wholePayload' or an array of field-path strings";
+    }
+};
+IsBindingsConstraint = __decorate([
+    ValidatorConstraint({ name: 'isBindings', async: false })
+], IsBindingsConstraint);
+export { IsBindingsConstraint };
 export class AiConfigDTO {
     prompt;
     /**
@@ -31,11 +54,7 @@ __decorate([
         oneOf: [{ type: 'string', enum: ['wholePayload'] }, { type: 'array', items: { type: 'string' } }],
         description: "'wholePayload' or an array of field paths to include in the AI context",
     }),
-    ValidateIf((o) => o.bindings !== 'wholePayload'),
-    IsArray(),
-    IsString({ each: true }),
-    ValidateIf((o) => o.bindings === 'wholePayload'),
-    IsIn(['wholePayload']),
+    Validate(IsBindingsConstraint),
     __metadata("design:type", Object)
 ], AiConfigDTO.prototype, "bindings", void 0);
 __decorate([

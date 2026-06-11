@@ -10,8 +10,12 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty } from '@nestjs/swagger';
 import { IsISO8601, IsObject, IsOptional, IsString, IsUUID, Matches, MaxLength } from 'class-validator';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
-// Matches KFEventEmitterV2's permissive regex: 2–3 dotted lowercase segments.
-const EVENT_NAME_REGEX = /^[a-z][a-z_]*(?:\.[a-z][a-z_]*){1,2}$/;
+// shared-dto-08-F2: The old regex /^[a-z][a-z_]*(?:\.[a-z][a-z_]*){1,2}$/ rejected
+// camelCase segments, but the real KFEventEmitterV2 event names are camelCase:
+// flow.hardDeleted, connectorInstance.created, run.timedOut, user.platformRole.granted,
+// platform.externalOrgId.updated, etc. Updated to allow [A-Za-z0-9_] within segments
+// (lowercase leading char per convention) so svc's actual emitted names all pass.
+const EVENT_NAME_REGEX = /^[a-z][A-Za-z0-9_]*(?:\.[a-z][A-Za-z0-9_]*){1,2}$/;
 export class InternalPlatformEventPostBodyDTO {
     eventName;
     organizationId;

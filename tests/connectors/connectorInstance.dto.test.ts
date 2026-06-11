@@ -29,24 +29,28 @@ describe('CreateConnectorInstanceDTO', () => {
   });
 
   // M21: lastTestStatus and lastTestedAt are server-managed; removed from create DTO.
-  it('M21: does not declare lastTestStatus or lastTestedAt — server-managed fields are absent from the create DTO', () => {
-    // With excludeExtraneousValues:true, class-transformer strips any property
-    // that lacks @Expose() or is not declared on the class. Confirming both
-    // server-managed fields are stripped proves they are no longer declared.
-    const dto = plainToInstance(
-      CreateConnectorInstanceDTO,
-      {
-        connectorId: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
-        name: 'Test Instance',
-        environment: ConnectorEnvironmentENUM.SANDBOX,
-        lastTestStatus: CredentialTestStatusENUM.VERIFIED,
-        lastTestedAt: '2026-05-17T20:00:00.000Z',
-      },
-      { excludeExtraneousValues: true },
+  // shared-dto-14-F1: The previous test used excludeExtraneousValues:true which strips
+  // ALL properties because CreateConnectorInstanceDTO has no @Expose() decorators —
+  // making the assertion trivially true even if those fields WERE re-added.
+  // Replaced with whitelist:true / forbidNonWhitelisted:true which rejects any
+  // property not declared on the DTO class, regardless of @Expose() presence.
+  it('M21: server-managed fields lastTestStatus and lastTestedAt produce a whitelist violation on CreateConnectorInstanceDTO', () => {
+    const dto = plainToInstance(CreateConnectorInstanceDTO, {
+      connectorId: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
+      name: 'Test Instance',
+      environment: ConnectorEnvironmentENUM.SANDBOX,
+      lastTestStatus: CredentialTestStatusENUM.VERIFIED,
+      lastTestedAt: '2026-05-17T20:00:00.000Z',
+    });
+    const errors = validateSync(dto, { whitelist: true, forbidNonWhitelisted: true });
+    const serverManagedErrors = errors.filter(
+      (e) => e.property === 'lastTestStatus' || e.property === 'lastTestedAt',
     );
-    // Server-managed fields must not be present on the stripped DTO.
-    expect(Object.prototype.hasOwnProperty.call(dto, 'lastTestStatus')).toBe(false);
-    expect(Object.prototype.hasOwnProperty.call(dto, 'lastTestedAt')).toBe(false);
+    // Each undeclared server-managed field should produce a whitelistValidation error.
+    expect(serverManagedErrors.length).toBeGreaterThan(0);
+    for (const err of serverManagedErrors) {
+      expect(Object.keys(err.constraints ?? {})).toContain('whitelistValidation');
+    }
   });
 });
 

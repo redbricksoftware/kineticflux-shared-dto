@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsBoolean, IsEnum, IsIn, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Matches, Max, Min, ValidateIf, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, IsEnum, IsIn, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Matches, Max, Min, Validate, ValidateIf, ValidateNested, ValidationArguments, ValidatorConstraint, ValidatorConstraintInterface } from 'class-validator';
 import { Type } from 'class-transformer';
 import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 
@@ -98,6 +98,34 @@ export class WebhookTriggerConfigDTO {
   captureBody?: boolean;
 }
 
+// shared-dto-13-F1: Basic 5-part standard cron pattern. Accepts each field as:
+// *  /n  n  n-m  n,m  or combinations thereof. Rejects obviously non-cron strings.
+// Full semantic validation (e.g. "day 99") requires a runtime library — this is
+// the DTO-layer format guard.
+const CRON_FIELD = String.raw`(\*|(\*\/\d+)|\d+(-\d+)?(,\d+(-\d+)?)*)`;
+const CRON_REGEX = new RegExp(`^${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD}$`);
+
+/**
+ * shared-dto-13-F1: Validate that a timezone string is a recognized IANA timezone
+ * name. Uses Intl.supportedValuesOf('timeZone') which is available in Node ≥ 18.
+ */
+@ValidatorConstraint({ name: 'isIanaTimezone', async: false })
+class IsIanaTimezoneConstraint implements ValidatorConstraintInterface {
+  private static readonly ZONES: ReadonlySet<string> = new Set(
+    typeof Intl !== 'undefined' && typeof (Intl as unknown as Record<string, unknown>).supportedValuesOf === 'function'
+      ? (Intl as unknown as { supportedValuesOf(key: string): string[] }).supportedValuesOf('timeZone')
+      : [],
+  );
+
+  validate(value: unknown, _args: ValidationArguments): boolean {
+    if (typeof value !== 'string') return false;
+    return IsIanaTimezoneConstraint.ZONES.has(value);
+  }
+  defaultMessage(_args: ValidationArguments): string {
+    return 'timezone must be a valid IANA timezone name (e.g. "America/New_York", "UTC")';
+  }
+}
+
 const SCHEDULE_FREQUENCY_VALUES = ['minutes', 'hourly', 'daily', 'weekly', 'monthly'] as const;
 const SCHEDULE_WEEKDAY_VALUES = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'] as const;
 
@@ -132,12 +160,21 @@ export class ScheduleTriggerConfigDTO {
   @IsOptional() @IsObject() @ValidateNested() @Type(() => ScheduleSpecDTO)
   spec?: ScheduleSpecDTO;
 
+  // shared-dto-13-F1: cron is required (non-empty) when mode === 'cron', and must
+  // match the 5-part standard cron format. @IsOptional() still applies when mode
+  // !== 'cron' so the field can be omitted for structured schedules.
   @ApiPropertyOptional({ type: String, example: '0 9 * * *', description: 'Raw cron (power-user escape hatch). Required when mode === cron.' })
-  @IsOptional() @IsString() @Length(1, 256)
+  @ValidateIf((o: ScheduleTriggerConfigDTO) => o.mode === 'cron')
+  @IsNotEmpty({ message: 'cron is required when mode is cron' })
+  @IsString()
+  @Length(1, 256)
+  @Matches(CRON_REGEX, { message: 'cron must be a valid 5-part cron expression (e.g. "0 9 * * *")' })
   cron?: string;
 
+  // shared-dto-13-F1: timezone must be a recognized IANA timezone name.
   @ApiPropertyOptional({ type: String, example: 'America/New_York', default: 'UTC' })
-  @IsOptional() @IsString() @Length(1, 64)
+  @IsOptional()
+  @Validate(IsIanaTimezoneConstraint)
   timezone?: string;
 
   @ApiPropertyOptional({ enum: ['SKIP', 'ALLOW'], default: 'SKIP' })

@@ -7,6 +7,43 @@ const VALID_BASE = {
   occurredAt: new Date().toISOString(),
 };
 
+function validateEvent(eventName: string) {
+  const dto = plainToInstance(InternalPlatformEventPostBodyDTO, {
+    eventName,
+    payload: { ok: true },
+    occurredAt: new Date().toISOString(),
+  });
+  return validateSync(dto).filter((e) => e.property === 'eventName');
+}
+
+// shared-dto-08-F2: EVENT_NAME_REGEX was /^[a-z][a-z_]*(?:\.[a-z][a-z_]*){1,2}$/ which
+// rejected the platform's own camelCase event names. Now allows [A-Za-z0-9_] per segment.
+describe('InternalPlatformEventPostBodyDTO — eventName regex (shared-dto-08-F2)', () => {
+  it.each([
+    'token.budget.exceeded',
+    'flow.hardDeleted',
+    'connectorInstance.created',
+    'run.timedOut',
+    'user.platformRole.granted',
+    'platform.externalOrgId.updated',
+    'eval.run.completed',
+  ])('accepts camelCase/dotted name: %s', (name) => {
+    expect(validateEvent(name)).toHaveLength(0);
+  });
+
+  it.each([
+    '',
+    'noSegment',
+    'UPPERCASE.segment',
+    '1starts.with.digit',
+    'too.many.dotted.segments',
+    '.leading.dot',
+    'trailing.dot.',
+  ])('rejects invalid name: %s', (name) => {
+    expect(validateEvent(name).length).toBeGreaterThan(0);
+  });
+});
+
 describe('InternalPlatformEventPostBodyDTO — payload JSON size cap', () => {
   const LIMIT_BYTES = 64 * 1024;
 

@@ -1,4 +1,5 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude } from 'class-transformer';
 import {
   Column,
   Entity,
@@ -40,12 +41,11 @@ export class OrganizationVault {
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
   organization!: Relation<Organization>;
 
-  @ApiProperty({
-    description:
-      'The per-org Vault Transit key name, e.g. "org-kek-<organizationId>". Created once at initialize; never changes for the life of the org.',
-    example: 'org-kek-11111111-2222-3333-4444-555555555555',
-    type: String,
-  })
+  // shared-dto-10-F1: transitKeyName is a crypto internal — mirrors SecretRef's
+  // @Exclude()/@ApiHideProperty() discipline to prevent it from leaking into API
+  // responses or the OpenAPI schema when the global ClassSerializerInterceptor runs.
+  @ApiHideProperty()
+  @Exclude()
   @Column({ type: 'text', nullable: false })
   transitKeyName!: string;
 
@@ -75,13 +75,10 @@ export class OrganizationVault {
   })
   status!: OrgVaultStatusENUM;
 
-  @ApiPropertyOptional({
-    description:
-      'Canary ciphertext: AES-256-GCM-encrypted under K_derived at initialization. Used by /verify-token to prove a supplied T_org derives to the expected K_derived. Stored as base64( nonce || ct || tag ).',
-    example: 'base64encodedciphertexthere==',
-    type: String,
-    nullable: true,
-  })
+  // shared-dto-10-F1: canaryCiphertext is a crypto internal — never expose in API
+  // responses or the OpenAPI schema.
+  @ApiHideProperty()
+  @Exclude()
   @Column({ type: 'text', nullable: true })
   canaryCiphertext?: string;
 
@@ -95,22 +92,17 @@ export class OrganizationVault {
   @Column({ type: 'text', nullable: false, default: 'kf-canary-v1' })
   canaryExpected!: string;
 
-  @ApiPropertyOptional({
-    description: 'Vault entity ID created at initialize for entity-templated policies.',
-    example: 'vault-entity-id-here',
-    type: String,
-    nullable: true,
-  })
+  // shared-dto-10-F1: vaultEntityId is a crypto internal — never expose in API
+  // responses or the OpenAPI schema.
+  @ApiHideProperty()
+  @Exclude()
   @Column({ type: 'text', nullable: true })
   vaultEntityId?: string;
 
-  @ApiPropertyOptional({
-    description:
-      'Pending canary ciphertext set at rotation start. Lets /resume-rotation verify a supplied newToken matches the original rotation attempt K_derived_new. Cleared on completion.',
-    example: 'base64encodedpendingciphertexthere==',
-    type: String,
-    nullable: true,
-  })
+  // shared-dto-10-F1: pendingCanaryCiphertext is a crypto internal — never expose in
+  // API responses or the OpenAPI schema.
+  @ApiHideProperty()
+  @Exclude()
   @Column({ type: 'text', nullable: true })
   pendingCanaryCiphertext?: string;
 

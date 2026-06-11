@@ -25,8 +25,22 @@ describe('CreateTriggerDTO — config conditional requirement (N14)', () => {
     expect(errors).toHaveLength(0);
   });
 
-  it('SCHEDULE kind without config passes validation', () => {
+  // shared-dto-17-F1 / TS-shared-dto-F1: scheduleConfig is REQUIRED for SCHEDULE kind
+  // (added by the scheduled-flow-runs commits). Mirror the WEBHOOK pattern.
+  it('SCHEDULE kind without scheduleConfig FAILS validation', () => {
     const errors = validate({ vertexId: 'v1', kind: TriggerKindENUM.SCHEDULE });
+    expect(errors.length).toBeGreaterThan(0);
+    const scheduleConfigError = errors.find((e) => e.property === 'scheduleConfig');
+    expect(scheduleConfigError).toBeDefined();
+    expect(Object.keys(scheduleConfigError?.constraints ?? {})).toContain('isNotEmpty');
+  });
+
+  it('SCHEDULE kind with scheduleConfig passes validation', () => {
+    const errors = validate({
+      vertexId: 'v1',
+      kind: TriggerKindENUM.SCHEDULE,
+      scheduleConfig: { mode: 'structured', spec: { frequency: 'daily' } },
+    });
     expect(errors).toHaveLength(0);
   });
 
