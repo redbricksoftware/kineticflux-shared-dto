@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import {
+  ArrayMaxSize,
   ArrayMinSize,
   IsArray,
   IsUUID,
@@ -55,6 +56,11 @@ export class ReconcileArtifactsDTO {
   })
   @IsArray()
   @ArrayMinSize(1)
+  // Upper bound mirrors the per-run artifact ceiling svc already enforces in
+  // RunArtifactService.listForRun, so a malicious/buggy runner can't ship an
+  // unbounded substitutions array. A DTO cannot import a svc constant, so the
+  // number is hardcoded — keep in sync with svc MAX_LIST_FOR_RUN.
+  @ArrayMaxSize(200)
   @ValidateNested({ each: true })
   @Type(() => ArtifactSubstitutionDTO)
   substitutions!: ArtifactSubstitutionDTO[];
