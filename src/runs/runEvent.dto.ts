@@ -110,7 +110,8 @@ export type RunEvent =
                                       usage?: LlmUsageWireDTO[];
                                       connectorApiCalls?: ConnectorApiCallWireDTO[] } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-failed-handled';  runId: string; vertexId: string; ts: string;
-                                      error: RunErrorSummary } & LoopIterationFields) & { category: 'terminal' })
+                                      error: RunErrorSummary;
+                                      usage?: LlmUsageWireDTO[] } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-cancelled';       runId: string; vertexId: string; ts: string } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-skipped';         runId: string; vertexId: string; ts: string;
                                       reason: 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run' | 'conditional-branch-not-taken';

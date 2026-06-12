@@ -122,6 +122,7 @@ export type RunEvent = ({
     vertexId: string;
     ts: string;
     error: RunErrorSummary;
+    usage?: LlmUsageWireDTO[];
 } & LoopIterationFields) & {
     category: 'terminal';
 }) | (({
