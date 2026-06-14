@@ -13,4 +13,8 @@ describe('compileScheduleSpec', () => {
   it('daily with atTime omitted -> "0 0 * * *" (midnight default)', () => { expect(compileScheduleSpec({ frequency: 'daily' }).cron).toBe('0 0 * * *'); });
   it('monthly with dayOfMonth omitted -> defaults to day 1', () => { expect(compileScheduleSpec({ frequency: 'monthly', atTime: '06:00' }).cron).toBe('0 6 1 * *'); });
   it('DEFAULT spec compiles to DEFAULT cron', () => { expect(compileScheduleSpec(DEFAULT_SCHEDULE_TRIGGER_CONFIG.spec!).cron).toBe(DEFAULT_SCHEDULE_TRIGGER_CONFIG.cron); });
+  it('every 30 seconds -> "*/30 * * * * *" (6-field cron)', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 30 }).cron).toBe('*/30 * * * * *'); });
+  it('seconds clamps an interval >= 60 down to 59', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 120 }).cron).toBe('*/59 * * * * *'); });
+  it('seconds with no interval -> every 1 second "*/1 * * * * *"', () => { expect(compileScheduleSpec({ frequency: 'seconds' }).cron).toBe('*/1 * * * * *'); });
+  it('seconds floors a fractional interval', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 15.7 }).cron).toBe('*/15 * * * * *'); });
 });

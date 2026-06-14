@@ -1,4 +1,4 @@
-export type ScheduleFrequency = 'minutes' | 'hourly' | 'daily' | 'weekly' | 'monthly';
+export type ScheduleFrequency = 'seconds' | 'minutes' | 'hourly' | 'daily' | 'weekly' | 'monthly';
 export type Weekday = 'MON' | 'TUE' | 'WED' | 'THU' | 'FRI' | 'SAT' | 'SUN';
 export type OverlapPolicy = 'SKIP' | 'ALLOW';
 export type SchedulePriorityTier = 'HIGH' | 'DEFAULT' | 'LOW';

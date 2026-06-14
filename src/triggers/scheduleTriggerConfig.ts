@@ -1,4 +1,4 @@
-export type ScheduleFrequency = 'minutes' | 'hourly' | 'daily' | 'weekly' | 'monthly';
+export type ScheduleFrequency = 'seconds' | 'minutes' | 'hourly' | 'daily' | 'weekly' | 'monthly';
 export type Weekday = 'MON' | 'TUE' | 'WED' | 'THU' | 'FRI' | 'SAT' | 'SUN';
 export type OverlapPolicy = 'SKIP' | 'ALLOW';
 export type SchedulePriorityTier = 'HIGH' | 'DEFAULT' | 'LOW';
@@ -42,6 +42,14 @@ function parseTime(atTime: string | undefined): { hour: number; minute: number }
 export function compileScheduleSpec(spec: ScheduleSpec): { cron: string } {
   const interval = spec.interval && spec.interval > 0 ? Math.floor(spec.interval) : 1;
   switch (spec.frequency) {
+    case 'seconds': {
+      // Sub-minute cadence → 6-field cron. Clamp to 1..59 (a `*/60` seconds field
+      // is degenerate). Even spacing is NOT enforced here — an uneven interval
+      // whose real min-gap dips below the org floor is rejected uniformly by
+      // svc's validateScheduleFloor.
+      const n = spec.interval && spec.interval > 0 ? Math.min(Math.floor(spec.interval), 59) : 1;
+      return { cron: `*/${n} * * * * *` };
+    }
     case 'minutes':
       return { cron: `*/${interval} * * * *` };
     case 'hourly': {
