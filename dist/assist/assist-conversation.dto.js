@@ -8,11 +8,15 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty } from '@nestjs/swagger';
+import { IsEnum, IsOptional, IsUUID } from 'class-validator';
+import { AssistConversationKindENUM } from '../shared/enums/assistConversationKind.enum.js';
 import { AssistMessageDTO } from './assist-message.dto.js';
 export class AssistConversationDTO {
     id;
     organizationId;
+    kind;
     flowId;
+    ownerUserId;
     createdByUserId;
     greeted;
     archived;
@@ -39,14 +43,22 @@ __decorate([
     __metadata("design:type", String)
 ], AssistConversationDTO.prototype, "organizationId", void 0);
 __decorate([
-    ApiProperty({
-        description: 'Flow this conversation is bound to.',
-        example: 'f0f0f0f0-1111-2222-3333-444444444444',
-        type: String,
-        format: 'uuid',
-    }),
+    ApiProperty({ enum: AssistConversationKindENUM }),
+    IsEnum(AssistConversationKindENUM),
     __metadata("design:type", String)
+], AssistConversationDTO.prototype, "kind", void 0);
+__decorate([
+    ApiProperty({ type: String, format: 'uuid', nullable: true }),
+    IsOptional(),
+    IsUUID(),
+    __metadata("design:type", Object)
 ], AssistConversationDTO.prototype, "flowId", void 0);
+__decorate([
+    ApiProperty({ type: String, format: 'uuid', nullable: true }),
+    IsOptional(),
+    IsUUID(),
+    __metadata("design:type", Object)
+], AssistConversationDTO.prototype, "ownerUserId", void 0);
 __decorate([
     ApiProperty({
         description: 'User who created the conversation (one active conversation per (flow, user)).',

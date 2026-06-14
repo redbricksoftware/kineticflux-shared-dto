@@ -1,4 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { IsEnum, IsOptional, IsUUID } from 'class-validator';
+import { AssistConversationKindENUM } from '../shared/enums/assistConversationKind.enum.js';
 import { AssistMessageDTO } from './assist-message.dto.js';
 
 export class AssistConversationDTO {
@@ -18,13 +20,19 @@ export class AssistConversationDTO {
   })
   organizationId!: string;
 
-  @ApiProperty({
-    description: 'Flow this conversation is bound to.',
-    example: 'f0f0f0f0-1111-2222-3333-444444444444',
-    type: String,
-    format: 'uuid',
-  })
-  flowId!: string;
+  @ApiProperty({ enum: AssistConversationKindENUM })
+  @IsEnum(AssistConversationKindENUM)
+  kind!: AssistConversationKindENUM;
+
+  @ApiProperty({ type: String, format: 'uuid', nullable: true })
+  @IsOptional()
+  @IsUUID()
+  flowId!: string | null;
+
+  @ApiProperty({ type: String, format: 'uuid', nullable: true })
+  @IsOptional()
+  @IsUUID()
+  ownerUserId!: string | null;
 
   @ApiProperty({
     description: 'User who created the conversation (one active conversation per (flow, user)).',

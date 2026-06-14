@@ -1,8 +1,11 @@
+import { AssistConversationKindENUM } from '../shared/enums/assistConversationKind.enum.js';
 import { AssistMessageDTO } from './assist-message.dto.js';
 export declare class AssistConversationDTO {
     id: string;
     organizationId: string;
-    flowId: string;
+    kind: AssistConversationKindENUM;
+    flowId: string | null;
+    ownerUserId: string | null;
     createdByUserId: string;
     greeted: boolean;
     archived: boolean;
