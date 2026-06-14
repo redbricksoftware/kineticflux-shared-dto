@@ -47,7 +47,7 @@ export function compileScheduleSpec(spec: ScheduleSpec): { cron: string } {
       // is degenerate). Even spacing is NOT enforced here — an uneven interval
       // whose real min-gap dips below the org floor is rejected uniformly by
       // svc's validateScheduleFloor.
-      const n = spec.interval && spec.interval > 0 ? Math.min(Math.floor(spec.interval), 59) : 1;
+      const n = Math.min(interval, 59);
       return { cron: `*/${n} * * * * *` };
     }
     case 'minutes':

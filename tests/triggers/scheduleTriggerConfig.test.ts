@@ -17,4 +17,5 @@ describe('compileScheduleSpec', () => {
   it('seconds clamps an interval >= 60 down to 59', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 120 }).cron).toBe('*/59 * * * * *'); });
   it('seconds with no interval -> every 1 second "*/1 * * * * *"', () => { expect(compileScheduleSpec({ frequency: 'seconds' }).cron).toBe('*/1 * * * * *'); });
   it('seconds floors a fractional interval', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 15.7 }).cron).toBe('*/15 * * * * *'); });
+  it('seconds with interval 0 -> every 1 second "*/1 * * * * *"', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 0 }).cron).toBe('*/1 * * * * *'); });
 });
