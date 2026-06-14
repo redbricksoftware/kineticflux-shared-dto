@@ -60,3 +60,4 @@ export * from './connectorErrorCode.enum.js';
 export * from './agent-status.enum.js';
 export * from './flowIo.enum.js';
 export * from './conversation.enum.js';
+export * from './assistConversationKind.enum.js';
