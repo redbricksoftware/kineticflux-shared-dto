@@ -32,5 +32,10 @@ export declare enum AssistToolNameENUM {
     ADD_TRIGGER = "add_trigger",
     GENERATE_FLOW = "generate_flow",
     CHECK_FLOW_READINESS = "check_flow_readiness",
-    BEGIN_AUTONOMOUS_FIX = "begin_autonomous_fix"
+    BEGIN_AUTONOMOUS_FIX = "begin_autonomous_fix",
+    LIST_FLOWS = "list_flows",
+    LIST_RUNS_ACROSS_FLOWS = "list_runs_across_flows",
+    RUN_FLOW_BY_ID = "run_flow_by_id",
+    PUBLISH_FLOW_BY_ID = "publish_flow_by_id",
+    START_FLOW_BUILD = "start_flow_build"
 }
