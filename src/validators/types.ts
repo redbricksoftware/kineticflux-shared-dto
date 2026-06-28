@@ -30,6 +30,10 @@ export type ValidationError =
   | { code: 'TEMPLATE_UNREACHABLE_NODE';       nodeId: string; inputName: string; referencedNodeId: string }
   | { code: 'TEMPLATE_UNKNOWN_PATH';           nodeId: string; inputName: string; referencedNodeId: string; path: string }
   | { code: 'TEMPLATE_DATA_JSON_INVALID';      nodeId: string; inputName: string; message: string }
+  // An input carries an inline {{…}} template AND has an incoming edge on the
+  // same handle. At run time the edge wins and the template is silently
+  // discarded (executor gatherInputsForVertex) — almost always a mistake.
+  | { code: 'EDGE_CONFLICTS_WITH_INLINE_TEMPLATE'; nodeId: string; inputName: string; edgeId: string }
   // Runtime-only (emitted via flow_run_vertex_result.error, but typed here for consumer reuse):
   | { code: 'TEMPLATE_PATH_UNRESOLVED';        nodeId: string; inputName: string; referencedNodeId: string; path: string }
   | { code: 'TEMPLATE_OBJECT_IN_STRING';       nodeId: string; inputName: string; referencedNodeId: string; path: string; actualType: string }

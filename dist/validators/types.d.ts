@@ -112,6 +112,11 @@ export type ValidationError = {
     inputName: string;
     message: string;
 } | {
+    code: 'EDGE_CONFLICTS_WITH_INLINE_TEMPLATE';
+    nodeId: string;
+    inputName: string;
+    edgeId: string;
+} | {
     code: 'TEMPLATE_PATH_UNRESOLVED';
     nodeId: string;
     inputName: string;
