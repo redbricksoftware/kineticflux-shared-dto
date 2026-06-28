@@ -80,6 +80,10 @@ export type AssistMessageBlock = {
     callId: string;
     values: AssistFormSubmissionValues | AssistConfirmationSubmission;
 } | AssistConfirmationBlock | {
+    kind: 'trigger-secret-delivered';
+    vertexId: string;
+    componentId: string;
+} | {
     kind: 'error';
     code: string;
     message: string;

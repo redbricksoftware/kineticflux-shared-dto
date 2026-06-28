@@ -74,6 +74,12 @@ export type AssistStreamEvent = {
     code: string;
     message: string;
 } | {
+    type: 'trigger-secret';
+    messageId: string;
+    vertexId: string;
+    componentId: string;
+    signingSecret: string;
+} | {
     type: 'done';
     messageId: string;
 };

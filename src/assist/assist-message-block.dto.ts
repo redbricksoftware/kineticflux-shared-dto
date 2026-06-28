@@ -55,4 +55,8 @@ export type AssistMessageBlock =
   | { kind: 'form-prompt'; callId: string; form: AssistFormDescriptor }
   | { kind: 'form-submission'; callId: string; values: AssistFormSubmissionValues | AssistConfirmationSubmission }
   | AssistConfirmationBlock
+  // One-time signing-secret delivery marker. Carries NO plaintext — the secret
+  // is delivered out-of-band via the `trigger-secret` SSE event and is shown
+  // once. On reload this renders a muted "delivered (shown once)" note.
+  | { kind: 'trigger-secret-delivered'; vertexId: string; componentId: string }
   | { kind: 'error'; code: string; message: string };

@@ -35,4 +35,5 @@ export type AssistStreamEvent =
       modelId: string }
   | { type: 'error'; messageId: string; code: string; message: string }
   | { type: 'warning'; messageId: string; code: string; message: string }
+  | { type: 'trigger-secret'; messageId: string; vertexId: string; componentId: string; signingSecret: string }
   | { type: 'done'; messageId: string };

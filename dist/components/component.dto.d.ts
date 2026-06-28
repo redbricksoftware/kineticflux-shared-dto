@@ -278,4 +278,9 @@ export interface ComponentManifestDTO {
      *  Computed at manifest build time from shape + an explicit `static toolEligible`
      *  opt-out. Spec: 2026-06-06-connector-toolset-bridge-design.md §4.1 */
     toolEligible?: boolean;
+    /** True for trigger components that provision a Vault-backed signing secret
+     *  on flow save (webhook signature verification). Drives the canvas reveal
+     *  block and svc's connector-webhook provisioning set. Absent ⇒ no signing
+     *  secret. Spec: 2026-06-28-connector-webhook-signing-secret-reveal-design.md */
+    webhookSignature?: boolean;
 }
