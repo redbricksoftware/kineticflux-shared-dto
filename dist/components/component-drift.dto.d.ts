@@ -21,3 +21,14 @@ export declare class FlowComponentDriftDTO {
     computedAt: string;
     drift: FlowComponentDriftRow[];
 }
+/**
+ * Response payload for GET /organizations/:orgId/flows/:flowId/component-drift.
+ * Drift computed for BOTH versions so the canvas can distinguish "the flow I'm
+ * editing is outdated" (draft) from "the running version is outdated" (published)
+ * and escalate breaking changes missing from the running version. When a flow has
+ * no published version, `published` carries flowVersionId:null + empty drift.
+ */
+export declare class FlowComponentDriftReportDTO {
+    draft: FlowComponentDriftDTO;
+    published: FlowComponentDriftDTO;
+}

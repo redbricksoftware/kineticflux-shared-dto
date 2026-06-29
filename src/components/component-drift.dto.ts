@@ -82,3 +82,18 @@ export class FlowComponentDriftDTO {
   })
   drift!: FlowComponentDriftRow[];
 }
+
+/**
+ * Response payload for GET /organizations/:orgId/flows/:flowId/component-drift.
+ * Drift computed for BOTH versions so the canvas can distinguish "the flow I'm
+ * editing is outdated" (draft) from "the running version is outdated" (published)
+ * and escalate breaking changes missing from the running version. When a flow has
+ * no published version, `published` carries flowVersionId:null + empty drift.
+ */
+export class FlowComponentDriftReportDTO {
+  @ApiProperty({ description: 'Drift for the draft (editing) flow version.', type: () => FlowComponentDriftDTO })
+  draft!: FlowComponentDriftDTO;
+
+  @ApiProperty({ description: 'Drift for the published (running) flow version; empty drift + null flowVersionId when never published.', type: () => FlowComponentDriftDTO })
+  published!: FlowComponentDriftDTO;
+}

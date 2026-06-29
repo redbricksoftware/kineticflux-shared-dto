@@ -105,3 +105,22 @@ __decorate([
     }),
     __metadata("design:type", Array)
 ], FlowComponentDriftDTO.prototype, "drift", void 0);
+/**
+ * Response payload for GET /organizations/:orgId/flows/:flowId/component-drift.
+ * Drift computed for BOTH versions so the canvas can distinguish "the flow I'm
+ * editing is outdated" (draft) from "the running version is outdated" (published)
+ * and escalate breaking changes missing from the running version. When a flow has
+ * no published version, `published` carries flowVersionId:null + empty drift.
+ */
+export class FlowComponentDriftReportDTO {
+    draft;
+    published;
+}
+__decorate([
+    ApiProperty({ description: 'Drift for the draft (editing) flow version.', type: () => FlowComponentDriftDTO }),
+    __metadata("design:type", FlowComponentDriftDTO)
+], FlowComponentDriftReportDTO.prototype, "draft", void 0);
+__decorate([
+    ApiProperty({ description: 'Drift for the published (running) flow version; empty drift + null flowVersionId when never published.', type: () => FlowComponentDriftDTO }),
+    __metadata("design:type", FlowComponentDriftDTO)
+], FlowComponentDriftReportDTO.prototype, "published", void 0);
