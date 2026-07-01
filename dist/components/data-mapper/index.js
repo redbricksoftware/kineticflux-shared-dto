@@ -6,4 +6,5 @@ export * from './field-mapping.dto.js';
 export * from './dynamic-field.dto.js';
 export * from './ai-config.dto.js';
 export * from './data-mapper-config.dto.js';
+export * from './data-mapper-defaults.js';
 export * from './data-mapper-input-definition.dto.js';
