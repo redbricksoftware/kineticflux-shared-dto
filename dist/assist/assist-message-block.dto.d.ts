@@ -71,6 +71,7 @@ export type AssistMessageBlock = {
     kind: 'tool-result';
     callId: string;
     result: unknown;
+    isError?: boolean;
 } | {
     kind: 'form-prompt';
     callId: string;

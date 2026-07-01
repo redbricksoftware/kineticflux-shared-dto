@@ -20,7 +20,7 @@ import type { FlowGraph } from '../runs/flow.entity.js';
 export type AssistStreamEvent =
   | { type: 'text-delta'; messageId: string; delta: string }
   | { type: 'tool-call'; messageId: string; callId: string; toolName: AssistToolNameENUM; args: unknown }
-  | { type: 'tool-result'; messageId: string; callId: string; result: unknown }
+  | { type: 'tool-result'; messageId: string; callId: string; result: unknown; isError?: boolean }
   | { type: 'flow-snapshot'; messageId: string; graph: FlowGraph }
   | { type: 'form-prompt'; messageId: string; callId: string; form: AssistFormDescriptor }
   | { type: 'form-submission'; messageId: string; callId: string; values: AssistFormSubmissionValues | AssistConfirmationSubmission }

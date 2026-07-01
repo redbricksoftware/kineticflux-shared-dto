@@ -31,6 +31,7 @@ export type AssistStreamEvent = {
     messageId: string;
     callId: string;
     result: unknown;
+    isError?: boolean;
 } | {
     type: 'flow-snapshot';
     messageId: string;

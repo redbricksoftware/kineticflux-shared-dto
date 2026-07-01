@@ -51,7 +51,11 @@ export interface AssistConfirmationSubmission {
 export type AssistMessageBlock =
   | { kind: 'text'; text: string }
   | { kind: 'tool-call'; callId: string; toolName: AssistToolNameENUM; args: unknown }
-  | { kind: 'tool-result'; callId: string; result: unknown }
+  // `isError: true` marks a FAILED tool call (envelope-level fact, independent of
+  // the payload shape). Absent/false = success. When true, `result` is the
+  // normalized `{ error: { code, message } }`. Mirrors MCP `isError` / Anthropic
+  // `is_error`. See spec 2026-07-01-assist-tool-result-iserror-contract-design.
+  | { kind: 'tool-result'; callId: string; result: unknown; isError?: boolean }
   | { kind: 'form-prompt'; callId: string; form: AssistFormDescriptor }
   | { kind: 'form-submission'; callId: string; values: AssistFormSubmissionValues | AssistConfirmationSubmission }
   | AssistConfirmationBlock
