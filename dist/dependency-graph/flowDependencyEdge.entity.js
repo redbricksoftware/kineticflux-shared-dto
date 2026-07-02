@@ -23,6 +23,8 @@ let FlowDependencyEdge = class FlowDependencyEdge {
     targetType;
     targetId;
     edgeKind;
+    // Author-assigned vertex id from the flow DAG — NOT a UUID (matches
+    // Trigger.vertexId / FlowRunVertexResult.vertexId, both `text`).
     sourceVertexId;
     sourceLocation;
     computedAt;
@@ -73,8 +75,8 @@ __decorate([
     __metadata("design:type", String)
 ], FlowDependencyEdge.prototype, "edgeKind", void 0);
 __decorate([
-    ApiProperty({ type: String, format: 'uuid', nullable: true, description: 'Denormalized vertex id from sourceLocation, present in the partial unique constraint to allow N edges per (flow, instance) when multiple vertices reference the same target.' }),
-    Column('uuid', { nullable: true }),
+    ApiProperty({ type: String, nullable: true, example: 'slack-post-1', description: 'Denormalized vertex id from sourceLocation, present in the partial unique constraint to allow N edges per (flow, instance) when multiple vertices reference the same target. Author-assigned — NOT a UUID.' }),
+    Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowDependencyEdge.prototype, "sourceVertexId", void 0);
 __decorate([

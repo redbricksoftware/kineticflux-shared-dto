@@ -56,8 +56,10 @@ export class FlowDependencyEdge {
   @Column({ type: 'enum', enum: EdgeKindENUM, enumName: 'flow_dependency_edges_edgekind_enum' })
   edgeKind!: EdgeKindENUM;
 
-  @ApiProperty({ type: String, format: 'uuid', nullable: true, description: 'Denormalized vertex id from sourceLocation, present in the partial unique constraint to allow N edges per (flow, instance) when multiple vertices reference the same target.' })
-  @Column('uuid', { nullable: true })
+  // Author-assigned vertex id from the flow DAG — NOT a UUID (matches
+  // Trigger.vertexId / FlowRunVertexResult.vertexId, both `text`).
+  @ApiProperty({ type: String, nullable: true, example: 'slack-post-1', description: 'Denormalized vertex id from sourceLocation, present in the partial unique constraint to allow N edges per (flow, instance) when multiple vertices reference the same target. Author-assigned — NOT a UUID.' })
+  @Column({ type: 'text', nullable: true })
   sourceVertexId!: string | null;
 
   @ApiProperty({ type: 'object', additionalProperties: true, description: 'Where in the source graph the dependency originates: { vertexId, inputName, componentName, componentVersion }.' })
