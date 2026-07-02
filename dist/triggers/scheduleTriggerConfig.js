@@ -1,3 +1,8 @@
+// Canonical frequency list. DTO-ARCH-011/BUG-007/QUAL-005: ScheduleSpecDTO
+// (triggerCreate.dto.ts) used to hand-maintain its own whitelist that omitted
+// 'seconds' and drifted from this list — import SCHEDULE_FREQUENCY_VALUES
+// from here rather than redeclaring it.
+export const SCHEDULE_FREQUENCY_VALUES = ['seconds', 'minutes', 'hourly', 'daily', 'weekly', 'monthly'];
 export const DEFAULT_SCHEDULE_TRIGGER_CONFIG = {
     mode: 'structured',
     spec: { frequency: 'daily', atTime: '09:00' },
@@ -28,9 +33,20 @@ export function compileScheduleSpec(spec) {
             return { cron: `*/${n} * * * * *` };
         }
         case 'minutes':
+            // The minutes cron field only has 60 slots (0-59); a step beyond that
+            // (e.g. */90) is not rejected by any cron engine — it silently wraps to
+            // "minute 0 only", i.e. hourly, not "every 90 minutes". Reject rather
+            // than silently changing the requested cadence.
+            if (interval > 59) {
+                throw new Error(`interval ${interval} exceeds the minutes field range (max 59)`);
+            }
             return { cron: `*/${interval} * * * *` };
         case 'hourly': {
             const { minute } = parseTime(spec.atTime ?? '00:00');
+            // Same class of bug as 'minutes': the hours field only has 24 slots.
+            if (interval > 23) {
+                throw new Error(`interval ${interval} exceeds the hourly field range (max 23)`);
+            }
             return { cron: `${minute} */${interval} * * *` };
         }
         case 'daily': {

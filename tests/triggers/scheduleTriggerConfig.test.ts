@@ -18,4 +18,11 @@ describe('compileScheduleSpec', () => {
   it('seconds with no interval -> every 1 second "*/1 * * * * *"', () => { expect(compileScheduleSpec({ frequency: 'seconds' }).cron).toBe('*/1 * * * * *'); });
   it('seconds floors a fractional interval', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 15.7 }).cron).toBe('*/15 * * * * *'); });
   it('seconds with interval 0 -> every 1 second "*/1 * * * * *"', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 0 }).cron).toBe('*/1 * * * * *'); });
+
+  // DTO-BUG-006: minutes/hourly steps beyond the cron field range degenerate
+  // to a different (wrong) cadence instead of being rejected.
+  it('minutes interval within range compiles normally', () => { expect(compileScheduleSpec({ frequency: 'minutes', interval: 59 }).cron).toBe('*/59 * * * *'); });
+  it('minutes interval of 90 throws instead of silently degenerating to hourly', () => { expect(() => compileScheduleSpec({ frequency: 'minutes', interval: 90 })).toThrow(/exceeds the minutes field range/); });
+  it('hourly interval within range compiles normally', () => { expect(compileScheduleSpec({ frequency: 'hourly', interval: 23, atTime: '00:15' }).cron).toBe('15 */23 * * *'); });
+  it('hourly interval of 30 throws instead of silently degenerating to daily', () => { expect(() => compileScheduleSpec({ frequency: 'hourly', interval: 30 })).toThrow(/exceeds the hourly field range/); });
 });

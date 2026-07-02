@@ -2,6 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsArray, IsBoolean, IsEnum, IsIn, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Matches, Max, Min, Validate, ValidateIf, ValidateNested, ValidationArguments, ValidatorConstraint, ValidatorConstraintInterface } from 'class-validator';
 import { Type } from 'class-transformer';
 import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
+import { SCHEDULE_FREQUENCY_VALUES, type ScheduleFrequency } from './scheduleTriggerConfig.js';
 
 /**
  * Create-time DTO. The signing secret is generated server-side (32 random
@@ -133,13 +134,12 @@ class IsIanaTimezoneConstraint implements ValidatorConstraintInterface {
   }
 }
 
-const SCHEDULE_FREQUENCY_VALUES = ['minutes', 'hourly', 'daily', 'weekly', 'monthly'] as const;
 const SCHEDULE_WEEKDAY_VALUES = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'] as const;
 
 export class ScheduleSpecDTO {
   @ApiProperty({ enum: SCHEDULE_FREQUENCY_VALUES })
   @IsIn(SCHEDULE_FREQUENCY_VALUES)
-  frequency!: 'minutes' | 'hourly' | 'daily' | 'weekly' | 'monthly';
+  frequency!: ScheduleFrequency;
 
   @ApiPropertyOptional({ type: Number, example: 1 })
   @IsOptional() @IsInt() @Min(1) @Max(1000)

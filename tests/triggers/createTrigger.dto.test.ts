@@ -48,6 +48,18 @@ describe('CreateTriggerDTO — config conditional requirement (N14)', () => {
     expect(errors).toHaveLength(0);
   });
 
+  // DTO-ARCH-011/BUG-007/QUAL-005: frequency: 'seconds' is a shipped feature
+  // (sub-minute schedules, O3-schedule v2) that ScheduleSpecDTO's whitelist
+  // used to reject with a 400 even though compileScheduleSpec fully supports it.
+  it('SCHEDULE kind with frequency "seconds" passes validation', () => {
+    const errors = validate({
+      vertexId: 'v1',
+      kind: TriggerKindENUM.SCHEDULE,
+      scheduleConfig: { mode: 'structured', spec: { frequency: 'seconds', interval: 30 } },
+    });
+    expect(errors).toHaveLength(0);
+  });
+
   it('MANUAL kind without config passes validation', () => {
     const errors = validate({ vertexId: 'v1', kind: TriggerKindENUM.MANUAL });
     expect(errors).toHaveLength(0);

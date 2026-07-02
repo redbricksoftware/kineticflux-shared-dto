@@ -1,4 +1,5 @@
 import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
+import { type ScheduleFrequency } from './scheduleTriggerConfig.js';
 /**
  * Create-time DTO. The signing secret is generated server-side (32 random
  * bytes hex), persisted to a SecretRef, and returned plaintext **once** in
@@ -15,7 +16,7 @@ export declare class WebhookTriggerConfigDTO {
     captureBody?: boolean;
 }
 export declare class ScheduleSpecDTO {
-    frequency: 'minutes' | 'hourly' | 'daily' | 'weekly' | 'monthly';
+    frequency: ScheduleFrequency;
     interval?: number;
     atTime?: string;
     daysOfWeek?: string[];
