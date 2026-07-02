@@ -1,13 +1,14 @@
 // shared-dto/scripts/validate-exports.ts
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { translateSpecifier } from './translate-specifier.js';
 import { assertModuleLoads } from './assert-module-loads.js';
-
-type ExportsValue = string | { types?: string; default?: string; import?: string; require?: never };
-type ExportsMap = Record<string, ExportsValue>;
+import {
+  CONSUMER_DIRS,
+  checkSpecifier,
+  collectConsumerSpecifiers,
+  type ExportsMap,
+} from './exports-resolver.js';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const pkgRoot = resolve(scriptDir, '..');
@@ -23,97 +24,26 @@ const exportsMap: ExportsMap = (() => {
   return v;
 })();
 
-const CONSUMER_DIRS = [
-  'runner/src',
-  'svc/src',
-  'svc/test',
-  'web/src',
-  'token-svc/src',
-  'token-svc-ui/src',
-  'eval-svc/src',
-  'eval-svc-ui/src',
-];
-
-function collectConsumerSpecifiers(): Set<string> {
-  const found = new Set<string>();
-  // Stop at any char that cannot legitimately appear in an npm package specifier:
-  // quotes, whitespace, backtick, and prose punctuation. The character class is
-  // passed to grep via the arg-vector (execFileSync), NOT through a shell, so we
-  // don't have to escape backticks or angle brackets for bash. Trailing prose
-  // punctuation is then stripped in JS below so docs like
-  // "from `@kineticflux/shared-dto/foo`." don't masquerade as real imports.
-  const pattern = "@kineticflux/shared-dto[^[:space:]'\"`,;:()<>{}|]*";
-  for (const rel of CONSUMER_DIRS) {
-    const full = join(workspaceRoot, rel);
-    if (!existsSync(full)) continue;
-    let out: string;
-    try {
-      out = execFileSync('grep', ['-rhoE', pattern, full], {
-        encoding: 'utf8',
-        maxBuffer: 100 * 1024 * 1024,
-        stdio: ['ignore', 'pipe', 'ignore'],
-      });
-    } catch {
-      // grep exits 1 when no matches found — treat as empty result.
-      continue;
-    }
-    for (const raw of out.split('\n')) {
-      let trimmed = raw.trim();
-      // Strip trailing prose punctuation that can't end an npm specifier.
-      trimmed = trimmed.replace(/[.,;:!?)\]}>/\s]+$/u, '');
-      if (trimmed.startsWith('@kineticflux/shared-dto')) found.add(trimmed);
-    }
-  }
-  return found;
-}
-
-function resolveAgainstExports(spec: string): { ok: true; file: string } | { ok: false; reason: string } {
-  const ROOT = '@kineticflux/shared-dto';
-  if (!spec.startsWith(ROOT)) return { ok: false, reason: 'not a shared-dto specifier' };
-  const subpath = spec === ROOT ? '.' : '.' + spec.slice(ROOT.length);
-
-  // Exact match
-  if (exportsMap[subpath]) {
-    const v = exportsMap[subpath];
-    const target = typeof v === 'string' ? v : (v.default ?? v.import);
-    if (!target) return { ok: false, reason: `exact entry "${subpath}" has no default/import` };
-    const file = join(pkgRoot, target);
-    return existsSync(file)
-      ? { ok: true, file }
-      : { ok: false, reason: `exact entry maps to missing file ${target}` };
-  }
-
-  // Pattern match
-  for (const [pattern, value] of Object.entries(exportsMap)) {
-    if (!pattern.endsWith('/*')) continue;
-    const prefix = pattern.slice(0, -1); // "./enums/"
-    if (!subpath.startsWith(prefix)) continue;
-    const rest = subpath.slice(prefix.length);
-    const target = typeof value === 'string' ? value : (value.default ?? value.import);
-    if (!target) return { ok: false, reason: `pattern "${pattern}" has no default/import` };
-    const filled = target.replace('*', rest);
-    const file = join(pkgRoot, filled);
-    if (!existsSync(file)) {
-      return { ok: false, reason: `pattern "${pattern}" maps to missing file ${filled}` };
-    }
-    return { ok: true, file };
-  }
-  return { ok: false, reason: 'no exports entry covers this specifier' };
-}
-
 const skipLoad = process.argv.includes('--no-load');
 
-const raw = [...collectConsumerSpecifiers()].sort();
-const failures: Array<{ raw: string; translated: string; reason: string }> = [];
-const ok: Array<{ raw: string; translated: string; file: string }> = [];
+const raw = [...collectConsumerSpecifiers(CONSUMER_DIRS, workspaceRoot)].sort();
+if (raw.length === 0) {
+  console.error(
+    'FAIL: 0 shared-dto specifiers found across all CONSUMER_DIRS — sibling checkouts are ' +
+      'missing or the collector regressed. Refusing to report a vacuous PASS.',
+  );
+  process.exit(1);
+}
+
+const failures: Array<{ raw: string; translated?: string; reason: string }> = [];
+const ok: Array<{ raw: string; file: string }> = [];
 
 for (const r of raw) {
-  const t = translateSpecifier(r);
-  const result = resolveAgainstExports(t);
+  const result = checkSpecifier(exportsMap, pkgRoot, r);
   if (result.ok) {
-    ok.push({ raw: r, translated: t, file: result.file });
+    ok.push({ raw: result.raw, file: result.file });
   } else {
-    failures.push({ raw: r, translated: t, reason: result.reason });
+    failures.push({ raw: result.raw, translated: result.translated, reason: result.reason });
   }
 }
 
@@ -124,12 +54,11 @@ if (!skipLoad) {
   for (const entry of ok) {
     if (!seenFiles.has(entry.file)) seenFiles.set(entry.file, entry.raw);
   }
-  const loadFailures: Array<{ raw: string; translated: string; reason: string }> = [];
+  const loadFailures: Array<{ raw: string; reason: string }> = [];
   for (const [file, origRaw] of seenFiles) {
     const reason = await assertModuleLoads(file);
     if (reason !== null) {
-      const translated = translateSpecifier(origRaw);
-      loadFailures.push({ raw: origRaw, translated, reason });
+      loadFailures.push({ raw: origRaw, reason });
     }
   }
   failures.push(...loadFailures);
@@ -142,7 +71,7 @@ if (process.argv.includes('--json')) {
   if (!skipLoad) console.log(`Load-checked ${new Set(ok.map((e) => e.file)).size} unique .js files.`);
   for (const f of failures) {
     console.error(`FAIL: ${f.raw}`);
-    console.error(`      → translated: ${f.translated}`);
+    if (f.translated && f.translated !== f.raw) console.error(`      → suggested: ${f.translated}`);
     console.error(`      → ${f.reason}`);
   }
   console.log(`PASS: ${ok.length}  FAIL: ${failures.length}`);

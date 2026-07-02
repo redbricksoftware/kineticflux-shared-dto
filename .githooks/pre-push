@@ -16,3 +16,18 @@ if ! npm run check:dist; then
   echo "  Run 'npm run build', commit dist/, and push again." >&2
   exit 1
 fi
+
+# Cross-package exports-contract guard. This package has no npm-publish
+# lifecycle to hook into (private, git-URL-consumed — prepublishOnly never
+# fires), and CI checks out only this repo, so it cannot see the sibling
+# packages this validates against. This hook is the one place sibling
+# checkouts genuinely exist (a developer's local workspace), so it is the
+# real enforcement point for "every consumer specifier resolves against the
+# closed exports map." validate-exports.ts itself now refuses to report a
+# vacuous PASS when 0 specifiers were collected (e.g. missing sibling dirs).
+if ! npm run validate:exports; then
+  echo "" >&2
+  echo "✖ pre-push: a consumer specifier does not resolve against package.json's exports map." >&2
+  echo "  Run 'npm run validate:exports' for details, fix the drift, and push again." >&2
+  exit 1
+fi

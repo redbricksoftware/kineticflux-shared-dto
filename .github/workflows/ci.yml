@@ -45,6 +45,15 @@ jobs:
           echo "::error::npm ci failed after 3 attempts"; exit 1
       - run: npm run typecheck
       - run: npm run build
+      # `npm test` includes tests/exports-map-integrity.test.ts, which asserts
+      # every package.json `exports` entry resolves to a real built dist/ file.
+      # It is the half of the exports-contract gate that needs no sibling
+      # checkout. The other half — every *consumer* specifier (across runner/
+      # svc/web/etc.) resolving against that same map — genuinely needs the
+      # sibling packages checked out, which this single-repo CI workspace
+      # never has; that sweep (`npm run validate:exports`) is enforced instead
+      # by the local pre-push git hook (.githooks/pre-push), where the
+      # sibling checkouts actually exist.
       - run: npm test
       - run: npm run lint
       - run: npx tsc -p tsconfig.test.json --noEmit
