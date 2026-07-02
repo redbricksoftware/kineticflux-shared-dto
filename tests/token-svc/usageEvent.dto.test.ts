@@ -36,7 +36,6 @@ describe('Usage event DTOs', () => {
       id: 'ee',
       costCents: '12345',
       costUsd: '123.45',
-      currency: 'USD',
       balances: {
         day: '12345',
         week: '50000',
