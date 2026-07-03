@@ -83,6 +83,16 @@ export class CatalogConnectorDTO {
     nullable: true,
   })
   deprecationNote!: string | null;
+
+  @ApiPropertyOptional({
+    description:
+      "Whether this vendor's credential schema is registered for the in-canvas " +
+      'Create-credential modal (svc ConnectorRegistryService). Undefined until ' +
+      'the producing read path populates it — see Connector entity WEB-QUAL-004 note.',
+    type: Boolean,
+    nullable: true,
+  })
+  supportsInCanvasCreate?: boolean;
 }
 
 export class CreateCatalogConnectorDTO {

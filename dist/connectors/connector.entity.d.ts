@@ -13,5 +13,6 @@ export declare class Connector {
     docsUrl: string | null;
     status: ConnectorStatusENUM;
     deprecationNote: string | null;
+    supportsInCanvasCreate?: boolean;
     standardFields: StandardFields;
 }

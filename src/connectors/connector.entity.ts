@@ -103,6 +103,26 @@ export class Connector {
   @Column({ type: 'text', nullable: true })
   deprecationNote!: string | null;
 
+  // WEB-QUAL-004: NOT a persisted column (no @Column). Whether this vendor's
+  // CredentialSchemaDTO + (optional) testCredentials adapter are wired through
+  // svc's ConnectorRegistryService, and therefore whether the in-canvas
+  // Create-credential modal can render and submit them, is derived from that
+  // registry's registration set — not stored per-row. Declared here (transient)
+  // so a future svc read path can populate it as a real typed field (e.g.
+  // `row.supportsInCanvasCreate = connectorRegistryService.has(row.vendor)`)
+  // instead of the ad hoc structural-cast enrichment pattern this field's
+  // sibling fix (WEB-ARCH-003, FlowRun.flowVersionNumber) explicitly moved away
+  // from. Undefined until that svc-side population lands.
+  @ApiPropertyOptional({
+    description:
+      "Whether this vendor's credential schema is registered for the in-canvas " +
+      'Create-credential modal (svc ConnectorRegistryService). NOT a persisted ' +
+      'column — undefined until the read path that populates it runs.',
+    type: Boolean,
+    nullable: true,
+  })
+  supportsInCanvasCreate?: boolean;
+
   @Column(() => StandardFields, { prefix: false })
   standardFields!: StandardFields;
 }

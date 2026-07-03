@@ -12,6 +12,7 @@ export declare class CatalogConnectorDTO {
     status: ConnectorStatusENUM;
     docsUrl: string | null;
     deprecationNote: string | null;
+    supportsInCanvasCreate?: boolean;
 }
 export declare class CreateCatalogConnectorDTO {
     vendor: string;
