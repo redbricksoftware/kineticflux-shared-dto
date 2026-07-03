@@ -22,7 +22,10 @@ export class AssistPlatformConfig {
     enumName: 'AssistProviderENUM',
     example: AssistProviderENUM.ANTHROPIC,
   })
-  @Column({ type: 'enum', enum: AssistProviderENUM, nullable: false })
+  // DTO-ARCH-007: shared Postgres enum type — see the comment on
+  // AssistOrgConfig.provider (assistOrgConfig.entity.ts) for the full
+  // rationale. Migration: svc 1780235892000-ConsolidateAssistProviderEnum.
+  @Column({ type: 'enum', enum: AssistProviderENUM, enumName: 'assist_provider_enum', nullable: false })
   provider!: AssistProviderENUM;
 
   @ApiProperty({

@@ -47,8 +47,15 @@ __decorate([
         enum: AssistProviderENUM,
         enumName: 'AssistProviderENUM',
         example: AssistProviderENUM.ANTHROPIC,
-    }),
-    Column({ type: 'enum', enum: AssistProviderENUM, nullable: false }),
+    })
+    // DTO-ARCH-007: shared Postgres enum type across assist_org_configs,
+    // assist_platform_configs, and assist_user_configs (svc-local entity) — same
+    // TS enum, same fix class as the M3 comment on Organization.assistMode below.
+    // Without an explicit enumName TypeORM mints a THIRD per-table type, so
+    // extending AssistProviderENUM would need 3 separate ALTER TYPE statements
+    // in lockstep. Migration: svc 1780235892000-ConsolidateAssistProviderEnum.
+    ,
+    Column({ type: 'enum', enum: AssistProviderENUM, enumName: 'assist_provider_enum', nullable: false }),
     __metadata("design:type", String)
 ], AssistOrgConfig.prototype, "provider", void 0);
 __decorate([
