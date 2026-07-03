@@ -33,6 +33,18 @@ import { FlowVersion } from './flowVersion.entity.js';
 @Index(['status', 'heartbeatAt'])
 @Index(['status', 'enqueuedAt'])
 @Index(['parentFlowRunId'])
+// DTO-PERF-003: both indexes below already exist in the physical schema
+// (svc InitialSchema baseline — ix_flow_runs_org_enqueued /
+// ix_flow_runs_org_flow_enqueued, on the partitioned flow_runs table) and
+// DbOptimizationWave's own migration comment cites ix_flow_runs_org_flow_enqueued
+// as already covering the "no index leading with flowId" concern. This
+// entity had never declared them, so `migration:generate` would have
+// proposed DROPPING two live, load-bearing indexes — the same class of
+// entity<->DDL drift as DTO-ARCH-010. Metadata-only: no new migration, the
+// index already exists. Named to match the physical index exactly so
+// TypeORM's schema diff doesn't see a rename either.
+@Index('ix_flow_runs_org_enqueued', ['organizationId', 'enqueuedAt'])
+@Index('ix_flow_runs_org_flow_enqueued', ['organizationId', 'flowId', 'enqueuedAt'])
 @Entity('flow_runs')
 export class FlowRun {
   @ApiProperty({ description: 'Unique flow-run identifier', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' })
