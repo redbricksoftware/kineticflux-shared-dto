@@ -35,6 +35,16 @@ let FlowRun = class FlowRun {
     parentFlowRun;
     flowVersionId;
     flowVersion;
+    // WEB-ARCH-003: NOT a persisted column (no @Column — TypeORM never reads/writes
+    // this field). It is a run-detail-only convenience projection of the joined
+    // flowVersion relation's versionNumber, attached at read time by
+    // svc's RunsQueryService.get() when it eager-loads flowVersion. Declaring it
+    // here (rather than leaving it an undeclared field attached via a structural
+    // `as FlowRun & { flowVersionNumber?: number }` cast on both the svc producer
+    // and the web consumer) makes the run-detail wire contract enforced by the
+    // shared DTO instead of living only in two independent, driftable casts.
+    // Undefined on every read path that doesn't populate it (list/bulk queries).
+    flowVersionNumber;
     triggerId;
     trigger;
     status;
@@ -142,6 +152,17 @@ __decorate([
     JoinColumn({ name: 'flowVersionId', referencedColumnName: 'flowVersionId' }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "flowVersion", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: "FlowVersion.versionNumber for this run's flowVersion. NOT a persisted column " +
+            "— populated at read time by svc's run-detail query from the joined FlowVersion " +
+            'relation; undefined on list/bulk read paths that do not join it.',
+        example: 3,
+        type: Number,
+        nullable: true,
+    }),
+    __metadata("design:type", Number)
+], FlowRun.prototype, "flowVersionNumber", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true }),
     Column({ type: 'uuid', nullable: true }),

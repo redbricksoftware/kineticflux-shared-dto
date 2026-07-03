@@ -18,6 +18,7 @@ export declare class FlowRun {
     parentFlowRun: Relation<FlowRun> | null;
     flowVersionId: string | null;
     flowVersion: Relation<FlowVersion> | null;
+    flowVersionNumber?: number;
     triggerId: string | null;
     trigger: Relation<Trigger> | null;
     status: RunStatusENUM;

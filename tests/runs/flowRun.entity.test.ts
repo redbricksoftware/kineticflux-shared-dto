@@ -27,3 +27,26 @@ describe('FlowRun entity — organizationId/flowId-leading indexes (DTO-PERF-003
     expect(idx?.columns).toEqual(['organizationId', 'flowId', 'enqueuedAt']);
   });
 });
+
+/**
+ * WEB-ARCH-003: flowVersionNumber is a declared, typed field on FlowRun instead of
+ * an undeclared cross-service contract read/written via independent structural
+ * casts on svc (producer) and web (consumer). It is intentionally NOT a persisted
+ * column — it's a run-detail-only projection of the joined flowVersion relation's
+ * versionNumber, populated at read time by svc's run-detail query.
+ */
+describe('FlowRun entity — flowVersionNumber (WEB-ARCH-003)', () => {
+  const columns = getMetadataArgsStorage().columns.filter((c) => c.target === FlowRun);
+
+  it('is NOT registered as a TypeORM column (transient, read-time-populated only)', () => {
+    const col = columns.find((c) => c.propertyName === 'flowVersionNumber');
+    expect(col).toBeUndefined();
+  });
+
+  it('is assignable as an optional number on a FlowRun instance', () => {
+    const run = new FlowRun();
+    expect(run.flowVersionNumber).toBeUndefined();
+    run.flowVersionNumber = 3;
+    expect(run.flowVersionNumber).toBe(3);
+  });
+});
