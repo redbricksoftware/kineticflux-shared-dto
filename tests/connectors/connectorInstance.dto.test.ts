@@ -101,6 +101,70 @@ describe('UpdateConnectorInstanceDTO', () => {
   });
 });
 
+// DTO-PERF-001: credsJson/credsJsonPatch/metadata were the only client-JSON
+// fields in the package with no @MaxJsonSize cap.
+describe('CreateConnectorInstanceDTO / UpdateConnectorInstanceDTO — @MaxJsonSize caps (DTO-PERF-001)', () => {
+  const OVER_CAP = { blob: 'x'.repeat(70 * 1024) }; // > 64KB serialized
+  const UNDER_CAP = { blob: 'x'.repeat(1024) };
+
+  it('CreateConnectorInstanceDTO.credsJson rejects a payload over the cap', () => {
+    const dto = plainToInstance(CreateConnectorInstanceDTO, {
+      connectorId: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
+      name: 'Test Instance',
+      environment: ConnectorEnvironmentENUM.SANDBOX,
+      credsJson: OVER_CAP,
+    });
+    const errors = validateSync(dto);
+    expect(errors.some((e) => e.property === 'credsJson')).toBe(true);
+  });
+
+  it('CreateConnectorInstanceDTO.credsJson accepts a payload under the cap', () => {
+    const dto = plainToInstance(CreateConnectorInstanceDTO, {
+      connectorId: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
+      name: 'Test Instance',
+      environment: ConnectorEnvironmentENUM.SANDBOX,
+      credsJson: UNDER_CAP,
+    });
+    const errors = validateSync(dto);
+    expect(errors.some((e) => e.property === 'credsJson')).toBe(false);
+  });
+
+  it('CreateConnectorInstanceDTO.metadata rejects a payload over the cap', () => {
+    const dto = plainToInstance(CreateConnectorInstanceDTO, {
+      connectorId: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
+      name: 'Test Instance',
+      environment: ConnectorEnvironmentENUM.SANDBOX,
+      metadata: OVER_CAP,
+    });
+    const errors = validateSync(dto);
+    expect(errors.some((e) => e.property === 'metadata')).toBe(true);
+  });
+
+  it('UpdateConnectorInstanceDTO.credsJson rejects a payload over the cap', () => {
+    const dto = plainToInstance(UpdateConnectorInstanceDTO, { credsJson: OVER_CAP });
+    const errors = validateSync(dto);
+    expect(errors.some((e) => e.property === 'credsJson')).toBe(true);
+  });
+
+  it('UpdateConnectorInstanceDTO.metadata rejects a payload over the cap', () => {
+    const dto = plainToInstance(UpdateConnectorInstanceDTO, { metadata: OVER_CAP });
+    const errors = validateSync(dto);
+    expect(errors.some((e) => e.property === 'metadata')).toBe(true);
+  });
+
+  it('UpdateConnectorInstanceDTO.credsJsonPatch rejects a payload over the cap', () => {
+    const dto = plainToInstance(UpdateConnectorInstanceDTO, { credsJsonPatch: OVER_CAP });
+    const errors = validateSync(dto);
+    expect(errors.some((e) => e.property === 'credsJsonPatch')).toBe(true);
+  });
+
+  it('UpdateConnectorInstanceDTO.credsJsonPatch accepts a payload under the cap', () => {
+    const dto = plainToInstance(UpdateConnectorInstanceDTO, { credsJsonPatch: UNDER_CAP });
+    const errors = validateSync(dto);
+    expect(errors.some((e) => e.property === 'credsJsonPatch')).toBe(false);
+  });
+});
+
 describe('ConnectorInstanceRowDTO', () => {
   it('carries environment, lastTestStatus, and lastTestedAt fields', () => {
     const row = plainToInstance(ConnectorInstanceRowDTO, {

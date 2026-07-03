@@ -19,6 +19,15 @@ import { ConnectorAuthTypeENUM } from '../shared/enums/connectorAuthType.enum.js
 import { ConnectorStatusENUM } from '../shared/enums/connectorStatus.enum.js';
 import { ConnectorEnvironmentENUM } from '../shared/enums/connectorEnvironment.enum.js';
 import { CredentialTestStatusENUM } from '../shared/enums/credentialTestStatus.enum.js';
+import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
+
+// DTO-PERF-001: credsJson/credsJsonPatch/metadata were the only client-JSON
+// fields in the package with no @MaxJsonSize cap (12 other usages exist —
+// flow graphs at 2MB, run payloads at 512KB, assist forms at 64KB). credsJson
+// can legitimately carry a PEM cert + key pair (up to 16KB each per the ADP
+// mTLS DTO) plus other fields, so this mirrors the assist-form ceiling rather
+// than a tighter one.
+const CREDS_JSON_MAX_BYTES = 64 * 1024;
 
 // ─── Cross-field validator: credsJson and credsJsonPatch are mutually exclusive ─
 
@@ -100,6 +109,7 @@ export class CreateConnectorInstanceDTO {
   })
   @IsObject()
   @IsOptional()
+  @MaxJsonSize(CREDS_JSON_MAX_BYTES)
   credsJson?: Record<string, unknown>;
 
   @ApiPropertyOptional({
@@ -120,6 +130,7 @@ export class CreateConnectorInstanceDTO {
   })
   @IsObject()
   @IsOptional()
+  @MaxJsonSize(CREDS_JSON_MAX_BYTES)
   metadata?: Record<string, unknown>;
 
   @ApiProperty({
@@ -173,6 +184,7 @@ export class UpdateConnectorInstanceDTO {
   @IsCredsJsonMutuallyExclusive()
   @IsObject()
   @IsOptional()
+  @MaxJsonSize(CREDS_JSON_MAX_BYTES)
   credsJson?: Record<string, unknown>;
 
   @ApiPropertyOptional({
@@ -193,6 +205,7 @@ export class UpdateConnectorInstanceDTO {
   })
   @IsObject()
   @IsOptional()
+  @MaxJsonSize(CREDS_JSON_MAX_BYTES)
   metadata?: Record<string, unknown>;
 
   @ApiPropertyOptional({
@@ -238,6 +251,7 @@ export class UpdateConnectorInstanceDTO {
   })
   @IsNotEmptyObject()
   @IsOptional()
+  @MaxJsonSize(CREDS_JSON_MAX_BYTES)
   credsJsonPatch?: Record<string, unknown>;
 }
 
