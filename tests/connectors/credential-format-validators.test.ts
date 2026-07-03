@@ -11,6 +11,7 @@
  *   - MssqlCredentialsDTO.port            — digit-only string
  *   - SftpCredentialsDTO.host             — hostname/IPv4 format (already present — regression guard)
  *   - DatabricksPatCredentialsDTO.token   — dapi<32+ hex> format (DTO-TEST-012/013)
+ *   - AdpMTLSOAuth2CredentialsDTO.certificatePem/privateKeyPem — PEM guards (DTO-TEST-007)
  */
 import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
@@ -24,6 +25,7 @@ import { SftpCredentialsDTO } from '../../src/connectors/credentials/sftp-creden
 import { SnowflakeKeypairCredentialsDTO } from '../../src/connectors/credentials/snowflake-keypair-credentials.dto.js';
 import { GitHubAppCredentialsDTO } from '../../src/connectors/credentials/github-app-credentials.dto.js';
 import { DatabricksPatCredentialsDTO } from '../../src/connectors/credentials/databricks-pat-credentials.dto.js';
+import { AdpMTLSOAuth2CredentialsDTO } from '../../src/connectors/credentials/adp-mtls-oauth2-credentials.dto.js';
 
 async function fieldErrors(instance: object): Promise<number> {
   const errs = await validate(instance);
@@ -402,6 +404,71 @@ describe('DatabricksPatCredentialsDTO.token — Databricks PAT format guard', ()
       ...base,
       token: 'dapi' + 'a1b2c3d4e5f6'.repeat(5),
     });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── AdpMTLSOAuth2CredentialsDTO.certificatePem/privateKeyPem — PEM guards (DTO-TEST-007) ──
+
+describe('AdpMTLSOAuth2CredentialsDTO — PEM format guards', () => {
+  const base = { clientId: 'adp-client-id', clientSecret: 'adp-client-secret' };
+  const validCert = '-----BEGIN CERTIFICATE-----\n' + 'M'.repeat(120) + '\n-----END CERTIFICATE-----';
+  const validKey = '-----BEGIN PRIVATE KEY-----\n' + 'M'.repeat(120) + '\n-----END PRIVATE KEY-----';
+
+  async function certErrors(certificatePem: string): Promise<number> {
+    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, { ...base, certificatePem, privateKeyPem: validKey });
+    return fieldErrors(inst);
+  }
+  async function keyErrors(privateKeyPem: string): Promise<number> {
+    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, { ...base, certificatePem: validCert, privateKeyPem });
+    return fieldErrors(inst);
+  }
+
+  it('accepts a well-formed CERTIFICATE PEM', async () => {
+    expect(await certErrors(validCert)).toBe(0);
+  });
+
+  it('rejects a header-less base64 blob as certificatePem', async () => {
+    expect(await certErrors('M'.repeat(120))).toBeGreaterThan(0);
+  });
+
+  it('rejects mismatched BEGIN/END markers on certificatePem', async () => {
+    expect(await certErrors('-----BEGIN CERTIFICATE-----\n' + 'M'.repeat(120) + '\n-----END PRIVATE KEY-----')).toBeGreaterThan(0);
+  });
+
+  it('rejects a certificatePem under the 50-char @Length floor', async () => {
+    // Any string satisfying PEM_CERT_PATTERN already exceeds 50 chars purely
+    // from the BEGIN/END marker overhead, so a genuinely under-floor value
+    // can't also look PEM-shaped — this exercises the @Length constraint on
+    // its own with a short, clearly non-PEM string.
+    expect(await certErrors('too-short')).toBeGreaterThan(0);
+  });
+
+  it.each(['PRIVATE KEY', 'RSA PRIVATE KEY', 'EC PRIVATE KEY', 'ENCRYPTED PRIVATE KEY'])(
+    'accepts a %s PEM as privateKeyPem',
+    async (header) => {
+      const key = `-----BEGIN ${header}-----\n` + 'M'.repeat(120) + `\n-----END ${header}-----`;
+      expect(await keyErrors(key)).toBe(0);
+    },
+  );
+
+  it('rejects a header-less base64 blob as privateKeyPem', async () => {
+    expect(await keyErrors('M'.repeat(120))).toBeGreaterThan(0);
+  });
+
+  // NOTE: unlike PEM_CERT_PATTERN (fixed 'CERTIFICATE' header both ends),
+  // PEM_KEY_PATTERN's `(?:RSA |EC |ENCRYPTED )?` prefix is independently
+  // optional on BEGIN and END, so e.g. 'BEGIN RSA PRIVATE KEY' +
+  // 'END EC PRIVATE KEY' is NOT rejected — a real but out-of-scope gap
+  // (not one of the findings this suite is closing); not asserted here
+  // since the DTO does not actually reject it.
+
+  it('rejects a privateKeyPem under the 50-char @Length floor', async () => {
+    expect(await keyErrors('too-short')).toBeGreaterThan(0);
+  });
+
+  it('accepts an instance with tokenUrl omitted (optional field)', async () => {
+    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, { ...base, certificatePem: validCert, privateKeyPem: validKey });
     expect(await fieldErrors(inst)).toBe(0);
   });
 });
