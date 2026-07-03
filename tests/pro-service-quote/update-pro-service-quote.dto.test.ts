@@ -80,6 +80,32 @@ describe('UpdateOrgProServiceConfigDTO — rate decimal acceptance (shared-dto-0
   });
 });
 
+// DTO-ARCH-009/QUAL-004: the shared-dto-08-F1 fix (RATE_REGEX) was applied to
+// the org-config DTO above but missed here — mirror that coverage so this
+// regression can't reappear on the platform-settings arm.
+describe('UpdateProServiceQuoteSettingsDTO — default rate decimal acceptance (DTO-ARCH-009)', () => {
+  function validate(payload: Record<string, unknown>) {
+    return validateSync(plainToInstance(UpdateProServiceQuoteSettingsDTO, payload));
+  }
+
+  it.each(['99.99', '150.50', '0.01', '1234.56', '100'])('accepts valid default rate: %s', (rate) => {
+    const errors = validate({ defaultRateLowPerHour: rate, defaultRateHighPerHour: rate });
+    expect(errors.filter((e) => e.property === 'defaultRateLowPerHour')).toHaveLength(0);
+    expect(errors.filter((e) => e.property === 'defaultRateHighPerHour')).toHaveLength(0);
+  });
+
+  it.each(['-10', '1.234', 'abc', '1.2.3'])('rejects invalid default rate: %s', (rate) => {
+    const errors = validate({ defaultRateLowPerHour: rate });
+    expect(errors.filter((e) => e.property === 'defaultRateLowPerHour').length).toBeGreaterThan(0);
+  });
+
+  it('passes when both default rate fields are omitted (optional)', () => {
+    const errors = validate({});
+    expect(errors.filter((e) => e.property === 'defaultRateLowPerHour')).toHaveLength(0);
+    expect(errors.filter((e) => e.property === 'defaultRateHighPerHour')).toHaveLength(0);
+  });
+});
+
 describe('UpdateProServiceQuoteSettingsDTO — webhookUrl @MaxLength(500) (N16)', () => {
   function validate(payload: Record<string, unknown>) {
     return validateSync(plainToInstance(UpdateProServiceQuoteSettingsDTO, payload));

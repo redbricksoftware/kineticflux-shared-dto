@@ -44,4 +44,24 @@ describe('formatCostCeil2', () => {
   it('throws on Infinity', () => {
     expect(() => formatCostCeil2(Number.POSITIVE_INFINITY)).toThrow(/not a finite number/);
   });
+
+  // DTO-BUG-004/005: `Math.ceil(n * 100) / 100` over-rounds exact-cent values
+  // by a full penny because of IEEE-754 noise (e.g. 0.07 * 100 ===
+  // 7.000000000000001). Each of these is an EXACT cent value and must render
+  // as itself, not one cent higher.
+  it.each([
+    [0.07, '$0.07'],
+    [0.14, '$0.14'],
+    [0.28, '$0.28'],
+    [0.55, '$0.55'],
+    [0.56, '$0.56'],
+    [1.1, '$1.10'],
+    [2.2, '$2.20'],
+  ])('renders the exact-cent value %s as %s, not a penny higher', (input, expected) => {
+    expect(formatCostCeil2(input)).toBe(expected);
+  });
+
+  it('still ceils a genuine sub-cent value up (not masked by the noise fix)', () => {
+    expect(formatCostCeil2(0.071)).toBe('$0.08');
+  });
 });

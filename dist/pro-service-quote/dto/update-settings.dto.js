@@ -8,23 +8,37 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNumberString, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
+import { IsOptional, IsString, IsUrl, Matches, MaxLength } from 'class-validator';
+import { RATE_REGEX } from './update-org-pro-service-config.dto.js';
 export class UpdateProServiceQuoteSettingsDTO {
+    // DTO-ARCH-009/QUAL-004: the shared-dto-08-F1 fix (RATE_REGEX, accepting
+    // decimals up to 2 fractional digits — the backing numeric(10,2) precision)
+    // was applied to the org-config DTO but missed here, so platform admins
+    // could not set fractional default rates (e.g. '99.99') while per-org
+    // overrides could.
     defaultRateLowPerHour;
     defaultRateHighPerHour;
     webhookUrl;
     webhookSecret;
 }
 __decorate([
-    ApiProperty({ required: false }),
+    ApiProperty({
+        required: false,
+        description: 'Default hourly rate low bound. Non-negative decimal with up to 2 fractional digits (e.g. "99.99").',
+        example: '99.99',
+    }),
     IsOptional(),
-    IsNumberString({ no_symbols: true }),
+    Matches(RATE_REGEX, { message: 'defaultRateLowPerHour must be a non-negative decimal with up to 2 decimal places' }),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteSettingsDTO.prototype, "defaultRateLowPerHour", void 0);
 __decorate([
-    ApiProperty({ required: false }),
+    ApiProperty({
+        required: false,
+        description: 'Default hourly rate high bound. Non-negative decimal with up to 2 fractional digits (e.g. "150.50").',
+        example: '150.50',
+    }),
     IsOptional(),
-    IsNumberString({ no_symbols: true }),
+    Matches(RATE_REGEX, { message: 'defaultRateHighPerHour must be a non-negative decimal with up to 2 decimal places' }),
     __metadata("design:type", String)
 ], UpdateProServiceQuoteSettingsDTO.prototype, "defaultRateHighPerHour", void 0);
 __decorate([

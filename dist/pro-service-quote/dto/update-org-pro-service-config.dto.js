@@ -17,8 +17,12 @@ import { IsOptional, Matches } from 'class-validator';
  *
  * Replaced with a @Matches pattern that accepts non-negative decimals with up to 2
  * fractional digits, matching the DB precision.
+ *
+ * DTO-ARCH-009/QUAL-004: exported so the sibling platform-settings DTO
+ * (update-settings.dto.ts) shares this fix instead of re-introducing the same
+ * @IsNumberString bug against its own numeric(10,2) rate columns.
  */
-const RATE_REGEX = /^\d+(\.\d{1,2})?$/;
+export const RATE_REGEX = /^\d+(\.\d{1,2})?$/;
 export class UpdateOrgProServiceConfigDTO {
     rateLowPerHour;
     rateHighPerHour;
