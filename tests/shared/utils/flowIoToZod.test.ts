@@ -92,4 +92,57 @@ describe('flowIoFieldToZod', () => {
     expect(result.success).toBe(true);
     if (result.success) expect(result.data.s).toBeUndefined();
   });
+
+  // --- DTO-TEST-011: OBJECT branch (z.record) ---
+  it('OBJECT accepts a plain object', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.OBJECT })).parse({ a: 1 })).toEqual({ a: 1 });
+  });
+  it('OBJECT rejects an array', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.OBJECT })).safeParse([1, 2]).success).toBe(false);
+  });
+  it('OBJECT rejects a string', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.OBJECT })).safeParse('str').success).toBe(false);
+  });
+  it('OBJECT rejects null', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.OBJECT })).safeParse(null).success).toBe(false);
+  });
+
+  // --- DTO-TEST-011: ARRAY branch (z.array(z.unknown())) ---
+  it('ARRAY accepts a mixed-type array', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.ARRAY })).parse([1, 'x', true])).toEqual([1, 'x', true]);
+  });
+  it('ARRAY rejects a plain object', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.ARRAY })).safeParse({ a: 1 }).success).toBe(false);
+  });
+  it('ARRAY rejects a string', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.ARRAY })).safeParse('str').success).toBe(false);
+  });
+
+  // --- DTO-TEST-011: ENUM with empty/missing enumValues throws ---
+  it('ENUM with empty enumValues array throws, naming the field', () => {
+    expect(() => flowIoFieldToZod(f({ name: 'status', type: FlowIoTypeENUM.ENUM, enumValues: [] }))).toThrow(/status/);
+  });
+  it('ENUM with missing enumValues throws', () => {
+    expect(() => flowIoFieldToZod(f({ name: 'status', type: FlowIoTypeENUM.ENUM }))).toThrow(/status/);
+  });
+
+  // --- DTO-TEST-011: BOOLEAN '1'/'0' string coercion ---
+  it('BOOLEAN coerces string "1" to true', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.BOOLEAN })).parse('1')).toBe(true);
+  });
+  it('BOOLEAN coerces string "0" to false', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.BOOLEAN })).parse('0')).toBe(false);
+  });
+  it('BOOLEAN rejects an unrecognized string like "yes"', () => {
+    expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.BOOLEAN })).safeParse('yes').success).toBe(false);
+  });
+
+  // --- DTO-TEST-011: default-case fallthrough to z.unknown() ---
+  it('an unrecognized field type falls through to z.unknown() and accepts anything', () => {
+    const schema = flowIoFieldToZod(f({ type: 'SOMETHING_UNKNOWN' as never }));
+    expect(schema.safeParse({ a: 1 }).success).toBe(true);
+    expect(schema.safeParse([1, 2]).success).toBe(true);
+    expect(schema.safeParse('str').success).toBe(true);
+    expect(schema.safeParse(null).success).toBe(true);
+  });
 });

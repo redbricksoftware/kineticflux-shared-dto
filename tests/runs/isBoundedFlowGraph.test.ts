@@ -127,3 +127,62 @@ describe('IsBoundedFlowGraph edge integrity checks (L2)', () => {
     expect(v[0]?.property).toBe('data');
   });
 });
+
+// DTO-TEST-017: GRAPH_PAYLOAD_MAX_NODES (500) / GRAPH_PAYLOAD_MAX_EDGES (1000)
+// are the actual DoS-bound "IsBoundedFlowGraph" guard is named for, but the
+// suite never exercised the count-cap rejection paths, `data` being an array,
+// or a node whose data fails JSON.stringify (BigInt/circular).
+describe('IsBoundedFlowGraph node/edge count caps (DTO-TEST-017)', () => {
+  function makeNodes(count: number): Array<{ id: string }> {
+    return Array.from({ length: count }, (_, i) => ({ id: `n${i}` }));
+  }
+
+  it('accepts exactly GRAPH_PAYLOAD_MAX_NODES (500) nodes', async () => {
+    const data = { nodes: makeNodes(500), edges: [] };
+    expect(await violations({ name: 'Flow', data })).toEqual([]);
+  });
+
+  it('rejects GRAPH_PAYLOAD_MAX_NODES + 1 (501) nodes', async () => {
+    const data = { nodes: makeNodes(501), edges: [] };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('accepts exactly GRAPH_PAYLOAD_MAX_EDGES (1000) edges between two valid nodes', async () => {
+    const edges = Array.from({ length: 1000 }, (_, i) => ({ id: `e${i}`, source: 'n1', target: 'n2' }));
+    const data = { nodes: [{ id: 'n1' }, { id: 'n2' }], edges };
+    expect(await violations({ name: 'Flow', data })).toEqual([]);
+  });
+
+  it('rejects GRAPH_PAYLOAD_MAX_EDGES + 1 (1001) edges', async () => {
+    const edges = Array.from({ length: 1001 }, (_, i) => ({ id: `e${i}`, source: 'n1', target: 'n2' }));
+    const data = { nodes: [{ id: 'n1' }, { id: 'n2' }], edges };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects data that is itself an array (not an object with nodes/edges)', async () => {
+    const v = await violations({ name: 'Flow', data: [] });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects a node whose data contains a BigInt (JSON.stringify throws)', async () => {
+    const data = {
+      nodes: [{ id: 'n1', data: { amount: 1n } }],
+      edges: [],
+    };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  // NOTE: a circular-reference `data` value (the other JSON.stringify-throws
+  // case the validator's try/catch guards against) is not exercised here —
+  // class-transformer's plainToInstance recurses into the payload before the
+  // validator ever runs and stack-overflows on a genuine cycle, so it cannot
+  // be driven through this DTO-level harness. The BigInt case above already
+  // exercises the same try/catch branch.
+});

@@ -55,3 +55,48 @@ describe('isBlockedIp — existing controls still pass', () => {
     expect(isBlockedIp('2001:4860:4860::8888')).toBe(false); // Google DNS
   });
 });
+
+// DTO-TEST-009: the fail-closed catch branch and roughly half the CIDR
+// entries in BLOCKED_RANGES_V4/V6 had no test at all. A regression flipping
+// fail-closed to fail-open, or a dropped CIDR entry, would pass the suite
+// silently without this coverage.
+describe('isBlockedIp — fail-closed on unparseable input', () => {
+  it('blocks an unparseable literal', () => {
+    expect(isBlockedIp('not-an-ip')).toBe(true);
+  });
+
+  it('blocks an empty string', () => {
+    expect(isBlockedIp('')).toBe(true);
+  });
+
+  it('blocks a malformed dotted-quad', () => {
+    expect(isBlockedIp('999.999.999.999')).toBe(true);
+  });
+});
+
+describe('isBlockedIp — every remaining BLOCKED_RANGES_V4/V6 entry (DTO-TEST-009)', () => {
+  it.each([
+    ['0.0.0.0/8', '0.0.0.1'],
+    ['100.64.0.0/10', '100.64.0.1'], // CGNAT
+    ['192.0.0.0/24', '192.0.0.1'],
+    ['192.0.2.0/24', '192.0.2.1'], // TEST-NET-1
+    ['198.18.0.0/15', '198.18.0.1'], // benchmark
+    ['198.51.100.0/24', '198.51.100.1'], // TEST-NET-2
+    ['203.0.113.0/24', '203.0.113.1'], // TEST-NET-3
+    ['224.0.0.0/4', '224.0.0.1'], // multicast
+    ['240.0.0.0/4', '240.0.0.1'], // reserved
+    ['255.255.255.255/32', '255.255.255.255'], // broadcast
+  ])('blocks %s via representative address %s', (_range, address) => {
+    expect(isBlockedIp(address)).toBe(true);
+  });
+
+  it.each([
+    ['::/128', '::'],
+    ['::ffff:0:0/96', '::ffff:0.0.0.1'], // non-collapsed IPv4-mapped form
+    ['ff00::/8', 'ff00::1'],
+    ['64:ff9b:1::/48', '64:ff9b:1::1'], // NAT64 well-known-only prefix (distinct from the /96)
+    ['2002::/16', '2002::1'],
+  ])('blocks %s via representative address %s', (_range, address) => {
+    expect(isBlockedIp(address)).toBe(true);
+  });
+});

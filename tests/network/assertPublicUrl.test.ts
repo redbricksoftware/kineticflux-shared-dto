@@ -128,7 +128,12 @@ describe('assertPublicUrlAsync', () => {
     await expect(assertPublicUrlAsync('http://localhost/', 'url', { rejectLoopbackHostname: false })).resolves.toBeUndefined();
   });
 
+  // DTO-TEST-016: a bare `.catch(e => expect(...))` runs ZERO assertions if the
+  // guard regresses to resolving instead of rejecting — the test then passes
+  // vacuously. `expect.assertions(1)` makes that regression fail the test
+  // (jest fails the test if exactly 1 assertion was not recorded by the end).
   it('does not echo the resolved IP in the DNS-blocked error (SSRF oracle prevention)', async () => {
+    expect.assertions(1);
     // Force the mock DNS to return a private IP; the error must not leak it.
     lookupMock.mockResolvedValue([{ address: '10.0.0.1', family: 4 }]);
     await assertPublicUrlAsync('http://rebind.example.test/', 'serverUrl').catch((e: Error) => {
@@ -137,6 +142,7 @@ describe('assertPublicUrlAsync', () => {
   });
 
   it('does not echo the hostname in the DNS-failure error', async () => {
+    expect.assertions(1);
     lookupMock.mockRejectedValue(Object.assign(new Error('ENOTFOUND'), { code: 'ENOTFOUND' }));
     await assertPublicUrlAsync('http://no-such-host.example.test/', 'serverUrl').catch((e: Error) => {
       expect(e.message).not.toMatch(/no-such-host/);
@@ -144,6 +150,7 @@ describe('assertPublicUrlAsync', () => {
   });
 
   it('does not echo the blocked literal IP in the error message', async () => {
+    expect.assertions(1);
     await assertPublicUrlAsync('http://169.254.169.254/', 'serverUrl').catch((e: Error) => {
       expect(e.message).not.toMatch(/169\.254/);
     });
