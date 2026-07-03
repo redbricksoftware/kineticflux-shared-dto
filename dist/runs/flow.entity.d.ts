@@ -4,6 +4,7 @@ import { Organization } from '../auth/organization.entity.js';
 import { User } from '../auth/user.entity.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Template } from '../templates/template.entity.js';
+import { Agent } from '../agents/agent.entity.js';
 /** Free-form config payload carried on a node's `data` (holds `componentId`, input values, etc.). */
 export type FlowNodeData = Record<string, unknown>;
 /** A vertex as persisted in `FlowVersion.data`. */
@@ -86,6 +87,7 @@ export declare class Flow {
     deletedByUser: Relation<User> | null;
     standardFields: StandardFields;
     executionTargetAgentId?: string | null;
+    executionTargetAgent?: Relation<Agent> | null;
     proServiceQuoteActive: boolean;
 }
 export declare class CreateFlowDTO {

@@ -18,6 +18,7 @@ import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Template } from '../templates/template.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
+import { Agent } from '../agents/agent.entity.js';
 // Per-node serialized-data ceiling. A node's `data` blob holds component config;
 // a single node should never carry hundreds of KB. Bounds the cost of a graph that
 // stays under node/edge counts but smuggles a huge payload in one node.
@@ -161,6 +162,14 @@ let Flow = class Flow {
     // ─── Standard audit fields ───────────────────────────────────────────────
     standardFields;
     executionTargetAgentId;
+    // DTO-ARCH-010: the physical schema already has FK_flows_agent FOREIGN KEY
+    // (executionTargetAgentId) REFERENCES agents(agentId) ON DELETE RESTRICT
+    // (svc InitialSchema) — this relation was missing from the entity, so
+    // schema-diff tooling would have proposed DROPPING that live constraint,
+    // and relation-aware code (eager joins, the dependency-graph reconciler)
+    // couldn't see the flow->agent dependency. Reuses the existing column via
+    // @JoinColumn; no new column, no migration needed.
+    executionTargetAgent;
     proServiceQuoteActive;
 };
 __decorate([
@@ -322,6 +331,12 @@ __decorate([
     ApiPropertyOptional({ description: 'NULL = run in cloud. Non-NULL = run on the named agent.' }),
     __metadata("design:type", Object)
 ], Flow.prototype, "executionTargetAgentId", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'On-prem agent this flow is pinned to run on (relation); null when run in cloud.', type: () => Agent, nullable: true }),
+    ManyToOne(() => Agent, { nullable: true, onDelete: 'RESTRICT' }),
+    JoinColumn({ name: 'executionTargetAgentId' }),
+    __metadata("design:type", Object)
+], Flow.prototype, "executionTargetAgent", void 0);
 __decorate([
     ApiProperty({ description: 'True when there is an active open/in-progress pro-service quote for this flow', example: false, type: Boolean }),
     Column({ type: 'boolean', default: false, nullable: false }),
