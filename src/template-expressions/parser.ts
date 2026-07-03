@@ -160,6 +160,13 @@ function parseRefBody(
       if (propName === null) {
         return parseError('Expected property name after "."', scanner.position);
       }
+      // DTO-SEC-001: mirror the field-mapping.dto.ts PATH_REGEX denylist —
+      // these segment names can pollute Object.prototype in the runner's
+      // shared worker process if a downstream evaluator does a naive
+      // obj[name] walk over the parsed path.
+      if (propName === '__proto__' || propName === 'constructor' || propName === 'prototype') {
+        return parseError(`Property name "${propName}" is not allowed (prototype-pollution guard)`, scanner.position);
+      }
       path.push({ kind: 'prop', name: propName });
     } else if (ch === '[') {
       scanner.advance();

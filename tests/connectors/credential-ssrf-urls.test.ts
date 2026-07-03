@@ -17,6 +17,11 @@ import { SalesforceUserpassCredentialsDTO } from '../../src/connectors/credentia
 import { SugarcrmOAuth2CredentialsDTO } from '../../src/connectors/credentials/sugarcrm-oauth2-credentials.dto.js';
 import { DiscordWebhookCredentialsDTO } from '../../src/connectors/credentials/discord-webhook-credentials.dto.js';
 import { LdapBindCredentialsDTO } from '../../src/connectors/credentials/ldap-bind-credentials.dto.js';
+import { GenericHttpOAuth2ClientCredentialsCredentialsDTO } from '../../src/connectors/credentials/generic-http-oauth2-client-credentials.dto.js';
+import { AdpMTLSOAuth2CredentialsDTO } from '../../src/connectors/credentials/adp-mtls-oauth2-credentials.dto.js';
+import { S3CredentialsDTO } from '../../src/connectors/credentials/s3-credentials.dto.js';
+import { OllamaCredentialsDTO } from '../../src/connectors/credentials/ollama-credentials.dto.js';
+import { MicrosoftOAuth2CredentialsDTO } from '../../src/connectors/credentials/microsoft-oauth2-credentials.dto.js';
 
 async function fieldErrors(instance: object): Promise<number> {
   const errs = await validate(instance);
@@ -344,5 +349,229 @@ describe('LdapBindCredentialsDTO.url — SSRF guard', () => {
       url: 'ldaps://ldap.jumpcloud.com:636/' + 'a'.repeat(2049),
     });
     expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+});
+
+// ── DTO-TEST-014/015: the 5 previously-untested @IsPublicUrl-guarded DTOs ─────
+
+// ── GenericHttpOAuth2ClientCredentialsCredentialsDTO.tokenUrl ─────────────────
+
+describe('GenericHttpOAuth2ClientCredentialsCredentialsDTO.tokenUrl — SSRF guard', () => {
+  const base = { clientId: 'my-app-client-id', clientSecret: 'my-app-client-secret' };
+
+  it('rejects a private-IP token URL', async () => {
+    const inst = plainToInstance(GenericHttpOAuth2ClientCredentialsCredentialsDTO, {
+      ...base,
+      tokenUrl: 'https://10.0.0.1/oauth/token',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects IMDS URL', async () => {
+    const inst = plainToInstance(GenericHttpOAuth2ClientCredentialsCredentialsDTO, {
+      ...base,
+      tokenUrl: 'https://169.254.169.254/latest/meta-data',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects loopback URL', async () => {
+    const inst = plainToInstance(GenericHttpOAuth2ClientCredentialsCredentialsDTO, {
+      ...base,
+      tokenUrl: 'https://127.0.0.1/oauth/token',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('accepts a public token URL', async () => {
+    const inst = plainToInstance(GenericHttpOAuth2ClientCredentialsCredentialsDTO, {
+      ...base,
+      tokenUrl: 'https://auth.example.com/oauth/token',
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── AdpMTLSOAuth2CredentialsDTO.tokenUrl ──────────────────────────────────────
+
+describe('AdpMTLSOAuth2CredentialsDTO.tokenUrl — SSRF guard', () => {
+  const base = {
+    clientId: 'adp-client-id',
+    clientSecret: 'adp-client-secret',
+    certificatePem: '-----BEGIN CERTIFICATE-----\n' + 'M'.repeat(120) + '\n-----END CERTIFICATE-----',
+    privateKeyPem: '-----BEGIN PRIVATE KEY-----\n' + 'M'.repeat(120) + '\n-----END PRIVATE KEY-----',
+  };
+
+  it('rejects a private-IP token URL', async () => {
+    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, {
+      ...base,
+      tokenUrl: 'https://10.0.0.1/auth/oauth/v2/token',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects IMDS URL', async () => {
+    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, {
+      ...base,
+      tokenUrl: 'https://169.254.169.254/',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects loopback URL', async () => {
+    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, {
+      ...base,
+      tokenUrl: 'https://127.0.0.1/',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('accepts the default ADP token URL', async () => {
+    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, {
+      ...base,
+      tokenUrl: 'https://accounts.adp.com/auth/oauth/v2/token',
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+
+  it('accepts an instance with tokenUrl omitted (optional field)', async () => {
+    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, { ...base });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── S3CredentialsDTO.endpoint ──────────────────────────────────────────────────
+
+describe('S3CredentialsDTO.endpoint — SSRF guard', () => {
+  const base = {
+    accessKeyId: 'AKIAIOSFODNN7EXAMPLE',
+    secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',
+    region: 'us-east-1',
+    bucket: 'my-data',
+  };
+
+  it('rejects a private-IP custom endpoint', async () => {
+    const inst = plainToInstance(S3CredentialsDTO, {
+      ...base,
+      endpoint: 'https://10.0.0.1/',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects IMDS URL', async () => {
+    const inst = plainToInstance(S3CredentialsDTO, {
+      ...base,
+      endpoint: 'https://169.254.169.254/',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects loopback URL', async () => {
+    const inst = plainToInstance(S3CredentialsDTO, {
+      ...base,
+      endpoint: 'https://127.0.0.1/',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('accepts a public Minio/R2-style custom endpoint', async () => {
+    const inst = plainToInstance(S3CredentialsDTO, {
+      ...base,
+      endpoint: 'https://minio.example.com',
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+
+  it('accepts an instance with endpoint omitted (optional field)', async () => {
+    const inst = plainToInstance(S3CredentialsDTO, { ...base });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── OllamaCredentialsDTO.baseUrl (the ONE http-allowed DTO) ───────────────────
+
+describe('OllamaCredentialsDTO.baseUrl — SSRF guard (http allowed)', () => {
+  it('rejects a private-IP baseUrl over http', async () => {
+    const inst = plainToInstance(OllamaCredentialsDTO, {
+      baseUrl: 'http://10.0.0.1:11434',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects IMDS URL over http', async () => {
+    const inst = plainToInstance(OllamaCredentialsDTO, {
+      baseUrl: 'http://169.254.169.254:11434',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects loopback over http', async () => {
+    const inst = plainToInstance(OllamaCredentialsDTO, {
+      baseUrl: 'http://127.0.0.1:11434',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('accepts a public http:// baseUrl (self-hosted, no TLS)', async () => {
+    const inst = plainToInstance(OllamaCredentialsDTO, {
+      baseUrl: 'http://public.example.com:11434',
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+
+  it('accepts a public https:// baseUrl', async () => {
+    const inst = plainToInstance(OllamaCredentialsDTO, {
+      baseUrl: 'https://ollama.example.com:11434',
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── MicrosoftOAuth2CredentialsDTO.dataverseUrl ────────────────────────────────
+
+describe('MicrosoftOAuth2CredentialsDTO.dataverseUrl — SSRF guard', () => {
+  const base = {
+    tenantId: 'aaaabbbb-cccc-4ddd-8eee-ffff01234567',
+    clientId: '11112222-3333-4444-8555-666677778888',
+    clientSecret: 'my-client-secret',
+    accessToken: 'access-token-value',
+    refreshToken: 'refresh-token-value',
+  };
+
+  it('rejects a private-IP dataverseUrl', async () => {
+    const inst = plainToInstance(MicrosoftOAuth2CredentialsDTO, {
+      ...base,
+      dataverseUrl: 'https://10.0.0.1/',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects IMDS URL', async () => {
+    const inst = plainToInstance(MicrosoftOAuth2CredentialsDTO, {
+      ...base,
+      dataverseUrl: 'https://169.254.169.254/',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects loopback URL', async () => {
+    const inst = plainToInstance(MicrosoftOAuth2CredentialsDTO, {
+      ...base,
+      dataverseUrl: 'https://127.0.0.1/',
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('accepts a valid Dataverse environment URL', async () => {
+    const inst = plainToInstance(MicrosoftOAuth2CredentialsDTO, {
+      ...base,
+      dataverseUrl: 'https://yourorg.crm.dynamics.com',
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+
+  it('accepts an instance with dataverseUrl omitted (optional field)', async () => {
+    const inst = plainToInstance(MicrosoftOAuth2CredentialsDTO, { ...base });
+    expect(await fieldErrors(inst)).toBe(0);
   });
 });

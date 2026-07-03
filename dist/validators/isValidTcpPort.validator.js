@@ -2,9 +2,19 @@ import { registerDecorator } from 'class-validator';
 /**
  * DTO-layer guard for TCP port fields that are carried as numeric STRINGS.
  *
- * Several credential DTOs store `port` as a string because CredentialSchemaDTO
- * has no integer field type; the materialiser coerces via `Number(port)` on
- * resolve. A bare `@Matches(/^\d{1,5}$/)` accepts semantically-invalid values
+ * DTO-QUAL-006: three DB-style credential DTOs (postgres/mysql/mssql) store
+ * `port` as a string; four others (sftp/smtp/redis/rabbitmq) store it as a
+ * real `number` with `@IsInt`/`@Min`/`@Max`. This validator's job is only to
+ * guard the string-typed group's format — it does NOT justify why the split
+ * exists, because it doesn't: `CredentialFieldType` (credential-schema.dto.ts)
+ * DOES include a `'number'` field type, and the SFTP example schema already
+ * uses `type: 'number'` for port, so 'CredentialSchemaDTO has no integer field
+ * type' is not the reason for the string-typed DTOs. The split is historical,
+ * not load-bearing; migrating postgres/mysql/mssql to a real `number` port
+ * would be a coordinated wire-shape bump (persisted credsJson + svc
+ * materialiser + web form), not a change made in passing here.
+ *
+ * A bare `@Matches(/^\d{1,5}$/)` accepts semantically-invalid values
  * like `'0'`, `'00000'`, `'65536'`, and `'99999'` — all pass the regex but are
  * not valid TCP ports (must be 1-65535). Those slip through DTO validation,
  * get stored, and then fail opaquely at connection time (or get silently

@@ -339,4 +339,34 @@ describe('parseTemplate — parse errors', () => {
     if (r.ok) return;
     expect(r.error.offset).toBe(7);
   });
+
+  // DTO-SEC-001: __proto__/constructor/prototype path segments must be
+  // rejected, mirroring the sibling data-mapper PATH_REGEX denylist —
+  // downstream evaluators that walk parsed paths with a naive obj[name]
+  // lookup could otherwise be steered onto the prototype chain.
+  it('rejects __proto__ as a property segment', () => {
+    const r = parseTemplate('{{node.__proto__}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('rejects constructor as a property segment', () => {
+    const r = parseTemplate('{{node.constructor}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('rejects prototype as a property segment', () => {
+    const r = parseTemplate('{{node.constructor.prototype}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('still accepts a normal property segment that merely contains "proto" as a substring', () => {
+    const r = parseTemplate('{{node.protocol}}');
+    expect(r.ok).toBe(true);
+  });
 });
