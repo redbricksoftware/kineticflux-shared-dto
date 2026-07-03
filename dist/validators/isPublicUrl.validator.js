@@ -1,13 +1,15 @@
 import { registerDecorator } from 'class-validator';
-import ipaddr from 'ipaddr.js';
-import { isBlockedIp } from '../network/isBlockedIp.js';
+import { isLiteralHostBlocked } from '../network/hostnameGuard.js';
 /**
- * DTO-layer defense: rejects non-http(s) schemes, embedded credentials,
- * and literal private/loopback IP hosts (RFC-1918, loopback, IMDS, etc.).
+ * DTO-layer defense: rejects non-http(s) schemes, embedded credentials, the
+ * 'localhost' hostname family, and literal private/loopback IP hosts
+ * (RFC-1918, loopback, IMDS, etc.) — including decimal/hex/octal/dotted-mixed
+ * numeric encodings of those IPs, which `new URL()` does not canonicalize.
  *
  * This is a SYNCHRONOUS validator — it cannot do DNS resolution. It only
- * blocks literal IP addresses. For DNS-based SSRF protection, the runtime
- * must also call assertPublicUrlAsync() at the point of outbound fetch.
+ * blocks literal IP addresses (and the loopback hostname). For DNS-based SSRF
+ * protection, the runtime must also call assertPublicUrlAsync() at the point
+ * of outbound fetch.
  *
  * Usage:
  *   @IsPublicUrl()                              // https-only (default)
@@ -41,13 +43,15 @@ export function IsPublicUrl(opts) {
                 // No embedded credentials.
                 if (u.username || u.password)
                     return false;
-                // If the host is a literal IP, run it through the blocklist.
+                // Reject the loopback hostname ('localhost' et al.) and any literal
+                // IP in the blocklist — including numeric-encoded forms (decimal/
+                // hex/octal/dotted-mixed) that `new URL()` does not canonicalize.
                 // Strip IPv6 brackets that URL leaves on .hostname for [::1].
                 let hostname = u.hostname.toLowerCase();
                 if (hostname.startsWith('[') && hostname.endsWith(']')) {
                     hostname = hostname.slice(1, -1);
                 }
-                if (ipaddr.isValid(hostname) && isBlockedIp(hostname))
+                if (isLiteralHostBlocked(hostname))
                     return false;
                 return true;
             },

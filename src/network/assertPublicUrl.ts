@@ -2,6 +2,7 @@ import { lookup } from 'node:dns/promises';
 import ipaddr from 'ipaddr.js';
 import { isBlockedIp } from './isBlockedIp.js';
 import { normalizeNumericHost } from './normalizeHost.js';
+import { isLoopbackHostname } from './hostnameGuard.js';
 
 const ALLOWED_SCHEMES = new Set(['http:', 'https:']);
 
@@ -62,10 +63,8 @@ function preflight(rawUrl: string, field: string, options: PublicUrlOptions): { 
   let hostname = parsed.hostname.toLowerCase();
   // strip IPv6 brackets that URL leaves on .hostname for [::1]
   if (hostname.startsWith('[') && hostname.endsWith(']')) hostname = hostname.slice(1, -1);
-  if (options.rejectLoopbackHostname !== false) {
-    if (hostname === 'localhost' || hostname.endsWith('.localhost') || hostname === 'localhost.localdomain') {
-      throw new Error(`${field}: host not allowed`);
-    }
+  if (options.rejectLoopbackHostname !== false && isLoopbackHostname(hostname)) {
+    throw new Error(`${field}: host not allowed`);
   }
   return { hostname: normalizeNumericHost(hostname) };
 }

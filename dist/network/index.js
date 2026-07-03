@@ -1,6 +1,7 @@
 export { assertPublicUrlAsync, assertPublicUrlSync } from './assertPublicUrl.js';
 export { isBlockedIp } from './isBlockedIp.js';
 export { normalizeNumericHost } from './normalizeHost.js';
+export { isLiteralHostBlocked, isLoopbackHostname } from './hostnameGuard.js';
 // HMAC primitives added in Task F2:
 export { signWebhookBody, verifyWebhookSignature, parseWebhookTimestamp } from './webhookSignature.js';
 // Internal HMAC canonical string + skew constants (SEC-3 — single source of truth

@@ -7,12 +7,15 @@ export interface IsPublicUrlOptions extends ValidationOptions {
     protocols?: string[];
 }
 /**
- * DTO-layer defense: rejects non-http(s) schemes, embedded credentials,
- * and literal private/loopback IP hosts (RFC-1918, loopback, IMDS, etc.).
+ * DTO-layer defense: rejects non-http(s) schemes, embedded credentials, the
+ * 'localhost' hostname family, and literal private/loopback IP hosts
+ * (RFC-1918, loopback, IMDS, etc.) — including decimal/hex/octal/dotted-mixed
+ * numeric encodings of those IPs, which `new URL()` does not canonicalize.
  *
  * This is a SYNCHRONOUS validator — it cannot do DNS resolution. It only
- * blocks literal IP addresses. For DNS-based SSRF protection, the runtime
- * must also call assertPublicUrlAsync() at the point of outbound fetch.
+ * blocks literal IP addresses (and the loopback hostname). For DNS-based SSRF
+ * protection, the runtime must also call assertPublicUrlAsync() at the point
+ * of outbound fetch.
  *
  * Usage:
  *   @IsPublicUrl()                              // https-only (default)

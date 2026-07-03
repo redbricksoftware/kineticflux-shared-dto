@@ -9,8 +9,10 @@ import { ValidationOptions } from 'class-validator';
  *      brackets like `[::1]:9092` still parse correctly).
  *   2. Rejects the whole value if a token has no parseable `host:port` shape,
  *      or the port is not a valid TCP port (1-65535).
- *   3. If the host is a literal IP (v4, or v6 inside brackets), runs it through
- *      `isBlockedIp` and rejects on a private / loopback / link-local / IMDS hit.
+ *   3. Rejects the loopback hostname ('localhost' et al.) and any literal IP
+ *      (v4, v6 inside brackets, or a decimal/hex/octal numeric encoding of
+ *      either) that falls in `isBlockedIp`'s private/loopback/link-local/IMDS
+ *      blocklist.
  *
  * This is SYNCHRONOUS — like `IsPublicUrl` it blocks only literal IPs, not DNS
  * names that resolve to private space. Runtime egress must still re-check at

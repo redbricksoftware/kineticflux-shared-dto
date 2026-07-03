@@ -58,4 +58,22 @@ describe('KafkaSaslCredentialsDTO.brokers — SSRF / format guard', () => {
   it('accepts a public IPv4 broker host', async () => {
     expect(await brokerErrors('8.8.8.8:9092')).toBe(0);
   });
+
+  // DTO-SEC-003: numeric-encoded IP hosts used to bypass the blocklist because
+  // ipaddr.isValid() returns false for them, so isBlockedIp() was never called.
+  it('rejects a decimal-encoded loopback broker host (2130706433 = 127.0.0.1)', async () => {
+    expect(await brokerErrors('2130706433:9092')).toBeGreaterThan(0);
+  });
+
+  it('rejects a hex-encoded loopback broker host (0x7f000001 = 127.0.0.1)', async () => {
+    expect(await brokerErrors('0x7f000001:9092')).toBeGreaterThan(0);
+  });
+
+  it('rejects the localhost hostname as a broker host', async () => {
+    expect(await brokerErrors('localhost:9092')).toBeGreaterThan(0);
+  });
+
+  it('rejects a bracketed IPv6 loopback broker ([::1]:9092)', async () => {
+    expect(await brokerErrors('[::1]:9092')).toBeGreaterThan(0);
+  });
 });
