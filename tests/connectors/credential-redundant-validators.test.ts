@@ -9,12 +9,7 @@
  *   - GoogleOAuth2CredentialsInputDTO: redundant @MinLength removed on
  *     clientId, clientSecret, refreshToken
  *   - DiscordWebhookCredentialsDTO: no redundant @IsUrl (already clean after
- *     SSRF fix) — regression guard only
- *
- * NOTE: GoogleOAuth2CredentialsDTO imports transitively pull in class-validator
- * only (no isPublicUrl), so these tests do NOT hit the ipaddr.js jest issue.
- * DiscordWebhookCredentialsDTO DOES import isPublicUrl — its test is limited
- * to a structural check to avoid the pre-existing ipaddr cascade.
+ *     SSRF fix) — structural regression guard only
  */
 import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';

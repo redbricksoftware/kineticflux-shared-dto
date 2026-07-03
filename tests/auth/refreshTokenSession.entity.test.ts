@@ -14,8 +14,7 @@ describe('RefreshTokenSession entity', () => {
       (i) =>
         i.name === 'idx_refresh_token_sessions_user_id' ||
         // Also accept column-level @Index() that TypeORM names automatically
-        (Array.isArray(i.columns) && (i.columns as string[]).includes('user')) ||
-        i.name === 'idx_refresh_token_sessions_user_id',
+        (Array.isArray(i.columns) && (i.columns as string[]).includes('user')),
     );
     expect(hasUserIndex).toBe(true);
   });

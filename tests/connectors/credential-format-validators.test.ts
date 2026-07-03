@@ -3,7 +3,7 @@
  *
  * Audit ref: 2026-05-29-shared-dto-findings.md LOW-7
  *
- * Covers (non-isPublicUrl DTOs — no ipaddr.js transitive import):
+ * Covers:
  *   - AzureBlobCredentialsDTO.accountName — lowercase alphanumeric 3-24
  *   - ZoominfoPkiCredentialsDTO.username  — email format
  *   - PostgresCredentialsDTO.port         — digit-only string

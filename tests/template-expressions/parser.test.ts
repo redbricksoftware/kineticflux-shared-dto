@@ -164,7 +164,7 @@ describe('parseTemplate — escape sequences in filter args', () => {
     expect(seg.filters[0].arg).toBe('say "hi"');
   });
 
-  it('handles backslash-n as literal backslash-n (no special newline interpretation)', () => {
+  it('interprets a backslash-n escape as a real newline', () => {
     const r = parseTemplate("{{x | default('a\\nb')}}");
     expect(r.ok).toBe(true);
     if (!r.ok) return;

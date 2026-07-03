@@ -8,6 +8,7 @@ node_modules/
 # Test / coverage
 coverage/
 .nyc_output/
+tmp-test-modules/
 
 # Env
 .env

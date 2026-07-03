@@ -3,7 +3,6 @@ import { ipaddrRestrictedSyntaxSelectors } from '@kineticflux/eslint-config/rest
 
 export default [
   ...lib,
-  { files: ['src/**/*.ts', 'tests/**/*.ts'] },
   {
     // Package-LOCAL guards (not part of the shared preset).
     files: ['src/**/*.ts'],
