@@ -41,7 +41,7 @@ export class SftpCredentialsDTO {
 
   @ApiPropertyOptional({
     description: 'Pinned SHA256 fingerprint of the server host key. When null/omitted, the runner connects without host verification and logs an audit line. Strongly recommended in production.',
-    example: 'SHA256:abc...',
+    example: 'SHA256:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=',
     nullable: true,
   })
   @IsOptional()

@@ -8,9 +8,9 @@ import { PrimaryColumn } from 'typeorm';
 // (no random page splits, better cache locality) — the single most important
 // choice for a high-insert schema, kept intact here.
 //
-// App-side generation (uuidv7() from the `uuidv7` npm package, used by the
-// @BeforeInsert fallbacks) covers any path where TypeORM pre-assigns the id, and
-// stays consistent with the DB-side default.
+// App-side generation (uuidv7() = uuid@14's v7, re-exported as `uuidv7` from
+// shared/uuid.ts, used by the @BeforeInsert fallbacks) covers any path where
+// TypeORM pre-assigns the id, and stays consistent with the DB-side default.
 export const PrimaryUuidV7Column = (columnName) => PrimaryColumn({
     name: columnName,
     type: 'uuid',

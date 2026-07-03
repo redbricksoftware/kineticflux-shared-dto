@@ -17,7 +17,7 @@ import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
  * authentication needed.
  *
  * Why a vendor-specific DTO instead of the generic ApiKeyCredentialsDTO:
- * the field is genuinely a URL (validated with IsUrl) and using `webhookUrl`
+ * the field is genuinely a URL (validated with @IsPublicUrl) and using `webhookUrl`
  * as the key name keeps the consuming-component code readable.
  *
  * Spec: meta/docs/superpowers/specs/2026-05-19-standalone-component-credential-ux-design.md

@@ -61,7 +61,7 @@ __decorate([
 ], AssistMessageDTO.prototype, "role", void 0);
 __decorate([
     ApiProperty({
-        description: 'Ordered content blocks. Each block is one of: text, tool-call, tool-result, form-prompt, form-submission, error. Discriminated by `kind`.',
+        description: 'Ordered content blocks. Each block is one of: text, tool-call, tool-result, form-prompt, form-submission, trigger-secret-delivered, error. Discriminated by `kind`.',
         type: 'array',
         items: { type: 'object', additionalProperties: true },
     }),

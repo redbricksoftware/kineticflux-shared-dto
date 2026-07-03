@@ -20,7 +20,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 export class MicrosoftOAuth2CredentialsDTO {
   @ApiProperty({
     description: 'Azure Active Directory tenant ID (UUID).',
-    example: 'aaaabbbb-cccc-dddd-eeee-ffffgggghhh',
+    example: 'aaaabbbb-cccc-4ddd-8eee-ffff11112222',
   })
   @IsUUID()
   tenantId!: string;

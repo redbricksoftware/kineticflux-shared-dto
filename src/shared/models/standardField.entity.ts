@@ -11,8 +11,9 @@ import type { User } from '../../auth/user.entity.js';
 
 // ─── StandardFields embedding ───────────────────────────────────────────────
 //
-// EVERY entity (Flow, FlowRun, Template, Agent, …) now embeds StandardFields via
-// the `@Column(() => StandardFields, { prefix: false })` pattern. This is
+// Nearly every entity (Flow, FlowRun, Template, Agent, …) embeds StandardFields via
+// the `@Column(() => StandardFields, { prefix: false })` pattern (SecretAccessLog
+// is the documented exception — it keeps a bespoke createdAt column). This is
 // TypeORM's "embedded entity" pattern; the columns materialize flat into the
 // owning table (`prefix: false` means no column-name prefix is prepended), so
 // they appear as bare `createdDate` / `updatedDate` / `deletedDate` /

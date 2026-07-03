@@ -24,9 +24,9 @@ export function verifyWebhookSignature(body, header, secret) {
  * that no real webhook vendor should send. An 8-digit value (e.g. a numeric payload field
  * accidentally passed as the timestamp) falls through to `Date.parse`, which treats it as a
  * year-only or plain-number string and typically returns NaN → null, keeping the result safe.
- * The 11-digit upper bound (9999999999 ≈ year 2286) leaves room for timestamps well beyond the
- * foreseeable 32-bit Unix epoch rollover in 2038 without accepting 13-digit millisecond values
- * (which are handled by the ISO-8601 / Date.parse path instead).
+ * The regex accepts 9–11 digit values; the 11-digit ceiling (99999999999 ≈ year 5138) leaves room
+ * for timestamps well beyond the foreseeable 32-bit Unix epoch rollover in 2038 without accepting
+ * 13-digit millisecond values (which are handled by the ISO-8601 / Date.parse path instead).
  */
 export function parseWebhookTimestamp(raw) {
     if (/^\d{9,11}$/.test(raw.trim())) {

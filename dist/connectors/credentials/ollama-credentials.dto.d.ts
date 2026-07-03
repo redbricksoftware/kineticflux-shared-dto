@@ -13,7 +13,7 @@
  * instantiate their per-component client from the resolved baseUrl.
  *
  * Why a vendor-specific DTO instead of the generic ApiKeyCredentialsDTO:
- * the shape is genuinely different (baseUrl, not apiKey), and the IsUrl
+ * the shape is genuinely different (baseUrl, not apiKey), and the @IsPublicUrl
  * decorator gives meaningful at-rest validation. OpenAI and Anthropic
  * remain on ApiKeyCredentialsDTO (no per-vendor class) because their
  * envelopes ARE structurally identical to the generic shape — splitting

@@ -1,5 +1,3 @@
-// ../shared-dto/src/components/component-changelog.dto.ts
-
 /**
  * One row in a component's append-only version history. The entry with
  * version === manifest.version is the "current" entry; older entries describe
