@@ -5,16 +5,21 @@ import {
   IsInt,
   IsOptional,
   IsString,
-  IsUrl,
   Max,
   MaxLength,
   Min,
   MinLength,
 } from 'class-validator';
+import { IsPublicUrl } from '../validators/isPublicUrl.validator.js';
 
 export class UpdateOrgWebhooksDTO {
-  @ApiPropertyOptional({ description: 'Alert webhook URL (HTTPS).', example: 'https://hooks.example.com/alerts', type: String })
-  @IsUrl({ require_protocol: true, protocols: ['https'] })
+  // DTO-SEC-002/SEC-007: these are org-admin-controlled outbound targets that
+  // token-svc POSTs signed alert/billing payloads to. Every other admin-
+  // supplied outbound URL in this package (12+ credential DTOs, Ollama, LDAP)
+  // uses @IsPublicUrl to reject private/loopback/IMDS hosts at rest — plain
+  // @IsUrl let an org admin point these at internal infrastructure.
+  @ApiPropertyOptional({ description: 'Alert webhook URL (HTTPS, public host only).', example: 'https://hooks.example.com/alerts', type: String })
+  @IsPublicUrl({ protocols: ['https'] })
   @IsOptional()
   alertWebhookUrl?: string;
 
@@ -25,8 +30,8 @@ export class UpdateOrgWebhooksDTO {
   @MaxLength(256)
   alertWebhookSecret?: string;
 
-  @ApiPropertyOptional({ description: 'Billing-export webhook URL (HTTPS).', example: 'https://hooks.example.com/billing', type: String })
-  @IsUrl({ require_protocol: true, protocols: ['https'] })
+  @ApiPropertyOptional({ description: 'Billing-export webhook URL (HTTPS, public host only).', example: 'https://hooks.example.com/billing', type: String })
+  @IsPublicUrl({ protocols: ['https'] })
   @IsOptional()
   billingWebhookUrl?: string;
 

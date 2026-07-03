@@ -8,8 +8,14 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsEmail, IsInt, IsOptional, IsString, IsUrl, Max, MaxLength, Min, MinLength, } from 'class-validator';
+import { IsArray, IsEmail, IsInt, IsOptional, IsString, Max, MaxLength, Min, MinLength, } from 'class-validator';
+import { IsPublicUrl } from '../validators/isPublicUrl.validator.js';
 export class UpdateOrgWebhooksDTO {
+    // DTO-SEC-002/SEC-007: these are org-admin-controlled outbound targets that
+    // token-svc POSTs signed alert/billing payloads to. Every other admin-
+    // supplied outbound URL in this package (12+ credential DTOs, Ollama, LDAP)
+    // uses @IsPublicUrl to reject private/loopback/IMDS hosts at rest — plain
+    // @IsUrl let an org admin point these at internal infrastructure.
     alertWebhookUrl;
     alertWebhookSecret;
     billingWebhookUrl;
@@ -18,8 +24,8 @@ export class UpdateOrgWebhooksDTO {
     billingExportDayOfMonth;
 }
 __decorate([
-    ApiPropertyOptional({ description: 'Alert webhook URL (HTTPS).', example: 'https://hooks.example.com/alerts', type: String }),
-    IsUrl({ require_protocol: true, protocols: ['https'] }),
+    ApiPropertyOptional({ description: 'Alert webhook URL (HTTPS, public host only).', example: 'https://hooks.example.com/alerts', type: String }),
+    IsPublicUrl({ protocols: ['https'] }),
     IsOptional(),
     __metadata("design:type", String)
 ], UpdateOrgWebhooksDTO.prototype, "alertWebhookUrl", void 0);
@@ -32,8 +38,8 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateOrgWebhooksDTO.prototype, "alertWebhookSecret", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Billing-export webhook URL (HTTPS).', example: 'https://hooks.example.com/billing', type: String }),
-    IsUrl({ require_protocol: true, protocols: ['https'] }),
+    ApiPropertyOptional({ description: 'Billing-export webhook URL (HTTPS, public host only).', example: 'https://hooks.example.com/billing', type: String }),
+    IsPublicUrl({ protocols: ['https'] }),
     IsOptional(),
     __metadata("design:type", String)
 ], UpdateOrgWebhooksDTO.prototype, "billingWebhookUrl", void 0);
