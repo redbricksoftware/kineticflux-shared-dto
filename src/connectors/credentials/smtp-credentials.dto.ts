@@ -1,6 +1,7 @@
 import { IsBooleanString, IsInt, IsString, Length, Max, Min } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsPublicHost } from '../../validators/isPublicHost.validator.js';
 
 /**
  * Credentials for an SMTP ConnectorInstance.
@@ -31,6 +32,9 @@ export class SmtpCredentialsDTO {
   })
   @IsString()
   @Length(1, 255)
+  // DTO-SEC-005: mirrors runner's DEV_HOSTS allowlist for local Mailpit/MailHog
+  // testing (smtp-send-email.component.ts) — outside production only.
+  @IsPublicHost({ devAllowlist: ['localhost', '127.0.0.1', 'host.docker.internal'] })
   host!: string;
 
   @ApiProperty({

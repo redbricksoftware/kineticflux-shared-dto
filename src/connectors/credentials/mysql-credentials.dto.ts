@@ -1,6 +1,7 @@
 import { IsIn, IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsValidTcpPort } from '../../validators/isValidTcpPort.validator.js';
+import { IsPublicHost } from '../../validators/isPublicHost.validator.js';
 
 /**
  * Credentials for a MySQL ConnectorInstance (authType=MYSQL_USERPASS).
@@ -35,6 +36,7 @@ export class MysqlCredentialsDTO {
   })
   @IsString()
   @Length(1, 255)
+  @IsPublicHost()
   host!: string;
 
   @ApiProperty({

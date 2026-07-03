@@ -1,5 +1,6 @@
 import { IsBoolean, IsInt, IsOptional, IsString, Length, Max, Min } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsPublicHost } from '../../validators/isPublicHost.validator.js';
 
 /**
  * Credentials for a RabbitMQ ConnectorInstance (authType=RABBITMQ_USERPASS).
@@ -18,6 +19,7 @@ export class RabbitMqUserpassCredentialsDTO {
   })
   @IsString()
   @Length(1, 255)
+  @IsPublicHost()
   host!: string;
 
   @ApiProperty({

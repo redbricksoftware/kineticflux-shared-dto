@@ -10,12 +10,7 @@
  *   - MysqlCredentialsDTO.port            — digit-only string
  *   - MssqlCredentialsDTO.port            — digit-only string
  *   - SftpCredentialsDTO.host             — hostname/IPv4 format (already present — regression guard)
- *
- * NOTE: DatabricksPatCredentialsDTO.token format test is covered in
- * credential-format-validators-databricks.test.ts which is expected to
- * fail-to-run alongside other isPublicUrl-touching suites due to the
- * pre-existing ipaddr.js ESM/CJS jest interop issue (tracked separately —
- * same failure as credential-ssrf-urls.test.ts).
+ *   - DatabricksPatCredentialsDTO.token   — dapi<32+ hex> format (DTO-TEST-012/013)
  */
 import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
@@ -28,6 +23,7 @@ import { MssqlCredentialsDTO } from '../../src/connectors/credentials/mssql-cred
 import { SftpCredentialsDTO } from '../../src/connectors/credentials/sftp-credentials.dto.js';
 import { SnowflakeKeypairCredentialsDTO } from '../../src/connectors/credentials/snowflake-keypair-credentials.dto.js';
 import { GitHubAppCredentialsDTO } from '../../src/connectors/credentials/github-app-credentials.dto.js';
+import { DatabricksPatCredentialsDTO } from '../../src/connectors/credentials/databricks-pat-credentials.dto.js';
 
 async function fieldErrors(instance: object): Promise<number> {
   const errs = await validate(instance);
@@ -253,9 +249,9 @@ describe('MssqlCredentialsDTO.port — digit-only string', () => {
   );
 });
 
-// ── SftpCredentialsDTO.host — hostname format (regression guard) ──────────────
+// ── SftpCredentialsDTO.host — hostname format + SSRF guard ────────────────────
 
-describe('SftpCredentialsDTO.host — hostname format (already validated)', () => {
+describe('SftpCredentialsDTO.host — hostname format and SSRF guard (DTO-SEC-005)', () => {
   const base = {
     username: 'svc_kineticflux',
     authMode: 'password' as const,
@@ -278,12 +274,33 @@ describe('SftpCredentialsDTO.host — hostname format (already validated)', () =
     expect(await fieldErrors(inst)).toBe(0);
   });
 
-  it('accepts a valid IPv4 address as host', async () => {
+  it('accepts a public IPv4 address as host', async () => {
+    const inst = plainToInstance(SftpCredentialsDTO, {
+      ...base,
+      host: '93.184.216.34',
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+
+  // DTO-SEC-005: SFTP used to be the odd one out — Kafka/LDAP/Databricks already
+  // reject private IPs at the DTO layer, but SFTP/SMTP/MySQL/MSSQL/Postgres/
+  // Redis/RabbitMQ had no guard at all. runner's resolveAndValidateDbHost /
+  // assertPublicHost already reject these at connect time in every environment
+  // (verified before adding @IsPublicHost — no working private-network use case
+  // is broken), so this closes the DTO-layer gap to match.
+  it('rejects an RFC-1918 IPv4 address as host', async () => {
     const inst = plainToInstance(SftpCredentialsDTO, {
       ...base,
       host: '192.168.1.1',
     });
-    expect(await fieldErrors(inst)).toBe(0);
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects a loopback/IMDS host', async () => {
+    for (const host of ['127.0.0.1', '169.254.169.254', 'localhost']) {
+      const inst = plainToInstance(SftpCredentialsDTO, { ...base, host });
+      expect(await fieldErrors(inst)).toBeGreaterThan(0);
+    }
   });
 });
 
@@ -335,6 +352,55 @@ describe('GitHubAppCredentialsDTO.privateKey — PEM format guard', () => {
     const inst = plainToInstance(GitHubAppCredentialsDTO, {
       ...base,
       privateKey: '-----BEGIN RSA PRIVATE KEY-----\n' + 'M'.repeat(120) + '\n-----END RSA PRIVATE KEY-----',
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── DatabricksPatCredentialsDTO.token — dapi<32+ hex> format (DTO-TEST-012/013) ─
+
+describe('DatabricksPatCredentialsDTO.token — Databricks PAT format guard', () => {
+  const base = {
+    host: 'https://adb-1234567890123456.7.azuredatabricks.net',
+    httpPath: '/sql/1.0/warehouses/abc123def456',
+  };
+
+  it('rejects a token missing the dapi prefix', async () => {
+    const inst = plainToInstance(DatabricksPatCredentialsDTO, {
+      ...base,
+      token: 'a'.repeat(32),
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects a dapi token with too-short hex body', async () => {
+    const inst = plainToInstance(DatabricksPatCredentialsDTO, {
+      ...base,
+      token: 'dapi' + 'a'.repeat(20),
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('rejects a dapi token with uppercase hex chars', async () => {
+    const inst = plainToInstance(DatabricksPatCredentialsDTO, {
+      ...base,
+      token: 'dapi' + 'A'.repeat(32),
+    });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it('accepts a valid dapi token (32 lowercase hex chars)', async () => {
+    const inst = plainToInstance(DatabricksPatCredentialsDTO, {
+      ...base,
+      token: 'dapi' + 'a1b2c3d4e5f6'.repeat(3),
+    });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+
+  it('accepts a valid dapi token longer than 32 hex chars', async () => {
+    const inst = plainToInstance(DatabricksPatCredentialsDTO, {
+      ...base,
+      token: 'dapi' + 'a1b2c3d4e5f6'.repeat(5),
     });
     expect(await fieldErrors(inst)).toBe(0);
   });

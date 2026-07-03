@@ -9,6 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { IsBoolean, IsInt, IsOptional, IsString, Length, Max, Min } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsPublicHost } from '../../validators/isPublicHost.validator.js';
 /**
  * Credentials for a Redis ConnectorInstance (authType=REDIS_CONNECTION).
  *
@@ -35,6 +36,7 @@ __decorate([
     }),
     IsString(),
     Length(1, 255),
+    IsPublicHost(),
     __metadata("design:type", String)
 ], RedisConnectionCredentialsDTO.prototype, "host", void 0);
 __decorate([

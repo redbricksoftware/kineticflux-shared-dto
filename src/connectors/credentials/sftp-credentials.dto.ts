@@ -2,6 +2,7 @@ import {
   IsEnum, IsInt, IsOptional, IsString, Length, Matches, Max, Min, ValidateIf,
 } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsPublicHost } from '../../validators/isPublicHost.validator.js';
 
 export type SftpAuthMode = 'password' | 'ssh_key' | 'ssh_key_with_passphrase';
 
@@ -20,9 +21,10 @@ export const SFTP_AUTH_MODES = [
  * Spec: docs/superpowers/specs/2026-05-11-sftp-connector-design.md §3.3
  */
 export class SftpCredentialsDTO {
-  @ApiProperty({ description: 'Hostname or IPv4 address of the SFTP server.', example: 'sftp.partner.example.com' })
+  @ApiProperty({ description: 'Public hostname or IPv4 address of the SFTP server.', example: 'sftp.partner.example.com' })
   @IsString()
   @Matches(/^[A-Za-z0-9.-]{1,253}$/, { message: 'host must be a valid hostname or IPv4 (max 253 chars)' })
+  @IsPublicHost()
   host!: string;
 
   @ApiPropertyOptional({ description: 'TCP port. Default 22.', example: 22 })
