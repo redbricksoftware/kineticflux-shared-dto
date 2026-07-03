@@ -161,6 +161,34 @@ describe('assertPublicUrlAsync', () => {
     await expect(assertPublicUrlAsync('http://rebind.example.test/', 'serverUrl'))
       .rejects.toThrow(/serverUrl: host not allowed/);
   });
+
+  // DTO-PERF-002: a degraded/blackholed resolver must not hang this SSRF gate
+  // for the OS's full multi-nameserver-attempt timeout.
+  describe('DNS lookup timeout', () => {
+    it('rejects (fail closed) when the DNS lookup never settles, within dnsTimeoutMs', async () => {
+      lookupMock.mockReturnValue(new Promise(() => {})); // never resolves
+      await expect(
+        assertPublicUrlAsync('http://slow-resolver.example.test/', 'serverUrl', { dnsTimeoutMs: 20 }),
+      ).rejects.toThrow(/serverUrl: host not allowed/);
+    });
+
+    it('does not leak resolver-hang detail in the timeout error message', async () => {
+      expect.assertions(1);
+      lookupMock.mockReturnValue(new Promise(() => {}));
+      await assertPublicUrlAsync('http://slow-resolver.example.test/', 'serverUrl', { dnsTimeoutMs: 20 }).catch(
+        (e: Error) => {
+          expect(e.message).not.toMatch(/slow-resolver|timed out|timeout/i);
+        },
+      );
+    });
+
+    it('still resolves normally when the lookup completes well within the deadline', async () => {
+      lookupMock.mockResolvedValue([{ address: '93.184.216.34', family: 4 }]);
+      await expect(
+        assertPublicUrlAsync('http://fast-resolver.example.test/', 'serverUrl', { dnsTimeoutMs: 20 }),
+      ).resolves.toBeUndefined();
+    });
+  });
 });
 
 describe('assertPublicUrlSync', () => {

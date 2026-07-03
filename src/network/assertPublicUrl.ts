@@ -6,10 +6,20 @@ import { isLoopbackHostname } from './hostnameGuard.js';
 
 const ALLOWED_SCHEMES = new Set(['http:', 'https:']);
 
+// DTO-PERF-002: `dns.lookup` delegates to the OS getaddrinfo, which has no
+// per-call timeout — a degraded/blackholed resolver would otherwise hang this
+// SSRF gate (called on every outbound-URL validation in svc/runner) for the
+// full OS resolver timeout (realistically 15-30s+: ~5s per nameserver x
+// attempts x nameservers). Default deadline chosen to comfortably exceed a
+// healthy resolver's normal latency while still bounding the worst case.
+const DEFAULT_DNS_TIMEOUT_MS = 3000;
+
 export interface PublicUrlOptions {
   allowedSchemes?: ReadonlySet<string>;
   /** default true — reject 'localhost' and *.localhost regardless of resolution */
   rejectLoopbackHostname?: boolean;
+  /** DNS lookup deadline in ms for the DNS-name branch of assertPublicUrlAsync. Default 3000. */
+  dnsTimeoutMs?: number;
 }
 
 /**
@@ -79,13 +89,23 @@ export async function assertPublicUrlAsync(rawUrl: string, field: string, option
   }
 
   // DNS name: resolve ALL addresses and reject if ANY is blocked (rebinding / mixed records).
+  // Raced against a deadline (DTO-PERF-002) so a degraded/blackholed resolver
+  // cannot hang this SSRF gate for the OS's full (multi-nameserver-attempt)
+  // resolver timeout.
+  const timeoutMs = options.dnsTimeoutMs ?? DEFAULT_DNS_TIMEOUT_MS;
   let results: Array<{ address: string; family: number }>;
   try {
-    results = await lookup(hostname, { all: true });
+    results = await Promise.race([
+      lookup(hostname, { all: true }),
+      new Promise<never>((_resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('DNS lookup timed out')), timeoutMs);
+        timer.unref?.();
+      }),
+    ]);
   } catch {
-    // Fail closed: an unresolvable host (ENOTFOUND, etc.) is rejected in the same
-    // generic shape as every other rejection to avoid leaking whether an internal
-    // hostname exists in DNS.
+    // Fail closed: an unresolvable host (ENOTFOUND, etc.) OR a timed-out lookup
+    // is rejected in the same generic shape as every other rejection, to avoid
+    // leaking whether an internal hostname exists in DNS.
     throw new Error(`${field}: host not allowed`);
   }
   for (const { address } of results) {
