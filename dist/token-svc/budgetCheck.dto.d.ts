@@ -22,6 +22,7 @@ export declare class BudgetVerdictDTO {
     warningTriggered: boolean;
     blockedBy: TokenBudgetBlockerENUM | null;
     currency: string;
-    estimatedCostCents: string;
+    estimatedCostCents?: string;
     remaining: BudgetRemainingDTO;
+    cap: BudgetRemainingDTO;
 }

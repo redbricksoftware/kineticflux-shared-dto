@@ -90,9 +90,20 @@ export class BudgetVerdictDTO {
   @ApiProperty({ description: 'ISO-4217 currency code.', example: 'USD', type: String })
   currency!: string;
 
-  @ApiProperty({ description: 'Estimated cents for the supplied estimate; "0" when no estimate was provided.', type: String, example: '12345' })
-  estimatedCostCents!: string;
+  // TOKSVC-ARCH-005: token-svc's producer (BudgetService.check()) only sets
+  // this when the request body carried an `estimate` — omitted entirely
+  // (not '0') on a bare balance-only check. Was incorrectly required here.
+  @ApiPropertyOptional({ description: 'Estimated cents for the supplied estimate; absent when no estimate was provided.', type: String, example: '12345' })
+  estimatedCostCents?: string;
 
   @ApiProperty({ description: 'Remaining cents per period.', type: () => BudgetRemainingDTO })
   remaining!: BudgetRemainingDTO;
+
+  // TOKSVC-ARCH-005 / ASMISC-24: the org's configured cutoff cap per period
+  // (string-cents, or null when uncapped). Lets a consumer build a
+  // budget-exceeded error without a secondary budget-config round-trip.
+  // Always present (all-null for an unconfigured org) — the producer never
+  // omits it, so this is required rather than optional.
+  @ApiProperty({ description: "Configured cutoff cap per period; all-null when the org has no budget config.", type: () => BudgetRemainingDTO })
+  cap!: BudgetRemainingDTO;
 }

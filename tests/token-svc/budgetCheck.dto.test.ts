@@ -36,6 +36,7 @@ describe('Budget check DTOs', () => {
       currency: 'USD',
       estimatedCostCents: '0',
       remaining: { day: null, week: null, month: '500000', year: '5000000' },
+      cap: { day: null, week: null, month: '1000000', year: '10000000' },
     };
     expect(v.remaining.year).toBe('5000000');
   });
@@ -49,6 +50,7 @@ describe('Budget check DTOs', () => {
       currency: 'USD',
       estimatedCostCents: '12345',
       remaining: { day: null, week: null, month: '0', year: '5000000' },
+      cap: { day: null, week: null, month: '1000000', year: '10000000' },
     };
     expect(v.blockedBy).toBe('MONTH');
   });
@@ -62,7 +64,42 @@ describe('Budget check DTOs', () => {
       currency: 'USD',
       estimatedCostCents: '0',
       remaining: { day: null, week: null, month: null, year: '0' },
+      cap: { day: null, week: null, month: null, year: null },
     };
     expect(v.configured).toBe(false);
+  });
+
+  // TOKSVC-ARCH-005: estimatedCostCents is OPTIONAL — the producer
+  // (token-svc BudgetService.check()) omits it entirely on a bare
+  // balance-only check (no `estimate` in the request body), it does not
+  // send '0'. A required field here would misrepresent the real wire shape.
+  it('BudgetVerdictDTO omits estimatedCostCents on a balance-only verdict', () => {
+    const v: BudgetVerdictDTO = {
+      configured: true,
+      canProceed: true,
+      warningTriggered: false,
+      blockedBy: null,
+      currency: 'USD',
+      remaining: { day: null, week: null, month: '500000', year: '5000000' },
+      cap: { day: null, week: null, month: '1000000', year: '10000000' },
+    };
+    expect(v.estimatedCostCents).toBeUndefined();
+  });
+
+  // TOKSVC-ARCH-005 / ASMISC-24: `cap` lets a consumer build a
+  // budget-exceeded error without a secondary budget-config round-trip
+  // (svc's BudgetGate.assertCanProceed reads it directly off the verdict).
+  it('BudgetVerdictDTO.cap carries the configured cutoff per period', () => {
+    const v: BudgetVerdictDTO = {
+      configured: true,
+      canProceed: false,
+      warningTriggered: true,
+      blockedBy: TokenBudgetBlockerENUM.DAY,
+      currency: 'USD',
+      estimatedCostCents: '999',
+      remaining: { day: '0', week: '100', month: '5000', year: '50000' },
+      cap: { day: '1000', week: '7000', month: '30000', year: '365000' },
+    };
+    expect(v.cap.day).toBe('1000');
   });
 });

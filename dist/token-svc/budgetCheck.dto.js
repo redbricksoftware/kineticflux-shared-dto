@@ -102,8 +102,17 @@ export class BudgetVerdictDTO {
     warningTriggered;
     blockedBy;
     currency;
+    // TOKSVC-ARCH-005: token-svc's producer (BudgetService.check()) only sets
+    // this when the request body carried an `estimate` — omitted entirely
+    // (not '0') on a bare balance-only check. Was incorrectly required here.
     estimatedCostCents;
     remaining;
+    // TOKSVC-ARCH-005 / ASMISC-24: the org's configured cutoff cap per period
+    // (string-cents, or null when uncapped). Lets a consumer build a
+    // budget-exceeded error without a secondary budget-config round-trip.
+    // Always present (all-null for an unconfigured org) — the producer never
+    // omits it, so this is required rather than optional.
+    cap;
 }
 __decorate([
     ApiProperty({ description: 'True when the org has a budget config row; false means no cap enforced.', type: Boolean }),
@@ -126,10 +135,14 @@ __decorate([
     __metadata("design:type", String)
 ], BudgetVerdictDTO.prototype, "currency", void 0);
 __decorate([
-    ApiProperty({ description: 'Estimated cents for the supplied estimate; "0" when no estimate was provided.', type: String, example: '12345' }),
+    ApiPropertyOptional({ description: 'Estimated cents for the supplied estimate; absent when no estimate was provided.', type: String, example: '12345' }),
     __metadata("design:type", String)
 ], BudgetVerdictDTO.prototype, "estimatedCostCents", void 0);
 __decorate([
     ApiProperty({ description: 'Remaining cents per period.', type: () => BudgetRemainingDTO }),
     __metadata("design:type", BudgetRemainingDTO)
 ], BudgetVerdictDTO.prototype, "remaining", void 0);
+__decorate([
+    ApiProperty({ description: "Configured cutoff cap per period; all-null when the org has no budget config.", type: () => BudgetRemainingDTO }),
+    __metadata("design:type", BudgetRemainingDTO)
+], BudgetVerdictDTO.prototype, "cap", void 0);
