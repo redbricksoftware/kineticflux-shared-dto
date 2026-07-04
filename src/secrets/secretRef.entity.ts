@@ -33,6 +33,13 @@ import { StandardFields } from '../shared/models/standardField.entity.js';
   'CK_secret_refs_phase2_envelope',
   `"migrationState" != 'PHASE2' OR ("wrappedDek" IS NOT NULL AND "kekVersion" IS NOT NULL)`,
 )
+// A retained plaintext KV version awaiting destroy can only exist on a PHASE2
+// row: the marker is set by the same UPDATE that commits PHASE2, and every
+// rollback to PHASE1 clears it in the same UPDATE.
+@Check(
+  'CK_secret_refs_pending_destroy_phase2',
+  `"pendingKvDestroyVersion" IS NULL OR "migrationState" = 'PHASE2'`,
+)
 @Entity('secret_refs')
 export class SecretRef {
   @ApiProperty({
@@ -105,6 +112,18 @@ export class SecretRef {
   @ApiHideProperty()
   @Column({ type: 'integer', nullable: true })
   kekVersion?: number;
+
+  // Vault-routing internals — never serialized in responses.
+  // KV-v2 version number of the retained PLAINTEXT value that still awaits
+  // `kv destroy` after this ref's PHASE1→PHASE2 migration. Set atomically with
+  // the PHASE2 commit; cleared once the destroy is confirmed (inline
+  // best-effort in the migration task, or by the migration sweeper's retry).
+  // Non-NULL means the pre-migration plaintext is still readable in Vault's
+  // version history (spec §8.5 step 3).
+  @Exclude()
+  @ApiHideProperty()
+  @Column({ type: 'integer', nullable: true })
+  pendingKvDestroyVersion?: number | null;
 
   @ApiProperty({
     description: 'Tracks per-ref migration progress from Phase 1 to Phase 2 envelope encryption.',

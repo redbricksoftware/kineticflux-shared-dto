@@ -14,5 +14,6 @@ export declare class SecretRef {
     standardFields: StandardFields;
     wrappedDek?: string;
     kekVersion?: number;
+    pendingKvDestroyVersion?: number | null;
     migrationState: SecretRefMigrationStateENUM;
 }

@@ -34,6 +34,14 @@ let SecretRef = class SecretRef {
     wrappedDek;
     // Vault-routing internals — never serialized in responses.
     kekVersion;
+    // Vault-routing internals — never serialized in responses.
+    // KV-v2 version number of the retained PLAINTEXT value that still awaits
+    // `kv destroy` after this ref's PHASE1→PHASE2 migration. Set atomically with
+    // the PHASE2 commit; cleared once the destroy is confirmed (inline
+    // best-effort in the migration task, or by the migration sweeper's retry).
+    // Non-NULL means the pre-migration plaintext is still readable in Vault's
+    // version history (spec §8.5 step 3).
+    pendingKvDestroyVersion;
     migrationState;
 };
 __decorate([
@@ -116,6 +124,12 @@ __decorate([
     __metadata("design:type", Number)
 ], SecretRef.prototype, "kekVersion", void 0);
 __decorate([
+    Exclude(),
+    ApiHideProperty(),
+    Column({ type: 'integer', nullable: true }),
+    __metadata("design:type", Object)
+], SecretRef.prototype, "pendingKvDestroyVersion", void 0);
+__decorate([
     ApiProperty({
         description: 'Tracks per-ref migration progress from Phase 1 to Phase 2 envelope encryption.',
         enum: SecretRefMigrationStateENUM,
@@ -143,7 +157,12 @@ SecretRef = __decorate([
     // land such a row. Runtime enforcement (constraint creation) is owned by
     // Lane S (MIG — secret_refs table) and validated in its migration rehearsal.
     ,
-    Check('CK_secret_refs_phase2_envelope', `"migrationState" != 'PHASE2' OR ("wrappedDek" IS NOT NULL AND "kekVersion" IS NOT NULL)`),
+    Check('CK_secret_refs_phase2_envelope', `"migrationState" != 'PHASE2' OR ("wrappedDek" IS NOT NULL AND "kekVersion" IS NOT NULL)`)
+    // A retained plaintext KV version awaiting destroy can only exist on a PHASE2
+    // row: the marker is set by the same UPDATE that commits PHASE2, and every
+    // rollback to PHASE1 clears it in the same UPDATE.
+    ,
+    Check('CK_secret_refs_pending_destroy_phase2', `"pendingKvDestroyVersion" IS NULL OR "migrationState" = 'PHASE2'`),
     Entity('secret_refs')
 ], SecretRef);
 export { SecretRef };

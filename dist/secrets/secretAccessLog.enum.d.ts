@@ -25,6 +25,7 @@ export declare enum SecretAccessActionENUM {
     DEK_UNWRAP = "DEK_UNWRAP",
     MIGRATION_WRAP = "MIGRATION_WRAP",
     MIGRATION_ROLLBACK = "MIGRATION_ROLLBACK",
+    MIGRATION_DESTROY = "MIGRATION_DESTROY",
     PHASE1_FALLBACK = "PHASE1_FALLBACK"
 }
 export declare enum SecretAccessSourceENUM {

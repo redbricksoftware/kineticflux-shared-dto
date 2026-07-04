@@ -28,6 +28,7 @@ export var SecretAccessActionENUM;
     SecretAccessActionENUM["DEK_UNWRAP"] = "DEK_UNWRAP";
     SecretAccessActionENUM["MIGRATION_WRAP"] = "MIGRATION_WRAP";
     SecretAccessActionENUM["MIGRATION_ROLLBACK"] = "MIGRATION_ROLLBACK";
+    SecretAccessActionENUM["MIGRATION_DESTROY"] = "MIGRATION_DESTROY";
     SecretAccessActionENUM["PHASE1_FALLBACK"] = "PHASE1_FALLBACK";
 })(SecretAccessActionENUM || (SecretAccessActionENUM = {}));
 export var SecretAccessSourceENUM;
