@@ -18,6 +18,8 @@ export var RunTriggerENUM;
     RunTriggerENUM["TEMPLATE_TEST"] = "TEMPLATE_TEST";
     RunTriggerENUM["POLLING"] = "POLLING";
     RunTriggerENUM["ASSIST"] = "ASSIST";
+    /** Run enqueued by a streaming trigger session (e.g. Kafka). */
+    RunTriggerENUM["STREAMING"] = "STREAMING";
 })(RunTriggerENUM || (RunTriggerENUM = {}));
 export var RunPriorityTierENUM;
 (function (RunPriorityTierENUM) {

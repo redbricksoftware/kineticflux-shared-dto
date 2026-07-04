@@ -3,7 +3,9 @@ export declare enum TriggerKindENUM {
     SCHEDULE = "SCHEDULE",
     QUEUE = "QUEUE",
     MANUAL = "MANUAL",
-    POLLING = "POLLING"
+    POLLING = "POLLING",
+    /** Long-lived push-model session (Kafka consumer groups); owned by svc's TriggerStreamRuntime, invisible to the poll scheduler. */
+    STREAMING = "STREAMING"
 }
 export declare enum SignatureStrategyENUM {
     /**

@@ -15,7 +15,9 @@ export declare enum RunTriggerENUM {
     MCP = "MCP",
     TEMPLATE_TEST = "TEMPLATE_TEST",
     POLLING = "POLLING",
-    ASSIST = "ASSIST"
+    ASSIST = "ASSIST",
+    /** Run enqueued by a streaming trigger session (e.g. Kafka). */
+    STREAMING = "STREAMING"
 }
 export declare enum RunPriorityTierENUM {
     HIGH = "HIGH",

@@ -5,6 +5,8 @@ export var TriggerKindENUM;
     TriggerKindENUM["QUEUE"] = "QUEUE";
     TriggerKindENUM["MANUAL"] = "MANUAL";
     TriggerKindENUM["POLLING"] = "POLLING";
+    /** Long-lived push-model session (Kafka consumer groups); owned by svc's TriggerStreamRuntime, invisible to the poll scheduler. */
+    TriggerKindENUM["STREAMING"] = "STREAMING";
 })(TriggerKindENUM || (TriggerKindENUM = {}));
 export var SignatureStrategyENUM;
 (function (SignatureStrategyENUM) {

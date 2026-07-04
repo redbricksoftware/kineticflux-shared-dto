@@ -4,6 +4,8 @@ export enum TriggerKindENUM {
   QUEUE = 'QUEUE',
   MANUAL = 'MANUAL',
   POLLING = 'POLLING',
+  /** Long-lived push-model session (Kafka consumer groups); owned by svc's TriggerStreamRuntime, invisible to the poll scheduler. */
+  STREAMING = 'STREAMING',
 }
 
 export enum SignatureStrategyENUM {

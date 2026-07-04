@@ -17,6 +17,8 @@ export enum RunTriggerENUM {
   TEMPLATE_TEST = 'TEMPLATE_TEST',
   POLLING = 'POLLING',
   ASSIST = 'ASSIST',
+  /** Run enqueued by a streaming trigger session (e.g. Kafka). */
+  STREAMING = 'STREAMING',
 }
 
 export enum RunPriorityTierENUM {
