@@ -34,6 +34,16 @@ describe('isBlockedIp — existing controls still pass', () => {
     expect(isBlockedIp('::ffff:192.168.1.1')).toBe(true);
   });
 
+  // DTO-BUG-016 / DTO-SEC-019: the deprecated IPv4-COMPATIBLE range (::/96) —
+  // `::a.b.c.d`, hex-encoded as `::7f00:1` etc. — is NOT collapsed to v4 by
+  // ipaddr.js, so before the `::/96` blocklist entry these passed as public.
+  it('blocks IPv4-compatible IPv6 (::/96) private/loopback embeddings', () => {
+    expect(isBlockedIp('::7f00:1')).toBe(true); // ::127.0.0.1
+    expect(isBlockedIp('::c0a8:1')).toBe(true); // ::192.168.0.1
+    expect(isBlockedIp('::127.0.0.1')).toBe(true); // dotted-quad compat form
+    expect(isBlockedIp('::a9fe:a9fe')).toBe(true); // ::169.254.169.254 (IMDS)
+  });
+
   it('blocks IPv6 link-local', () => {
     expect(isBlockedIp('fe80::1')).toBe(true);
   });

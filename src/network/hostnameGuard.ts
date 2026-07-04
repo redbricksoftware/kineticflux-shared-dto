@@ -3,15 +3,31 @@ import { isBlockedIp } from './isBlockedIp.js';
 import { normalizeNumericHost } from './normalizeHost.js';
 
 /**
+ * Strip any trailing dot(s) from a hostname (the FQDN-root form). `new URL()`
+ * preserves a trailing dot on NAME hosts — `http://localhost./` yields hostname
+ * `localhost.` (and `localhost..` for a double dot) — but `localhost.` is
+ * semantically identical to `localhost`. Without normalizing it, the
+ * loopback-name and literal-IP guards below both MISS the trailing-dot variant
+ * (DTO-BUG-015). Numeric IPv4 hosts are already dot-stripped by `new URL()`, so
+ * this only affects name hosts, but it is applied uniformly for safety.
+ */
+export function stripTrailingDots(hostname: string): string {
+  return hostname.replace(/\.+$/, '');
+}
+
+/**
  * True for the loopback hostname forms that are never a valid literal IP (so
  * `isBlockedIp` never sees them): 'localhost', any '*.localhost' subdomain,
- * and the classic '/etc/hosts' alias 'localhost.localdomain'.
+ * and the classic '/etc/hosts' alias 'localhost.localdomain'. A trailing-dot
+ * FQDN-root form ('localhost.', 'foo.localhost.') is normalized first so it is
+ * classified identically to its dotless form (DTO-BUG-015).
  *
  * Callers must pass an already-lowercased hostname with any IPv6 brackets
  * stripped (`[::1]` -> `::1`).
  */
 export function isLoopbackHostname(hostname: string): boolean {
-  return hostname === 'localhost' || hostname.endsWith('.localhost') || hostname === 'localhost.localdomain';
+  const h = stripTrailingDots(hostname);
+  return h === 'localhost' || h.endsWith('.localhost') || h === 'localhost.localdomain';
 }
 
 /**
@@ -32,7 +48,10 @@ export function isLoopbackHostname(hostname: string): boolean {
  * classification (DTO-BUG-008).
  */
 export function isLiteralHostBlocked(hostname: string): boolean {
-  if (isLoopbackHostname(hostname)) return true;
-  const normalized = normalizeNumericHost(hostname);
+  // Normalize the FQDN-root trailing-dot form so `127.0.0.1.` / `localhost.`
+  // are classified identically to their dotless forms (DTO-BUG-015).
+  const host = stripTrailingDots(hostname);
+  if (isLoopbackHostname(host)) return true;
+  const normalized = normalizeNumericHost(host);
   return ipaddr.isValid(normalized) && isBlockedIp(normalized);
 }

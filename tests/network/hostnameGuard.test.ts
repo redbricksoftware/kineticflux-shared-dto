@@ -1,4 +1,4 @@
-import { isLiteralHostBlocked, isLoopbackHostname } from '../../src/network/hostnameGuard.js';
+import { isLiteralHostBlocked, isLoopbackHostname, stripTrailingDots } from '../../src/network/hostnameGuard.js';
 
 describe('isLoopbackHostname', () => {
   it('matches localhost and its subdomain/alias forms', () => {
@@ -10,6 +10,23 @@ describe('isLoopbackHostname', () => {
   it('does not match an unrelated hostname', () => {
     expect(isLoopbackHostname('example.com')).toBe(false);
     expect(isLoopbackHostname('notlocalhost')).toBe(false);
+  });
+
+  // DTO-BUG-015: the FQDN-root trailing-dot form must classify identically.
+  it('matches the trailing-dot (FQDN-root) loopback forms', () => {
+    expect(isLoopbackHostname('localhost.')).toBe(true);
+    expect(isLoopbackHostname('localhost..')).toBe(true);
+    expect(isLoopbackHostname('foo.localhost.')).toBe(true);
+    expect(isLoopbackHostname('localhost.localdomain.')).toBe(true);
+  });
+});
+
+describe('stripTrailingDots', () => {
+  it('removes one or more trailing dots and leaves the rest untouched', () => {
+    expect(stripTrailingDots('localhost.')).toBe('localhost');
+    expect(stripTrailingDots('a.b.c..')).toBe('a.b.c');
+    expect(stripTrailingDots('example.com')).toBe('example.com');
+    expect(stripTrailingDots('127.0.0.1')).toBe('127.0.0.1');
   });
 });
 
@@ -35,5 +52,13 @@ describe('isLiteralHostBlocked', () => {
   it('does not block a public DNS name or public IP', () => {
     expect(isLiteralHostBlocked('example.com')).toBe(false);
     expect(isLiteralHostBlocked('93.184.216.34')).toBe(false);
+  });
+
+  // DTO-BUG-015: trailing-dot FQDN-root forms must not bypass the guard.
+  it('blocks trailing-dot loopback name and literal-IP forms', () => {
+    expect(isLiteralHostBlocked('localhost.')).toBe(true);
+    expect(isLiteralHostBlocked('foo.localhost.')).toBe(true);
+    expect(isLiteralHostBlocked('127.0.0.1.')).toBe(true);
+    expect(isLiteralHostBlocked('10.0.0.1.')).toBe(true);
   });
 });

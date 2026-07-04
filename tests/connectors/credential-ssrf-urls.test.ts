@@ -22,6 +22,8 @@ import { AdpMTLSOAuth2CredentialsDTO } from '../../src/connectors/credentials/ad
 import { S3CredentialsDTO } from '../../src/connectors/credentials/s3-credentials.dto.js';
 import { OllamaCredentialsDTO } from '../../src/connectors/credentials/ollama-credentials.dto.js';
 import { MicrosoftOAuth2CredentialsDTO } from '../../src/connectors/credentials/microsoft-oauth2-credentials.dto.js';
+import { AzureCosmosKeyCredentialsDTO } from '../../src/connectors/credentials/azure-cosmos-key-credentials.dto.js';
+import { MongoDbConnectionStringCredentialsDTO } from '../../src/connectors/credentials/mongodb-connection-string-credentials.dto.js';
 
 async function fieldErrors(instance: object): Promise<number> {
   const errs = await validate(instance);
@@ -572,6 +574,71 @@ describe('MicrosoftOAuth2CredentialsDTO.dataverseUrl — SSRF guard', () => {
 
   it('accepts an instance with dataverseUrl omitted (optional field)', async () => {
     const inst = plainToInstance(MicrosoftOAuth2CredentialsDTO, { ...base });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── AzureCosmosKeyCredentialsDTO.endpoint — DTO-BUG-013 regex-bypass guard ─────
+
+describe('AzureCosmosKeyCredentialsDTO.endpoint — host-suffix bypass', () => {
+  const base = {
+    key: 'C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==',
+  };
+
+  // DTO-BUG-013: the old `.+` account segment also matched `/`, so a URL whose
+  // REAL host is attacker-controlled slipped past the "SSRF guard".
+  it.each([
+    'https://evil.com/.documents.azure.com',
+    'https://evil.com/x.documents.azure.com',
+    'https://evil.com.documents.azure.com.attacker.test/',
+    'https://evil.com:443/.documents.azure.com',
+  ])('rejects a host-suffix-bypass endpoint: %s', async (endpoint) => {
+    const inst = plainToInstance(AzureCosmosKeyCredentialsDTO, { ...base, endpoint });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it.each([
+    'https://myaccount.documents.azure.com:443/',
+    'https://my-account.documents.azure.com',
+    'https://acct1.documents.azure.com/',
+  ])('accepts a legitimate Cosmos account endpoint: %s', async (endpoint) => {
+    const inst = plainToInstance(AzureCosmosKeyCredentialsDTO, { ...base, endpoint });
+    expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── MongoDbConnectionStringCredentialsDTO.connectionString — DTO-SEC-015 ───────
+
+describe('MongoDbConnectionStringCredentialsDTO.connectionString — SSRF guard', () => {
+  it.each([
+    'mongodb://user:pass@127.0.0.1:27017/admin',
+    'mongodb://user:pass@10.0.0.5:27017/admin',
+    'mongodb+srv://user:pass@169.254.169.254/db',
+    'mongodb://[::1]:27017/x',
+    'mongodb://10.0.0.5:27017,10.0.0.6:27017/db', // any host in the list blocked
+    'mongodb://user:pass@2130706433/admin', // decimal-encoded loopback
+    'mongodb://user:pass@localhost:27017/admin',
+  ])('rejects a private/loopback/IMDS host: %s', async (connectionString) => {
+    const inst = plainToInstance(MongoDbConnectionStringCredentialsDTO, { connectionString });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it.each([
+    'http://evil.com/', // wrong scheme (scheme allowlist)
+    'file:///etc/passwd',
+    'gopher://internal/',
+    'not-a-uri',
+  ])('rejects a non-mongodb scheme: %s', async (connectionString) => {
+    const inst = plainToInstance(MongoDbConnectionStringCredentialsDTO, { connectionString });
+    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  });
+
+  it.each([
+    'mongodb+srv://user:pass@cluster.mongodb.net/mydb',
+    'mongodb://user:pass@mongo1.example.com:27017,mongo2.example.com:27017/db?replicaSet=rs0',
+    'mongodb://db.example.com:27017/app',
+  ])('accepts a public-host mongodb URI: %s', async (connectionString) => {
+    const inst = plainToInstance(MongoDbConnectionStringCredentialsDTO, { connectionString });
     expect(await fieldErrors(inst)).toBe(0);
   });
 });

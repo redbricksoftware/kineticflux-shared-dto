@@ -2,7 +2,7 @@ import { lookup } from 'node:dns/promises';
 import ipaddr from 'ipaddr.js';
 import { isBlockedIp } from './isBlockedIp.js';
 import { normalizeNumericHost } from './normalizeHost.js';
-import { isLoopbackHostname } from './hostnameGuard.js';
+import { isLoopbackHostname, stripTrailingDots } from './hostnameGuard.js';
 
 const ALLOWED_SCHEMES = new Set(['http:', 'https:']);
 
@@ -73,22 +73,26 @@ function preflight(rawUrl: string, field: string, options: PublicUrlOptions): { 
   let hostname = parsed.hostname.toLowerCase();
   // strip IPv6 brackets that URL leaves on .hostname for [::1]
   if (hostname.startsWith('[') && hostname.endsWith(']')) hostname = hostname.slice(1, -1);
+  // Normalize the FQDN-root trailing-dot form (`localhost.` / `foo.localhost.`)
+  // so both the loopback-name check below and the numeric/literal-IP check in
+  // the callers see the dotless form (DTO-BUG-015).
+  hostname = stripTrailingDots(hostname);
   if (options.rejectLoopbackHostname !== false && isLoopbackHostname(hostname)) {
     throw new Error(`${field}: host not allowed`);
   }
   return { hostname: normalizeNumericHost(hostname) };
 }
 
-export async function assertPublicUrlAsync(rawUrl: string, field: string, options: PublicUrlOptions = {}): Promise<void> {
+async function validateAndResolve(rawUrl: string, field: string, options: PublicUrlOptions): Promise<string[]> {
   const { hostname } = preflight(rawUrl, field, options);
 
   // Literal IP (after numeric normalization / IPv6): check directly, no DNS.
   if (ipaddr.isValid(hostname)) {
     if (isBlockedIp(hostname)) throw new Error(`${field}: host not allowed`);
-    return;
+    return [hostname];
   }
 
-  // DNS name: resolve ALL addresses and reject if ANY is blocked (rebinding / mixed records).
+  // DNS name: resolve ALL addresses and reject if ANY is blocked (mixed records).
   // Raced against a deadline (DTO-PERF-002) so a degraded/blackholed resolver
   // cannot hang this SSRF gate for the OS's full (multi-nameserver-attempt)
   // resolver timeout.
@@ -114,6 +118,34 @@ export async function assertPublicUrlAsync(rawUrl: string, field: string, option
       throw new Error(`${field}: host not allowed`);
     }
   }
+  return results.map((r) => r.address);
+}
+
+/**
+ * Validate that `rawUrl` is a public, non-loopback, non-private target.
+ *
+ * IMPORTANT (DTO-SEC-018 — TOCTOU): this validates the addresses observed AT
+ * CHECK TIME only. A caller that afterward performs a normal fetch BY HOSTNAME
+ * triggers a SECOND DNS resolution, which a hostile resolver can answer with a
+ * private/IMDS address (classic DNS-rebinding). Passing this check does NOT by
+ * itself make a subsequent unpinned fetch safe. To close that window, use
+ * {@link assertPublicUrlResolved} and socket-pin the connection to one of the
+ * vetted IPs it returns (svc's `fetchPinned` does exactly this).
+ */
+export async function assertPublicUrlAsync(rawUrl: string, field: string, options: PublicUrlOptions = {}): Promise<void> {
+  await validateAndResolve(rawUrl, field, options);
+}
+
+/**
+ * Like {@link assertPublicUrlAsync}, but RETURNS the vetted IP address(es) so
+ * the caller can socket-pin the outbound connection to a validated address and
+ * close the TOCTOU / DNS-rebinding window (DTO-SEC-018). For a literal-IP URL
+ * this is the single normalized literal; for a DNS name it is every resolved
+ * A/AAAA address (all of which passed the blocklist). Callers that fetch by
+ * hostname instead of pinning remain exposed to rebinding.
+ */
+export async function assertPublicUrlResolved(rawUrl: string, field: string, options: PublicUrlOptions = {}): Promise<string[]> {
+  return validateAndResolve(rawUrl, field, options);
 }
 
 /** Sync variant — catches literal/numeric IPs and loopback names but cannot resolve DNS (misses rebinding). Use only where async is impossible. */

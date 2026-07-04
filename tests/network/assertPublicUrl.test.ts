@@ -12,7 +12,7 @@ jest.unstable_mockModule('node:dns/promises', () => ({
   default: { lookup: lookupMock },
 }));
 
-const { assertPublicUrlAsync, assertPublicUrlSync } = await import('../../src/network/assertPublicUrl.js');
+const { assertPublicUrlAsync, assertPublicUrlResolved, assertPublicUrlSync } = await import('../../src/network/assertPublicUrl.js');
 
 afterEach(() => {
   lookupMock.mockReset();
@@ -50,6 +50,13 @@ describe('assertPublicUrlAsync', () => {
   it('rejects loopback and localhost', async () => {
     for (const h of ['127.0.0.1', '::1', 'localhost']) {
       await expect(assertPublicUrlAsync(`http://${h}/`, 'url')).rejects.toThrow(/host not allowed/i);
+    }
+  });
+
+  // DTO-BUG-015: the FQDN-root trailing-dot form must not bypass the loopback guard.
+  it('rejects the trailing-dot (FQDN-root) loopback forms', async () => {
+    for (const u of ['http://localhost./', 'http://LOCALHOST./', 'http://foo.localhost./', 'http://localhost../']) {
+      await expect(assertPublicUrlAsync(u, 'url')).rejects.toThrow(/host not allowed/i);
     }
   });
 
@@ -202,5 +209,37 @@ describe('assertPublicUrlSync', () => {
 
   it('resolves (no throw) for a public literal IP', () => {
     expect(() => assertPublicUrlSync('http://93.184.216.34/', 'url')).not.toThrow();
+  });
+
+  // DTO-BUG-015: the sync guard's docstring claims it catches loopback names —
+  // the trailing-dot form must be caught too (it was NOT before the fix).
+  it('rejects trailing-dot loopback name and numeric loopback forms', () => {
+    expect(() => assertPublicUrlSync('http://localhost./', 'url')).toThrow(/host not allowed/i);
+    expect(() => assertPublicUrlSync('http://foo.localhost./', 'url')).toThrow(/host not allowed/i);
+    expect(() => assertPublicUrlSync('http://127.0.0.1./', 'url')).toThrow(/host not allowed/i);
+  });
+});
+
+// DTO-SEC-018: assertPublicUrlResolved RETURNS the vetted address(es) so callers
+// can socket-pin to a validated IP and close the TOCTOU/DNS-rebinding window.
+describe('assertPublicUrlResolved', () => {
+  it('returns the normalized literal for a literal-IP URL', async () => {
+    await expect(assertPublicUrlResolved('http://93.184.216.34/', 'url')).resolves.toEqual(['93.184.216.34']);
+  });
+
+  it('returns every resolved A/AAAA address for a DNS-name URL', async () => {
+    lookupMock.mockResolvedValue([
+      { address: '93.184.216.34', family: 4 },
+      { address: '2606:2800:220:1:248:1893:25c8:1946', family: 6 },
+    ]);
+    await expect(assertPublicUrlResolved('https://example.com/', 'url')).resolves.toEqual([
+      '93.184.216.34',
+      '2606:2800:220:1:248:1893:25c8:1946',
+    ]);
+  });
+
+  it('rejects (never returns) when any resolved address is private', async () => {
+    lookupMock.mockResolvedValue([{ address: '10.0.0.1', family: 4 }]);
+    await expect(assertPublicUrlResolved('http://rebind.example.test/', 'url')).rejects.toThrow(/host not allowed/i);
   });
 });

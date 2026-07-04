@@ -38,8 +38,15 @@ __decorate([
         example: 'https://myaccount.documents.azure.com:443/',
     }),
     IsString(),
-    Length(10, 256),
-    Matches(/^https:\/\/.+\.documents\.azure\.com(:\d+)?\/?$/, {
+    Length(10, 256)
+    // DTO-BUG-013: the old `.+` account segment also matched `/`, so a URL whose
+    // REAL host is attacker-controlled — e.g. `https://evil.com/.documents.azure.com`
+    // — passed this "SSRF guard". Constrain the account label to the Azure account
+    // naming grammar (a single DNS label: alphanumeric + hyphen, 3-63 chars) and
+    // anchor the whole authority, mirroring the runner's `makeCosmosClient` regex
+    // so the DTO guard and the runtime guard cannot drift.
+    ,
+    Matches(/^https:\/\/[A-Za-z0-9][A-Za-z0-9-]{0,62}\.documents\.azure\.com(:\d+)?\/?$/, {
         message: 'endpoint must be a valid Azure Cosmos DB account URL (https://<account>.documents.azure.com:443/)',
     }),
     __metadata("design:type", String)
