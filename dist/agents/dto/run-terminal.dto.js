@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsIn, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsIn, IsObject, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RunStatusENUM } from '../../shared/enums/flowRun.enum.js';
@@ -21,6 +21,11 @@ export const TERMINAL_STATUSES = [
 export class RunErrorDto {
     type;
     message;
+    // DTO-SEC-011: `stack` lands in FlowRun.error, which is served to external
+    // webhook status pollers (WebhookRunStatusResponseDTO.error pass-through). The
+    // agent MUST run the same stackRedactor as PostRunTerminalDTO (strip absolute
+    // paths / interpolated secrets) BEFORE POSTing — this DTO does not redact for
+    // it. Capped so an unbounded stack cannot bloat the error jsonb.
     stack;
 }
 __decorate([
@@ -34,9 +39,10 @@ __decorate([
     __metadata("design:type", String)
 ], RunErrorDto.prototype, "message", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Stack trace, if available.', type: String }),
+    ApiPropertyOptional({ description: 'Pre-redacted stack trace, if available (max 8192 chars).', type: String }),
     IsOptional(),
     IsString(),
+    MaxLength(8192),
     __metadata("design:type", String)
 ], RunErrorDto.prototype, "stack", void 0);
 export class RunTerminalDto {

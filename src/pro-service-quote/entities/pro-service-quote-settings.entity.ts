@@ -1,4 +1,6 @@
 import { Check, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, Relation, UpdateDateColumn } from 'typeorm';
+import { Exclude } from 'class-transformer';
+import { ApiHideProperty } from '@nestjs/swagger';
 import { User } from '../../auth/user.entity.js';
 
 @Entity({ name: 'pro_service_quote_settings' })
@@ -16,6 +18,13 @@ export class ProServiceQuoteSettings {
   @Column({ type: 'text', nullable: true })
   webhookUrl!: string | null;
 
+  // DTO-SEC-020: encrypted webhook signing secret. Hidden from serialization and
+  // Swagger by default (matching Agent token-hash / User.hashedPassword) so a
+  // ClassSerializerInterceptor or structured-log of this entity never emits the
+  // ciphertext blob. The read path already projects to ProServiceQuoteSettingsRead
+  // (hasWebhookSecret only); this backstops any direct-entity return.
+  @Exclude({ toPlainOnly: true })
+  @ApiHideProperty()
   @Column({ type: 'text', nullable: true })
   webhookSecretEncrypted!: string | null;
 

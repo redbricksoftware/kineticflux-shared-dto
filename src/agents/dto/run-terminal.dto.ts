@@ -1,4 +1,4 @@
-import { IsIn, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsIn, IsObject, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RunStatusENUM } from '../../shared/enums/flowRun.enum.js';
@@ -20,9 +20,15 @@ export class RunErrorDto {
   @IsString()
   message!: string;
 
-  @ApiPropertyOptional({ description: 'Stack trace, if available.', type: String })
+  // DTO-SEC-011: `stack` lands in FlowRun.error, which is served to external
+  // webhook status pollers (WebhookRunStatusResponseDTO.error pass-through). The
+  // agent MUST run the same stackRedactor as PostRunTerminalDTO (strip absolute
+  // paths / interpolated secrets) BEFORE POSTing — this DTO does not redact for
+  // it. Capped so an unbounded stack cannot bloat the error jsonb.
+  @ApiPropertyOptional({ description: 'Pre-redacted stack trace, if available (max 8192 chars).', type: String })
   @IsOptional()
   @IsString()
+  @MaxLength(8192)
   stack?: string;
 }
 

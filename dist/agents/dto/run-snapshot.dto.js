@@ -78,9 +78,19 @@ export class RunSnapshotDto {
     flowRun;
     flow;
     actorContext;
-    // Serializes to the agent over the wire but is hidden from Swagger to avoid
-    // disclosing the resolved-secrets shape in public API docs. Do NOT add @Exclude
-    // here — the agent depends on this payload at run time.
+    // Plaintext map of every secret this run needs, intentionally serialized to
+    // the on-prem agent over the wire, so it is hidden from Swagger. Do NOT add
+    // @Exclude here — the agent depends on this payload at run time.
+    //
+    // DTO-SEC-010 — LOGGING CONTRACT (MUST hold on every code path that touches a
+    // RunSnapshotDto): this DTO MUST NOT be passed to any request/response/error
+    // logger. The platform logger redacts by KEY name, and the inner keys here are
+    // user-chosen secret variable names (e.g. 'myVar') that will NOT match the
+    // redaction heuristics — only the outer key 'resolvedSecrets' does. The
+    // dispatch endpoint therefore must never log the raw snapshot; log an
+    // allowlisted projection (flowRunId/flowId/organizationId) instead. The key
+    // name 'resolvedSecrets' is kept on the logger SENSITIVE_KEYS list so that if a
+    // snapshot is ever logged as a nested value the whole map is masked.
     resolvedSecrets;
 }
 __decorate([

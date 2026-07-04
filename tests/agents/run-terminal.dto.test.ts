@@ -80,4 +80,23 @@ describe('RunTerminalDto — terminal-status contract (H11)', () => {
       }),
     ).toEqual([]);
   });
+
+  // DTO-SEC-011: stack lands in FlowRun.error (served to external webhook pollers)
+  // and must be bounded so an unbounded blob cannot bloat the error jsonb.
+  it('accepts a stack at the 8192-char cap', () => {
+    const v = violations({
+      ...validPayload,
+      error: { type: 'COMPONENT_ERROR', message: 'boom', stack: 's'.repeat(8192) },
+    });
+    expect(v.find((e) => e.property === 'error')).toBeUndefined();
+  });
+
+  it('rejects a stack exceeding the 8192-char cap (nested validation)', () => {
+    const v = violations({
+      ...validPayload,
+      error: { type: 'COMPONENT_ERROR', message: 'boom', stack: 's'.repeat(8193) },
+    });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v.find((e) => e.property === 'error')).toBeDefined();
+  });
 });

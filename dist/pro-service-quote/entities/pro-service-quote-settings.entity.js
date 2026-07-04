@@ -8,12 +8,19 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { Check, Column, Entity, JoinColumn, ManyToOne, PrimaryColumn, UpdateDateColumn } from 'typeorm';
+import { Exclude } from 'class-transformer';
+import { ApiHideProperty } from '@nestjs/swagger';
 import { User } from '../../auth/user.entity.js';
 let ProServiceQuoteSettings = class ProServiceQuoteSettings {
     id;
     defaultRateLowPerHour;
     defaultRateHighPerHour;
     webhookUrl;
+    // DTO-SEC-020: encrypted webhook signing secret. Hidden from serialization and
+    // Swagger by default (matching Agent token-hash / User.hashedPassword) so a
+    // ClassSerializerInterceptor or structured-log of this entity never emits the
+    // ciphertext blob. The read path already projects to ProServiceQuoteSettingsRead
+    // (hasWebhookSecret only); this backstops any direct-entity return.
     webhookSecretEncrypted;
     updatedByUserId;
     updatedBy;
@@ -36,6 +43,8 @@ __decorate([
     __metadata("design:type", Object)
 ], ProServiceQuoteSettings.prototype, "webhookUrl", void 0);
 __decorate([
+    Exclude({ toPlainOnly: true }),
+    ApiHideProperty(),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], ProServiceQuoteSettings.prototype, "webhookSecretEncrypted", void 0);
