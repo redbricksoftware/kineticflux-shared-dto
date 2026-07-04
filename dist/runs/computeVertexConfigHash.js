@@ -17,14 +17,22 @@ const UI_ONLY_FIELDS = new Set(['position', 'selected', 'width', 'height', 'drag
  *
  * Pure. No IO. Identical input → identical output across processes.
  */
+/** Deterministic, locale-INDEPENDENT string ordering (UTF-16 code-unit order). */
+function compareCodeUnits(a, b) {
+    return a < b ? -1 : a > b ? 1 : 0;
+}
 export function computeVertexConfigHash(vertex, incomingEdges) {
     const cleanData = stripUiFields(vertex.data);
+    // DTO-BUG-017: use code-unit ordering, NOT localeCompare — the latter's
+    // ordering depends on the process locale / ICU build, so two services under
+    // different LANG could order edges differently and produce divergent digests
+    // for identical input, breaking the documented cross-process stability.
     const sortedEdges = [...incomingEdges].sort((a, b) => {
         if (a.toInputName !== b.toInputName)
-            return a.toInputName.localeCompare(b.toInputName);
+            return compareCodeUnits(a.toInputName, b.toInputName);
         if (a.fromVertexId !== b.fromVertexId)
-            return a.fromVertexId.localeCompare(b.fromVertexId);
-        return a.fromOutputName.localeCompare(b.fromOutputName);
+            return compareCodeUnits(a.fromVertexId, b.fromVertexId);
+        return compareCodeUnits(a.fromOutputName, b.fromOutputName);
     });
     const payload = stableStringify({
         componentId: vertex.componentId,
@@ -43,19 +51,63 @@ function stripUiFields(data) {
     }
     return out;
 }
-function stableStringify(value) {
+/**
+ * Thrown by {@link computeVertexConfigHash} when the vertex config cannot be
+ * hashed deterministically: it nests deeper than {@link MAX_HASH_DEPTH}
+ * (DTO-SEC-022 — bounds a crafted deeply-nested `vertex.data` that would
+ * otherwise overflow the call stack with a bare RangeError) or contains a
+ * circular reference (DTO-BUG-018 — jsonb data cannot be circular, but the
+ * signature accepts in-memory graphs). Callers can catch this typed error
+ * instead of an opaque RangeError.
+ */
+export class VertexConfigHashError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = 'VertexConfigHashError';
+    }
+}
+/** Max object/array nesting hashed before throwing VertexConfigHashError (DTO-SEC-022). */
+export const MAX_HASH_DEPTH = 512;
+function stableStringify(value, depth = 0, ancestors) {
     if (value === undefined)
-        return stableStringify(null);
+        return 'null';
     if (value === null || typeof value !== 'object')
         return JSON.stringify(value);
-    if (Array.isArray(value))
-        return `[${value.map(stableStringify).join(',')}]`;
-    // Coerce undefined values to null so {a: undefined, b: 1} hashes identically to {b: 1}:
-    // we skip keys whose value is undefined (matching JSON.stringify behaviour) but since
-    // undefined is normalised to null above, we instead filter undefined-valued keys to
-    // omit them entirely — the same result as if the key were never set.
-    const keys = Object.keys(value)
-        .filter((k) => value[k] !== undefined)
-        .sort();
-    return `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify(value[k])}`).join(',')}}`;
+    // DTO-BUG-018: a non-plain object that carries a `toJSON` (Date, and any
+    // custom serializer) has no OWN enumerable keys, so the plain-object branch
+    // below would emit '{}' — collapsing e.g. two configs that differ only by a
+    // Date value to the same digest. Serialize such values via JSON semantics
+    // (Date -> ISO string) so a real config change stays visible to the hash.
+    if (value instanceof Date || typeof value.toJSON === 'function') {
+        return JSON.stringify(value);
+    }
+    // DTO-SEC-022: bound recursion depth so a pathological blob cannot overflow
+    // the stack; DTO-BUG-018: path-scoped cycle guard (add on descend, delete on
+    // ascend) so a genuine circular reference throws a typed error while a
+    // shared (non-cyclic) reference in an in-memory graph is still allowed.
+    if (depth > MAX_HASH_DEPTH) {
+        throw new VertexConfigHashError(`vertex config exceeds max hash depth (${MAX_HASH_DEPTH})`);
+    }
+    const seen = ancestors ?? new WeakSet();
+    if (seen.has(value)) {
+        throw new VertexConfigHashError('vertex config contains a circular reference');
+    }
+    seen.add(value);
+    let out;
+    if (Array.isArray(value)) {
+        out = `[${value.map((v) => stableStringify(v, depth + 1, seen)).join(',')}]`;
+    }
+    else {
+        // Coerce undefined values to null so {a: undefined, b: 1} hashes identically to {b: 1}:
+        // we skip keys whose value is undefined (matching JSON.stringify behaviour) but since
+        // undefined is normalised to null above, we instead filter undefined-valued keys to
+        // omit them entirely — the same result as if the key were never set.
+        const obj = value;
+        const keys = Object.keys(obj)
+            .filter((k) => obj[k] !== undefined)
+            .sort();
+        out = `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify(obj[k], depth + 1, seen)}`).join(',')}}`;
+    }
+    seen.delete(value);
+    return out;
 }

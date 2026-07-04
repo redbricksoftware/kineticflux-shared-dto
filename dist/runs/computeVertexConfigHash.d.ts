@@ -9,22 +9,19 @@ interface IncomingEdge {
     fromOutputName: string;
     toInputName: string;
 }
-/**
- * Stable, locally-scoped hash for a vertex's configuration. Used by the
- * partial-run reuse cache to decide whether a vertex's prior output is
- * still semantically valid.
- *
- * Hash inputs:
- * - componentId
- * - manifestVersion
- * - vertex.data with UI-only fields stripped, deeply key-sorted
- * - incoming edges sorted by (toInputName, fromVertexId, fromOutputName)
- *
- * Local hash only — transitive invalidation (an upstream config change
- * forcing this vertex to re-execute) is computed at lookup time by the
- * caller, not by recursive hashing.
- *
- * Pure. No IO. Identical input → identical output across processes.
- */
 export declare function computeVertexConfigHash(vertex: VertexInput, incomingEdges: readonly IncomingEdge[]): string;
+/**
+ * Thrown by {@link computeVertexConfigHash} when the vertex config cannot be
+ * hashed deterministically: it nests deeper than {@link MAX_HASH_DEPTH}
+ * (DTO-SEC-022 — bounds a crafted deeply-nested `vertex.data` that would
+ * otherwise overflow the call stack with a bare RangeError) or contains a
+ * circular reference (DTO-BUG-018 — jsonb data cannot be circular, but the
+ * signature accepts in-memory graphs). Callers can catch this typed error
+ * instead of an opaque RangeError.
+ */
+export declare class VertexConfigHashError extends Error {
+    constructor(message: string);
+}
+/** Max object/array nesting hashed before throwing VertexConfigHashError (DTO-SEC-022). */
+export declare const MAX_HASH_DEPTH = 512;
 export {};
