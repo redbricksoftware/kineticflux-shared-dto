@@ -119,6 +119,26 @@ describe('ScheduleTriggerConfigDTO — cron validation (shared-dto-13-F1)', () =
     },
   );
 
+  // DTO-BUG-022: legitimate vendor cron syntax (range-with-step, list-of-steps,
+  // and weekday/month NAME tokens) must be accepted, not 400-rejected.
+  it.each(['0 9-17/2 * * MON-FRI', '1-5/2 * * * *', '0 0 1 JAN *', '*/15,45 * * * *'])(
+    'accepts power-user cron syntax: %s',
+    (cron) => {
+      const errors = validateScheduleConfig({ mode: 'cron', cron });
+      expect(errors.filter((e) => e.property === 'cron')).toHaveLength(0);
+    },
+  );
+
+  // DTO-SEC-024: a step-zero cron (`*/0`, `1-5/0`) is a divide-by-zero that
+  // throws in common cron parsers — reject it at the DTO layer.
+  it.each(['*/0 * * * *', '0 */0 * * *', '1-5/0 * * * *'])(
+    'rejects step-zero cron: %s',
+    (cron) => {
+      const errors = validateScheduleConfig({ mode: 'cron', cron });
+      expect(errors.filter((e) => e.property === 'cron').length).toBeGreaterThan(0);
+    },
+  );
+
   it('accepts omitted cron when mode !== cron (optional)', () => {
     const errors = validateScheduleConfig({ mode: 'structured' });
     expect(errors.filter((e) => e.property === 'cron')).toHaveLength(0);

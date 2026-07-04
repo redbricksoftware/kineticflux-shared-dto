@@ -45,7 +45,12 @@ function parseTime(atTime: string | undefined): { hour: number; minute: number }
 }
 
 export function compileScheduleSpec(spec: ScheduleSpec): { cron: string } {
-  const interval = spec.interval && spec.interval > 0 ? Math.floor(spec.interval) : 1;
+  // DTO-BUG-021: floor FIRST, then clamp to a >= 1 minimum. The old
+  // `spec.interval > 0 ? Math.floor(spec.interval) : 1` let a fractional value
+  // in (0, 1) — e.g. 0.5 — pass the `> 0` guard and then floor to 0, yielding
+  // an invalid `*/0` cron that only failed later with a confusing parse error.
+  const floored = Math.floor(spec.interval ?? 0);
+  const interval = floored >= 1 ? floored : 1;
   switch (spec.frequency) {
     case 'seconds': {
       // Sub-minute cadence → 6-field cron. Clamp to 1..59 (a `*/60` seconds field

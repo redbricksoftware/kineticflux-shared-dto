@@ -19,6 +19,11 @@ describe('compileScheduleSpec', () => {
   it('seconds floors a fractional interval', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 15.7 }).cron).toBe('*/15 * * * * *'); });
   it('seconds with interval 0 -> every 1 second "*/1 * * * * *"', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 0 }).cron).toBe('*/1 * * * * *'); });
 
+  // DTO-BUG-021: a fractional interval in (0, 1) used to pass the `> 0` guard
+  // then floor to 0, yielding an invalid `*/0`. It must clamp to the 1 minimum.
+  it('seconds with fractional interval 0.5 -> "*/1 * * * * *" (not */0)', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 0.5 }).cron).toBe('*/1 * * * * *'); });
+  it('minutes with fractional interval 0.5 -> "*/1 * * * *" (not */0)', () => { expect(compileScheduleSpec({ frequency: 'minutes', interval: 0.5 }).cron).toBe('*/1 * * * *'); });
+
   // DTO-BUG-006: minutes/hourly steps beyond the cron field range degenerate
   // to a different (wrong) cadence instead of being rejected.
   it('minutes interval within range compiles normally', () => { expect(compileScheduleSpec({ frequency: 'minutes', interval: 59 }).cron).toBe('*/59 * * * *'); });

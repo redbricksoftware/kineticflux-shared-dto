@@ -99,11 +99,22 @@ export class WebhookTriggerConfigDTO {
   captureBody?: boolean;
 }
 
-// shared-dto-13-F1: Basic 5-part standard cron pattern. Accepts each field as:
-// *  /n  n  n-m  n,m  or combinations thereof. Rejects obviously non-cron strings.
-// Full semantic validation (e.g. "day 99") requires a runtime library — this is
-// the DTO-layer format guard.
-const CRON_FIELD = String.raw`(\*|(\*\/\d+)|\d+(-\d+)?(,\d+(-\d+)?)*)`;
+// shared-dto-13-F1: 5-part standard (vixie) cron pattern. Each field is a
+// comma-separated list of segments; a segment is `*` or a value or a value
+// range, each optionally followed by a `/step`.
+//   value   = a number OR a 3-letter name token (MON, JAN, ...)
+//   segment = (* | value | value-value)(/step)?
+// DTO-BUG-022: the old pattern accepted only `* | */n | n | n-m | n,m` — it
+// 400-rejected legitimate vendor crons like `0 9-17/2 * * MON-FRI` (range-with-
+// step and weekday/month names). This grammar accepts them; full SEMANTIC
+// validation (e.g. "day 99", `MON` in the minutes field) is still deferred to
+// the runtime cron library.
+// DTO-SEC-024: the step is `[1-9]\d*` (never zero), so a divide-by-zero `*/0`
+// — which throws in common cron parsers — is rejected here at the DTO layer
+// rather than reaching the scheduler.
+const CRON_VALUE = String.raw`(?:\d+|[A-Za-z]{3})`;
+const CRON_SEGMENT = String.raw`(?:\*|${CRON_VALUE}(?:-${CRON_VALUE})?)(?:\/[1-9]\d*)?`;
+const CRON_FIELD = String.raw`(?:${CRON_SEGMENT}(?:,${CRON_SEGMENT})*)`;
 const CRON_REGEX = new RegExp(`^${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD} ${CRON_FIELD}$`);
 
 /**
