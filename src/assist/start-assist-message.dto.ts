@@ -1,6 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
+import { IsOptional, IsString, IsUUID, MaxLength, ValidateNested } from 'class-validator';
 import { SubmitAssistFormDTO } from './submit-assist-form.dto.js';
 
 /**
@@ -31,4 +31,13 @@ export class StartAssistMessageDTO {
     type: () => SubmitAssistFormDTO,
   })
   formSubmission?: SubmitAssistFormDTO;
+
+  @IsOptional()
+  @IsUUID()
+  @ApiPropertyOptional({
+    description: 'ORG surface only: target conversation to append to. Absent → a new conversation is lazily created (text turns only). Ignored on the FLOW surface.',
+    type: String,
+    format: 'uuid',
+  })
+  conversationId?: string;
 }

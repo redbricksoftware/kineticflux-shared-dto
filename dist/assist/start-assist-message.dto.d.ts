@@ -10,4 +10,5 @@ import { SubmitAssistFormDTO } from './submit-assist-form.dto.js';
 export declare class StartAssistMessageDTO {
     text?: string;
     formSubmission?: SubmitAssistFormDTO;
+    conversationId?: string;
 }

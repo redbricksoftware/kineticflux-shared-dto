@@ -4,6 +4,7 @@ export declare class AssistConversationDTO {
     id: string;
     organizationId: string;
     kind: AssistConversationKindENUM;
+    title: string | null;
     flowId: string | null;
     ownerUserId: string | null;
     createdByUserId: string;

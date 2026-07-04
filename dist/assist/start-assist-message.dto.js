@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
+import { IsOptional, IsString, IsUUID, MaxLength, ValidateNested } from 'class-validator';
 import { SubmitAssistFormDTO } from './submit-assist-form.dto.js';
 /**
  * Body of `POST /organizations/:orgId/flows/:flowId/assist/messages`.
@@ -22,6 +22,7 @@ import { SubmitAssistFormDTO } from './submit-assist-form.dto.js';
 export class StartAssistMessageDTO {
     text;
     formSubmission;
+    conversationId;
 }
 __decorate([
     IsOptional(),
@@ -45,3 +46,13 @@ __decorate([
     }),
     __metadata("design:type", SubmitAssistFormDTO)
 ], StartAssistMessageDTO.prototype, "formSubmission", void 0);
+__decorate([
+    IsOptional(),
+    IsUUID(),
+    ApiPropertyOptional({
+        description: 'ORG surface only: target conversation to append to. Absent → a new conversation is lazily created (text turns only). Ignored on the FLOW surface.',
+        type: String,
+        format: 'uuid',
+    }),
+    __metadata("design:type", String)
+], StartAssistMessageDTO.prototype, "conversationId", void 0);

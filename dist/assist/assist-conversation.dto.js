@@ -15,6 +15,7 @@ export class AssistConversationDTO {
     id;
     organizationId;
     kind;
+    title;
     flowId;
     ownerUserId;
     createdByUserId;
@@ -47,6 +48,14 @@ __decorate([
     IsEnum(AssistConversationKindENUM),
     __metadata("design:type", String)
 ], AssistConversationDTO.prototype, "kind", void 0);
+__decorate([
+    ApiProperty({
+        description: 'List label. Fallback (truncated first user message) is set at creation for ORG conversations; an LLM-generated title overwrites it. Null on legacy/FLOW rows.',
+        type: String,
+        nullable: true,
+    }),
+    __metadata("design:type", Object)
+], AssistConversationDTO.prototype, "title", void 0);
 __decorate([
     ApiProperty({ type: String, format: 'uuid', nullable: true }),
     IsOptional(),

@@ -36,4 +36,6 @@ export type AssistStreamEvent =
   | { type: 'error'; messageId: string; code: string; message: string }
   | { type: 'warning'; messageId: string; code: string; message: string }
   | { type: 'trigger-secret'; messageId: string; vertexId: string; componentId: string; signingSecret: string }
+  | { type: 'conversation-meta'; messageId: string; conversationId: string }
+  | { type: 'conversation-title'; messageId: string; conversationId: string; title: string }
   | { type: 'done'; messageId: string };

@@ -24,6 +24,13 @@ export class AssistConversationDTO {
   @IsEnum(AssistConversationKindENUM)
   kind!: AssistConversationKindENUM;
 
+  @ApiProperty({
+    description: 'List label. Fallback (truncated first user message) is set at creation for ORG conversations; an LLM-generated title overwrites it. Null on legacy/FLOW rows.',
+    type: String,
+    nullable: true,
+  })
+  title!: string | null;
+
   @ApiProperty({ type: String, format: 'uuid', nullable: true })
   @IsOptional()
   @IsUUID()

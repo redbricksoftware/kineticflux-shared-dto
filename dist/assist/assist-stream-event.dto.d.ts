@@ -81,6 +81,15 @@ export type AssistStreamEvent = {
     componentId: string;
     signingSecret: string;
 } | {
+    type: 'conversation-meta';
+    messageId: string;
+    conversationId: string;
+} | {
+    type: 'conversation-title';
+    messageId: string;
+    conversationId: string;
+    title: string;
+} | {
     type: 'done';
     messageId: string;
 };
