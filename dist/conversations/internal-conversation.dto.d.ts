@@ -10,6 +10,7 @@ export declare class NewConversationMessageDTO {
 export declare class ConversationWindowRequestDTO {
     sessionId: string;
     flowId: string;
+    flowRunId: string;
     n: number;
     order: 'ASC' | 'DESC';
 }
@@ -23,6 +24,7 @@ export declare class ConversationAppendRequestDTO {
 }
 export declare class ConversationSummaryRequestDTO {
     conversationId: string;
+    flowRunId: string;
     summary: string;
     summarizedThroughSeq: number;
 }

@@ -57,6 +57,11 @@ __decorate([
 export class ConversationWindowRequestDTO {
     sessionId;
     flowId;
+    // Mandatory run-binding (SVC-ARCH-002 / SVC-SEC-003): svc resolves the org from
+    // this run row and rejects when the supplied flowId does not belong to the run's
+    // org, so a worker executing org A's run cannot read org B's window by supplying
+    // org B's flowId. Mirrors ConversationAppendRequestDTO.flowRunId.
+    flowRunId;
     n;
     order;
 }
@@ -70,6 +75,11 @@ __decorate([
     IsUUID(),
     __metadata("design:type", String)
 ], ConversationWindowRequestDTO.prototype, "flowId", void 0);
+__decorate([
+    ApiProperty({ format: 'uuid' }),
+    IsUUID(),
+    __metadata("design:type", String)
+], ConversationWindowRequestDTO.prototype, "flowRunId", void 0);
 __decorate([
     ApiProperty(),
     IsInt(),
@@ -124,6 +134,10 @@ __decorate([
 ], ConversationAppendRequestDTO.prototype, "messages", void 0);
 export class ConversationSummaryRequestDTO {
     conversationId;
+    // Mandatory run-binding (SVC-ARCH-002 / SVC-SEC-003): svc resolves the org from
+    // this run row and rejects when the supplied conversationId does not belong to the
+    // run's org, so a worker executing org A's run cannot overwrite org B's summary.
+    flowRunId;
     summary;
     summarizedThroughSeq;
 }
@@ -132,6 +146,11 @@ __decorate([
     IsUUID(),
     __metadata("design:type", String)
 ], ConversationSummaryRequestDTO.prototype, "conversationId", void 0);
+__decorate([
+    ApiProperty({ format: 'uuid' }),
+    IsUUID(),
+    __metadata("design:type", String)
+], ConversationSummaryRequestDTO.prototype, "flowRunId", void 0);
 __decorate([
     ApiProperty(),
     IsString(),

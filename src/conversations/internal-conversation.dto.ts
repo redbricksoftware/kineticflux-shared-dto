@@ -18,6 +18,11 @@ export class NewConversationMessageDTO {
 export class ConversationWindowRequestDTO {
   @ApiProperty() @IsString() sessionId!: string;
   @ApiProperty({ format: 'uuid' }) @IsUUID() flowId!: string;
+  // Mandatory run-binding (SVC-ARCH-002 / SVC-SEC-003): svc resolves the org from
+  // this run row and rejects when the supplied flowId does not belong to the run's
+  // org, so a worker executing org A's run cannot read org B's window by supplying
+  // org B's flowId. Mirrors ConversationAppendRequestDTO.flowRunId.
+  @ApiProperty({ format: 'uuid' }) @IsUUID() flowRunId!: string;
   @ApiProperty() @IsInt() @Min(1) n!: number;
   @ApiProperty({ enum: ['ASC', 'DESC'] }) @IsIn(['ASC', 'DESC']) order!: 'ASC' | 'DESC';
 }
@@ -35,6 +40,10 @@ export class ConversationAppendRequestDTO {
 
 export class ConversationSummaryRequestDTO {
   @ApiProperty({ format: 'uuid' }) @IsUUID() conversationId!: string;
+  // Mandatory run-binding (SVC-ARCH-002 / SVC-SEC-003): svc resolves the org from
+  // this run row and rejects when the supplied conversationId does not belong to the
+  // run's org, so a worker executing org A's run cannot overwrite org B's summary.
+  @ApiProperty({ format: 'uuid' }) @IsUUID() flowRunId!: string;
   @ApiProperty() @IsString() @MaxLength(100_000) summary!: string;
   @ApiProperty() @IsInt() @Min(0) summarizedThroughSeq!: number;
 }
