@@ -41,6 +41,7 @@ describe('PermissionENUM — full inventory snapshot (DTO-ARCH-012)', () => {
         'ASSIST_PLATFORM_CONFIGURE',
         'ASSIST_ORG_CONFIGURE',
         'CONNECTOR_MANAGE',
+        'CONSENT_NOTICE_MANAGE',
         'DASHBOARD_VIEW',
         'PRO_SERVICE_QUOTE_SUBMIT',
         'PRO_SERVICE_QUOTE_VIEW',
