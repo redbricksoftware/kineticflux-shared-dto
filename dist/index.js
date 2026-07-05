@@ -6,6 +6,7 @@ export * from './budget/index.js';
 export * from './assist/index.js';
 export * from './auth/index.js';
 export * from './connectors/index.js';
+export * from './consent/index.js';
 export * from './cost/index.js';
 export * from './dashboard/index.js';
 export * from './runs/index.js';

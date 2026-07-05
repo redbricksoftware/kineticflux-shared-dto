@@ -42,6 +42,7 @@ export * from './eval-tool-name-matcher.enum.js';
 export * from './quote-status.enum.js';
 export * from './quote-close-reason.enum.js';
 export * from './connectorEnvironment.enum.js';
+export * from './consent.enum.js';
 export * from './credentialTestStatus.enum.js';
 export * from './nodeType.enum.js';
 export * from './edgeKind.enum.js';
