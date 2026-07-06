@@ -1,6 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsUUID } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsUUID, IsOptional, IsEnum, IsString, IsBoolean, MaxLength } from 'class-validator';
 import { PostUsageDTO } from './usageEvent.dto.js';
+import { ProviderSourceENUM } from '../shared/enums/providerSource.enum.js';
+import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
 
 /**
  * Admin-scoped usage POST. Used by internal services that authenticate as
@@ -16,4 +18,32 @@ export class PostAdminUsageDTO extends PostUsageDTO {
   })
   @IsUUID()
   orgId!: string;
+
+  @ApiPropertyOptional({
+    enum: ProviderSourceENUM,
+    description:
+      'Billing source: KF_TIER (charge Flux Credits at the given tier) or BYO (client key — waived, cost still recorded). Admin-only.',
+  })
+  @IsOptional()
+  @IsEnum(ProviderSourceENUM)
+  providerSource?: ProviderSourceENUM;
+
+  @ApiPropertyOptional({
+    enum: TierKeyENUM,
+    description: 'Capability tier to charge (with tierVersion) when providerSource=KF_TIER.',
+  })
+  @IsOptional()
+  @IsEnum(TierKeyENUM)
+  tierKey?: TierKeyENUM;
+
+  @ApiPropertyOptional({ description: 'Published tier-rate version, e.g. "1.0".', type: String, maxLength: 16 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(16)
+  tierVersion?: string;
+
+  @ApiPropertyOptional({ description: 'True when this usage is the bundled Assistant (credits waived, cost still recorded).', type: Boolean })
+  @IsOptional()
+  @IsBoolean()
+  assistant?: boolean;
 }
