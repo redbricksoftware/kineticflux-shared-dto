@@ -1,3 +1,4 @@
+import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
 /**
  * A single PUBLISHED tier/version rate-card row — "1 credit buys N tokens of
  * each type" for one provider+model. All four *PerCredit fields are plain
@@ -6,7 +7,7 @@
  * CreditBalanceDTO / CreditReconciliationRowDTO).
  */
 export declare class CreditRateCardItemDTO {
-    tierKey: string;
+    tierKey: TierKeyENUM;
     version: string;
     provider: string;
     modelSlug: string;

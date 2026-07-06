@@ -8,13 +8,15 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsNumber, IsOptional, IsString } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsBoolean, IsEnum, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
+import { MarginReadoutDTO } from './marginReadout.dto.js';
 /**
  * Admin tier-rate authoring/publish response — mirrors token-svc's
- * `TierCreditRate` entity (create-draft / publish surfaces). `tierKey` and
- * `status` are plain strings on the wire (TierKeyENUM / the token-svc-local
- * TierCreditRateStatusENUM respectively) rather than shared enum types,
- * since the status enum is not shared-dto-owned.
+ * `TierCreditRate` entity (create-draft / publish surfaces). `tierKey` is
+ * the shared `TierKeyENUM`; `status` stays a plain string on the wire (the
+ * token-svc-local `TierCreditRateStatusENUM` is not shared-dto-owned).
  */
 export class TierCreditRateDTO {
     id;
@@ -30,6 +32,7 @@ export class TierCreditRateDTO {
     marginTargetBps;
     marginFloorBps;
     computedBlendedMarginBps;
+    modelPriceIdAtPublish;
     notifyTenants;
     rateChangeNote;
     publishedAt;
@@ -42,8 +45,8 @@ __decorate([
     __metadata("design:type", String)
 ], TierCreditRateDTO.prototype, "id", void 0);
 __decorate([
-    ApiProperty({ description: 'Tier identity (TierKeyENUM value).', example: 'DEEP' }),
-    IsString(),
+    ApiProperty({ description: 'Tier identity.', enum: TierKeyENUM, example: TierKeyENUM.DEEP }),
+    IsEnum(TierKeyENUM),
     __metadata("design:type", String)
 ], TierCreditRateDTO.prototype, "tierKey", void 0);
 __decorate([
@@ -103,6 +106,12 @@ __decorate([
     __metadata("design:type", Object)
 ], TierCreditRateDTO.prototype, "computedBlendedMarginBps", void 0);
 __decorate([
+    ApiPropertyOptional({ description: 'model_prices row id snapshotted at publish time (immutable thereafter); null pre-publish.', nullable: true, type: String, format: 'uuid' }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", Object)
+], TierCreditRateDTO.prototype, "modelPriceIdAtPublish", void 0);
+__decorate([
     ApiProperty({ description: 'Whether tenants are notified when this rate goes live.' }),
     IsBoolean(),
     __metadata("design:type", Boolean)
@@ -130,3 +139,25 @@ __decorate([
     IsString(),
     __metadata("design:type", String)
 ], TierCreditRateDTO.prototype, "createdAt", void 0);
+/**
+ * Response of POST /admin/credit/tier-rates/:id/publish — the freshly-published
+ * rate row plus the margin readout snapshotted at publish (see
+ * admin-credit-pricing.controller.ts `publishTierRate`, which returns
+ * `{ rate, marginReadout }`).
+ */
+export class PublishTierRateResponseDTO {
+    rate;
+    marginReadout;
+}
+__decorate([
+    ApiProperty({ type: () => TierCreditRateDTO }),
+    ValidateNested(),
+    Type(() => TierCreditRateDTO),
+    __metadata("design:type", TierCreditRateDTO)
+], PublishTierRateResponseDTO.prototype, "rate", void 0);
+__decorate([
+    ApiProperty({ type: () => MarginReadoutDTO }),
+    ValidateNested(),
+    Type(() => MarginReadoutDTO),
+    __metadata("design:type", MarginReadoutDTO)
+], PublishTierRateResponseDTO.prototype, "marginReadout", void 0);

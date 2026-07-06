@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { CreditRateCardDTO, CreditRateCardItemDTO } from '../../src/credit/creditRateCard.dto.js';
+import { TierKeyENUM } from '../../src/shared/enums/tierKey.enum.js';
 
 const validItem = {
   tierKey: 'DEEP',
@@ -25,6 +26,19 @@ describe('CreditRateCardItemDTO', () => {
     const item = plainToInstance(CreditRateCardItemDTO, { ...validItem, inPerCredit: 'not-a-number' });
     const errors = await validate(item);
     expect(errors.some((e) => e.property === 'inPerCredit')).toBe(true);
+  });
+
+  it('accepts a TierKeyENUM value for tierKey', async () => {
+    const item = plainToInstance(CreditRateCardItemDTO, { ...validItem, tierKey: TierKeyENUM.SWIFT });
+    const errors = await validate(item);
+    expect(errors).toHaveLength(0);
+    expect(item.tierKey).toBe(TierKeyENUM.SWIFT);
+  });
+
+  it('rejects a tierKey that is not a TierKeyENUM member', async () => {
+    const item = plainToInstance(CreditRateCardItemDTO, { ...validItem, tierKey: 'NOT_A_TIER' });
+    const errors = await validate(item);
+    expect(errors.some((e) => e.property === 'tierKey')).toBe(true);
   });
 });
 

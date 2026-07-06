@@ -9,7 +9,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsNumber, IsString, ValidateNested } from 'class-validator';
+import { IsArray, IsEnum, IsNumber, IsString, ValidateNested } from 'class-validator';
+import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
 /**
  * A single PUBLISHED tier/version rate-card row — "1 credit buys N tokens of
  * each type" for one provider+model. All four *PerCredit fields are plain
@@ -28,8 +29,8 @@ export class CreditRateCardItemDTO {
     cacheWritePerCredit;
 }
 __decorate([
-    ApiProperty({ description: 'Tier identity this rate card row belongs to (TierKeyENUM value).', example: 'DEEP' }),
-    IsString(),
+    ApiProperty({ description: 'Tier identity this rate card row belongs to.', enum: TierKeyENUM, example: TierKeyENUM.DEEP }),
+    IsEnum(TierKeyENUM),
     __metadata("design:type", String)
 ], CreditRateCardItemDTO.prototype, "tierKey", void 0);
 __decorate([

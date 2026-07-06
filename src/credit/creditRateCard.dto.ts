@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsNumber, IsString, ValidateNested } from 'class-validator';
+import { IsArray, IsEnum, IsNumber, IsString, ValidateNested } from 'class-validator';
+import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
 
 /**
  * A single PUBLISHED tier/version rate-card row — "1 credit buys N tokens of
@@ -10,9 +11,9 @@ import { IsArray, IsNumber, IsString, ValidateNested } from 'class-validator';
  * CreditBalanceDTO / CreditReconciliationRowDTO).
  */
 export class CreditRateCardItemDTO {
-  @ApiProperty({ description: 'Tier identity this rate card row belongs to (TierKeyENUM value).', example: 'DEEP' })
-  @IsString()
-  tierKey!: string;
+  @ApiProperty({ description: 'Tier identity this rate card row belongs to.', enum: TierKeyENUM, example: TierKeyENUM.DEEP })
+  @IsEnum(TierKeyENUM)
+  tierKey!: TierKeyENUM;
 
   @ApiProperty({ description: 'Rate-card version for this tier (immutable once published).', example: '1.0' })
   @IsString()

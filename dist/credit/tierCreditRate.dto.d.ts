@@ -1,13 +1,14 @@
+import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
+import { MarginReadoutDTO } from './marginReadout.dto.js';
 /**
  * Admin tier-rate authoring/publish response — mirrors token-svc's
- * `TierCreditRate` entity (create-draft / publish surfaces). `tierKey` and
- * `status` are plain strings on the wire (TierKeyENUM / the token-svc-local
- * TierCreditRateStatusENUM respectively) rather than shared enum types,
- * since the status enum is not shared-dto-owned.
+ * `TierCreditRate` entity (create-draft / publish surfaces). `tierKey` is
+ * the shared `TierKeyENUM`; `status` stays a plain string on the wire (the
+ * token-svc-local `TierCreditRateStatusENUM` is not shared-dto-owned).
  */
 export declare class TierCreditRateDTO {
     id: string;
-    tierKey: string;
+    tierKey: TierKeyENUM;
     version: string;
     status: string;
     provider: string;
@@ -19,9 +20,20 @@ export declare class TierCreditRateDTO {
     marginTargetBps: number;
     marginFloorBps: number;
     computedBlendedMarginBps: number | null;
+    modelPriceIdAtPublish: string | null;
     notifyTenants: boolean;
     rateChangeNote: string | null;
     publishedAt: string | null;
     publishedBy: string | null;
     createdAt: string;
+}
+/**
+ * Response of POST /admin/credit/tier-rates/:id/publish — the freshly-published
+ * rate row plus the margin readout snapshotted at publish (see
+ * admin-credit-pricing.controller.ts `publishTierRate`, which returns
+ * `{ rate, marginReadout }`).
+ */
+export declare class PublishTierRateResponseDTO {
+    rate: TierCreditRateDTO;
+    marginReadout: MarginReadoutDTO;
 }
