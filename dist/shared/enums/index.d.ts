@@ -55,3 +55,7 @@ export * from './agent-status.enum.js';
 export * from './flowIo.enum.js';
 export * from './conversation.enum.js';
 export * from './assistConversationKind.enum.js';
+export * from './tierKey.enum.js';
+export * from './providerSource.enum.js';
+export * from './creditGrantSource.enum.js';
+export * from './creditWaiverReason.enum.js';
