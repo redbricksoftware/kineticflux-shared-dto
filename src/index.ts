@@ -8,6 +8,7 @@ export * from './auth/index.js';
 export * from './connectors/index.js';
 export * from './consent/index.js';
 export * from './cost/index.js';
+export * from './credit/index.js';
 export * from './dashboard/index.js';
 export * from './runs/index.js';
 export * from './runs/flowInterface.dto.js';

@@ -40,6 +40,10 @@ export enum PermissionENUM {
   // Budget management
   ORG_BUDGET_MANAGE = 'ORG_BUDGET_MANAGE',
 
+  // Flux credit pricing (peg/rate-card authoring + reconciliation, spec 2026-07-05-flux-credit-core)
+  FLUX_PRICING_CONFIGURE = 'FLUX_PRICING_CONFIGURE',
+  FLUX_PRICING_VIEW = 'FLUX_PRICING_VIEW',
+
   // On-prem agents
   AGENT_CREATE = 'AGENT_CREATE',
   AGENT_READ = 'AGENT_READ',

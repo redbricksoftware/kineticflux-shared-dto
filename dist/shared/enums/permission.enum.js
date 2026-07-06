@@ -36,6 +36,9 @@ export var PermissionENUM;
     PermissionENUM["ORG_DEPENDENCY_GRAPH_ADMIN"] = "ORG_DEPENDENCY_GRAPH_ADMIN";
     // Budget management
     PermissionENUM["ORG_BUDGET_MANAGE"] = "ORG_BUDGET_MANAGE";
+    // Flux credit pricing (peg/rate-card authoring + reconciliation, spec 2026-07-05-flux-credit-core)
+    PermissionENUM["FLUX_PRICING_CONFIGURE"] = "FLUX_PRICING_CONFIGURE";
+    PermissionENUM["FLUX_PRICING_VIEW"] = "FLUX_PRICING_VIEW";
     // On-prem agents
     PermissionENUM["AGENT_CREATE"] = "AGENT_CREATE";
     PermissionENUM["AGENT_READ"] = "AGENT_READ";
