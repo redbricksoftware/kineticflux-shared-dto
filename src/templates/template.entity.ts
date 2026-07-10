@@ -5,17 +5,25 @@ import { Check, Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinC
 import { Organization } from '../auth/organization.entity.js';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { TemplateAttributionENUM } from '../shared/enums/templateAttribution.enum.js';
+import { TemplateReviewStatusENUM } from '../shared/enums/templateReviewStatus.enum.js';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum.js';
 import { TemplateStatusENUM } from '../shared/enums/templateStatus.enum.js';
 import { Category, CategoryRowDTO } from './category.entity.js';
 import { GraphPayloadDTO } from './graphPayload.dto.js';
+import type { TemplateScanVerdict } from './templateScanVerdict.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 
 @Entity('templates')
 @Check(
   'ck_template_scope_org_coherence',
   `("scope" = 'PLATFORM' AND "organizationId" IS NULL)
-   OR ("scope" = 'ORG' AND "organizationId" IS NOT NULL)`,
+   OR ("scope" IN ('ORG', 'COMMUNITY') AND "organizationId" IS NOT NULL)`,
+)
+@Check(
+  'ck_template_community_moderation',
+  `("scope" = 'COMMUNITY' AND "reviewStatus" IS NOT NULL AND "publishedByUserId" IS NOT NULL AND "attribution" IS NOT NULL)
+   OR ("scope" <> 'COMMUNITY' AND "reviewStatus" IS NULL AND "publishedByUserId" IS NULL AND "attribution" IS NULL)`,
 )
 export class Template {
   @ApiProperty({
@@ -165,6 +173,62 @@ export class Template {
   })
   @Column({ type: 'text', nullable: true })
   aiUsageNotes!: string | null;
+
+  // ----- COMMUNITY scope columns (spec 2026-07-04-community-templates-design.md §3) -----
+
+  @ApiPropertyOptional({ format: 'uuid', description: 'Publisher provenance (COMMUNITY only).' })
+  @Column({ type: 'uuid', nullable: true })
+  publishedByUserId!: string | null;
+
+  @ApiPropertyOptional({ enum: TemplateAttributionENUM })
+  @Column({ type: 'enum', enum: TemplateAttributionENUM, enumName: 'template_attribution_enum', nullable: true })
+  attribution!: TemplateAttributionENUM | null;
+
+  @ApiPropertyOptional({ enum: TemplateReviewStatusENUM })
+  @Index('ix_templates_review_status')
+  @Column({ type: 'enum', enum: TemplateReviewStatusENUM, enumName: 'template_review_status_enum', nullable: true })
+  reviewStatus!: TemplateReviewStatusENUM | null;
+
+  /** Admin-read-only — never serialized in org-facing responses (spec §9). */
+  @Column({ type: 'jsonb', nullable: true })
+  scanVerdict!: TemplateScanVerdict | null;
+
+  @ApiPropertyOptional({ format: 'uuid', description: 'Provenance; never exposed cross-org.' })
+  @Column({ type: 'uuid', nullable: true })
+  sourceFlowId!: string | null;
+
+  @ApiProperty({ type: 'integer', default: 0 })
+  @Column({ type: 'int', nullable: false, default: 0 })
+  installCount!: number;
+
+  /** Display-only counter; source of truth is template_reports (spec §3). */
+  @ApiProperty({ type: 'integer', default: 0 })
+  @Column({ type: 'int', nullable: false, default: 0 })
+  reportCount!: number;
+
+  /** Publisher-visible review outcome note (e.g. rejection reason). */
+  @ApiPropertyOptional()
+  @Column({ type: 'text', nullable: true })
+  reviewNote!: string | null;
+
+  /** Staged graph for a publisher update awaiting scan/review (plan decision 2). */
+  @Column({ type: 'jsonb', nullable: true })
+  pendingNodes!: FlowNode[] | null;
+
+  @Column({ type: 'jsonb', nullable: true })
+  pendingEdges!: FlowEdge[] | null;
+
+  @Column({ type: 'jsonb', nullable: true })
+  pendingScanVerdict!: TemplateScanVerdict | null;
+
+  @ApiPropertyOptional({ enum: TemplateReviewStatusENUM })
+  @Column({ type: 'enum', enum: TemplateReviewStatusENUM, enumName: 'template_review_status_enum', nullable: true })
+  pendingReviewStatus!: TemplateReviewStatusENUM | null;
+
+  /** When the current live graph cleared scan/review. */
+  @ApiPropertyOptional({ type: 'string', format: 'date-time' })
+  @Column({ type: 'timestamptz', nullable: true })
+  approvedAt!: Date | null;
 
   @ApiProperty({
     description: 'Categories assigned to this template (via template_categories join table).',

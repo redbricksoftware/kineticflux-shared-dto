@@ -13,6 +13,8 @@ import { ArrayUnique, IsArray, IsEnum, IsInt, IsOptional, IsString, IsUUID, MaxL
 import { Check, Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, UpdateDateColumn, VersionColumn } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { TemplateAttributionENUM } from '../shared/enums/templateAttribution.enum.js';
+import { TemplateReviewStatusENUM } from '../shared/enums/templateReviewStatus.enum.js';
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum.js';
 import { TemplateStatusENUM } from '../shared/enums/templateStatus.enum.js';
 import { Category, CategoryRowDTO } from './category.entity.js';
@@ -42,6 +44,25 @@ let Template = class Template {
     deletedDate;
     aiSummary;
     aiUsageNotes;
+    // ----- COMMUNITY scope columns (spec 2026-07-04-community-templates-design.md §3) -----
+    publishedByUserId;
+    attribution;
+    reviewStatus;
+    /** Admin-read-only — never serialized in org-facing responses (spec §9). */
+    scanVerdict;
+    sourceFlowId;
+    installCount;
+    /** Display-only counter; source of truth is template_reports (spec §3). */
+    reportCount;
+    /** Publisher-visible review outcome note (e.g. rejection reason). */
+    reviewNote;
+    /** Staged graph for a publisher update awaiting scan/review (plan decision 2). */
+    pendingNodes;
+    pendingEdges;
+    pendingScanVerdict;
+    pendingReviewStatus;
+    /** When the current live graph cleared scan/review. */
+    approvedAt;
     categories;
     lockVersion;
     createdAt;
@@ -205,6 +226,68 @@ __decorate([
     __metadata("design:type", Object)
 ], Template.prototype, "aiUsageNotes", void 0);
 __decorate([
+    ApiPropertyOptional({ format: 'uuid', description: 'Publisher provenance (COMMUNITY only).' }),
+    Column({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "publishedByUserId", void 0);
+__decorate([
+    ApiPropertyOptional({ enum: TemplateAttributionENUM }),
+    Column({ type: 'enum', enum: TemplateAttributionENUM, enumName: 'template_attribution_enum', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "attribution", void 0);
+__decorate([
+    ApiPropertyOptional({ enum: TemplateReviewStatusENUM }),
+    Index('ix_templates_review_status'),
+    Column({ type: 'enum', enum: TemplateReviewStatusENUM, enumName: 'template_review_status_enum', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "reviewStatus", void 0);
+__decorate([
+    Column({ type: 'jsonb', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "scanVerdict", void 0);
+__decorate([
+    ApiPropertyOptional({ format: 'uuid', description: 'Provenance; never exposed cross-org.' }),
+    Column({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "sourceFlowId", void 0);
+__decorate([
+    ApiProperty({ type: 'integer', default: 0 }),
+    Column({ type: 'int', nullable: false, default: 0 }),
+    __metadata("design:type", Number)
+], Template.prototype, "installCount", void 0);
+__decorate([
+    ApiProperty({ type: 'integer', default: 0 }),
+    Column({ type: 'int', nullable: false, default: 0 }),
+    __metadata("design:type", Number)
+], Template.prototype, "reportCount", void 0);
+__decorate([
+    ApiPropertyOptional(),
+    Column({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "reviewNote", void 0);
+__decorate([
+    Column({ type: 'jsonb', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "pendingNodes", void 0);
+__decorate([
+    Column({ type: 'jsonb', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "pendingEdges", void 0);
+__decorate([
+    Column({ type: 'jsonb', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "pendingScanVerdict", void 0);
+__decorate([
+    ApiPropertyOptional({ enum: TemplateReviewStatusENUM }),
+    Column({ type: 'enum', enum: TemplateReviewStatusENUM, enumName: 'template_review_status_enum', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "pendingReviewStatus", void 0);
+__decorate([
+    ApiPropertyOptional({ type: 'string', format: 'date-time' }),
+    Column({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], Template.prototype, "approvedAt", void 0);
+__decorate([
     ApiProperty({
         description: 'Categories assigned to this template (via template_categories join table).',
         type: () => [Category],
@@ -246,7 +329,9 @@ __decorate([
 Template = __decorate([
     Entity('templates'),
     Check('ck_template_scope_org_coherence', `("scope" = 'PLATFORM' AND "organizationId" IS NULL)
-   OR ("scope" = 'ORG' AND "organizationId" IS NOT NULL)`)
+   OR ("scope" IN ('ORG', 'COMMUNITY') AND "organizationId" IS NOT NULL)`),
+    Check('ck_template_community_moderation', `("scope" = 'COMMUNITY' AND "reviewStatus" IS NOT NULL AND "publishedByUserId" IS NOT NULL AND "attribution" IS NOT NULL)
+   OR ("scope" <> 'COMMUNITY' AND "reviewStatus" IS NULL AND "publishedByUserId" IS NULL AND "attribution" IS NULL)`)
 ], Template);
 export { Template };
 // ----------------------------- DTOs -----------------------------
