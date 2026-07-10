@@ -55,6 +55,10 @@ describe('PermissionENUM — full inventory snapshot (DTO-ARCH-012)', () => {
         'AGENT_READ',
         'AGENT_UPDATE',
         'AGENT_DELETE',
+        'TIER_CONFIGURE',
+        'TIER_VIEW',
+        'TIER_MODEL_DISCLOSE',
+        'PROVIDER_ALLOWLIST_MANAGE',
       ].sort(),
     );
   });

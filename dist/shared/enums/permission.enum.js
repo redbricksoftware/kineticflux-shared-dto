@@ -44,4 +44,9 @@ export var PermissionENUM;
     PermissionENUM["AGENT_READ"] = "AGENT_READ";
     PermissionENUM["AGENT_UPDATE"] = "AGENT_UPDATE";
     PermissionENUM["AGENT_DELETE"] = "AGENT_DELETE";
+    // Capability tiers
+    PermissionENUM["TIER_CONFIGURE"] = "TIER_CONFIGURE";
+    PermissionENUM["TIER_VIEW"] = "TIER_VIEW";
+    PermissionENUM["TIER_MODEL_DISCLOSE"] = "TIER_MODEL_DISCLOSE";
+    PermissionENUM["PROVIDER_ALLOWLIST_MANAGE"] = "PROVIDER_ALLOWLIST_MANAGE";
 })(PermissionENUM || (PermissionENUM = {}));

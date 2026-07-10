@@ -1,0 +1,37 @@
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsObject, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+/** One model mapping in a tier-version's ordered candidate list. `provider` === the token-svc Llm.slug. */
+export class TierCandidateDTO {
+    provider;
+    modelSlug;
+    config;
+}
+__decorate([
+    ApiProperty({ description: 'token-svc Llm.slug, e.g. "anthropic" / "openai" / "aws-bedrock".' }),
+    IsString(),
+    MinLength(1),
+    MaxLength(64),
+    __metadata("design:type", String)
+], TierCandidateDTO.prototype, "provider", void 0);
+__decorate([
+    ApiProperty({ description: 'token-svc Model.slug.' }),
+    IsString(),
+    MinLength(1),
+    MaxLength(128),
+    __metadata("design:type", String)
+], TierCandidateDTO.prototype, "modelSlug", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Per-candidate config: { reasoningEffort?, temperature?, maxOutputTokens? }.' }),
+    IsOptional(),
+    IsObject(),
+    __metadata("design:type", Object)
+], TierCandidateDTO.prototype, "config", void 0);

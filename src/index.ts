@@ -31,3 +31,4 @@ export * from './dependency-graph/index.js';
 export * from './health/index.js';
 export * from './agents/index.js';
 export * from './conversations/index.js';
+export * from './tiers/index.js';
