@@ -130,6 +130,18 @@ export type ValidationError = {
     inputName: string;
     message: string;
 } | {
+    code: 'INVALID_TIMEZONE';
+    nodeId: string;
+    inputName: string;
+    referencedNodeId: string;
+    zone: string;
+} | {
+    code: 'INVALID_DATE_INPUT';
+    nodeId: string;
+    inputName: string;
+    referencedNodeId: string;
+    actualType: string;
+} | {
     code: 'TEMPLATE_LOOP_REF_OUTSIDE_BODY';
     nodeId: string;
     inputName: string;
@@ -161,6 +173,9 @@ export type ValidationError = {
     fieldName: string;
 } | {
     code: 'FLOW_INTERFACE_MULTIPLE_TRIGGERS';
+    nodeId: string;
+} | {
+    code: 'RESERVED_NODE_ID';
     nodeId: string;
 };
 export interface SecretRefRow {

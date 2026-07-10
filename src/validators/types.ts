@@ -34,6 +34,10 @@ export type ValidationError =
   | { code: 'TEMPLATE_PATH_UNRESOLVED';        nodeId: string; inputName: string; referencedNodeId: string; path: string }
   | { code: 'TEMPLATE_OBJECT_IN_STRING';       nodeId: string; inputName: string; referencedNodeId: string; path: string; actualType: string }
   | { code: 'TEMPLATE_JSON_PARSE_AFTER_RESOLVE'; nodeId: string; inputName: string; message: string }
+  // Runtime-only (date filter): the `date` filter's zone arg is not a valid IANA zone.
+  | { code: 'INVALID_TIMEZONE';                nodeId: string; inputName: string; referencedNodeId: string; zone: string }
+  // Runtime-only (date filter): the ref value being formatted is not coercible to a date.
+  | { code: 'INVALID_DATE_INPUT';              nodeId: string; inputName: string; referencedNodeId: string; actualType: string }
   // $loop virtual variable validation
   | { code: 'TEMPLATE_LOOP_REF_OUTSIDE_BODY';   nodeId: string; inputName: string }
   | { code: 'TEMPLATE_LOOP_PARENT_OVERFLOW';    nodeId: string; inputName: string; parentCount: number; nestingDepth: number }
@@ -50,7 +54,10 @@ export type ValidationError =
   | { code: 'FLOW_INTERFACE_INVALID_FIELD_NAME'; nodeId: string; fieldName: string }
   | { code: 'FLOW_INTERFACE_DUPLICATE_FIELD'; nodeId: string; fieldName: string }
   | { code: 'FLOW_INTERFACE_ENUM_MISSING_VALUES'; nodeId: string; fieldName: string }
-  | { code: 'FLOW_INTERFACE_MULTIPLE_TRIGGERS'; nodeId: string };
+  | { code: 'FLOW_INTERFACE_MULTIPLE_TRIGGERS'; nodeId: string }
+  // A node id equal to a reserved template ref (`now`). Real ids are system
+  // UUIDs; this is save-time defense-in-depth. (date-token spec §3.1)
+  | { code: 'RESERVED_NODE_ID'; nodeId: string };
 
 export interface SecretRefRow {
   secretRefId: string;

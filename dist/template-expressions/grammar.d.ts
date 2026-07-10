@@ -19,10 +19,13 @@ export type PathStep = {
     readonly kind: 'index';
     readonly index: number;
 };
-export interface FilterCall {
+export type FilterCall = {
     readonly name: 'default';
     readonly arg: string;
-}
+} | {
+    readonly name: 'date';
+    readonly args: readonly string[];
+};
 export type ParseResult = {
     readonly ok: true;
     readonly segments: Segment[];

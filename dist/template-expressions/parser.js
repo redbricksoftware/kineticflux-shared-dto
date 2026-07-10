@@ -1,3 +1,4 @@
+import { RESERVED_NOW_REF } from './date-presets.js';
 function isIdentStart(ch) {
     return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === '_' || ch === '$';
 }
@@ -170,6 +171,11 @@ function parseRefBody(scanner) {
             break;
         }
     }
+    // `now` is the reserved date/time token — it resolves to the run-start
+    // timestamp and takes no path. (spec §3.1)
+    if (nodeId === RESERVED_NOW_REF && path.length > 0) {
+        return parseError('"now" is a reserved date/time token and does not take a path', scanner.position);
+    }
     const filters = [];
     scanner.skipWS();
     while (!scanner.done() && scanner.peek() === '|') {
@@ -179,24 +185,46 @@ function parseRefBody(scanner) {
         if (filterName === null) {
             return parseError('Expected filter name after "|"', scanner.position);
         }
-        if (filterName !== 'default') {
-            return parseError(`Unknown filter "${filterName}" — only "default" is supported in v1`, scanner.position);
+        if (filterName !== 'default' && filterName !== 'date') {
+            return parseError(`Unknown filter "${filterName}" — supported filters: "default", "date"`, scanner.position);
         }
         if (scanner.peek() !== '(') {
             return parseError('Expected "(" after filter name', scanner.position);
         }
         scanner.advance();
         scanner.skipWS();
-        const argResult = scanner.readStringLiteral();
-        if (typeof argResult !== 'string') {
-            return argResult;
+        const firstArg = scanner.readStringLiteral();
+        if (typeof firstArg !== 'string') {
+            return firstArg;
         }
+        const args = [firstArg];
         scanner.skipWS();
+        while (scanner.peek() === ',') {
+            scanner.advance();
+            scanner.skipWS();
+            const nextArg = scanner.readStringLiteral();
+            if (typeof nextArg !== 'string') {
+                return nextArg;
+            }
+            args.push(nextArg);
+            scanner.skipWS();
+        }
         if (scanner.peek() !== ')') {
             return parseError('Expected ")" to close filter argument list', scanner.position);
         }
         scanner.advance();
-        filters.push({ name: 'default', arg: argResult });
+        if (filterName === 'default') {
+            if (args.length !== 1) {
+                return parseError('Filter "default" takes exactly one argument', scanner.position);
+            }
+            filters.push({ name: 'default', arg: firstArg });
+        }
+        else {
+            if (args.length > 2) {
+                return parseError('Filter "date" takes one or two arguments', scanner.position);
+            }
+            filters.push({ name: 'date', args });
+        }
         scanner.skipWS();
     }
     return { nodeId, path, filters };
