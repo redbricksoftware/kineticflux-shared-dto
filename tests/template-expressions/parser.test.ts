@@ -370,3 +370,106 @@ describe('parseTemplate — parse errors', () => {
     expect(r.ok).toBe(true);
   });
 });
+
+// tests/template-expressions/parser.test.ts — append
+import { RESERVED_NOW_REF } from '../../src/template-expressions/date-presets.js';
+
+describe('parseTemplate — date filter', () => {
+  it('parses date with one arg', () => {
+    const r = parseTemplate("{{now | date('yyyy-MM-dd')}}");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const seg = r.segments[0];
+    expect(seg).toMatchObject({
+      kind: 'ref',
+      nodeId: 'now',
+      path: [],
+      filters: [{ name: 'date', args: ['yyyy-MM-dd'] }],
+    });
+  });
+
+  it('parses date with two args (format + zone), tolerating whitespace', () => {
+    const r = parseTemplate("{{ now | date( 'datestamp' , 'America/New_York' ) }}");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments[0]).toMatchObject({
+      kind: 'ref',
+      nodeId: 'now',
+      filters: [{ name: 'date', args: ['datestamp', 'America/New_York'] }],
+    });
+  });
+
+  it('parses date on an upstream ref and chains with default', () => {
+    const r = parseTemplate("{{trigger.createdAt | date('yyyy-MM-dd') | default('n/a')}}");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments[0]).toMatchObject({
+      kind: 'ref',
+      nodeId: 'trigger',
+      filters: [
+        { name: 'date', args: ['yyyy-MM-dd'] },
+        { name: 'default', arg: 'n/a' },
+      ],
+    });
+  });
+
+  it('rejects date with zero args', () => {
+    const r = parseTemplate('{{now | date()}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+  });
+
+  it('rejects date with three args', () => {
+    const r = parseTemplate("{{now | date('a', 'b', 'c')}}");
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+    expect(r.error.message).toContain('one or two arguments');
+  });
+
+  it('rejects default with two args (unchanged single-arg contract)', () => {
+    const r = parseTemplate("{{foo.bar | default('a', 'b')}}");
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.message).toContain('exactly one argument');
+  });
+
+  it('rejects a non-string date arg', () => {
+    const r = parseTemplate('{{now | date(5)}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.message).toContain('quoted string literal');
+  });
+});
+
+describe('parseTemplate — reserved now ref', () => {
+  it('parses bare {{now}} with an empty path', () => {
+    const r = parseTemplate('{{now}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments[0]).toMatchObject({ kind: 'ref', nodeId: RESERVED_NOW_REF, path: [], filters: [] });
+  });
+
+  it('rejects a property path on now', () => {
+    const r = parseTemplate('{{now.foo}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.code).toBe('TEMPLATE_PARSE_ERROR');
+    expect(r.error.message).toContain('reserved');
+  });
+
+  it('rejects a bracket index on now', () => {
+    const r = parseTemplate('{{now[0]}}');
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.error.message).toContain('reserved');
+  });
+
+  it('still parses a node id merely STARTING with now (nowhere) normally', () => {
+    const r = parseTemplate('{{nowhere.value}}');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.segments[0]).toMatchObject({ kind: 'ref', nodeId: 'nowhere' });
+  });
+});
