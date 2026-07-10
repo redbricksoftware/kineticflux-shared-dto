@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsBoolean, IsEnum, IsInt, IsOptional, IsString, MaxLength, Min } from 'class-validator';
 import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
 import { ModelCapabilityDTO } from './modelCapability.dto.js';
 /** Runner→svc request needs used for the request-need gate (no credentials on the wire). */
@@ -21,26 +22,35 @@ export class ResolveTierRequestDTO {
 }
 __decorate([
     ApiProperty({ enum: TierKeyENUM, enumName: 'TierKeyENUM' }),
+    IsEnum(TierKeyENUM),
     __metadata("design:type", String)
 ], ResolveTierRequestDTO.prototype, "tierKey", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'Version pin; omit for latest PUBLISHED.' }),
+    IsOptional(),
+    IsString(),
+    MaxLength(16),
     __metadata("design:type", String)
 ], ResolveTierRequestDTO.prototype, "versionPin", void 0);
 __decorate([
     ApiProperty(),
+    IsBoolean(),
     __metadata("design:type", Boolean)
 ], ResolveTierRequestDTO.prototype, "needsTools", void 0);
 __decorate([
     ApiProperty(),
+    IsBoolean(),
     __metadata("design:type", Boolean)
 ], ResolveTierRequestDTO.prototype, "needsVision", void 0);
 __decorate([
     ApiProperty(),
+    IsBoolean(),
     __metadata("design:type", Boolean)
 ], ResolveTierRequestDTO.prototype, "needsStructuredOutput", void 0);
 __decorate([
     ApiProperty({ description: 'Conservative estimated prompt tokens.' }),
+    IsInt(),
+    Min(0),
     __metadata("design:type", Number)
 ], ResolveTierRequestDTO.prototype, "estimatedPromptTokens", void 0);
 /** One resolved candidate handed to the worker: capabilities + JIT KF credential. */

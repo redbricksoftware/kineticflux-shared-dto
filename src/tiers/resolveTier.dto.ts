@@ -1,15 +1,16 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsBoolean, IsEnum, IsInt, IsOptional, IsString, MaxLength, Min } from 'class-validator';
 import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
 import { ModelCapabilityDTO } from './modelCapability.dto.js';
 
 /** Runner→svc request needs used for the request-need gate (no credentials on the wire). */
 export class ResolveTierRequestDTO {
-  @ApiProperty({ enum: TierKeyENUM, enumName: 'TierKeyENUM' }) tierKey!: TierKeyENUM;
-  @ApiPropertyOptional({ description: 'Version pin; omit for latest PUBLISHED.' }) versionPin?: string;
-  @ApiProperty() needsTools!: boolean;
-  @ApiProperty() needsVision!: boolean;
-  @ApiProperty() needsStructuredOutput!: boolean;
-  @ApiProperty({ description: 'Conservative estimated prompt tokens.' }) estimatedPromptTokens!: number;
+  @ApiProperty({ enum: TierKeyENUM, enumName: 'TierKeyENUM' }) @IsEnum(TierKeyENUM) tierKey!: TierKeyENUM;
+  @ApiPropertyOptional({ description: 'Version pin; omit for latest PUBLISHED.' }) @IsOptional() @IsString() @MaxLength(16) versionPin?: string;
+  @ApiProperty() @IsBoolean() needsTools!: boolean;
+  @ApiProperty() @IsBoolean() needsVision!: boolean;
+  @ApiProperty() @IsBoolean() needsStructuredOutput!: boolean;
+  @ApiProperty({ description: 'Conservative estimated prompt tokens.' }) @IsInt() @Min(0) estimatedPromptTokens!: number;
 }
 
 /** One resolved candidate handed to the worker: capabilities + JIT KF credential. */
