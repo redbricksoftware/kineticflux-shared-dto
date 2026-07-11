@@ -25,6 +25,10 @@
       "types": "./dist/auth/*.d.ts",
       "default": "./dist/auth/*.js"
     },
+    "./billing/*": {
+      "types": "./dist/billing/*.d.ts",
+      "default": "./dist/billing/*.js"
+    },
     "./budget/*": {
       "types": "./dist/budget/*.d.ts",
       "default": "./dist/budget/*.js"

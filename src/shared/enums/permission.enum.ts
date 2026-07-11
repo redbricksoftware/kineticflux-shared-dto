@@ -40,6 +40,9 @@ export enum PermissionENUM {
   // Budget management
   ORG_BUDGET_MANAGE = 'ORG_BUDGET_MANAGE',
 
+  // Billing (Stripe plans/subscriptions/top-ups)
+  BILLING_MANAGE = 'BILLING_MANAGE',
+
   // Flux credit pricing (peg/rate-card authoring + reconciliation, spec 2026-07-05-flux-credit-core)
   FLUX_PRICING_CONFIGURE = 'FLUX_PRICING_CONFIGURE',
   FLUX_PRICING_VIEW = 'FLUX_PRICING_VIEW',
