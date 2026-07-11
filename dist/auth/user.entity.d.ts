@@ -19,6 +19,7 @@ export declare class User {
     preferredTheme?: string;
     notificationPreferences?: Record<string, unknown>;
     isAccountActive: boolean;
+    mustChangePassword: boolean;
     roleMemberships: Relation<RoleMembership[]>;
     standardFields: StandardFields;
 }

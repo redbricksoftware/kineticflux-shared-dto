@@ -168,6 +168,7 @@ export class UserSummaryDTO {
     preferredLanguage;
     preferredTheme;
     isAccountActive;
+    mustChangePassword;
 }
 __decorate([
     ApiProperty({
@@ -219,6 +220,14 @@ __decorate([
     }),
     __metadata("design:type", Boolean)
 ], UserSummaryDTO.prototype, "isAccountActive", void 0);
+__decorate([
+    ApiProperty({
+        description: 'True while the user must change their (temporary) password before using the API.',
+        example: false,
+        type: Boolean,
+    }),
+    __metadata("design:type", Boolean)
+], UserSummaryDTO.prototype, "mustChangePassword", void 0);
 export class LoginResponseDTO {
     accessToken;
     user;

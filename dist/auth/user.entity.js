@@ -35,6 +35,7 @@ let User = class User {
     preferredTheme;
     notificationPreferences;
     isAccountActive;
+    mustChangePassword;
     roleMemberships;
     standardFields;
 };
@@ -204,6 +205,15 @@ __decorate([
     Column({ type: 'boolean', default: true }),
     __metadata("design:type", Boolean)
 ], User.prototype, "isAccountActive", void 0);
+__decorate([
+    ApiProperty({
+        description: 'True while the user must change their (temporary) password before using the API. Set on admin-create; cleared by change-password and password-reset.',
+        example: false,
+        type: Boolean,
+    }),
+    Column({ type: 'boolean', nullable: false, default: false }),
+    __metadata("design:type", Boolean)
+], User.prototype, "mustChangePassword", void 0);
 __decorate([
     OneToMany(() => RoleMembership, (entity) => entity.user),
     __metadata("design:type", Object)

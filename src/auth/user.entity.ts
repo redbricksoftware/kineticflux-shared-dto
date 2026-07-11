@@ -156,6 +156,14 @@ export class User {
   @Column({ type: 'boolean', default: true })
   isAccountActive!: boolean;
 
+  @ApiProperty({
+    description: 'True while the user must change their (temporary) password before using the API. Set on admin-create; cleared by change-password and password-reset.',
+    example: false,
+    type: Boolean,
+  })
+  @Column({ type: 'boolean', nullable: false, default: false })
+  mustChangePassword!: boolean;
+
   @OneToMany(() => RoleMembership, (entity) => entity.user)
   roleMemberships!: Relation<RoleMembership[]>;
 

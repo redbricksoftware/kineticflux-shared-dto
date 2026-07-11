@@ -173,6 +173,13 @@ export class UserSummaryDTO {
     type: Boolean,
   })
   isAccountActive!: boolean;
+
+  @ApiProperty({
+    description: 'True while the user must change their (temporary) password before using the API.',
+    example: false,
+    type: Boolean,
+  })
+  mustChangePassword!: boolean;
 }
 
 export class LoginResponseDTO {

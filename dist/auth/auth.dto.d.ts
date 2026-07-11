@@ -30,6 +30,7 @@ export declare class UserSummaryDTO {
     preferredLanguage?: string;
     preferredTheme?: string;
     isAccountActive: boolean;
+    mustChangePassword: boolean;
 }
 export declare class LoginResponseDTO {
     accessToken: string;
