@@ -11,3 +11,4 @@ export * from './budgetCheck.dto.js';
 export * from './billingExport.dto.js';
 export * from './postAdminUsage.dto.js';
 export * from './postConnectorUsage.dto.js';
+export * from './creditCheck.dto.js';
