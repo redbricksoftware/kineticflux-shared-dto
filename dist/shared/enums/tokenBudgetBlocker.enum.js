@@ -4,4 +4,5 @@ export var TokenBudgetBlockerENUM;
     TokenBudgetBlockerENUM["WEEK"] = "WEEK";
     TokenBudgetBlockerENUM["MONTH"] = "MONTH";
     TokenBudgetBlockerENUM["YEAR"] = "YEAR";
+    TokenBudgetBlockerENUM["CREDITS"] = "CREDITS";
 })(TokenBudgetBlockerENUM || (TokenBudgetBlockerENUM = {}));

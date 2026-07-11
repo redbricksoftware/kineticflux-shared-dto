@@ -3,5 +3,5 @@ export enum CreditGrantSourceENUM {
   TOP_UP = 'TOP_UP',
   PROMO = 'PROMO',
   ADJUSTMENT = 'ADJUSTMENT',
-  // NOTE: Workstream C adds ROLLOVER for unused-allotment carryover.
+  ROLLOVER = 'ROLLOVER',
 }

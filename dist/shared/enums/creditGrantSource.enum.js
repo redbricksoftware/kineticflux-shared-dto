@@ -4,5 +4,5 @@ export var CreditGrantSourceENUM;
     CreditGrantSourceENUM["TOP_UP"] = "TOP_UP";
     CreditGrantSourceENUM["PROMO"] = "PROMO";
     CreditGrantSourceENUM["ADJUSTMENT"] = "ADJUSTMENT";
-    // NOTE: Workstream C adds ROLLOVER for unused-allotment carryover.
+    CreditGrantSourceENUM["ROLLOVER"] = "ROLLOVER";
 })(CreditGrantSourceENUM || (CreditGrantSourceENUM = {}));

@@ -12,8 +12,8 @@ describe('credit enums', () => {
     expect(ProviderSourceENUM.KF_TIER).toBe('KF_TIER');
     expect(ProviderSourceENUM.BYO).toBe('BYO');
   });
-  it('CreditGrantSourceENUM covers A-owned sources (ROLLOVER added later by C)', () => {
-    expect(Object.values(CreditGrantSourceENUM)).toEqual(['PLAN_ALLOTMENT', 'TOP_UP', 'PROMO', 'ADJUSTMENT']);
+  it('CreditGrantSourceENUM covers A-owned sources plus D-added ROLLOVER (C also uses it)', () => {
+    expect(Object.values(CreditGrantSourceENUM)).toEqual(['PLAN_ALLOTMENT', 'TOP_UP', 'PROMO', 'ADJUSTMENT', 'ROLLOVER']);
   });
   it('CreditWaiverReasonENUM covers BYO + ASSISTANT', () => {
     expect(CreditWaiverReasonENUM.ASSISTANT).toBe('ASSISTANT');
