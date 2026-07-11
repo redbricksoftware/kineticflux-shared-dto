@@ -49,7 +49,13 @@ __decorate([
     __metadata("design:type", String)
 ], BillingEventDTO.prototype, "body", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Producer-defined structured payload copied onto each Notification.data.', type: 'object', additionalProperties: true }),
+    ApiPropertyOptional({
+        description: 'Producer-defined structured payload copied onto each Notification.data. ' +
+            'MUST NOT contain secrets or PII — this payload is persisted unredacted and rendered ' +
+            'in-app/email to the recipient; credit numbers and event metadata only.',
+        type: 'object',
+        additionalProperties: true,
+    }),
     IsOptional(),
     IsObject(),
     MaxJsonSize(64 * 1024),

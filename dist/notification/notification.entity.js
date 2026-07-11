@@ -101,7 +101,9 @@ __decorate([
 ], Notification.prototype, "body", void 0);
 __decorate([
     ApiProperty({
-        description: 'Producer-defined structured payload (e.g. thresholdPercent, remainingCredits).',
+        description: 'Producer-defined structured payload (e.g. thresholdPercent, remainingCredits). ' +
+            'MUST NOT contain secrets or PII — this payload is persisted unredacted and rendered ' +
+            'in-app/email to the recipient; credit numbers and event metadata only.',
         example: {},
         type: 'object',
         additionalProperties: true,
