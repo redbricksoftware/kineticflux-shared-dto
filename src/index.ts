@@ -3,6 +3,7 @@ export { CreateVertexPayloadDTO } from './runs/dto/createVertexPayload.dto.js';
 export * from './shared/index.js';
 export * from './alerts/index.js';
 export * from './budget/index.js';
+export * from './notification/index.js';
 export * from './assist/index.js';
 export * from './auth/index.js';
 export * from './connectors/index.js';
