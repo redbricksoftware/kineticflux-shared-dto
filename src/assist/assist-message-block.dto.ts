@@ -20,6 +20,13 @@ export interface AssistFormDescriptor {
   title?: string;
   description?: string;
   submitLabel?: string;
+  /**
+   * Connector vendor slug when this form collects credentials for a connector
+   * (set by the request_user_input 'vendor' arg). Lets the client resolve the
+   * vendor's credential schema and render its helpUrl setup-guide link.
+   * Purely additive/optional — absent on non-credential forms.
+   */
+  vendor?: string;
   fields: AssistFormField[];
 }
 
