@@ -1,4 +1,4 @@
-import type { RunEvent, VertexContentBlockEvent } from '../../src/runs/runEvent.dto.js';
+import type { RunEvent, VertexContentBlockEvent, LlmUsageWireDTO } from '../../src/runs/runEvent.dto.js';
 import { RUN_EVENT_TYPES } from '../../src/runs/runEvent.dto.js';
 
 describe('VertexContentBlockEvent', () => {
@@ -26,6 +26,33 @@ describe('VertexContentBlockEvent', () => {
     expect(ev.agentDepth).toBe(2);
   });
 
+});
+
+describe('LlmUsageWireDTO', () => {
+  it('carries the actual-served tier identity for a KF_TIER record', () => {
+    const usage: LlmUsageWireDTO = {
+      inputTokens: 10,
+      outputTokens: 5,
+      provider: 'openai',
+      model: 'gpt5',
+      providerSource: 'KF_TIER',
+      tierKey: 'FOCUS',
+      tierVersion: '1.0',
+    };
+    expect(usage).toMatchObject({ providerSource: 'KF_TIER', tierKey: 'FOCUS', tierVersion: '1.0' });
+  });
+
+  it('omits the tier identity fields for a BYO record', () => {
+    const usage: LlmUsageWireDTO = {
+      inputTokens: 1,
+      outputTokens: 1,
+      provider: 'anthropic',
+      model: 'claude',
+    };
+    expect(usage.providerSource).toBeUndefined();
+    expect(usage.tierKey).toBeUndefined();
+    expect(usage.tierVersion).toBeUndefined();
+  });
 });
 
 describe('RUN_EVENT_TYPES', () => {

@@ -52,6 +52,22 @@ export interface LlmUsageWireDTO {
    * token-billed records.
    */
   characterCount?: number;
+  /**
+   * Billing source stamped by the runner from the actual-served candidate
+   * (`TierLlmClient.provider`/`.model` after failover) — `'KF_TIER'` or
+   * `'BYO'`. Plain `string` here (not `ProviderSourceENUM`) to keep this
+   * wire type free of the token-svc enum import; svc maps it onto
+   * `PostAdminUsageDTO.providerSource`, defaulting to `'BYO'` when absent.
+   */
+  providerSource?: string;
+  /**
+   * Capability tier key (e.g. `'FOCUS'`) charged when
+   * `providerSource === 'KF_TIER'`. Plain `string` for the same reason as
+   * `providerSource`; maps onto `PostAdminUsageDTO.tierKey`.
+   */
+  tierKey?: string;
+  /** Published tier-rate version, e.g. `'1.0'`. Maps onto `PostAdminUsageDTO.tierVersion`. */
+  tierVersion?: string;
 }
 
 export const RUN_EVENT_TYPES = [
