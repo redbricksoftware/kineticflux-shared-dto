@@ -70,6 +70,29 @@ export interface LlmUsageWireDTO {
   tierVersion?: string;
 }
 
+/**
+ * Diagnostic record for one LLM-usage record the engine could NOT emit as a
+ * billable line item because it lacked `provider`/`model`. Carries everything
+ * about the dropped record EXCEPT the missing provider/model, plus the vertex
+ * context the executor stamps at emit time. Persisted by svc for per-run and
+ * per-org reconciliation. See spec 2026-07-10-metering-silent-drop-observability.
+ */
+export interface DroppedLlmUsageWireDTO {
+  vertexId: string;
+  componentType: string;
+  /** Index within this vertex's dropped list; (flowRunId, vertexId, dropSeq) is a stable idempotency key. */
+  dropSeq: number;
+  reason: 'missing-provider-or-model';
+  inputTokens: number;
+  outputTokens: number;
+  cacheCreationTokens?: number;
+  cacheReadTokens?: number;
+  durationSec?: number;
+  characterCount?: number;
+  /** ISO-8601 timestamp the record was dropped. */
+  occurredAt: string;
+}
+
 export const RUN_EVENT_TYPES = [
   'run-started',
   'vertex-started',
@@ -120,14 +143,17 @@ export type RunEvent =
   | (({ type: 'vertex-built';           runId: string; vertexId: string; ts: string;
                                       outputSummary?: VertexOutputSummary;
                                       usage?: LlmUsageWireDTO[];
+                                      droppedUsage?: DroppedLlmUsageWireDTO[];
                                       connectorApiCalls?: ConnectorApiCallWireDTO[] } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-failed';          runId: string; vertexId: string; ts: string;
                                       error: RunErrorSummary;
                                       usage?: LlmUsageWireDTO[];
+                                      droppedUsage?: DroppedLlmUsageWireDTO[];
                                       connectorApiCalls?: ConnectorApiCallWireDTO[] } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-failed-handled';  runId: string; vertexId: string; ts: string;
                                       error: RunErrorSummary;
-                                      usage?: LlmUsageWireDTO[] } & LoopIterationFields) & { category: 'terminal' })
+                                      usage?: LlmUsageWireDTO[];
+                                      droppedUsage?: DroppedLlmUsageWireDTO[] } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-cancelled';       runId: string; vertexId: string; ts: string } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-skipped';         runId: string; vertexId: string; ts: string;
                                       reason: 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run' | 'conditional-branch-not-taken';

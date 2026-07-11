@@ -74,6 +74,28 @@ export interface LlmUsageWireDTO {
     /** Published tier-rate version, e.g. `'1.0'`. Maps onto `PostAdminUsageDTO.tierVersion`. */
     tierVersion?: string;
 }
+/**
+ * Diagnostic record for one LLM-usage record the engine could NOT emit as a
+ * billable line item because it lacked `provider`/`model`. Carries everything
+ * about the dropped record EXCEPT the missing provider/model, plus the vertex
+ * context the executor stamps at emit time. Persisted by svc for per-run and
+ * per-org reconciliation. See spec 2026-07-10-metering-silent-drop-observability.
+ */
+export interface DroppedLlmUsageWireDTO {
+    vertexId: string;
+    componentType: string;
+    /** Index within this vertex's dropped list; (flowRunId, vertexId, dropSeq) is a stable idempotency key. */
+    dropSeq: number;
+    reason: 'missing-provider-or-model';
+    inputTokens: number;
+    outputTokens: number;
+    cacheCreationTokens?: number;
+    cacheReadTokens?: number;
+    durationSec?: number;
+    characterCount?: number;
+    /** ISO-8601 timestamp the record was dropped. */
+    occurredAt: string;
+}
 export declare const RUN_EVENT_TYPES: readonly ["run-started", "vertex-started", "vertex-built", "vertex-failed", "vertex-failed-handled", "vertex-cancelled", "vertex-skipped", "loop-iteration-started", "loop-iteration-finished", "run-finished", "log", "log_truncated", "vertex-content-block"];
 export type RunEventType = typeof RUN_EVENT_TYPES[number];
 export interface RunErrorSummary {
@@ -119,6 +141,7 @@ export type RunEvent = ({
     ts: string;
     outputSummary?: VertexOutputSummary;
     usage?: LlmUsageWireDTO[];
+    droppedUsage?: DroppedLlmUsageWireDTO[];
     connectorApiCalls?: ConnectorApiCallWireDTO[];
 } & LoopIterationFields) & {
     category: 'terminal';
@@ -129,6 +152,7 @@ export type RunEvent = ({
     ts: string;
     error: RunErrorSummary;
     usage?: LlmUsageWireDTO[];
+    droppedUsage?: DroppedLlmUsageWireDTO[];
     connectorApiCalls?: ConnectorApiCallWireDTO[];
 } & LoopIterationFields) & {
     category: 'terminal';
@@ -139,6 +163,7 @@ export type RunEvent = ({
     ts: string;
     error: RunErrorSummary;
     usage?: LlmUsageWireDTO[];
+    droppedUsage?: DroppedLlmUsageWireDTO[];
 } & LoopIterationFields) & {
     category: 'terminal';
 }) | (({
