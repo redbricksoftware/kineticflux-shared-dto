@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, Relation } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { Organization } from '../auth/organization.entity.js';
 import { Template } from './template.entity.js';
 
 /**
@@ -30,6 +31,10 @@ export class TemplateInstall {
   @ApiProperty({ format: 'uuid' })
   @Column({ type: 'uuid', nullable: false })
   organizationId!: string;
+
+  @ManyToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
+  organization!: Relation<Organization>;
 
   @ApiProperty()
   @CreateDateColumn({ type: 'timestamptz' })

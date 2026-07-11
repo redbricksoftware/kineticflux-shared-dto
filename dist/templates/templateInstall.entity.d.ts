@@ -1,4 +1,5 @@
 import { Relation } from 'typeorm';
+import { Organization } from '../auth/organization.entity.js';
 import { Template } from './template.entity.js';
 /**
  * Per-org install ledger for COMMUNITY templates: one row per (template, org).
@@ -14,5 +15,6 @@ export declare class TemplateInstall {
     templateId: string;
     template: Relation<Template>;
     organizationId: string;
+    organization: Relation<Organization>;
     createdAt: Date;
 }

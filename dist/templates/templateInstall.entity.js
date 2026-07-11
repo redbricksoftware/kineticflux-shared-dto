@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty } from '@nestjs/swagger';
 import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
+import { Organization } from '../auth/organization.entity.js';
 import { Template } from './template.entity.js';
 /**
  * Per-org install ledger for COMMUNITY templates: one row per (template, org).
@@ -25,6 +26,7 @@ let TemplateInstall = class TemplateInstall {
     templateId;
     template;
     organizationId;
+    organization;
     createdAt;
 };
 __decorate([
@@ -47,6 +49,11 @@ __decorate([
     Column({ type: 'uuid', nullable: false }),
     __metadata("design:type", String)
 ], TemplateInstall.prototype, "organizationId", void 0);
+__decorate([
+    ManyToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' }),
+    JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' }),
+    __metadata("design:type", Object)
+], TemplateInstall.prototype, "organization", void 0);
 __decorate([
     ApiProperty(),
     CreateDateColumn({ type: 'timestamptz' }),
