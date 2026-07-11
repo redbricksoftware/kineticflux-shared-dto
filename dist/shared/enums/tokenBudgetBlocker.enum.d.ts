@@ -3,5 +3,6 @@ export declare enum TokenBudgetBlockerENUM {
     WEEK = "WEEK",
     MONTH = "MONTH",
     YEAR = "YEAR",
-    CREDITS = "CREDITS"
+    CREDITS = "CREDITS",
+    BILLING = "BILLING"
 }
