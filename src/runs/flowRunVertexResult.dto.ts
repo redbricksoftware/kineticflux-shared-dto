@@ -97,6 +97,12 @@ export class FlowRunVertexResultDTO {
   @ApiPropertyOptional({ type: String, nullable: true, description: 'LLM provider slug at time of call, e.g. "anthropic"' })
   providerSlug!: string | null;
 
+  // NOTE: `providerSource` is intentionally NOT a field on this wire DTO. It
+  // exists on the entity so the read-side service can decide whether to mask
+  // modelSlug/providerSlug — the source flag itself must never reach an
+  // org-facing client (that would defeat the point of masking). See
+  // FlowRunVertexResult.providerSource's doc comment (SEC-B-01).
+
   @ApiPropertyOptional({ type: String, format: 'date-time', nullable: true, description: 'Original timestamp of the LLM call; null for rows predating the column' })
   usageOccurredAt!: string | null;
 

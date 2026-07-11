@@ -391,6 +391,28 @@ export class FlowRunVertexResult {
   providerSlug!: string | null;
 
   /**
+   * Billing source of this vertex's usage — `'KF_TIER'` or `'BYO'`
+   * (`ProviderSourceENUM`'s string values; plain text column, not FK/enum-typed,
+   * mirroring `modelSlug`/`providerSlug`). Null for non-LLM vertices AND for
+   * rows written before this column existed (legacy null rows are treated as
+   * unmasked/BYO by readers — acceptable pre-launch, DB is resettable).
+   * Written verbatim from the runner's wire event alongside (not replacing)
+   * `modelSlug`/`providerSlug`, which billing-retry paths keep reading
+   * unmasked regardless of this column's value. Read-side consumers mask
+   * `modelSlug`/`providerSlug` on org-facing DTOs when this is `'KF_TIER'` —
+   * the real served identity is disclosed only via the TIER_MODEL_DISCLOSE
+   * -gated served-models endpoint. (SEC-B-01, security review, Flux B Task 21)
+   */
+  @ApiPropertyOptional({
+    description: "Billing source of this vertex's usage: 'KF_TIER' or 'BYO'; null for non-LLM vertices or rows predating this column.",
+    example: 'KF_TIER',
+    type: String,
+    nullable: true,
+  })
+  @Column({ type: 'text', nullable: true })
+  providerSource!: string | null;
+
+  /**
    * Original event.ts of the LLM call — used by the retry cron to pass the real
    * occurred-at to token-svc instead of the row's createdAt. NULL for rows that
    * predate the column.

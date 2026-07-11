@@ -43,6 +43,11 @@ export class FlowRunVertexResultDTO {
     usageEventId;
     modelSlug;
     providerSlug;
+    // NOTE: `providerSource` is intentionally NOT a field on this wire DTO. It
+    // exists on the entity so the read-side service can decide whether to mask
+    // modelSlug/providerSlug — the source flag itself must never reach an
+    // org-facing client (that would defeat the point of masking). See
+    // FlowRunVertexResult.providerSource's doc comment (SEC-B-01).
     usageOccurredAt;
     payloadPurgedAt;
 }
