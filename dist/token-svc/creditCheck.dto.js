@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNumberString, IsOptional } from 'class-validator';
+import { IsNumberString, IsOptional, Matches } from 'class-validator';
 import { BillingModeENUM } from '../shared/enums/billingMode.enum.js';
 import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
 /**
@@ -25,6 +25,12 @@ export class CreditVerdictDTO {
     allotmentCredits;
     grantedCredits;
     spentCredits;
+    // Unlike the other bigint-string fields here, this one is signed: postpaid
+    // spend running into the overage cap makes it genuinely negative (e.g.
+    // allotment 100 / spend 110 -> "-10" with canProceed still true). Plain
+    // IsNumberString({ no_symbols: true }) compiles to /^[0-9]+$/ and would
+    // reject that leading '-', so this field alone uses an explicit signed
+    // pattern.
     remainingCredits;
     overageCapCredits;
     effectiveLimitCredits;
@@ -62,7 +68,7 @@ __decorate([
 ], CreditVerdictDTO.prototype, "spentCredits", void 0);
 __decorate([
     ApiProperty({ description: 'grantedCredits − spentCredits; may be negative once postpaid overage is in use, BIGINT-safe stringified.', example: '750' }),
-    IsNumberString({ no_symbols: true }),
+    Matches(/^-?\d+$/),
     __metadata("design:type", String)
 ], CreditVerdictDTO.prototype, "remainingCredits", void 0);
 __decorate([

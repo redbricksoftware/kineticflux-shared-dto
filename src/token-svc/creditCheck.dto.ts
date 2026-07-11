@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNumberString, IsOptional } from 'class-validator';
+import { IsNumberString, IsOptional, Matches } from 'class-validator';
 import { BillingModeENUM } from '../shared/enums/billingMode.enum.js';
 import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
 
@@ -34,8 +34,14 @@ export class CreditVerdictDTO {
   @IsNumberString({ no_symbols: true })
   spentCredits!: string;
 
+  // Unlike the other bigint-string fields here, this one is signed: postpaid
+  // spend running into the overage cap makes it genuinely negative (e.g.
+  // allotment 100 / spend 110 -> "-10" with canProceed still true). Plain
+  // IsNumberString({ no_symbols: true }) compiles to /^[0-9]+$/ and would
+  // reject that leading '-', so this field alone uses an explicit signed
+  // pattern.
   @ApiProperty({ description: 'grantedCredits − spentCredits; may be negative once postpaid overage is in use, BIGINT-safe stringified.', example: '750' })
-  @IsNumberString({ no_symbols: true })
+  @Matches(/^-?\d+$/)
   remainingCredits!: string;
 
   @ApiProperty({ description: 'Postpaid overage cap (whole credits), BIGINT-safe stringified; null for prepaid or when unset.', type: String, nullable: true, example: '200' })
