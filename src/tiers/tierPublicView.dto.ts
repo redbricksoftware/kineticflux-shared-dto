@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
-import { CapabilityFloorDTO } from './capabilityFloor.dto.js';
+import { ModelCapabilityDTO } from './modelCapability.dto.js';
 import { SlaProfileDTO } from './slaProfile.dto.js';
 
 /**
@@ -11,7 +11,15 @@ import { SlaProfileDTO } from './slaProfile.dto.js';
 export class TierPublicViewDTO {
   @ApiProperty({ enum: TierKeyENUM, enumName: 'TierKeyENUM' }) tierKey!: TierKeyENUM;
   @ApiProperty() version!: string;
-  @ApiProperty({ type: CapabilityFloorDTO }) capabilityFloor!: CapabilityFloorDTO;
+
+  /**
+   * Server-computed EXISTENTIAL aggregate across the tier-version's published candidates:
+   * each supportsX flag is true iff at least one candidate supports X, and maxContextTokens
+   * is the max across candidates. Matches the publish-gate and runtime resolveTier semantics.
+   * Provider identity is still deliberately excluded.
+   */
+  @ApiProperty({ type: ModelCapabilityDTO }) servableCapabilities!: ModelCapabilityDTO;
+
   @ApiProperty({ type: SlaProfileDTO }) slaProfile!: SlaProfileDTO;
 }
 
