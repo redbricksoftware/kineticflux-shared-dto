@@ -50,7 +50,7 @@ import { GenericHttpApiKeyCredentialsDTO } from '../../src/connectors/credential
 import { GenericHttpOAuth2ClientCredentialsCredentialsDTO } from '../../src/connectors/credentials/generic-http-oauth2-client-credentials.dto.js';
 import { ApiKeyCredentialsDTO } from '../../src/connectors/credentials/api-key-credentials.dto.js';
 import { AzureBlobCredentialsDTO } from '../../src/connectors/credentials/azure-blob-credentials.dto.js';
-import { SalesforceUserpassCredentialsDTO } from '../../src/connectors/credentials/salesforce-userpass-credentials.dto.js';
+import { SalesforceClientCredentialsDTO } from '../../src/connectors/credentials/salesforce-client-credentials.dto.js';
 import { GoogleOAuth2CredentialsDTO } from '../../src/connectors/credentials/google-oauth2-credentials.dto.js';
 import { GoogleOAuth2CredentialsInputDTO } from '../../src/connectors/credentials/google-oauth2-credentials-input.dto.js';
 import { OllamaCredentialsDTO } from '../../src/connectors/credentials/ollama-credentials.dto.js';
@@ -243,13 +243,12 @@ const CASES: readonly CredentialCase[] = [
     valid: { accountName: 'mykineticfluxstorage', accountKey: 'EXAMPLE_BASE64_KEY_88_CHARS_LONG=' },
   },
   {
-    label: 'SalesforceUserpassCredentialsDTO',
-    cls: SalesforceUserpassCredentialsDTO,
+    label: 'SalesforceClientCredentialsDTO',
+    cls: SalesforceClientCredentialsDTO,
     valid: {
-      loginUrl: 'https://login.salesforce.com',
-      username: 'test@example.com',
-      password: 'hunter2',
-      securityToken: 'AbCdEfGhIjKlMnOp',
+      myDomainUrl: 'https://acme.my.salesforce.com',
+      consumerKey: '3MVG9abcdefghijklmnopqrstuvwxyzKEY',
+      consumerSecret: 'ABCDEF0123456789',
     },
   },
   {

@@ -10,7 +10,7 @@ export * from './generic-http-api-key-credentials.dto.js';
 export * from './generic-http-oauth2-client-credentials.dto.js';
 export * from './api-key-credentials.dto.js';
 export * from './azure-blob-credentials.dto.js';
-export * from './salesforce-userpass-credentials.dto.js';
+export * from './salesforce-client-credentials.dto.js';
 export * from './google-oauth2-credentials.dto.js';
 export * from './google-oauth2-credentials-input.dto.js';
 export * from './ollama-credentials.dto.js';

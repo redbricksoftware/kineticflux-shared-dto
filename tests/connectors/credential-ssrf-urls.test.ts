@@ -13,7 +13,7 @@ import { validate } from 'class-validator';
 import { WoocommerceApiKeyCredentialsDTO } from '../../src/connectors/credentials/woocommerce-api-key-credentials.dto.js';
 import { DatabricksPatCredentialsDTO } from '../../src/connectors/credentials/databricks-pat-credentials.dto.js';
 import { AwsAccessKeyCredentialsDTO } from '../../src/connectors/credentials/aws-access-key-credentials.dto.js';
-import { SalesforceUserpassCredentialsDTO } from '../../src/connectors/credentials/salesforce-userpass-credentials.dto.js';
+import { SalesforceClientCredentialsDTO } from '../../src/connectors/credentials/salesforce-client-credentials.dto.js';
 import { SugarcrmOAuth2CredentialsDTO } from '../../src/connectors/credentials/sugarcrm-oauth2-credentials.dto.js';
 import { DiscordWebhookCredentialsDTO } from '../../src/connectors/credentials/discord-webhook-credentials.dto.js';
 import { LdapBindCredentialsDTO } from '../../src/connectors/credentials/ldap-bind-credentials.dto.js';
@@ -178,52 +178,51 @@ describe('AwsAccessKeyCredentialsDTO.queueUrl — SSRF guard', () => {
   });
 });
 
-// ── SalesforceUserpassCredentialsDTO.loginUrl ─────────────────────────────────
+// ── SalesforceClientCredentialsDTO.myDomainUrl ────────────────────────────────
 
-describe('SalesforceUserpassCredentialsDTO.loginUrl — SSRF guard', () => {
+describe('SalesforceClientCredentialsDTO.myDomainUrl — SSRF guard', () => {
   const base = {
-    username: 'test@example.com',
-    password: 'hunter2',
-    securityToken: 'AbCdEfGhIjKlMnOp',
+    consumerKey: '3MVG9abcdefghijklmnopqrstuvwxyzKEY',
+    consumerSecret: 'ABCDEF0123456789',
   };
 
-  it('rejects a private-IP login URL', async () => {
-    const inst = plainToInstance(SalesforceUserpassCredentialsDTO, {
+  it('rejects a private-IP myDomainUrl', async () => {
+    const inst = plainToInstance(SalesforceClientCredentialsDTO, {
       ...base,
-      loginUrl: 'https://10.0.0.1/',
+      myDomainUrl: 'https://10.0.0.1/',
     });
     expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });
 
   it('rejects IMDS URL', async () => {
-    const inst = plainToInstance(SalesforceUserpassCredentialsDTO, {
+    const inst = plainToInstance(SalesforceClientCredentialsDTO, {
       ...base,
-      loginUrl: 'https://169.254.169.254/',
+      myDomainUrl: 'https://169.254.169.254/',
     });
     expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });
 
   it('rejects loopback URL', async () => {
-    const inst = plainToInstance(SalesforceUserpassCredentialsDTO, {
+    const inst = plainToInstance(SalesforceClientCredentialsDTO, {
       ...base,
-      loginUrl: 'https://127.0.0.1/',
+      myDomainUrl: 'https://127.0.0.1/',
     });
     expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });
 
-  it('accepts the standard Salesforce login URL', async () => {
-    const inst = plainToInstance(SalesforceUserpassCredentialsDTO, {
+  it('accepts the standard Salesforce My Domain URL', async () => {
+    const inst = plainToInstance(SalesforceClientCredentialsDTO, {
       ...base,
-      loginUrl: 'https://login.salesforce.com',
+      myDomainUrl: 'https://acme.my.salesforce.com',
     });
     expect(await fieldErrors(inst)).toBe(0);
   });
 
-  it('rejects a loginUrl longer than 2048 chars (shared-dto-4)', async () => {
-    const inst = plainToInstance(SalesforceUserpassCredentialsDTO, {
+  it('rejects a myDomainUrl longer than 2048 chars (shared-dto-4)', async () => {
+    const inst = plainToInstance(SalesforceClientCredentialsDTO, {
       ...base,
       // valid public https URL whose total length exceeds the 2048 cap
-      loginUrl: 'https://login.salesforce.com/' + 'a'.repeat(2049),
+      myDomainUrl: 'https://acme.my.salesforce.com/' + 'a'.repeat(2049),
     });
     expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });

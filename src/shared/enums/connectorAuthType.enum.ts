@@ -10,7 +10,16 @@ export enum ConnectorAuthTypeENUM {
   BEARER = 'BEARER',
   OAUTH2_CLIENT_CREDENTIALS = 'OAUTH2_CLIENT_CREDENTIALS',
   AZURE_BLOB_KEY = 'AZURE_BLOB_KEY',
-  SALESFORCE_USERPASS = 'SALESFORCE_USERPASS',
+  /**
+   * Salesforce OAuth 2.0 Client Credentials flow against an External Client
+   * App (successor to Connected Apps), replacing the retired SOAP login()
+   * SALESFORCE_USERPASS auth (clean pre-launch cutover, 2026-07-11).
+   * `myDomainUrl` + `consumerKey` are non-secret (instance.metadata);
+   * `consumerSecret` lives in Vault. Resolved envelope:
+   * `{ authType: 'SALESFORCE_CLIENT_CREDENTIALS', creds: { myDomainUrl, consumerKey, consumerSecret } }`.
+   * Spec: docs/superpowers/specs/2026-07-11-salesforce-oauth-client-credentials-design.md
+   */
+  SALESFORCE_CLIENT_CREDENTIALS = 'SALESFORCE_CLIENT_CREDENTIALS',
   GOOGLE_OAUTH2 = 'GOOGLE_OAUTH2',
   /**
    * Ollama "connection" — the credential is a single non-secret baseUrl
