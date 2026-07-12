@@ -208,6 +208,7 @@
   },
   "scripts": {
     "test": "NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:changed": "NODE_OPTIONS=--experimental-vm-modules jest --changedSince=origin/main --passWithNoTests",
     "build": "tsc -p tsconfig.json",
     "buildProd": "rm -rf dist && tsc -p tsconfig.json",
     "lint": "eslint src tests",
