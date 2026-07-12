@@ -34,3 +34,5 @@ export * from './health/index.js';
 export * from './agents/index.js';
 export * from './conversations/index.js';
 export * from './tiers/index.js';
+export * from './mcp-server/index.js';
+export * from './oauth/index.js';
