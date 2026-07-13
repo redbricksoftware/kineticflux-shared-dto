@@ -23,6 +23,7 @@ export declare class FlowRun {
     trigger: Relation<Trigger> | null;
     status: RunStatusENUM;
     triggeredBy: RunTriggerENUM;
+    mcpServerId: string | null;
     actorUserId: string | null;
     actorUser: Relation<User> | null;
     priorityTier: RunPriorityTierENUM;

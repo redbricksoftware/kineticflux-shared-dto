@@ -49,6 +49,7 @@ let FlowRun = class FlowRun {
     trigger;
     status;
     triggeredBy;
+    mcpServerId;
     actorUserId;
     actorUser;
     priorityTier;
@@ -184,6 +185,11 @@ __decorate([
     Column({ type: 'enum', enum: RunTriggerENUM, enumName: 'run_trigger_enum', nullable: false }),
     __metadata("design:type", String)
 ], FlowRun.prototype, "triggeredBy", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Virtual MCP server that triggered this run (program D); null for non-MCP runs.', example: null, type: String, format: 'uuid', nullable: true }),
+    Column({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "mcpServerId", void 0);
 __decorate([
     ApiProperty({ description: 'User id that initiated this run; null for system-triggered runs', example: null, type: String, format: 'uuid', nullable: true }),
     Column({ type: 'uuid', nullable: true }),

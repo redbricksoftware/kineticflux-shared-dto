@@ -131,6 +131,10 @@ export class FlowRun {
   @Column({ type: 'enum', enum: RunTriggerENUM, enumName: 'run_trigger_enum', nullable: false })
   triggeredBy!: RunTriggerENUM;
 
+  @ApiPropertyOptional({ description: 'Virtual MCP server that triggered this run (program D); null for non-MCP runs.', example: null, type: String, format: 'uuid', nullable: true })
+  @Column({ type: 'uuid', nullable: true })
+  mcpServerId!: string | null;
+
   @ApiProperty({ description: 'User id that initiated this run; null for system-triggered runs', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
   actorUserId!: string | null;
