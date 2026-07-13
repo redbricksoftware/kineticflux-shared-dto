@@ -78,4 +78,5 @@ export * from './notificationType.enum.js';
 export * from './planKey.enum.js';
 export * from './subscriptionStatus.enum.js';
 export * from './mcpServer.enum.js';
+export * from './mcpServerFlow.enum.js';
 export * from './oauthClient.enum.js';

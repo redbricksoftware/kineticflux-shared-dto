@@ -51,4 +51,7 @@ export var PermissionENUM;
     PermissionENUM["TIER_VIEW"] = "TIER_VIEW";
     PermissionENUM["TIER_MODEL_DISCLOSE"] = "TIER_MODEL_DISCLOSE";
     PermissionENUM["PROVIDER_ALLOWLIST_MANAGE"] = "PROVIDER_ALLOWLIST_MANAGE";
+    // Virtual MCP servers (program D)
+    PermissionENUM["MCP_SERVER_READ"] = "MCP_SERVER_READ";
+    PermissionENUM["MCP_SERVER_MANAGE"] = "MCP_SERVER_MANAGE";
 })(PermissionENUM || (PermissionENUM = {}));

@@ -59,6 +59,8 @@ describe('PermissionENUM — full inventory snapshot (DTO-ARCH-012)', () => {
         'TIER_VIEW',
         'TIER_MODEL_DISCLOSE',
         'PROVIDER_ALLOWLIST_MANAGE',
+        'MCP_SERVER_READ',
+        'MCP_SERVER_MANAGE',
       ].sort(),
     );
   });
