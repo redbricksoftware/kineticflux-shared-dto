@@ -2,3 +2,8 @@ export * from './mcpServer.entity.js';
 export * from './mcpServer.constants.js';
 export * from './mcpServerFlow.entity.js';
 export * from './mcpServerFlow.constants.js';
+export * from './dto/createMcpServer.dto.js';
+export * from './dto/updateMcpServer.dto.js';
+export * from './dto/upsertMcpServerFlow.dto.js';
+export * from './dto/createMcpClient.dto.js';
+export * from './dto/mcpServerResponse.dto.js';
