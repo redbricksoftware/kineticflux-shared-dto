@@ -46,6 +46,7 @@ __decorate([
     }),
     IsString(),
     MinLength(12),
+    MaxLength(128),
     __metadata("design:type", String)
 ], CreateUserDTO.prototype, "temporaryPassword", void 0);
 export class UpdateUserDTO {
@@ -222,11 +223,11 @@ __decorate([
     __metadata("design:type", String)
 ], AdminUserSummaryDTO.prototype, "createdAt", void 0);
 __decorate([
-    ApiPropertyOptional({
-        enum: RoleENUM,
-        enumName: 'RoleENUM',
+    ApiProperty({
+        enum: [RoleENUM.PLATFORM_ADMIN, RoleENUM.SUPER_ADMIN],
+        enumName: 'PlatformRoleENUM',
         nullable: true,
-        description: 'Platform-level role on this user, or null. PLATFORM_ADMIN | SUPER_ADMIN | null.',
+        description: 'Platform-level role on this user, or null. Always present (value or null). PLATFORM_ADMIN | SUPER_ADMIN | null.',
     }),
     __metadata("design:type", Object)
 ], AdminUserSummaryDTO.prototype, "platformRole", void 0);
@@ -293,7 +294,7 @@ __decorate([
     __metadata("design:type", String)
 ], AdminUserMembershipDTO.prototype, "roleENUM", void 0);
 __decorate([
-    ApiPropertyOptional({
+    ApiProperty({
         description: 'Organization scope. Null = platform-level grant.',
         example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
         type: String,

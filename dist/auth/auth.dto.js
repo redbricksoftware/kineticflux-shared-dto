@@ -71,6 +71,7 @@ __decorate([
     }),
     IsString(),
     MinLength(12),
+    MaxLength(128),
     __metadata("design:type", String)
 ], ChangePasswordDTO.prototype, "newPassword", void 0);
 export class PasswordResetRequestDTO {
@@ -109,6 +110,7 @@ __decorate([
     }),
     IsString(),
     MinLength(12),
+    MaxLength(128),
     __metadata("design:type", String)
 ], PasswordResetConfirmDTO.prototype, "newPassword", void 0);
 export class UpdateProfileDTO {
