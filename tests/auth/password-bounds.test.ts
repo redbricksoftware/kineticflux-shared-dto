@@ -39,11 +39,27 @@ describe('password length caps (@MaxLength 128)', () => {
     expect(await propErrors(inst, 'newPassword')).toBeGreaterThan(0);
   });
 
+  it('accepts a 128-char ChangePasswordDTO.newPassword', async () => {
+    const inst = plainToInstance(ChangePasswordDTO, {
+      oldPassword: 'x',
+      newPassword: 'a'.repeat(128),
+    });
+    expect(await propErrors(inst, 'newPassword')).toBe(0);
+  });
+
   it('rejects a 129-char PasswordResetConfirmDTO.newPassword', async () => {
     const inst = plainToInstance(PasswordResetConfirmDTO, {
       token: 'a'.repeat(20),
       newPassword: 'a'.repeat(129),
     });
     expect(await propErrors(inst, 'newPassword')).toBeGreaterThan(0);
+  });
+
+  it('accepts a 128-char PasswordResetConfirmDTO.newPassword', async () => {
+    const inst = plainToInstance(PasswordResetConfirmDTO, {
+      token: 'a'.repeat(20),
+      newPassword: 'a'.repeat(128),
+    });
+    expect(await propErrors(inst, 'newPassword')).toBe(0);
   });
 });
