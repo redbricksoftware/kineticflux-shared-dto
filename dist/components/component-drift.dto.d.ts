@@ -32,3 +32,23 @@ export declare class FlowComponentDriftReportDTO {
     draft: FlowComponentDriftDTO;
     published: FlowComponentDriftDTO;
 }
+/**
+ * One row of GET /organizations/:orgId/flow-drift-summary — a flow that has
+ * component-version drift on its draft and/or published version. Flows with no
+ * drift are omitted from the response entirely (absent flowId ⇒ no drift).
+ * Raw counts (not a derived severity) so the client derives severity with the
+ * same helper the canvas pill uses.
+ */
+export declare class OrgFlowDriftSummaryRow {
+    flowId: string;
+    draftCount: number;
+    publishedCount: number;
+    publishedBreaking: boolean;
+}
+/**
+ * Response payload for GET /organizations/:orgId/flow-drift-summary.
+ * `items` contains ONLY flows that have drift on either version.
+ */
+export declare class OrgFlowDriftSummaryDTO {
+    items: OrgFlowDriftSummaryRow[];
+}

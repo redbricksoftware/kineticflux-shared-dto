@@ -124,3 +124,43 @@ __decorate([
     ApiProperty({ description: 'Drift for the published (running) flow version; empty drift + null flowVersionId when never published.', type: () => FlowComponentDriftDTO }),
     __metadata("design:type", FlowComponentDriftDTO)
 ], FlowComponentDriftReportDTO.prototype, "published", void 0);
+/**
+ * One row of GET /organizations/:orgId/flow-drift-summary — a flow that has
+ * component-version drift on its draft and/or published version. Flows with no
+ * drift are omitted from the response entirely (absent flowId ⇒ no drift).
+ * Raw counts (not a derived severity) so the client derives severity with the
+ * same helper the canvas pill uses.
+ */
+export class OrgFlowDriftSummaryRow {
+    flowId;
+    draftCount;
+    publishedCount;
+    publishedBreaking;
+}
+__decorate([
+    ApiProperty({ description: 'Flow id.', type: String, format: 'uuid' }),
+    __metadata("design:type", String)
+], OrgFlowDriftSummaryRow.prototype, "flowId", void 0);
+__decorate([
+    ApiProperty({ description: 'Number of drifted component vertices in the DRAFT version (0 if no draft).', type: Number }),
+    __metadata("design:type", Number)
+], OrgFlowDriftSummaryRow.prototype, "draftCount", void 0);
+__decorate([
+    ApiProperty({ description: 'Number of drifted component vertices in the PUBLISHED version (0 if never published).', type: Number }),
+    __metadata("design:type", Number)
+], OrgFlowDriftSummaryRow.prototype, "publishedCount", void 0);
+__decorate([
+    ApiProperty({ description: 'True iff any drifted vertex in the PUBLISHED version has a breaking change in its changelog window.', type: Boolean }),
+    __metadata("design:type", Boolean)
+], OrgFlowDriftSummaryRow.prototype, "publishedBreaking", void 0);
+/**
+ * Response payload for GET /organizations/:orgId/flow-drift-summary.
+ * `items` contains ONLY flows that have drift on either version.
+ */
+export class OrgFlowDriftSummaryDTO {
+    items;
+}
+__decorate([
+    ApiProperty({ description: 'Flows with drift; empty array when the whole org is up-to-date.', type: () => [OrgFlowDriftSummaryRow] }),
+    __metadata("design:type", Array)
+], OrgFlowDriftSummaryDTO.prototype, "items", void 0);

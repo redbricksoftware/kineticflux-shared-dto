@@ -97,3 +97,33 @@ export class FlowComponentDriftReportDTO {
   @ApiProperty({ description: 'Drift for the published (running) flow version; empty drift + null flowVersionId when never published.', type: () => FlowComponentDriftDTO })
   published!: FlowComponentDriftDTO;
 }
+
+/**
+ * One row of GET /organizations/:orgId/flow-drift-summary — a flow that has
+ * component-version drift on its draft and/or published version. Flows with no
+ * drift are omitted from the response entirely (absent flowId ⇒ no drift).
+ * Raw counts (not a derived severity) so the client derives severity with the
+ * same helper the canvas pill uses.
+ */
+export class OrgFlowDriftSummaryRow {
+  @ApiProperty({ description: 'Flow id.', type: String, format: 'uuid' })
+  flowId!: string;
+
+  @ApiProperty({ description: 'Number of drifted component vertices in the DRAFT version (0 if no draft).', type: Number })
+  draftCount!: number;
+
+  @ApiProperty({ description: 'Number of drifted component vertices in the PUBLISHED version (0 if never published).', type: Number })
+  publishedCount!: number;
+
+  @ApiProperty({ description: 'True iff any drifted vertex in the PUBLISHED version has a breaking change in its changelog window.', type: Boolean })
+  publishedBreaking!: boolean;
+}
+
+/**
+ * Response payload for GET /organizations/:orgId/flow-drift-summary.
+ * `items` contains ONLY flows that have drift on either version.
+ */
+export class OrgFlowDriftSummaryDTO {
+  @ApiProperty({ description: 'Flows with drift; empty array when the whole org is up-to-date.', type: () => [OrgFlowDriftSummaryRow] })
+  items!: OrgFlowDriftSummaryRow[];
+}
