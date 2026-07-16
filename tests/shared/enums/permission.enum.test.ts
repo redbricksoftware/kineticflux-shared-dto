@@ -49,6 +49,7 @@ describe('PermissionENUM — full inventory snapshot (DTO-ARCH-012)', () => {
         'ORG_DEPENDENCY_GRAPH_READ',
         'ORG_DEPENDENCY_GRAPH_ADMIN',
         'ORG_BUDGET_MANAGE',
+        'BILLING_MANAGE',
         'FLUX_PRICING_CONFIGURE',
         'FLUX_PRICING_VIEW',
         'AGENT_CREATE',
