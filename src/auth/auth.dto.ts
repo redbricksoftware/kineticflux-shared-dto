@@ -52,6 +52,7 @@ export class ChangePasswordDTO {
   })
   @IsString()
   @MinLength(12)
+  @MaxLength(128)
   newPassword!: string;
 }
 
@@ -84,6 +85,7 @@ export class PasswordResetConfirmDTO {
   })
   @IsString()
   @MinLength(12)
+  @MaxLength(128)
   newPassword!: string;
 }
 

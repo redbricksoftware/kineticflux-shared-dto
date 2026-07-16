@@ -31,6 +31,7 @@ export class CreateUserDTO {
   })
   @IsString()
   @MinLength(12)
+  @MaxLength(128)
   temporaryPassword!: string;
 }
 
