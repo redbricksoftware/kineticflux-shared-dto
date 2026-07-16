@@ -179,11 +179,11 @@ export class AdminUserSummaryDTO {
   })
   createdAt!: string;
 
-  @ApiPropertyOptional({
-    enum: RoleENUM,
-    enumName: 'RoleENUM',
+  @ApiProperty({
+    enum: [RoleENUM.PLATFORM_ADMIN, RoleENUM.SUPER_ADMIN],
+    enumName: 'PlatformRoleENUM',
     nullable: true,
-    description: 'Platform-level role on this user, or null. PLATFORM_ADMIN | SUPER_ADMIN | null.',
+    description: 'Platform-level role on this user, or null. Always present (value or null). PLATFORM_ADMIN | SUPER_ADMIN | null.',
   })
   platformRole!: RoleENUM | null;
 }
@@ -234,7 +234,7 @@ export class AdminUserMembershipDTO {
   })
   roleENUM!: RoleENUM;
 
-  @ApiPropertyOptional({
+  @ApiProperty({
     description: 'Organization scope. Null = platform-level grant.',
     example: '4d3b1f2a-9b1c-4f3e-8d6e-1c2a3b4c5d6e',
     type: String,
