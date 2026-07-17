@@ -1,6 +1,6 @@
 {
   "name": "@kineticflux/shared-dto",
-  "version": "0.0.228",
+  "version": "0.0.229",
   "description": "Shared TypeScript DTOs, TypeORM entities, and enums for the kineticflux iPaaS (runner, svc, web, token-svc, eval-svc).",
   "main": "dist/index.js",
   "exports": {
@@ -116,6 +116,10 @@
     "./file-handle/*": {
       "types": "./dist/file-handle/*.d.ts",
       "default": "./dist/file-handle/*.js"
+    },
+    "./flow-todos/*": {
+      "types": "./dist/flow-todos/*.d.ts",
+      "default": "./dist/flow-todos/*.js"
     },
     "./health/*": {
       "types": "./dist/health/*.d.ts",
