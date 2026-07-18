@@ -3,6 +3,7 @@
 export const RUN_EVENT_TYPES = [
     'run-started',
     'vertex-started',
+    'vertex-retrying',
     'vertex-built',
     'vertex-failed',
     'vertex-failed-handled',

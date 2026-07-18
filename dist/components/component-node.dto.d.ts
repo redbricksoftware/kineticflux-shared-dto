@@ -14,4 +14,27 @@ export interface ComponentNodeData extends FlowNodeData {
      * as 1. Newly-written vertices must stamp the field.
      */
     componentVersion?: number;
+    /** Optional per-vertex error policy (retry + continue-on-error). */
+    errorPolicy?: VertexErrorPolicyDTO;
+}
+/**
+ * Per-vertex error policy, stored on `node.data.errorPolicy`. All fields are
+ * author-optional; the ENGINE is the enforcement point (parse + clamp in
+ * runner/src/engine/error-policy.ts — maxTries 2-5 default 3, waitBetweenTriesMs
+ * 0-5000 default 1000, onError default 'stop'). svc validates structure at save
+ * time but does NOT clamp, so a hand-crafted out-of-range value degrades to the
+ * clamped value at run time rather than failing the save.
+ *
+ * `onError: 'continue'` = the vertex becomes FAILED_HANDLED on failure even
+ * with no error edge wired: the run does not halt, its DATA-edge dependents are
+ * SKIPPED (upstream-failed), any wired ERROR-edge consumer still receives the
+ * packaged RunError. There is no n8n-style 'continueRegularOutput' mode — typed
+ * output ports make "re-emit something on the main output" unsound here; the
+ * deliberate deviation is documented in the P0 findings (Axis (b)).
+ */
+export interface VertexErrorPolicyDTO {
+    retryOnFail?: boolean;
+    maxTries?: number;
+    waitBetweenTriesMs?: number;
+    onError?: 'stop' | 'continue';
 }

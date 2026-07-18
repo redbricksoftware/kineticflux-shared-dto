@@ -96,6 +96,7 @@ export interface DroppedLlmUsageWireDTO {
 export const RUN_EVENT_TYPES = [
   'run-started',
   'vertex-started',
+  'vertex-retrying',
   'vertex-built',
   'vertex-failed',
   'vertex-failed-handled',
@@ -140,6 +141,10 @@ export interface LoopIterationFields {
 export type RunEvent =
   | ({ type: 'run-started';            runId: string; ts: string } & { category: 'terminal' })
   | (({ type: 'vertex-started';         runId: string; vertexId: string; ts: string } & LoopIterationFields) & { category: 'terminal' })
+  | (({ type: 'vertex-retrying';        runId: string; vertexId: string; ts: string;
+                                      attempt: number;   // the attempt that just FAILED (1-based)
+                                      maxTries: number;  // total attempts budgeted (clamped)
+                                      error: RunErrorSummary } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-built';           runId: string; vertexId: string; ts: string;
                                       outputSummary?: VertexOutputSummary;
                                       usage?: LlmUsageWireDTO[];

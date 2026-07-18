@@ -3,13 +3,14 @@ import { EngineError, EngineValidationError, ValidationIssue } from '../../../sr
 import { EngineErrorCodeENUM } from '../../../src/shared/enums/engineErrorCode.enum.js';
 
 describe('EngineErrorCodeENUM', () => {
-  it('has all 6 values', () => {
+  it('has all 7 values', () => {
     expect(Object.values(EngineErrorCodeENUM)).toEqual([
       'ENGINE_CYCLE_DETECTED',
       'ENGINE_MISSING_INPUT',
       'ENGINE_MALFORMED_SCHEMA',
       'ENGINE_VALIDATION_FAILED',
       'ENGINE_VERTEX_FAILED',
+      'ENGINE_VERTEX_TIMEOUT',
       'ENGINE_INVALID_GRAPH',
     ]);
   });
