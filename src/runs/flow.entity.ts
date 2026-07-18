@@ -32,7 +32,7 @@ import { FlowVersion } from './flowVersion.entity.js';
 import { Agent } from '../agents/agent.entity.js';
 
 // ─── Persisted flow-graph shape ──────────────────────────────────────────────
-// See docs/run-model-notes.md#flow-graph-type-rationale
+// See kineticflux-meta docs/imported/shared-dto/run-model-notes.md#flow-graph-type-rationale
 
 /** Free-form config payload carried on a node's `data` (holds `componentId`, input values, etc.). */
 export type FlowNodeData = Record<string, unknown>;

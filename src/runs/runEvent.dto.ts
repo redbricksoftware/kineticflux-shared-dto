@@ -137,7 +137,7 @@ export interface LoopIterationFields {
   iterationTotal?: number;
 }
 
-// See docs/run-model-notes.md#ts-wire-type for the ts string/number inconsistency.
+// See kineticflux-meta docs/imported/shared-dto/run-model-notes.md#ts-wire-type for the ts string/number inconsistency.
 export type RunEvent =
   | ({ type: 'run-started';            runId: string; ts: string } & { category: 'terminal' })
   | (({ type: 'vertex-started';         runId: string; vertexId: string; ts: string } & LoopIterationFields) & { category: 'terminal' })
@@ -170,7 +170,7 @@ export type RunEvent =
                                       status: 'BUILT' | 'FAILED' | 'CANCELLED'; ts: string } & { category: 'terminal' })
   | ({ type: 'run-finished';           runId: string; ts: string;
                                       status: 'SUCCEEDED' | 'FAILED' | 'TIMED_OUT' | 'CANCELLED' } & { category: 'terminal' })
-  // TODO(wire-ts-type): ts is number (epoch ms) here vs string on terminal variants — see docs/run-model-notes.md#ts-wire-type
+  // TODO(wire-ts-type): ts is number (epoch ms) here vs string on terminal variants — see kineticflux-meta docs/imported/shared-dto/run-model-notes.md#ts-wire-type
   | ({ type: 'log'; runId: string; vertexId: string; level: 'debug' | 'info' | 'warn' | 'error'; message: string; meta?: Record<string, unknown>; ts: number } & { category: 'content' })
   | ({ type: 'log_truncated'; runId: string; vertexId: string; dropped: number; ts: number } & { category: 'content' })
   | VertexContentBlockEvent;
