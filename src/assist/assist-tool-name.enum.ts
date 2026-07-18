@@ -4,6 +4,7 @@ export enum AssistToolNameENUM {
   SEARCH_COMPONENTS = 'search_components',
   GET_COMPONENT_SCHEMA = 'get_component_schema',
   LIST_COMPATIBLE_OUTPUTS = 'list_compatible_outputs',
+  GET_VERTEX_HANDLES = 'get_vertex_handles',
   GET_TEMPLATE_INSTRUCTIONS = 'get_template_instructions',
   ADD_NODE = 'add_node',
   ADD_EDGE = 'add_edge',
