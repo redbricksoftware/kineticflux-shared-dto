@@ -1,10 +1,10 @@
 import { validate } from 'class-validator';
-import { plainToInstance } from 'class-transformer';
+import { plainToInstance, type ClassConstructor } from 'class-transformer';
 import { CreateMcpServerDTO } from '../../src/mcp-server/dto/createMcpServer.dto.js';
 import { UpsertMcpServerFlowDTO } from '../../src/mcp-server/dto/upsertMcpServerFlow.dto.js';
 import { McpServerFlowKindENUM } from '../../src/shared/enums/mcpServerFlow.enum.js';
 
-async function errs(cls: any, obj: unknown) {
+async function errs(cls: ClassConstructor<object>, obj: unknown) {
   return validate(plainToInstance(cls, obj));
 }
 

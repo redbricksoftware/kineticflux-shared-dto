@@ -219,13 +219,14 @@
     }
   },
   "scripts": {
-    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
+    "test": "npm run typecheck:test && NODE_OPTIONS=--experimental-vm-modules jest",
     "test:changed": "NODE_OPTIONS=--experimental-vm-modules jest --changedSince=origin/main --passWithNoTests",
     "build": "tsc -p tsconfig.json",
     "buildProd": "rm -rf dist && tsc -p tsconfig.json",
     "lint": "eslint src tests",
     "lint:fix": "eslint src tests --fix",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:test": "tsc -p tsconfig.test.json --noEmit",
     "validate:exports": "tsx scripts/validate-exports.ts",
     "check:dist": "npm run buildProd && if [ -n \"$(git status --porcelain -uall -- dist)\" ]; then echo 'dist/ drift — rebuild changed dist/; commit it:'; git status --short -- dist; exit 1; fi",
     "hooks:install": "git config core.hooksPath .githooks"

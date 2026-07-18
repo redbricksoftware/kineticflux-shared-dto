@@ -1,8 +1,16 @@
 import { parseTemplate } from '../../src/template-expressions/parser.js';
-import type { RefSegment, LiteralSegment } from '../../src/template-expressions/grammar.js';
+import type { RefSegment, LiteralSegment, FilterCall } from '../../src/template-expressions/grammar.js';
 
 function lit(text: string, offset: number): LiteralSegment {
   return { kind: 'literal', text, offset };
+}
+
+// FilterCall is a discriminated union (default | date); narrow on `.name`
+// before reading `.arg`, which only exists on the 'default' arm.
+function expectDefaultFilter(f: FilterCall): { readonly name: 'default'; readonly arg: string } {
+  expect(f.name).toBe('default');
+  if (f.name !== 'default') throw new Error(`expected a 'default' filter, got '${f.name}'`);
+  return f;
 }
 
 describe('parseTemplate — empty and plain literals', () => {
@@ -90,7 +98,7 @@ describe('parseTemplate — mixed literal and ref', () => {
     const ref1 = r.segments[1] as RefSegment;
     expect(ref1.kind).toBe('ref');
     expect(ref1.nodeId).toBe('slack_trigger');
-    expect(ref1.filters[0].arg).toBe('there');
+    expect(expectDefaultFilter(ref1.filters[0]).arg).toBe('there');
     expect(r.segments[2]).toEqual(lit(', you got "', ref1.offset + ref1.raw.length));
     const ref2 = r.segments[3] as RefSegment;
     expect(ref2.kind).toBe('ref');
@@ -135,7 +143,7 @@ describe('parseTemplate — whitespace tolerance', () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const seg = r.segments[0] as RefSegment;
-    expect(seg.filters[0].arg).toBe('z');
+    expect(expectDefaultFilter(seg.filters[0]).arg).toBe('z');
   });
 
   it('allows spaces inside filter parens', () => {
@@ -143,7 +151,7 @@ describe('parseTemplate — whitespace tolerance', () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const seg = r.segments[0] as RefSegment;
-    expect(seg.filters[0].arg).toBe('z');
+    expect(expectDefaultFilter(seg.filters[0]).arg).toBe('z');
   });
 });
 
@@ -153,7 +161,7 @@ describe('parseTemplate — escape sequences in filter args', () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const seg = r.segments[0] as RefSegment;
-    expect(seg.filters[0].arg).toBe("it's");
+    expect(expectDefaultFilter(seg.filters[0]).arg).toBe("it's");
   });
 
   it('handles backslash-escaped double quote in double-quoted string', () => {
@@ -161,7 +169,7 @@ describe('parseTemplate — escape sequences in filter args', () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const seg = r.segments[0] as RefSegment;
-    expect(seg.filters[0].arg).toBe('say "hi"');
+    expect(expectDefaultFilter(seg.filters[0]).arg).toBe('say "hi"');
   });
 
   it('interprets a backslash-n escape as a real newline', () => {
@@ -169,7 +177,7 @@ describe('parseTemplate — escape sequences in filter args', () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const seg = r.segments[0] as RefSegment;
-    expect(seg.filters[0].arg).toBe('a\nb');
+    expect(expectDefaultFilter(seg.filters[0]).arg).toBe('a\nb');
   });
 });
 
