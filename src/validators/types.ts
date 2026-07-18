@@ -17,6 +17,10 @@ export type ValidationError =
   | { code: 'INVALID_ENUM_VALUE'; nodeId: string; inputName: string; value: string; allowed: readonly string[] }
   | { code: 'INVALID_TYPE'; nodeId: string; inputName: string; expected: string }
   | { code: 'INVALID_COMPONENT_CONFIG'; nodeId: string; componentId: string; field: string; message: string }
+  // Save-time structural check of node.data.errorPolicy (VertexErrorPolicyDTO,
+  // component-node.dto.ts). Types + onError enum membership only — range
+  // clamping is the ENGINE's job, so an out-of-range number still passes here.
+  | { code: 'INVALID_ERROR_POLICY'; nodeId: string; detail: string }
   // Secret-ref binding (KEPT — fieldName renamed to inputName)
   | { code: 'SECRET_REF_NOT_FOUND'; nodeId: string; inputName: string; secretRefId: string }
   | { code: 'SECRET_REF_WRONG_ORG'; nodeId: string; inputName: string; secretRefId: string }

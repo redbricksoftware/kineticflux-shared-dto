@@ -65,6 +65,10 @@ export type ValidationError = {
     field: string;
     message: string;
 } | {
+    code: 'INVALID_ERROR_POLICY';
+    nodeId: string;
+    detail: string;
+} | {
     code: 'SECRET_REF_NOT_FOUND';
     nodeId: string;
     inputName: string;
