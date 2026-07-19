@@ -104,6 +104,22 @@ export declare class FlowRunVertexResult {
      * Guards against Redis redelivery and lets Loop iterations sum cleanly.
      */
     appliedEventSeqs: string[];
+    /**
+     * Subset of `appliedEventSeqs` whose token-svc submission was PERMANENTLY
+     * rejected (upstream_catalog_miss) or aged out of the retry window
+     * (retry_age_out) and durably traced in dropped_llm_usage_records. The retry
+     * cron + age-out belt skip these seqs and drain the row once every applied
+     * seq is parked (or billed). ROULETTE-2B Task 8b.
+     */
+    parkedEventSeqs: string[];
+    /**
+     * Served-tier identity (ROULETTE-2B 8c). Populated on the upsert from the ingest
+     * usage record for tier-routed calls, so cron/belt reject bodies can replay
+     * KF_TIER usage faithfully (token-svc requires both when providerSource=KF_TIER).
+     * Null for BYO / non-tier-routed / multi-record / legacy rows.
+     */
+    tierKey: string | null;
+    tierVersion: string | null;
     createdAt: Date;
     updatedAt: Date | null;
     standardFields: StandardFields;

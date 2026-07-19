@@ -429,6 +429,28 @@ export class FlowRunVertexResult {
   @Column({ type: 'bigint', array: true, nullable: false, default: () => "'{}'::bigint[]" })
   appliedEventSeqs!: string[];
 
+  /**
+   * Subset of `appliedEventSeqs` whose token-svc submission was PERMANENTLY
+   * rejected (upstream_catalog_miss) or aged out of the retry window
+   * (retry_age_out) and durably traced in dropped_llm_usage_records. The retry
+   * cron + age-out belt skip these seqs and drain the row once every applied
+   * seq is parked (or billed). ROULETTE-2B Task 8b.
+   */
+  @Column({ type: 'bigint', array: true, nullable: false, default: () => "'{}'::bigint[]" })
+  parkedEventSeqs!: string[];
+
+  /**
+   * Served-tier identity (ROULETTE-2B 8c). Populated on the upsert from the ingest
+   * usage record for tier-routed calls, so cron/belt reject bodies can replay
+   * KF_TIER usage faithfully (token-svc requires both when providerSource=KF_TIER).
+   * Null for BYO / non-tier-routed / multi-record / legacy rows.
+   */
+  @Column({ type: 'text', nullable: true })
+  tierKey!: string | null;
+
+  @Column({ type: 'text', nullable: true })
+  tierVersion!: string | null;
+
   @ApiProperty({
     description: 'ISO timestamp when this vertex result row was created.',
     example: '2026-05-08T13:24:00.000Z',

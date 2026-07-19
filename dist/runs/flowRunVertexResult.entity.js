@@ -131,6 +131,22 @@ let FlowRunVertexResult = class FlowRunVertexResult {
      */
     // DB-internal; not in API responses
     appliedEventSeqs;
+    /**
+     * Subset of `appliedEventSeqs` whose token-svc submission was PERMANENTLY
+     * rejected (upstream_catalog_miss) or aged out of the retry window
+     * (retry_age_out) and durably traced in dropped_llm_usage_records. The retry
+     * cron + age-out belt skip these seqs and drain the row once every applied
+     * seq is parked (or billed). ROULETTE-2B Task 8b.
+     */
+    parkedEventSeqs;
+    /**
+     * Served-tier identity (ROULETTE-2B 8c). Populated on the upsert from the ingest
+     * usage record for tier-routed calls, so cron/belt reject bodies can replay
+     * KF_TIER usage faithfully (token-svc requires both when providerSource=KF_TIER).
+     * Null for BYO / non-tier-routed / multi-record / legacy rows.
+     */
+    tierKey;
+    tierVersion;
     createdAt;
     updatedAt;
     standardFields;
@@ -456,6 +472,18 @@ __decorate([
     Column({ type: 'bigint', array: true, nullable: false, default: () => "'{}'::bigint[]" }),
     __metadata("design:type", Array)
 ], FlowRunVertexResult.prototype, "appliedEventSeqs", void 0);
+__decorate([
+    Column({ type: 'bigint', array: true, nullable: false, default: () => "'{}'::bigint[]" }),
+    __metadata("design:type", Array)
+], FlowRunVertexResult.prototype, "parkedEventSeqs", void 0);
+__decorate([
+    Column({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "tierKey", void 0);
+__decorate([
+    Column({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRunVertexResult.prototype, "tierVersion", void 0);
 __decorate([
     ApiProperty({
         description: 'ISO timestamp when this vertex result row was created.',
