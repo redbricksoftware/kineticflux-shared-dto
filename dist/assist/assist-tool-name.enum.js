@@ -9,6 +9,8 @@ export var AssistToolNameENUM;
     AssistToolNameENUM["GET_TEMPLATE_INSTRUCTIONS"] = "get_template_instructions";
     AssistToolNameENUM["ADD_NODE"] = "add_node";
     AssistToolNameENUM["ADD_EDGE"] = "add_edge";
+    AssistToolNameENUM["REMOVE_NODE"] = "remove_node";
+    AssistToolNameENUM["REMOVE_EDGE"] = "remove_edge";
     AssistToolNameENUM["SET_ERROR_POLICY"] = "set_error_policy";
     AssistToolNameENUM["SET_FIELD_VALUE"] = "set_field_value";
     AssistToolNameENUM["APPLY_TEMPLATE"] = "apply_template";
