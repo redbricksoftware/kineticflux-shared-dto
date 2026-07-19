@@ -7,6 +7,7 @@ export declare enum AssistToolNameENUM {
     GET_TEMPLATE_INSTRUCTIONS = "get_template_instructions",
     ADD_NODE = "add_node",
     ADD_EDGE = "add_edge",
+    SET_ERROR_POLICY = "set_error_policy",
     SET_FIELD_VALUE = "set_field_value",
     APPLY_TEMPLATE = "apply_template",
     REQUEST_USER_INPUT = "request_user_input",
