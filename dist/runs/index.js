@@ -8,6 +8,7 @@ export { LatestVertexOutputDTO } from './latestVertexOutput.dto.js';
 export { RUN_EVENT_TYPES } from './runEvent.dto.js';
 export { computeVertexConfigHash } from './computeVertexConfigHash.js';
 export { PartialRunPreviewRequestDTO, PartialRunPreviewResponseDTO } from './partialRunPreview.dto.js';
+export { RerunOptionsDTO, RunChainEntryDTO } from './rerunOptions.dto.js';
 export { REUSE_STRATEGY_VALUES } from './createPartialRun.dto.js';
 export { PostRunTerminalDTO, TERMINAL_STATUS_VALUES } from './postRunTerminal.dto.js';
 export { LastRunVertexOutputDTO } from './last-run-vertex-output.dto.js';

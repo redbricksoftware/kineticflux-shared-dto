@@ -32,3 +32,15 @@ export var FlowRunKindENUM;
     FlowRunKindENUM["FULL"] = "FULL";
     FlowRunKindENUM["PARTIAL"] = "PARTIAL";
 })(FlowRunKindENUM || (FlowRunKindENUM = {}));
+/** User-selected input mode for a manual rerun (spec 2026-07-18-rerun-ux D1/D2). */
+export var RerunInputModeENUM;
+(function (RerunInputModeENUM) {
+    RerunInputModeENUM["ORIGINAL"] = "ORIGINAL";
+    RerunInputModeENUM["NONE"] = "NONE";
+})(RerunInputModeENUM || (RerunInputModeENUM = {}));
+/** Which graph a manual rerun executes (spec D3). */
+export var RerunVersionModeENUM;
+(function (RerunVersionModeENUM) {
+    RerunVersionModeENUM["CURRENT"] = "CURRENT";
+    RerunVersionModeENUM["ORIGINAL"] = "ORIGINAL";
+})(RerunVersionModeENUM || (RerunVersionModeENUM = {}));

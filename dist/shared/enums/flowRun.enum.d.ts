@@ -28,3 +28,13 @@ export declare enum FlowRunKindENUM {
     FULL = "FULL",
     PARTIAL = "PARTIAL"
 }
+/** User-selected input mode for a manual rerun (spec 2026-07-18-rerun-ux D1/D2). */
+export declare enum RerunInputModeENUM {
+    ORIGINAL = "ORIGINAL",
+    NONE = "NONE"
+}
+/** Which graph a manual rerun executes (spec D3). */
+export declare enum RerunVersionModeENUM {
+    CURRENT = "CURRENT",
+    ORIGINAL = "ORIGINAL"
+}

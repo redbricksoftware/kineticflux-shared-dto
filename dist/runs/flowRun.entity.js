@@ -20,6 +20,7 @@ import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Flow } from './flow.entity.js';
 import { Trigger } from '../triggers/trigger.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
+import { RerunOptionsDTO } from './rerunOptions.dto.js';
 let FlowRun = class FlowRun {
     flowRunId;
     ensureFlowRunId() {
@@ -33,6 +34,7 @@ let FlowRun = class FlowRun {
     flow;
     parentFlowRunId;
     parentFlowRun;
+    rootFlowRunId;
     flowVersionId;
     flowVersion;
     // WEB-ARCH-003: NOT a persisted column (no @Column — TypeORM never reads/writes
@@ -45,6 +47,15 @@ let FlowRun = class FlowRun {
     // shared DTO instead of living only in two independent, driftable casts.
     // Undefined on every read path that doesn't populate it (list/bulk queries).
     flowVersionNumber;
+    // WEB-ARCH-003: NOT a persisted column — same pattern as flowVersionNumber above.
+    // Populated ONLY by the run-detail read path (svc's RunsQueryService.get()),
+    // which computes rerun eligibility from the run + its flow's current state.
+    // Undefined on every other read path (list/bulk queries).
+    rerunOptions;
+    // WEB-ARCH-003: NOT a persisted column — same pattern as flowVersionNumber above.
+    // Populated ONLY by the list read path (count of runs sharing this run's
+    // rootFlowRunId chain). Undefined on run-detail and other read paths.
+    chainCount;
     triggerId;
     trigger;
     status;
@@ -143,6 +154,11 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRun.prototype, "parentFlowRun", void 0);
 __decorate([
+    ApiPropertyOptional({ description: 'Root of the manual-rerun chain this run belongs to; null when the run is not a rerun. Set to the original run id on every rerun (spec 2026-07-18-rerun-ux D4).', example: null, type: String, format: 'uuid', nullable: true }),
+    Column({ type: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "rootFlowRunId", void 0);
+__decorate([
     ApiPropertyOptional({ description: 'FlowVersion used for this run; null for pre-versioning runs', example: null, type: String, format: 'uuid', nullable: true }),
     Index(),
     Column({ type: 'uuid', nullable: true }),
@@ -164,6 +180,14 @@ __decorate([
     }),
     __metadata("design:type", Number)
 ], FlowRun.prototype, "flowVersionNumber", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Rerun preflight — populated ONLY by the run-detail read path.', type: () => RerunOptionsDTO }),
+    __metadata("design:type", RerunOptionsDTO)
+], FlowRun.prototype, "rerunOptions", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Total runs in this chain (1 = no chain) — populated ONLY by the list read path.', type: Number }),
+    __metadata("design:type", Number)
+], FlowRun.prototype, "chainCount", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true }),
     Column({ type: 'uuid', nullable: true }),
@@ -358,7 +382,8 @@ FlowRun = __decorate([
     Index(['organizationId', 'status']),
     Index(['status', 'heartbeatAt']),
     Index(['status', 'enqueuedAt']),
-    Index(['parentFlowRunId'])
+    Index(['parentFlowRunId']),
+    Index(['organizationId', 'rootFlowRunId'])
     // DTO-PERF-003: both indexes below already exist in the physical schema
     // (svc InitialSchema baseline — ix_flow_runs_org_enqueued /
     // ix_flow_runs_org_flow_enqueued, on the partitioned flow_runs table) and

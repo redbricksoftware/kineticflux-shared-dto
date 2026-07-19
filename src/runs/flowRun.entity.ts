@@ -27,12 +27,14 @@ import type { FlowGraph } from './flow.entity.js';
 import { Flow } from './flow.entity.js';
 import { Trigger } from '../triggers/trigger.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
+import { RerunOptionsDTO } from './rerunOptions.dto.js';
 
 @Check(`("kind" = 'FULL' AND "targetVertexId" IS NULL) OR ("kind" = 'PARTIAL' AND "targetVertexId" IS NOT NULL)`)
 @Index(['organizationId', 'status'])
 @Index(['status', 'heartbeatAt'])
 @Index(['status', 'enqueuedAt'])
 @Index(['parentFlowRunId'])
+@Index(['organizationId', 'rootFlowRunId'])
 // DTO-PERF-003: both indexes below already exist in the physical schema
 // (svc InitialSchema baseline — ix_flow_runs_org_enqueued /
 // ix_flow_runs_org_flow_enqueued, on the partitioned flow_runs table) and
@@ -85,6 +87,10 @@ export class FlowRun {
   @JoinColumn({ name: 'parentFlowRunId', referencedColumnName: 'flowRunId' })
   parentFlowRun!: Relation<FlowRun> | null;
 
+  @ApiPropertyOptional({ description: 'Root of the manual-rerun chain this run belongs to; null when the run is not a rerun. Set to the original run id on every rerun (spec 2026-07-18-rerun-ux D4).', example: null, type: String, format: 'uuid', nullable: true })
+  @Column({ type: 'uuid', nullable: true })
+  rootFlowRunId!: string | null;
+
   @ApiPropertyOptional({ description: 'FlowVersion used for this run; null for pre-versioning runs', example: null, type: String, format: 'uuid', nullable: true })
   @Index()
   @Column({ type: 'uuid', nullable: true })
@@ -113,6 +119,19 @@ export class FlowRun {
     nullable: true,
   })
   flowVersionNumber?: number;
+
+  // WEB-ARCH-003: NOT a persisted column — same pattern as flowVersionNumber above.
+  // Populated ONLY by the run-detail read path (svc's RunsQueryService.get()),
+  // which computes rerun eligibility from the run + its flow's current state.
+  // Undefined on every other read path (list/bulk queries).
+  @ApiPropertyOptional({ description: 'Rerun preflight — populated ONLY by the run-detail read path.', type: () => RerunOptionsDTO })
+  rerunOptions?: RerunOptionsDTO;
+
+  // WEB-ARCH-003: NOT a persisted column — same pattern as flowVersionNumber above.
+  // Populated ONLY by the list read path (count of runs sharing this run's
+  // rootFlowRunId chain). Undefined on run-detail and other read paths.
+  @ApiPropertyOptional({ description: 'Total runs in this chain (1 = no chain) — populated ONLY by the list read path.', type: Number })
+  chainCount?: number;
 
   @ApiPropertyOptional({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })

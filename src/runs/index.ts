@@ -23,6 +23,7 @@ export type {
 export type { VertexLogEvent } from './vertexLogEvent.dto.js';
 export { computeVertexConfigHash } from './computeVertexConfigHash.js';
 export { PartialRunPreviewRequestDTO, PartialRunPreviewResponseDTO } from './partialRunPreview.dto.js';
+export { RerunOptionsDTO, RunChainEntryDTO } from './rerunOptions.dto.js';
 export type { ReuseStrategy } from './createPartialRun.dto.js';
 export { REUSE_STRATEGY_VALUES } from './createPartialRun.dto.js';
 export { PostRunTerminalDTO, TERMINAL_STATUS_VALUES } from './postRunTerminal.dto.js';

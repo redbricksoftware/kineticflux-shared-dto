@@ -7,6 +7,7 @@ import type { FlowGraph } from './flow.entity.js';
 import { Flow } from './flow.entity.js';
 import { Trigger } from '../triggers/trigger.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
+import { RerunOptionsDTO } from './rerunOptions.dto.js';
 export declare class FlowRun {
     flowRunId: string;
     ensureFlowRunId(): void;
@@ -16,9 +17,12 @@ export declare class FlowRun {
     flow: Relation<Flow>;
     parentFlowRunId: string | null;
     parentFlowRun: Relation<FlowRun> | null;
+    rootFlowRunId: string | null;
     flowVersionId: string | null;
     flowVersion: Relation<FlowVersion> | null;
     flowVersionNumber?: number;
+    rerunOptions?: RerunOptionsDTO;
+    chainCount?: number;
     triggerId: string | null;
     trigger: Relation<Trigger> | null;
     status: RunStatusENUM;
