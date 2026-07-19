@@ -14,6 +14,7 @@ export class RerunOptionsDTO {
     rerunnable;
     hasOriginalInputs;
     flowRequiresInput;
+    flowRequiresInputOriginal;
     versionDiffers;
     flowDeleted;
     flowPublished;
@@ -30,6 +31,10 @@ __decorate([
     ApiProperty({ description: 'Flow interface is callable with at least one required input' }),
     __metadata("design:type", Boolean)
 ], RerunOptionsDTO.prototype, "flowRequiresInput", void 0);
+__decorate([
+    ApiProperty({ description: "Original run's own version interface declares required inputs — gates versionMode ORIGINAL for inputMode NONE" }),
+    __metadata("design:type", Boolean)
+], RerunOptionsDTO.prototype, "flowRequiresInputOriginal", void 0);
 __decorate([
     ApiProperty({ description: "Original run's flowVersionId differs from the flow's current publishedVersionId" }),
     __metadata("design:type", Boolean)

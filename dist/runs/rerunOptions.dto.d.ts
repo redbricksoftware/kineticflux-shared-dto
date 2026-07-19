@@ -4,6 +4,7 @@ export declare class RerunOptionsDTO {
     rerunnable: boolean;
     hasOriginalInputs: boolean;
     flowRequiresInput: boolean;
+    flowRequiresInputOriginal: boolean;
     versionDiffers: boolean;
     flowDeleted: boolean;
     flowPublished: boolean;

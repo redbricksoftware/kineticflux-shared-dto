@@ -6,6 +6,7 @@ export class RerunOptionsDTO {
   @ApiProperty({ description: 'Run is terminal, kind=FULL, and its flow is not deleted' }) rerunnable!: boolean;
   @ApiProperty({ description: 'Original run stored non-empty inputs (offload marker counts as present)' }) hasOriginalInputs!: boolean;
   @ApiProperty({ description: 'Flow interface is callable with at least one required input' }) flowRequiresInput!: boolean;
+  @ApiProperty({ description: "Original run's own version interface declares required inputs — gates versionMode ORIGINAL for inputMode NONE" }) flowRequiresInputOriginal!: boolean;
   @ApiProperty({ description: "Original run's flowVersionId differs from the flow's current publishedVersionId" }) versionDiffers!: boolean;
   @ApiProperty() flowDeleted!: boolean;
   @ApiProperty() flowPublished!: boolean;
