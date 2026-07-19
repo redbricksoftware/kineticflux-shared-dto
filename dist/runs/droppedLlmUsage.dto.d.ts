@@ -20,11 +20,14 @@ export interface DroppedLlmUsageRecordDTO {
     occurredAt: string;
     createdAt: string;
 }
-/** One aggregated row (per org/flow/component) for the platform-admin view. */
+/** One aggregated row (per org/flow/component/source) for the platform-admin view. */
 export interface DroppedLlmUsageAggregateRowDTO {
     organizationId: string;
     flowId: string | null;
-    componentType: string;
+    /** Null for TOKEN_SVC_REJECT rows (no component context on the metering path). */
+    componentType: string | null;
+    /** Discriminates runner-emitted drops from token-svc permanent rejections. */
+    source: 'RUNNER_DROP' | 'TOKEN_SVC_REJECT';
     droppedCount: number;
     totalInputTokens: number;
     totalOutputTokens: number;
