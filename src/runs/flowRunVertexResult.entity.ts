@@ -73,9 +73,16 @@ export type VertexSkipReason =
 @Index(['flowRunId', 'eventSeq'])
 @Index(['organizationId', 'createdAt'])
 @Index(['componentId', 'status', 'createdAt'])
-// Note: The unique constraint on (flowRunId, vertexId, iterationIndex) is created in a raw migration
-// using NULLS NOT DISTINCT so that NULL iterationIndex values (non-loop vertices) are treated
-// as equal for deduplication purposes.
+// Note: (flowRunId, vertexId, iterationIndex) has NO unique constraint — this is a plain,
+// non-unique btree index for lookup performance only. The table is PARTITION BY RANGE
+// ("createdAt"), and Postgres cannot enforce a uniqueness constraint that excludes the
+// partition key, so a true global unique/exclusion constraint on this triple is not
+// possible here. Writers (the run-events Redis consumer and the payload-write HTTP path)
+// converge on one row best-effort via a NULL-safe SELECT-then-INSERT/UPDATE; under a
+// genuine concurrent SELECT-miss race, duplicate NULL-keyed rows can still persist.
+// Consumers tolerate the residual duplicates: web dedupes by (vertexId, iterationIndex)
+// client-side, `findPayload` orders to prefer the payload-bearing row, and migration
+// 1780320000000 heals existing duplicates.
 @Index('idx_flow_run_vertex_result_run_vertex_iter', ['flowRunId', 'vertexId', 'iterationIndex'])
 export class FlowRunVertexResult {
   @ApiProperty({
