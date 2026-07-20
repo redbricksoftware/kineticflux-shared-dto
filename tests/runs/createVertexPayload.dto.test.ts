@@ -39,7 +39,7 @@ describe('CreateVertexPayloadDTO', () => {
   });
 
   it('rejects a missing iterationIndex', async () => {
-    const { iterationIndex, ...withoutIterationIndex } = valid;
+    const { iterationIndex: _iterationIndex, ...withoutIterationIndex } = valid;
     const v = await violations(withoutIterationIndex);
     expect(v.length).toBeGreaterThan(0);
     expect(v[0]?.property).toBe('iterationIndex');
@@ -64,7 +64,7 @@ describe('CreateVertexPayloadDTO', () => {
   });
 
   it('rejects a missing vertexId', async () => {
-    const { vertexId, ...withoutVertexId } = valid;
+    const { vertexId: _vertexId, ...withoutVertexId } = valid;
     const v = await violations(withoutVertexId);
     expect(v.length).toBeGreaterThan(0);
     expect(v[0]?.property).toBe('vertexId');
