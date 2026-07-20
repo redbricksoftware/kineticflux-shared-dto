@@ -27,6 +27,7 @@ __decorate([
         description: 'Loop iteration index; null for non-loop vertices.',
         example: 0,
         nullable: true,
+        type: Number,
     }),
     ValidateIf((o) => o.iterationIndex !== null),
     IsInt(),
