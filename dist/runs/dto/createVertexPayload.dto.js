@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Min } from 'class-validator';
+import { IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Min, ValidateIf } from 'class-validator';
 import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
 export class CreateVertexPayloadDTO {
     vertexId;
@@ -23,10 +23,15 @@ __decorate([
     __metadata("design:type", String)
 ], CreateVertexPayloadDTO.prototype, "vertexId", void 0);
 __decorate([
-    ApiProperty({ description: 'Loop iteration index (0 for non-loop vertices)', example: 0, default: 0 }),
+    ApiProperty({
+        description: 'Loop iteration index; null for non-loop vertices.',
+        example: 0,
+        nullable: true,
+    }),
+    ValidateIf((o) => o.iterationIndex !== null),
     IsInt(),
     Min(0),
-    __metadata("design:type", Number)
+    __metadata("design:type", Object)
 ], CreateVertexPayloadDTO.prototype, "iterationIndex", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'Resolved inputs passed to component.build(), post-Layer-3 redaction', type: Object }),

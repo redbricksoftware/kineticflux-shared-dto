@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Min } from 'class-validator';
+import { IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Min, ValidateIf } from 'class-validator';
 import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
 
 export class CreateVertexPayloadDTO {
@@ -8,10 +8,15 @@ export class CreateVertexPayloadDTO {
   @IsNotEmpty()
   vertexId!: string;
 
-  @ApiProperty({ description: 'Loop iteration index (0 for non-loop vertices)', example: 0, default: 0 })
+  @ApiProperty({
+    description: 'Loop iteration index; null for non-loop vertices.',
+    example: 0,
+    nullable: true,
+  })
+  @ValidateIf((o) => o.iterationIndex !== null)
   @IsInt()
   @Min(0)
-  iterationIndex!: number;
+  iterationIndex!: number | null;
 
   @ApiPropertyOptional({ description: 'Resolved inputs passed to component.build(), post-Layer-3 redaction', type: Object })
   @IsOptional()
