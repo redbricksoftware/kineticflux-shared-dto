@@ -12,6 +12,7 @@
  *   - SftpCredentialsDTO.host             — hostname/IPv4 format (already present — regression guard)
  *   - DatabricksPatCredentialsDTO.token   — dapi<32+ hex> format (DTO-TEST-012/013)
  *   - AdpMTLSOAuth2CredentialsDTO.certificatePem/privateKeyPem — PEM guards (DTO-TEST-007)
+ *   - S3CredentialsDTO.accessKeyId        — charset + endpoint-aware length (DTO-BUG-013/DTO-TEST-006)
  */
 import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
@@ -26,6 +27,7 @@ import { SnowflakeKeypairCredentialsDTO } from '../../src/connectors/credentials
 import { GitHubAppCredentialsDTO } from '../../src/connectors/credentials/github-app-credentials.dto.js';
 import { DatabricksPatCredentialsDTO } from '../../src/connectors/credentials/databricks-pat-credentials.dto.js';
 import { AdpMTLSOAuth2CredentialsDTO } from '../../src/connectors/credentials/adp-mtls-oauth2-credentials.dto.js';
+import { S3CredentialsDTO } from '../../src/connectors/credentials/s3-credentials.dto.js';
 
 async function fieldErrors(instance: object): Promise<number> {
   const errs = await validate(instance);
@@ -470,5 +472,52 @@ describe('AdpMTLSOAuth2CredentialsDTO — PEM format guards', () => {
   it('accepts an instance with tokenUrl omitted (optional field)', async () => {
     const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, { ...base, certificatePem: validCert, privateKeyPem: validKey });
     expect(await fieldErrors(inst)).toBe(0);
+  });
+});
+
+// ── S3CredentialsDTO.accessKeyId — charset + endpoint-aware length (DTO-BUG-013/DTO-TEST-006) ──
+
+describe('S3CredentialsDTO.accessKeyId — charset + endpoint-aware length', () => {
+  const base = {
+    secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',
+    region: 'us-east-1',
+    bucket: 'my-data',
+  };
+
+  async function accessKeyIdErrors(accessKeyId: string, endpoint?: string): Promise<number> {
+    const inst = plainToInstance(S3CredentialsDTO, { ...base, accessKeyId, ...(endpoint ? { endpoint } : {}) });
+    return fieldErrors(inst);
+  }
+
+  it('accepts a real uppercase AWS accessKeyId with no endpoint (regression)', async () => {
+    expect(await accessKeyIdErrors('AKIAIOSFODNN7EXAMPLE')).toBe(0);
+  });
+
+  it('accepts a lowercase 10-char MinIO root key ("minioadmin") when endpoint is set', async () => {
+    expect(await accessKeyIdErrors('minioadmin', 'https://minio.example.com')).toBe(0);
+  });
+
+  it('accepts a lowercase 32-char Cloudflare-R2-style hex key when endpoint is set', async () => {
+    expect(await accessKeyIdErrors('a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6', 'https://r2.example.com')).toBe(0);
+  });
+
+  it('accepts a mixed-case alphanumeric key with no endpoint (16+ chars)', async () => {
+    expect(await accessKeyIdErrors('MyMixedCase1234567', undefined)).toBe(0);
+  });
+
+  it('rejects the same 10-char MinIO-style key when endpoint is NOT set (AWS-shape min still enforced)', async () => {
+    expect(await accessKeyIdErrors('minioadmin')).toBeGreaterThan(0);
+  });
+
+  it('rejects an accessKeyId under the 3-char floor even with endpoint set', async () => {
+    expect(await accessKeyIdErrors('ab', 'https://minio.example.com')).toBeGreaterThan(0);
+  });
+
+  it('rejects an accessKeyId with disallowed characters (hyphen) regardless of endpoint', async () => {
+    expect(await accessKeyIdErrors('minio-admin-key', 'https://minio.example.com')).toBeGreaterThan(0);
+  });
+
+  it('rejects an accessKeyId over the 128-char ceiling even with endpoint set', async () => {
+    expect(await accessKeyIdErrors('a'.repeat(129), 'https://minio.example.com')).toBeGreaterThan(0);
   });
 });

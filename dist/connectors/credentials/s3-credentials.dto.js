@@ -7,9 +7,43 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsBoolean, IsOptional, IsString, Length, Matches } from 'class-validator';
+import { IsBoolean, IsOptional, IsString, Length, Matches, registerDecorator, ValidatorConstraint, } from 'class-validator';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+/**
+ * DTO-BUG-013: real AWS access keys are always uppercase, but this DTO's own
+ * `endpoint` field advertises support for S3-COMPATIBLE providers (MinIO,
+ * Cloudflare R2), whose keys are lowercase and shorter than AWS's 16-char
+ * floor (MinIO's default root user "minioadmin" is 10 chars). Charset is
+ * relaxed to alphanumeric (both cases) unconditionally; the length floor
+ * drops to 3 chars ONLY when a custom `endpoint` is present — the AWS-shape
+ * 16-char floor still applies for the no-endpoint (real AWS) case.
+ */
+let IsS3AccessKeyIdConstraint = class IsS3AccessKeyIdConstraint {
+    minLength(args) {
+        const endpoint = args.object.endpoint;
+        return typeof endpoint === 'string' && endpoint.length > 0 ? 3 : 16;
+    }
+    validate(value, args) {
+        if (typeof value !== 'string')
+            return false;
+        return new RegExp(`^[A-Za-z0-9]{${this.minLength(args)},128}$`).test(value);
+    }
+    defaultMessage(args) {
+        return `accessKeyId must be alphanumeric, ${this.minLength(args)}-128 chars`;
+    }
+};
+IsS3AccessKeyIdConstraint = __decorate([
+    ValidatorConstraint({ name: 'isS3AccessKeyId', async: false })
+], IsS3AccessKeyIdConstraint);
+function IsS3AccessKeyId(validationOptions) {
+    return (object, propertyName) => registerDecorator({
+        target: object.constructor,
+        propertyName,
+        options: validationOptions,
+        validator: IsS3AccessKeyIdConstraint,
+    });
+}
 /**
  * Credentials for an S3-style ConnectorInstance. Same shape used by the
  * existing artifact-store path (runner/src/worker/artifactStore/s3.ts);
@@ -31,9 +65,12 @@ export class S3CredentialsDTO {
     forcePathStyle;
 }
 __decorate([
-    ApiProperty({ description: 'AWS access key ID.', example: 'AKIAIOSFODNN7EXAMPLE' }),
+    ApiProperty({
+        description: 'Access key ID. Alphanumeric, 16-128 chars for AWS; 3-128 chars when a custom `endpoint` is set (MinIO/R2-style providers).',
+        example: 'AKIAIOSFODNN7EXAMPLE',
+    }),
     IsString(),
-    Matches(/^[A-Z0-9]{16,128}$/, { message: 'accessKeyId must be uppercase alphanumeric, 16-128 chars' }),
+    IsS3AccessKeyId(),
     __metadata("design:type", String)
 ], S3CredentialsDTO.prototype, "accessKeyId", void 0);
 __decorate([

@@ -1,6 +1,46 @@
-import { IsBoolean, IsOptional, IsString, Length, Matches } from 'class-validator';
+import {
+  IsBoolean, IsOptional, IsString, Length, Matches,
+  registerDecorator, ValidatorConstraint, ValidatorConstraintInterface,
+  type ValidationArguments, type ValidationOptions,
+} from 'class-validator';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+/**
+ * DTO-BUG-013: real AWS access keys are always uppercase, but this DTO's own
+ * `endpoint` field advertises support for S3-COMPATIBLE providers (MinIO,
+ * Cloudflare R2), whose keys are lowercase and shorter than AWS's 16-char
+ * floor (MinIO's default root user "minioadmin" is 10 chars). Charset is
+ * relaxed to alphanumeric (both cases) unconditionally; the length floor
+ * drops to 3 chars ONLY when a custom `endpoint` is present — the AWS-shape
+ * 16-char floor still applies for the no-endpoint (real AWS) case.
+ */
+@ValidatorConstraint({ name: 'isS3AccessKeyId', async: false })
+class IsS3AccessKeyIdConstraint implements ValidatorConstraintInterface {
+  private minLength(args: ValidationArguments): number {
+    const endpoint = (args.object as { endpoint?: unknown }).endpoint;
+    return typeof endpoint === 'string' && endpoint.length > 0 ? 3 : 16;
+  }
+
+  validate(value: unknown, args: ValidationArguments): boolean {
+    if (typeof value !== 'string') return false;
+    return new RegExp(`^[A-Za-z0-9]{${this.minLength(args)},128}$`).test(value);
+  }
+
+  defaultMessage(args: ValidationArguments): string {
+    return `accessKeyId must be alphanumeric, ${this.minLength(args)}-128 chars`;
+  }
+}
+
+function IsS3AccessKeyId(validationOptions?: ValidationOptions) {
+  return (object: object, propertyName: string) =>
+    registerDecorator({
+      target: object.constructor,
+      propertyName,
+      options: validationOptions,
+      validator: IsS3AccessKeyIdConstraint,
+    });
+}
 
 /**
  * Credentials for an S3-style ConnectorInstance. Same shape used by the
@@ -15,9 +55,12 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
  * Spec: docs/superpowers/specs/2026-05-11-s3-connector-design.md §3.3
  */
 export class S3CredentialsDTO {
-  @ApiProperty({ description: 'AWS access key ID.', example: 'AKIAIOSFODNN7EXAMPLE' })
+  @ApiProperty({
+    description: 'Access key ID. Alphanumeric, 16-128 chars for AWS; 3-128 chars when a custom `endpoint` is set (MinIO/R2-style providers).',
+    example: 'AKIAIOSFODNN7EXAMPLE',
+  })
   @IsString()
-  @Matches(/^[A-Z0-9]{16,128}$/, { message: 'accessKeyId must be uppercase alphanumeric, 16-128 chars' })
+  @IsS3AccessKeyId()
   accessKeyId!: string;
 
   @ApiProperty({ description: 'AWS secret access key.' })
