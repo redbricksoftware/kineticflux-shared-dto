@@ -10,6 +10,7 @@
  *   - MysqlCredentialsDTO.port            — digit-only string
  *   - MssqlCredentialsDTO.port            — digit-only string
  *   - SftpCredentialsDTO.host             — hostname/IPv4 format (already present — regression guard)
+ *   - host-bearing credential DTOs        — private/loopback hosts SAVE cleanly (CONNSAVE-SSRF)
  *   - DatabricksPatCredentialsDTO.token   — dapi<32+ hex> format (DTO-TEST-012/013)
  *   - AdpMTLSOAuth2CredentialsDTO.certificatePem/privateKeyPem — PEM guards (DTO-TEST-007)
  *   - S3CredentialsDTO.accessKeyId        — charset + endpoint-aware length (DTO-BUG-013/DTO-TEST-006)
@@ -28,6 +29,9 @@ import { GitHubAppCredentialsDTO } from '../../src/connectors/credentials/github
 import { DatabricksPatCredentialsDTO } from '../../src/connectors/credentials/databricks-pat-credentials.dto.js';
 import { AdpMTLSOAuth2CredentialsDTO } from '../../src/connectors/credentials/adp-mtls-oauth2-credentials.dto.js';
 import { S3CredentialsDTO } from '../../src/connectors/credentials/s3-credentials.dto.js';
+import { SmtpCredentialsDTO } from '../../src/connectors/credentials/smtp-credentials.dto.js';
+import { RabbitMqUserpassCredentialsDTO } from '../../src/connectors/credentials/rabbitmq-userpass-credentials.dto.js';
+import { RedisConnectionCredentialsDTO } from '../../src/connectors/credentials/redis-connection-credentials.dto.js';
 
 async function fieldErrors(instance: object): Promise<number> {
   const errs = await validate(instance);
@@ -255,7 +259,7 @@ describe('MssqlCredentialsDTO.port — digit-only string', () => {
 
 // ── SftpCredentialsDTO.host — hostname format + SSRF guard ────────────────────
 
-describe('SftpCredentialsDTO.host — hostname format and SSRF guard (DTO-SEC-005)', () => {
+describe('SftpCredentialsDTO.host — hostname format (SSRF enforced at egress, not here)', () => {
   const base = {
     username: 'svc_kineticflux',
     authMode: 'password' as const,
@@ -286,24 +290,49 @@ describe('SftpCredentialsDTO.host — hostname format and SSRF guard (DTO-SEC-00
     expect(await fieldErrors(inst)).toBe(0);
   });
 
-  // DTO-SEC-005: SFTP used to be the odd one out — Kafka/LDAP/Databricks already
-  // reject private IPs at the DTO layer, but SFTP/SMTP/MySQL/MSSQL/Postgres/
-  // Redis/RabbitMQ had no guard at all. runner's resolveAndValidateDbHost /
-  // assertPublicHost already reject these at connect time in every environment
-  // (verified before adding @IsPublicHost — no working private-network use case
-  // is broken), so this closes the DTO-layer gap to match.
-  it('rejects an RFC-1918 IPv4 address as host', async () => {
+  // CONNSAVE-SSRF (2026-07-25): host publicness is NO LONGER a save-time concern.
+  // `@IsPublicHost` (DTO-SEC-005) is removed from all seven host-bearing credential
+  // DTOs — SSRF is enforced once, at egress, by svc's CredentialSsrfGuardService
+  // dispatched from resolveCredentialsEnvelope (deployed envs strict, dev/test
+  // relaxed per isDeployedEnv). Format rules below still block malformed hosts.
+  it('accepts an RFC-1918 IPv4 address as host', async () => {
     const inst = plainToInstance(SftpCredentialsDTO, {
       ...base,
       host: '192.168.1.1',
     });
-    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+    expect(await fieldErrors(inst)).toBe(0);
   });
 
-  it('rejects a loopback/IMDS host', async () => {
+  it('accepts loopback/IMDS hosts (rejected later, at egress)', async () => {
     for (const host of ['127.0.0.1', '169.254.169.254', 'localhost']) {
       const inst = plainToInstance(SftpCredentialsDTO, { ...base, host });
-      expect(await fieldErrors(inst)).toBeGreaterThan(0);
+      expect(await fieldErrors(inst)).toBe(0);
+    }
+  });
+});
+
+// ── CONNSAVE-SSRF: private hosts save cleanly on every host-bearing DTO ────────
+
+describe('CONNSAVE-SSRF: host-bearing credential DTOs accept private/loopback hosts', () => {
+  const PRIVATE_HOSTS = ['192.168.1.1', '10.0.0.1', '127.0.0.1', '169.254.169.254', 'localhost'];
+
+  // One valid fixture per DTO, parameterised on the host field. A zero error
+  // count proves no save-time host guard survives — reintroducing one here would
+  // silently re-break on-prem/LAN connector targets, which egress now owns.
+  const cases: ReadonlyArray<[string, new () => object, (host: string) => Record<string, unknown>]> = [
+    ['SftpCredentialsDTO.host', SftpCredentialsDTO, (host) => ({ host, username: 'svc', authMode: 'password', password: 'pw' })],
+    ['SmtpCredentialsDTO.host', SmtpCredentialsDTO, (host) => ({ host, port: 587, secure: 'true', username: 'apikey', password: 'pw' })],
+    ['MysqlCredentialsDTO.host', MysqlCredentialsDTO, (host) => ({ host, port: '3306', database: 'app', username: 'u', password: 'pw', ssl: 'require' })],
+    ['PostgresCredentialsDTO.host', PostgresCredentialsDTO, (host) => ({ host, port: '5432', database: 'app', username: 'u', password: 'pw', ssl: 'require' })],
+    ['MssqlCredentialsDTO.server', MssqlCredentialsDTO, (host) => ({ server: host, port: '1433', database: 'app', username: 'u', password: 'pw', encrypt: 'true' })],
+    ['RabbitMqUserpassCredentialsDTO.host', RabbitMqUserpassCredentialsDTO, (host) => ({ host, port: 5672, username: 'guest', password: 'pw', vhost: '/', ssl: false })],
+    ['RedisConnectionCredentialsDTO.host', RedisConnectionCredentialsDTO, (host) => ({ host, port: 6379, db: 0, ssl: false })],
+  ];
+
+  it.each(cases)('%s accepts private/loopback hosts', async (_label, dtoClass, build) => {
+    for (const host of PRIVATE_HOSTS) {
+      const inst = plainToInstance(dtoClass, build(host));
+      expect(await fieldErrors(inst)).toBe(0);
     }
   });
 });

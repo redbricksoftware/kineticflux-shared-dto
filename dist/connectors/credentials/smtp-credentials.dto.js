@@ -10,7 +10,6 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { IsBooleanString, IsInt, IsString, Length, Max, Min } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
-import { IsPublicHost } from '../../validators/isPublicHost.validator.js';
 /**
  * Credentials for an SMTP ConnectorInstance.
  *
@@ -46,11 +45,7 @@ __decorate([
         example: 'smtp.gmail.com',
     }),
     IsString(),
-    Length(1, 255)
-    // DTO-SEC-005: mirrors runner's DEV_HOSTS allowlist for local Mailpit/MailHog
-    // testing (smtp-send-email.component.ts) — outside production only.
-    ,
-    IsPublicHost({ devAllowlist: ['localhost', '127.0.0.1', 'host.docker.internal'] }),
+    Length(1, 255),
     __metadata("design:type", String)
 ], SmtpCredentialsDTO.prototype, "host", void 0);
 __decorate([

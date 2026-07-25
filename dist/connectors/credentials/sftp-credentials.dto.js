@@ -9,7 +9,6 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { IsEnum, IsInt, IsOptional, IsString, Length, Matches, Max, Min, ValidateIf, } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsPublicHost } from '../../validators/isPublicHost.validator.js';
 export const SFTP_AUTH_MODES = [
     'password',
     'ssh_key',
@@ -34,10 +33,9 @@ export class SftpCredentialsDTO {
     passphrase;
 }
 __decorate([
-    ApiProperty({ description: 'Public hostname or IPv4 address of the SFTP server.', example: 'sftp.partner.example.com' }),
+    ApiProperty({ description: 'Hostname or IPv4 address of the SFTP server.', example: 'sftp.partner.example.com' }),
     IsString(),
     Matches(/^[A-Za-z0-9.-]{1,253}$/, { message: 'host must be a valid hostname or IPv4 (max 253 chars)' }),
-    IsPublicHost(),
     __metadata("design:type", String)
 ], SftpCredentialsDTO.prototype, "host", void 0);
 __decorate([

@@ -10,7 +10,6 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { IsIn, IsString, Length } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsValidTcpPort } from '../../validators/isValidTcpPort.validator.js';
-import { IsPublicHost } from '../../validators/isPublicHost.validator.js';
 /**
  * Credentials for a Postgres ConnectorInstance (authType=POSTGRES_USERPASS).
  *
@@ -50,7 +49,6 @@ __decorate([
     }),
     IsString(),
     Length(1, 255),
-    IsPublicHost(),
     __metadata("design:type", String)
 ], PostgresCredentialsDTO.prototype, "host", void 0);
 __decorate([
