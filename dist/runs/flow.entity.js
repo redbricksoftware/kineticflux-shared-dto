@@ -11,6 +11,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsEmail, IsIn, IsObject, IsOptional, IsString, IsUUID, MaxLength, Validate, ValidateIf, ValidatorConstraint, } from 'class-validator';
 import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
+import { MAX_VERTEX_SAMPLES, MAX_VERTEX_SAMPLE_BYTES, VERTEX_SAMPLE_OUTPUTS_KEY, VertexSampleSourceENUM, } from '../components/component-sample.dto.js';
 import { Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { User } from '../auth/user.entity.js';
@@ -23,6 +24,43 @@ import { Agent } from '../agents/agent.entity.js';
 // a single node should never carry hundreds of KB. Bounds the cost of a graph that
 // stays under node/edge counts but smuggles a huge payload in one node.
 export const GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES = 256 * 1024;
+/**
+ * Structural + cap check for a node's reserved `__sampleOutputs` array.
+ * Defense against non-UI writers (Assist, API clients) — the web editor
+ * enforces the same limits at edit time. Returns false on any violation.
+ */
+function vertexSamplesAreValid(value) {
+    if (value === undefined)
+        return true;
+    if (!Array.isArray(value))
+        return false;
+    if (value.length > MAX_VERTEX_SAMPLES)
+        return false;
+    const allowedSources = new Set(Object.values(VertexSampleSourceENUM));
+    for (const entry of value) {
+        if (entry === null || typeof entry !== 'object' || Array.isArray(entry))
+            return false;
+        const e = entry;
+        if (typeof e.label !== 'string' || e.label.length === 0)
+            return false;
+        if (typeof e.source !== 'string' || !allowedSources.has(e.source))
+            return false;
+        if (e.outputName !== undefined && typeof e.outputName !== 'string')
+            return false;
+        let serialized;
+        try {
+            serialized = JSON.stringify(entry);
+        }
+        catch {
+            return false;
+        }
+        if (typeof serialized !== 'string')
+            return false;
+        if (Buffer.byteLength(serialized, 'utf8') > MAX_VERTEX_SAMPLE_BYTES)
+            return false;
+    }
+    return true;
+}
 let IsBoundedFlowGraphConstraint = class IsBoundedFlowGraphConstraint {
     validate(value) {
         if (value === null || value === undefined)
@@ -55,6 +93,9 @@ let IsBoundedFlowGraphConstraint = class IsBoundedFlowGraphConstraint {
                     if (typeof serialized !== 'string')
                         return false;
                     if (Buffer.byteLength(serialized, 'utf8') > GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES)
+                        return false;
+                    const samples = data[VERTEX_SAMPLE_OUTPUTS_KEY];
+                    if (!vertexSamplesAreValid(samples))
                         return false;
                 }
             }
@@ -95,7 +136,7 @@ let IsBoundedFlowGraphConstraint = class IsBoundedFlowGraphConstraint {
         return true;
     }
     defaultMessage() {
-        return `data must be { nodes?: array (<= ${GRAPH_PAYLOAD_MAX_NODES}, each with a string id and <= ${GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES}-byte data), edges?: array (<= ${GRAPH_PAYLOAD_MAX_EDGES}, each edge must have non-empty id/source/target referencing node ids) }`;
+        return `data must be { nodes?: array (<= ${GRAPH_PAYLOAD_MAX_NODES}, each with a string id, <= ${GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES}-byte data, and at most ${MAX_VERTEX_SAMPLES} well-formed ${VERTEX_SAMPLE_OUTPUTS_KEY} entries of <= ${MAX_VERTEX_SAMPLE_BYTES} bytes each), edges?: array (<= ${GRAPH_PAYLOAD_MAX_EDGES}, each edge must have non-empty id/source/target referencing node ids) }`;
     }
 };
 IsBoundedFlowGraphConstraint = __decorate([

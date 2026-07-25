@@ -5,6 +5,7 @@ import type { DataMapperConfigInputDTO } from './data-mapper/data-mapper-input-d
 import type { JsonSchemaInputDTO } from './llm-extract/json-schema-input.dto.js';
 import type { ComponentCostContractDTO } from '../cost/component-cost-contract.dto.js';
 import type { ComponentChangelogEntry } from './component-changelog.dto.js';
+import type { ComponentOutputSampleDTO, SamplePolicyENUM } from './component-sample.dto.js';
 export declare const ERROR_OUTPUT_HANDLE = "__error__";
 export interface ConnectorAuthInputMetadataDTO {
     scope: 'connector';
@@ -283,4 +284,10 @@ export interface ComponentManifestDTO {
      *  block and svc's connector-webhook provisioning set. Absent ⇒ no signing
      *  secret. Spec: 2026-06-28-connector-webhook-signing-secret-reveal-design.md */
     webhookSignature?: boolean;
+    /** Component-shipped sample output payloads used by the field picker and Assist.
+     *  Authoring aid only — never used for runtime validation.
+     *  Spec: 2026-07-25-component-settings-icon-and-sample-data-design.md §3.1 */
+    sampleOutputs?: ComponentOutputSampleDTO[];
+    /** Whether users may attach their own vertex samples. Absent ⇒ USER_ALLOWED. */
+    samplePolicy?: SamplePolicyENUM;
 }

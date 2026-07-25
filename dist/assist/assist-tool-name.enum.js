@@ -7,6 +7,7 @@ export var AssistToolNameENUM;
     AssistToolNameENUM["LIST_COMPATIBLE_OUTPUTS"] = "list_compatible_outputs";
     AssistToolNameENUM["GET_VERTEX_HANDLES"] = "get_vertex_handles";
     AssistToolNameENUM["GET_TEMPLATE_INSTRUCTIONS"] = "get_template_instructions";
+    AssistToolNameENUM["GET_SAMPLE_PAYLOAD"] = "get_sample_payload";
     AssistToolNameENUM["ADD_NODE"] = "add_node";
     AssistToolNameENUM["ADD_EDGE"] = "add_edge";
     AssistToolNameENUM["REMOVE_NODE"] = "remove_node";

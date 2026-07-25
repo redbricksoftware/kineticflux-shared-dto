@@ -82,3 +82,4 @@ export * from './mcpServer.enum.js';
 export * from './mcpServerFlow.enum.js';
 export * from './oauthClient.enum.js';
 export * from './flowTodoKind.enum.js';
+export * from '../../components/component-sample.dto.js'; // see N6 comment above — sample enums + caps live with their DTOs

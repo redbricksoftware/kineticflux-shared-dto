@@ -6,3 +6,4 @@ export * from './llm-extract/index.js';
 export * from './manifests/index.js';
 export * from './component-changelog.dto.js';
 export * from './component-drift.dto.js';
+export * from './component-sample.dto.js';
