@@ -1,4 +1,4 @@
-import { flowIoFieldToZod, flowInterfaceInputsToZod } from '../../../src/shared/utils/flowIoToZod.js';
+import { flowIoFieldToZod, flowInterfaceInputsToZod, normalizeFlowIoType } from '../../../src/shared/utils/flowIoToZod.js';
 import { FlowIoTypeENUM } from '../../../src/shared/enums/flowIo.enum.js';
 
 const f = (p: Record<string, unknown>) => ({ name: 'x', type: FlowIoTypeENUM.STRING, required: true, ...p }) as never;
@@ -136,13 +136,51 @@ describe('flowIoFieldToZod', () => {
   it('BOOLEAN rejects an unrecognized string like "yes"', () => {
     expect(flowIoFieldToZod(f({ type: FlowIoTypeENUM.BOOLEAN })).safeParse('yes').success).toBe(false);
   });
+});
 
-  // --- DTO-TEST-011: default-case fallthrough to z.unknown() ---
-  it('an unrecognized field type falls through to z.unknown() and accepts anything', () => {
-    const schema = flowIoFieldToZod(f({ type: 'SOMETHING_UNKNOWN' as never }));
-    expect(schema.safeParse({ a: 1 }).success).toBe(true);
-    expect(schema.safeParse([1, 2]).success).toBe(true);
-    expect(schema.safeParse('str').success).toBe(true);
-    expect(schema.safeParse(null).success).toBe(true);
+describe('normalizeFlowIoType', () => {
+  it('accepts canonical enum values', () => {
+    expect(normalizeFlowIoType('STRING')).toBe(FlowIoTypeENUM.STRING);
+    expect(normalizeFlowIoType(FlowIoTypeENUM.OBJECT)).toBe(FlowIoTypeENUM.OBJECT);
+  });
+  it('normalizes case-insensitively with trim', () => {
+    expect(normalizeFlowIoType('string')).toBe(FlowIoTypeENUM.STRING);
+    expect(normalizeFlowIoType(' Number ')).toBe(FlowIoTypeENUM.NUMBER);
+    expect(normalizeFlowIoType('Boolean')).toBe(FlowIoTypeENUM.BOOLEAN);
+  });
+  it('maps aliases', () => {
+    expect(normalizeFlowIoType('json')).toBe(FlowIoTypeENUM.OBJECT);
+    expect(normalizeFlowIoType('text')).toBe(FlowIoTypeENUM.STRING);
+    expect(normalizeFlowIoType('int')).toBe(FlowIoTypeENUM.NUMBER);
+    expect(normalizeFlowIoType('integer')).toBe(FlowIoTypeENUM.NUMBER);
+    expect(normalizeFlowIoType('float')).toBe(FlowIoTypeENUM.NUMBER);
+    expect(normalizeFlowIoType('bool')).toBe(FlowIoTypeENUM.BOOLEAN);
+    expect(normalizeFlowIoType('list')).toBe(FlowIoTypeENUM.ARRAY);
+    expect(normalizeFlowIoType('enum')).toBe(FlowIoTypeENUM.ENUM);
+  });
+  it('throws on unknown types and non-strings', () => {
+    expect(() => normalizeFlowIoType('banana')).toThrow(/Unknown flow I\/O type 'banana'/);
+    expect(() => normalizeFlowIoType(undefined)).toThrow(/Unknown flow I\/O type/);
+    expect(() => normalizeFlowIoType(42)).toThrow(/Unknown flow I\/O type/);
+    expect(() => normalizeFlowIoType('banana', 'associateOid')).toThrow(/associateOid/);
+  });
+});
+
+describe('flowIoFieldToZod — normalization + loud fail (FLOWIO-TYPES)', () => {
+  it('lowercase "string" behaves as STRING: rejects objects (the run-019f7c9b bug)', () => {
+    const schema = flowIoFieldToZod(f({ type: 'string' as never }));
+    expect(schema.safeParse({ associateOid: 'G3ABCDE12' }).success).toBe(false);
+    expect(schema.parse('G3ABCDE12')).toBe('G3ABCDE12');
+  });
+  it('lowercase "json" behaves as OBJECT', () => {
+    const schema = flowIoFieldToZod(f({ type: 'json' as never }));
+    expect(schema.parse({ a: 1 })).toEqual({ a: 1 });
+    expect(schema.safeParse('not-an-object').success).toBe(false);
+  });
+  it('throws on unknown type instead of degrading to z.unknown()', () => {
+    expect(() => flowIoFieldToZod(f({ type: 'banana' as never }))).toThrow(/Unknown flow I\/O type/);
+  });
+  it('flowInterfaceInputsToZod propagates the throw', () => {
+    expect(() => flowInterfaceInputsToZod([f({ type: 'banana' as never })])).toThrow(/Unknown flow I\/O type/);
   });
 });

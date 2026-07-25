@@ -1,9 +1,39 @@
 import { z } from 'zod';
 import { FlowIoTypeENUM } from '../enums/flowIo.enum.js';
+const FLOW_IO_TYPE_ALIASES = {
+    string: FlowIoTypeENUM.STRING,
+    text: FlowIoTypeENUM.STRING,
+    number: FlowIoTypeENUM.NUMBER,
+    int: FlowIoTypeENUM.NUMBER,
+    integer: FlowIoTypeENUM.NUMBER,
+    float: FlowIoTypeENUM.NUMBER,
+    boolean: FlowIoTypeENUM.BOOLEAN,
+    bool: FlowIoTypeENUM.BOOLEAN,
+    object: FlowIoTypeENUM.OBJECT,
+    json: FlowIoTypeENUM.OBJECT,
+    array: FlowIoTypeENUM.ARRAY,
+    list: FlowIoTypeENUM.ARRAY,
+    enum: FlowIoTypeENUM.ENUM,
+};
+/**
+ * Single source of truth for the flow I/O type vocabulary (FLOWIO-TYPES).
+ * Case-insensitive + alias-tolerant; THROWS on anything it can't map so
+ * malformed interfaces fail loudly instead of validating as `z.unknown()`.
+ */
+export function normalizeFlowIoType(type, fieldName) {
+    if (typeof type === 'string') {
+        const hit = FLOW_IO_TYPE_ALIASES[type.trim().toLowerCase()];
+        if (hit !== undefined)
+            return hit;
+    }
+    const suffix = fieldName !== undefined ? ` on field '${fieldName}'` : '';
+    throw new Error(`Unknown flow I/O type '${String(type)}'${suffix}`);
+}
 /** Map one FlowIoField to a coercive Zod schema (single source of truth for runner + svc). */
 export function flowIoFieldToZod(field) {
+    const type = normalizeFlowIoType(field.type, field.name);
     let base;
-    switch (field.type) {
+    switch (type) {
         case FlowIoTypeENUM.STRING:
             // accept strings; coerce number/boolean to string; REJECT object/array/null/undefined
             base = z.preprocess((v) => {
@@ -54,7 +84,8 @@ export function flowIoFieldToZod(field) {
             break;
         }
         default:
-            base = z.unknown();
+            // Unreachable: normalizeFlowIoType() has already thrown on anything not in the enum.
+            throw new Error(`Unknown flow I/O type '${String(field.type)}' on field '${field.name}'`);
     }
     if (field.default !== undefined)
         base = base.prefault(field.default); // was .default()
