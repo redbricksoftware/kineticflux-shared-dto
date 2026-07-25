@@ -33,6 +33,14 @@ describe('inferJsonShape', () => {
     expect(items?.children?.primary?.optional).toBe(true);
   });
 
+  // A heterogeneous array is the case the object-only denominator got wrong:
+  // `x` occurs in ONE of six elements, so the field picker must not offer
+  // `arr[].x` as a field that is always there.
+  it('marks an element field optional when only some array elements are objects', () => {
+    const shape = inferJsonShape({ arr: [1, 'a', null, { x: 1 }, [2], true] });
+    expect(shape.children?.arr?.items?.children?.x?.optional).toBe(true);
+  });
+
   it('records at most JSON_SHAPE_MAX_EXAMPLES examples per node', () => {
     const shape = inferJsonShape({ vals: ['a', 'b', 'c', 'd', 'e'] });
     expect(shape.children?.vals?.items?.examples.length).toBeLessThanOrEqual(JSON_SHAPE_MAX_EXAMPLES);
@@ -92,6 +100,12 @@ describe('mergeJsonShapes', () => {
     ]);
     expect(merged.children?.a?.optional).toBeUndefined();
     expect(merged.children?.b?.optional).toBe(true);
+  });
+
+  it('marks a child optional when a sibling shape is not an object at all', () => {
+    const merged = mergeJsonShapes([inferJsonShape({ a: 1 }), inferJsonShape(5)]);
+    expect(merged.types).toEqual(['number', 'object']);
+    expect(merged.children?.a?.optional).toBe(true);
   });
 
   it('unions conflicting scalar types', () => {

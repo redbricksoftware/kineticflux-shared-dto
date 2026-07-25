@@ -27,7 +27,13 @@ export type VertexSampleValidation = {
 };
 /** Strict validation for write paths (samples tab, Assist set_field_value). */
 export declare function validateVertexSamples(value: unknown): VertexSampleValidation;
-/** The one resolution rule (spec §3.4). Shared by web and svc — do not fork it. */
+/**
+ * The one resolution rule (spec §3.4). Shared by web and svc — do not fork it.
+ *
+ * The returned wrappers are fresh, but each `data` is the caller's own object
+ * BY REFERENCE (for SYSTEM samples, the manifest's process-wide static). The
+ * result is READ-ONLY — see `EffectiveSample`.
+ */
 export declare function effectiveSamples(nodeData: Record<string, unknown> | undefined, manifest: SampleCapableManifest | undefined): EffectiveSample[];
 /**
  * A sample with no explicit `outputName` belongs to the component's primary

@@ -75,7 +75,13 @@ function toEffectiveSource(source) {
         ? EffectiveSampleSourceENUM.CAPTURED_RUN
         : EffectiveSampleSourceENUM.USER_PASTED;
 }
-/** The one resolution rule (spec §3.4). Shared by web and svc — do not fork it. */
+/**
+ * The one resolution rule (spec §3.4). Shared by web and svc — do not fork it.
+ *
+ * The returned wrappers are fresh, but each `data` is the caller's own object
+ * BY REFERENCE (for SYSTEM samples, the manifest's process-wide static). The
+ * result is READ-ONLY — see `EffectiveSample`.
+ */
 export function effectiveSamples(nodeData, manifest) {
     const systemSamples = (manifest?.sampleOutputs ?? []).map((s) => ({
         label: s.label,

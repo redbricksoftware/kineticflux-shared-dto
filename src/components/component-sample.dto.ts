@@ -58,11 +58,21 @@ export interface VertexOutputSampleDTO {
   capturedAt?: string;
 }
 
-/** A sample after component/vertex resolution (see `effectiveSamples`). */
+/**
+ * A sample after component/vertex resolution (see `effectiveSamples`).
+ *
+ * READ-ONLY. `effectiveSamples` builds a fresh wrapper object but passes
+ * `data` through BY REFERENCE — for a SYSTEM-sourced sample that reference is
+ * the component manifest's literal, which in svc is a process-wide static
+ * shared across every request and every org. Mutating `data` (or anything
+ * under it) would corrupt the manifest for the whole process. Clone before
+ * editing; the samples editor writes a new `VertexOutputSampleDTO` instead.
+ */
 export interface EffectiveSample {
   label: string;
   description?: string;
   outputName?: string;
+  /** Shared reference — never mutate. See the interface doc. */
   data: unknown;
   source: EffectiveSampleSourceENUM;
   capturedFromRunId?: string;

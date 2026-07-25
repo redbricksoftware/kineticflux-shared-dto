@@ -5,6 +5,15 @@
  * tab) and by svc (Assist `get_sample_payload`). NEVER throws — hostile or
  * pathological JSON degrades to a truncated shape with `truncated: true`.
  *
+ * INPUT CONTRACT: `data` is JSON-derived — acyclic, and not shared with a
+ * live object graph. Both hold for every real caller (parsed vertex samples,
+ * manifest literals, run payloads). A cyclic graph would recurse until
+ * JSON_SHAPE_MAX_DEPTH and then stop, so it terminates, but the depth cap is
+ * a backstop and not a cycle detector.
+ *
+ * OUTPUT CONTRACT: shape trees are SHARED, not cloned — see `JsonShapeNode`.
+ * Treat every returned tree as read-only.
+ *
  * Spec: docs/superpowers/specs/2026-07-25-component-settings-icon-and-sample-data-design.md §3.5
  */
 export const JSON_SHAPE_MAX_DEPTH = 8;
@@ -127,13 +136,18 @@ export function mergeJsonShapes(shapes) {
     if (optional)
         merged.optional = true;
     if (childKeys.size > 0) {
-        // Only shapes that describe an object can contribute (or withhold) a key.
+        // Only shapes that describe an object can CONTRIBUTE a key...
         const objectShapes = shapes.filter((s) => s.types.includes('object'));
         const children = emptyShapeMap();
         for (const key of childKeys) {
             const present = objectShapes.filter((s) => s.children?.[key] !== undefined);
+            // ...but EVERY merged shape counts toward whether the key is always
+            // there. Narrowing the denominator to the object shapes would report
+            // `x` as guaranteed in `[1, 'a', {x: 1}]` — one object shape, one
+            // occurrence — and the field picker would offer `arr[].x` as a field
+            // that always resolves.
             const child = mergeJsonShapes(present.map((s) => s.children[key]));
-            if (present.length < objectShapes.length)
+            if (present.length < shapes.length)
                 child.optional = true;
             children[key] = child;
         }
