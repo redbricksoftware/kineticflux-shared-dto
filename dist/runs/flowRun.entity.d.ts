@@ -23,6 +23,7 @@ export declare class FlowRun {
     flowVersionNumber?: number;
     rerunOptions?: RerunOptionsDTO;
     chainCount?: number;
+    hasDiagnosis?: boolean;
     triggerId: string | null;
     trigger: Relation<Trigger> | null;
     status: RunStatusENUM;

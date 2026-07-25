@@ -2,6 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsBoolean,
   IsEmail,
+  IsIn,
   IsObject,
   IsOptional,
   IsString,
@@ -175,6 +176,14 @@ export class Flow {
   @ApiProperty({ description: 'Whether the flow may be triggered', example: true, type: Boolean })
   @Column({ type: 'boolean', default: true })
   isActive!: boolean;
+
+  @ApiProperty({ description: 'When true, a failed/timed-out run triggers an automatic Assist diagnosis (flux-credit billed, cooldown + same-error limited). Off by default.', example: false })
+  @Column({ type: 'boolean', default: false })
+  autoDiagnoseEnabled!: boolean;
+
+  @ApiProperty({ description: 'Minimum hours between automatic diagnoses for this flow. Allowed: 1, 6, 24.', example: 1 })
+  @Column({ type: 'int', default: 1 })
+  autoDiagnoseCooldownHours!: number;
 
   @ApiProperty({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String, nullable: true })
   @Column({ type: 'text', nullable: true })
@@ -436,6 +445,16 @@ export class UpdateFlowDTO {
   @IsBoolean()
   @IsOptional()
   isActive?: boolean;
+
+  @ApiPropertyOptional({ description: 'Enable automatic Assist diagnosis of failed runs (flux-credit billed).' })
+  @IsBoolean()
+  @IsOptional()
+  autoDiagnoseEnabled?: boolean;
+
+  @ApiPropertyOptional({ description: 'Cooldown between automatic diagnoses, in hours.', enum: [1, 6, 24] })
+  @IsIn([1, 6, 24])
+  @IsOptional()
+  autoDiagnoseCooldownHours?: number;
 
   // Three-state field: absent = leave alone, null = clear, string = set.
   @ApiPropertyOptional({

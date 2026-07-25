@@ -57,6 +57,8 @@ export declare class Flow {
     organization: Relation<Organization>;
     name: string;
     isActive: boolean;
+    autoDiagnoseEnabled: boolean;
+    autoDiagnoseCooldownHours: number;
     description: string | null;
     icon: string | null;
     gradient: string | null;
@@ -106,6 +108,8 @@ export declare class UpdateFlowDTO {
     gradient?: string;
     data?: FlowGraph;
     isActive?: boolean;
+    autoDiagnoseEnabled?: boolean;
+    autoDiagnoseCooldownHours?: number;
     flowFailureContact?: string | null;
 }
 export declare class FlowRowDTO {

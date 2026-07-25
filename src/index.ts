@@ -37,3 +37,4 @@ export * from './tiers/index.js';
 export * from './mcp-server/index.js';
 export * from './oauth/index.js';
 export * from './flow-todos/index.js';
+export * from './flow-diagnosis/index.js';

@@ -9,6 +9,7 @@ export * from '../../alerts/alert.enum.js';
 export * from './componentCategory.enum.js';
 export * from './componentKind.enum.js';
 export * from '../../component-ai-metadata/component-ai-metadata-source.enum.js';
+export * from './flowDiagnosis.enum.js';
 export * from './flowRun.enum.js';
 export * from './flowRunVertexResult.enum.js';
 export * from './inputType.enum.js';

@@ -133,6 +133,11 @@ export class FlowRun {
   @ApiPropertyOptional({ description: 'Total runs in this chain (1 = no chain) — populated ONLY by the list read path.', type: Number })
   chainCount?: number;
 
+  // AUTODIAG task 1: NOT a persisted column — same WEB-ARCH-003 pattern as
+  // chainCount above. Populated ONLY by the list read path.
+  @ApiPropertyOptional({ description: 'True when a diagnosis exists for this run. NOT persisted — populated ONLY by the list read path.', type: Boolean })
+  hasDiagnosis?: boolean;
+
   @ApiPropertyOptional({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
   triggerId!: string | null;

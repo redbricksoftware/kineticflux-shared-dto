@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsEmail, IsObject, IsOptional, IsString, IsUUID, MaxLength, Validate, ValidateIf, ValidatorConstraint, } from 'class-validator';
+import { IsBoolean, IsEmail, IsIn, IsObject, IsOptional, IsString, IsUUID, MaxLength, Validate, ValidateIf, ValidatorConstraint, } from 'class-validator';
 import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 import { Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
@@ -119,6 +119,8 @@ let Flow = class Flow {
     organization;
     name;
     isActive;
+    autoDiagnoseEnabled;
+    autoDiagnoseCooldownHours;
     description;
     icon;
     gradient;
@@ -199,6 +201,16 @@ __decorate([
     Column({ type: 'boolean', default: true }),
     __metadata("design:type", Boolean)
 ], Flow.prototype, "isActive", void 0);
+__decorate([
+    ApiProperty({ description: 'When true, a failed/timed-out run triggers an automatic Assist diagnosis (flux-credit billed, cooldown + same-error limited). Off by default.', example: false }),
+    Column({ type: 'boolean', default: false }),
+    __metadata("design:type", Boolean)
+], Flow.prototype, "autoDiagnoseEnabled", void 0);
+__decorate([
+    ApiProperty({ description: 'Minimum hours between automatic diagnoses for this flow. Allowed: 1, 6, 24.', example: 1 }),
+    Column({ type: 'int', default: 1 }),
+    __metadata("design:type", Number)
+], Flow.prototype, "autoDiagnoseCooldownHours", void 0);
 __decorate([
     ApiProperty({ description: 'Optional flow description', example: 'Routes new leads from form intake to CRM and Slack.', type: String, nullable: true }),
     Column({ type: 'text', nullable: true }),
@@ -424,6 +436,8 @@ export class UpdateFlowDTO {
     gradient;
     data;
     isActive;
+    autoDiagnoseEnabled;
+    autoDiagnoseCooldownHours;
     // Three-state field: absent = leave alone, null = clear, string = set.
     flowFailureContact;
 }
@@ -479,6 +493,18 @@ __decorate([
     IsOptional(),
     __metadata("design:type", Boolean)
 ], UpdateFlowDTO.prototype, "isActive", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Enable automatic Assist diagnosis of failed runs (flux-credit billed).' }),
+    IsBoolean(),
+    IsOptional(),
+    __metadata("design:type", Boolean)
+], UpdateFlowDTO.prototype, "autoDiagnoseEnabled", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Cooldown between automatic diagnoses, in hours.', enum: [1, 6, 24] }),
+    IsIn([1, 6, 24]),
+    IsOptional(),
+    __metadata("design:type", Number)
+], UpdateFlowDTO.prototype, "autoDiagnoseCooldownHours", void 0);
 __decorate([
     ApiPropertyOptional({
         description: 'Optional per-flow failure recipient; pass null to clear, omit to leave unchanged.',
