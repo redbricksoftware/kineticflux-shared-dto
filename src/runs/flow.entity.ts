@@ -17,6 +17,12 @@ import {
 import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 import {
+  MAX_VERTEX_SAMPLES,
+  MAX_VERTEX_SAMPLE_BYTES,
+  VERTEX_SAMPLE_OUTPUTS_KEY,
+  VertexSampleSourceENUM,
+} from '../components/component-sample.dto.js';
+import {
   Column,
   Entity,
   Index,
@@ -81,6 +87,34 @@ export interface FlowGraph {
 // stays under node/edge counts but smuggles a huge payload in one node.
 export const GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES = 256 * 1024;
 
+/**
+ * Structural + cap check for a node's reserved `__sampleOutputs` array.
+ * Defense against non-UI writers (Assist, API clients) — the web editor
+ * enforces the same limits at edit time. Returns false on any violation.
+ */
+function vertexSamplesAreValid(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (!Array.isArray(value)) return false;
+  if (value.length > MAX_VERTEX_SAMPLES) return false;
+  const allowedSources = new Set<string>(Object.values(VertexSampleSourceENUM));
+  for (const entry of value) {
+    if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) return false;
+    const e = entry as { label?: unknown; source?: unknown; outputName?: unknown };
+    if (typeof e.label !== 'string' || e.label.length === 0) return false;
+    if (typeof e.source !== 'string' || !allowedSources.has(e.source)) return false;
+    if (e.outputName !== undefined && typeof e.outputName !== 'string') return false;
+    let serialized: string;
+    try {
+      serialized = JSON.stringify(entry);
+    } catch {
+      return false;
+    }
+    if (typeof serialized !== 'string') return false;
+    if (Buffer.byteLength(serialized, 'utf8') > MAX_VERTEX_SAMPLE_BYTES) return false;
+  }
+  return true;
+}
+
 @ValidatorConstraint({ name: 'IsBoundedFlowGraph', async: false })
 class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
   validate(value: unknown): boolean {
@@ -106,6 +140,8 @@ class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
           }
           if (typeof serialized !== 'string') return false;
           if (Buffer.byteLength(serialized, 'utf8') > GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES) return false;
+          const samples = (data as Record<string, unknown>)[VERTEX_SAMPLE_OUTPUTS_KEY];
+          if (!vertexSamplesAreValid(samples)) return false;
         }
       }
     }
@@ -136,7 +172,7 @@ class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
     return true;
   }
   defaultMessage(): string {
-    return `data must be { nodes?: array (<= ${GRAPH_PAYLOAD_MAX_NODES}, each with a string id and <= ${GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES}-byte data), edges?: array (<= ${GRAPH_PAYLOAD_MAX_EDGES}, each edge must have non-empty id/source/target referencing node ids) }`;
+    return `data must be { nodes?: array (<= ${GRAPH_PAYLOAD_MAX_NODES}, each with a string id, <= ${GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES}-byte data, and at most ${MAX_VERTEX_SAMPLES} well-formed ${VERTEX_SAMPLE_OUTPUTS_KEY} entries of <= ${MAX_VERTEX_SAMPLE_BYTES} bytes each), edges?: array (<= ${GRAPH_PAYLOAD_MAX_EDGES}, each edge must have non-empty id/source/target referencing node ids) }`;
   }
 }
 

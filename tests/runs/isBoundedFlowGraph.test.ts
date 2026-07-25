@@ -186,3 +186,59 @@ describe('IsBoundedFlowGraph node/edge count caps (DTO-TEST-017)', () => {
   // be driven through this DTO-level harness. The BigInt case above already
   // exercises the same try/catch branch.
 });
+
+describe('IsBoundedFlowGraph — vertex sample caps', () => {
+  const sample = (label: string, payloadBytes: number) => ({
+    label,
+    data: { blob: 'x'.repeat(payloadBytes) },
+    source: 'USER_PASTED',
+  });
+
+  it('accepts a node carrying 10 in-cap samples', async () => {
+    const data = {
+      nodes: [{
+        id: 'n1',
+        data: { __sampleOutputs: Array.from({ length: 10 }, (_, i) => sample(`s${i}`, 1000)) },
+      }],
+      edges: [],
+    };
+    expect(await violations({ name: 'Flow', data })).toEqual([]);
+  });
+
+  it('rejects more than 10 samples on one node', async () => {
+    const data = {
+      nodes: [{
+        id: 'n1',
+        data: { __sampleOutputs: Array.from({ length: 11 }, (_, i) => sample(`s${i}`, 10)) },
+      }],
+      edges: [],
+    };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects a single sample over 16 KB', async () => {
+    const data = {
+      nodes: [{ id: 'n1', data: { __sampleOutputs: [sample('big', 17 * 1024)] } }],
+      edges: [],
+    };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects a non-array __sampleOutputs', async () => {
+    const data = { nodes: [{ id: 'n1', data: { __sampleOutputs: { label: 'x' } } }], edges: [] };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+  });
+
+  it('rejects a sample missing a label or with an unknown source', async () => {
+    const noLabel = { nodes: [{ id: 'n1', data: { __sampleOutputs: [{ data: {}, source: 'USER_PASTED' }] } }], edges: [] };
+    expect((await violations({ name: 'Flow', data: noLabel })).length).toBeGreaterThan(0);
+
+    const badSource = { nodes: [{ id: 'n1', data: { __sampleOutputs: [{ label: 'a', data: {}, source: 'NOPE' }] } }], edges: [] };
+    expect((await violations({ name: 'Flow', data: badSource })).length).toBeGreaterThan(0);
+  });
+});

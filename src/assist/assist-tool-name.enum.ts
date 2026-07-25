@@ -6,6 +6,7 @@ export enum AssistToolNameENUM {
   LIST_COMPATIBLE_OUTPUTS = 'list_compatible_outputs',
   GET_VERTEX_HANDLES = 'get_vertex_handles',
   GET_TEMPLATE_INSTRUCTIONS = 'get_template_instructions',
+  GET_SAMPLE_PAYLOAD = 'get_sample_payload',
   ADD_NODE = 'add_node',
   ADD_EDGE = 'add_edge',
   REMOVE_NODE = 'remove_node',
