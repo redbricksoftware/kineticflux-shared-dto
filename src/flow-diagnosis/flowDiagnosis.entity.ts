@@ -69,7 +69,7 @@ export class FlowDiagnosis {
   @Column({ type: 'text' })
   errorSignature!: string;
 
-  @ApiProperty({ description: 'Diagnosis lifecycle status', enum: FlowDiagnosisStatusENUM, example: FlowDiagnosisStatusENUM.PENDING })
+  @ApiProperty({ description: 'Diagnosis lifecycle status', enum: FlowDiagnosisStatusENUM, enumName: 'FlowDiagnosisStatusENUM', example: FlowDiagnosisStatusENUM.PENDING })
   @Column({ type: 'enum', enum: FlowDiagnosisStatusENUM, enumName: 'flow_diagnosis_status_enum', default: FlowDiagnosisStatusENUM.PENDING })
   status!: FlowDiagnosisStatusENUM;
 

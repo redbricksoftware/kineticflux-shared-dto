@@ -95,7 +95,7 @@ __decorate([
     __metadata("design:type", String)
 ], FlowDiagnosis.prototype, "errorSignature", void 0);
 __decorate([
-    ApiProperty({ description: 'Diagnosis lifecycle status', enum: FlowDiagnosisStatusENUM, example: FlowDiagnosisStatusENUM.PENDING }),
+    ApiProperty({ description: 'Diagnosis lifecycle status', enum: FlowDiagnosisStatusENUM, enumName: 'FlowDiagnosisStatusENUM', example: FlowDiagnosisStatusENUM.PENDING }),
     Column({ type: 'enum', enum: FlowDiagnosisStatusENUM, enumName: 'flow_diagnosis_status_enum', default: FlowDiagnosisStatusENUM.PENDING }),
     __metadata("design:type", String)
 ], FlowDiagnosis.prototype, "status", void 0);
