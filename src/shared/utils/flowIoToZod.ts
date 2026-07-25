@@ -25,6 +25,20 @@ const FLOW_IO_TYPE_ALIASES: Readonly<Record<string, FlowIoTypeENUM>> = Object.fr
 );
 
 /**
+ * Never-throwing string projection of a raw flow I/O `type` value, safe to embed
+ * in an error message (FLOWIO-TYPES). `String(x)` throws TypeError when `x` is an
+ * object whose `toString`/`valueOf` are both non-callable (e.g. `{toString:1,
+ * valueOf:2}`) — this can't, since it never invokes either. Strings pass through
+ * unchanged (callers own truncation); everything else goes through
+ * `Object.prototype.toString`, which cannot throw regardless of the value's own
+ * properties or prototype (kept uniform even for cases like Symbol, where
+ * `String()` itself would not have thrown).
+ */
+export function safeFlowIoTypeString(type: unknown): string {
+  return typeof type === 'string' ? type : Object.prototype.toString.call(type);
+}
+
+/**
  * Single source of truth for the flow I/O type vocabulary (FLOWIO-TYPES).
  * Case-insensitive + alias-tolerant; THROWS on anything it can't map so
  * malformed interfaces fail loudly instead of validating as `z.unknown()`.
@@ -35,7 +49,7 @@ export function normalizeFlowIoType(type: unknown, fieldName?: string): FlowIoTy
     if (hit !== undefined) return hit;
   }
   const suffix = fieldName !== undefined ? ` on field '${fieldName}'` : '';
-  throw new Error(`Unknown flow I/O type '${String(type)}'${suffix}`);
+  throw new Error(`Unknown flow I/O type '${safeFlowIoTypeString(type)}'${suffix}`);
 }
 
 /** Map one FlowIoField to a coercive Zod schema (single source of truth for runner + svc). */

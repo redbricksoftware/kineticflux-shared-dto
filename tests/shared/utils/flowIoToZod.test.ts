@@ -1,4 +1,4 @@
-import { flowIoFieldToZod, flowInterfaceInputsToZod, normalizeFlowIoType } from '../../../src/shared/utils/flowIoToZod.js';
+import { flowIoFieldToZod, flowInterfaceInputsToZod, normalizeFlowIoType, safeFlowIoTypeString } from '../../../src/shared/utils/flowIoToZod.js';
 import { FlowIoTypeENUM } from '../../../src/shared/enums/flowIo.enum.js';
 
 const f = (p: Record<string, unknown>) => ({ name: 'x', type: FlowIoTypeENUM.STRING, required: true, ...p }) as never;
@@ -171,6 +171,93 @@ describe('normalizeFlowIoType', () => {
     expect(() => normalizeFlowIoType('__proto__')).toThrow(/Unknown flow I\/O type/);
     expect(() => normalizeFlowIoType('constructor')).toThrow(/Unknown flow I\/O type/);
     expect(() => normalizeFlowIoType('toString')).toThrow(/Unknown flow I\/O type/);
+  });
+
+  // --- FLOWIO-TYPES 422->500 regression: String(x) throws TypeError when x is an
+  // object whose toString/valueOf are both non-callable. normalizeFlowIoType's
+  // throw-message template must never let that TypeError escape in place of the
+  // documented loud-fail Error.
+  it('throws a normal Error (not TypeError) for an object with non-callable toString/valueOf', () => {
+    let caught: unknown;
+    try {
+      normalizeFlowIoType({ toString: 1, valueOf: 2 });
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(Error);
+    expect(caught).not.toBeInstanceOf(TypeError);
+    expect((caught as Error).message).toMatch(/Unknown flow I\/O type '\[object Object\]'/);
+  });
+
+  it('throws a normal Error for an object whose toString is a non-callable object', () => {
+    let caught: unknown;
+    try {
+      normalizeFlowIoType({ toString: {} });
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(Error);
+    expect(caught).not.toBeInstanceOf(TypeError);
+    expect((caught as Error).message).toMatch(/Unknown flow I\/O type '\[object Object\]'/);
+  });
+
+  it('throws a normal Error for a null-prototype object (no inherited toString/valueOf at all)', () => {
+    let caught: unknown;
+    try {
+      normalizeFlowIoType(Object.create(null));
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(Error);
+    expect(caught).not.toBeInstanceOf(TypeError);
+    expect((caught as Error).message).toMatch(/Unknown flow I\/O type '\[object Object\]'/);
+  });
+
+  it('throws a normal Error for a Symbol', () => {
+    let caught: unknown;
+    try {
+      normalizeFlowIoType(Symbol('x'));
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(Error);
+    expect(caught).not.toBeInstanceOf(TypeError);
+    expect((caught as Error).message).toMatch(/Unknown flow I\/O type/);
+  });
+});
+
+describe('safeFlowIoTypeString', () => {
+  it('returns a string type unchanged (caller handles truncation)', () => {
+    expect(safeFlowIoTypeString('banana')).toBe('banana');
+    expect(safeFlowIoTypeString('')).toBe('');
+  });
+
+  it('never throws for an object with non-callable toString/valueOf', () => {
+    expect(() => safeFlowIoTypeString({ toString: 1, valueOf: 2 })).not.toThrow();
+    expect(safeFlowIoTypeString({ toString: 1, valueOf: 2 })).toBe('[object Object]');
+  });
+
+  it('never throws for an object whose toString is a non-callable object', () => {
+    expect(safeFlowIoTypeString({ toString: {} })).toBe('[object Object]');
+  });
+
+  it('never throws for a null-prototype object', () => {
+    expect(safeFlowIoTypeString(Object.create(null))).toBe('[object Object]');
+  });
+
+  it('is uniform for a Symbol even though String(Symbol()) itself would not throw', () => {
+    expect(safeFlowIoTypeString(Symbol('x'))).toBe('[object Symbol]');
+  });
+
+  it('is uniform for other non-string primitives via Object.prototype.toString', () => {
+    expect(safeFlowIoTypeString(42)).toBe('[object Number]');
+    expect(safeFlowIoTypeString(true)).toBe('[object Boolean]');
+    expect(safeFlowIoTypeString(undefined)).toBe('[object Undefined]');
+    expect(safeFlowIoTypeString(null)).toBe('[object Null]');
+  });
+
+  it('never throws for an array', () => {
+    expect(safeFlowIoTypeString([1, 2])).toBe('[object Array]');
   });
 });
 
