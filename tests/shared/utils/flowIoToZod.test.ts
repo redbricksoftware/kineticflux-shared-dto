@@ -164,6 +164,14 @@ describe('normalizeFlowIoType', () => {
     expect(() => normalizeFlowIoType(42)).toThrow(/Unknown flow I\/O type/);
     expect(() => normalizeFlowIoType('banana', 'associateOid')).toThrow(/associateOid/);
   });
+  it('throws on prototype-chain keys — no proto pollution', () => {
+    // A plain-object lookup would resolve '__proto__' to Object.prototype and
+    // 'constructor' to the Object constructor (both truthy non-enum values),
+    // silently bypassing the loud-fail contract. The null-proto table rejects them.
+    expect(() => normalizeFlowIoType('__proto__')).toThrow(/Unknown flow I\/O type/);
+    expect(() => normalizeFlowIoType('constructor')).toThrow(/Unknown flow I\/O type/);
+    expect(() => normalizeFlowIoType('toString')).toThrow(/Unknown flow I\/O type/);
+  });
 });
 
 describe('flowIoFieldToZod — normalization + loud fail (FLOWIO-TYPES)', () => {
@@ -179,6 +187,10 @@ describe('flowIoFieldToZod — normalization + loud fail (FLOWIO-TYPES)', () => 
   });
   it('throws on unknown type instead of degrading to z.unknown()', () => {
     expect(() => flowIoFieldToZod(f({ type: 'banana' as never }))).toThrow(/Unknown flow I\/O type/);
+  });
+  it('throws on prototype-chain type keys instead of returning a prototype member', () => {
+    expect(() => flowIoFieldToZod(f({ type: '__proto__' as never }))).toThrow(/Unknown flow I\/O type/);
+    expect(() => flowIoFieldToZod(f({ type: 'constructor' as never }))).toThrow(/Unknown flow I\/O type/);
   });
   it('flowInterfaceInputsToZod propagates the throw', () => {
     expect(() => flowInterfaceInputsToZod([f({ type: 'banana' as never })])).toThrow(/Unknown flow I\/O type/);
