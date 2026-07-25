@@ -1,6 +1,6 @@
 // shared-dto/src/components/data-mapper/field-mapping.dto.ts
 
-import { IsArray, IsString, Matches } from 'class-validator';
+import { IsArray, IsString, Matches, MaxLength } from 'class-validator';
 import type { TransformStepDTO } from './transform-step.dto.js';
 
 /**
@@ -21,14 +21,24 @@ import type { TransformStepDTO } from './transform-step.dto.js';
  * runner against the op's expected args at save and run time.
  *
  * Spec §7
+ *
+ * RUN-SEC-017 (shared-dto half): bracketed indices are bounded to ≤6 digits
+ * (max 999999) so a saved path like '$.x[2000000000]' is rejected at the DTO
+ * edge — a 10-digit index would otherwise grow an array to ~16GB and OOM a
+ * shared worker (jsonPathWrite in the runner's data-mapper). This is
+ * defense-in-depth, not the functional fix: the runner already hard-caps
+ * array growth at write time (MAX_ARRAY_INDEX=10_000,
+ * src/components/data-mapper/jsonPath.ts). The 6-digit bound is deliberately
+ * generous headroom above that runtime cap so no legitimate saved mapping is
+ * ever rejected here that the runner would still accept.
  */
 
 // Reject paths whose dotted key segments are __proto__ / constructor / prototype.
-// Bracketed indices ([0], [42]) are always safe.
+// Bracketed indices ([0]..[999999]) are bounded to ≤6 digits (RUN-SEC-017).
 export const PATH_REGEX =
-  /^\$(\.(?!__proto__\b|constructor\b|prototype\b)[A-Za-z_$][A-Za-z0-9_$]*|\[\d+\])*$/;
+  /^\$(\.(?!__proto__\b|constructor\b|prototype\b)[A-Za-z_$][A-Za-z0-9_$]*|\[\d{1,6}\])*$/;
 export const PATH_REGEX_MESSAGE =
-  "must be a valid JSONPath like '$' or '$.foo.bar[0]'; segments '__proto__', 'constructor', 'prototype' are forbidden";
+  "must be a valid JSONPath like '$' or '$.foo.bar[0]'; array indices must be ≤ 6 digits; segments '__proto__', 'constructor', 'prototype' are forbidden";
 
 export class FieldMappingDTO {
   /** Stable client-generated id used by the canvas to anchor the line. */
@@ -44,7 +54,11 @@ export class FieldMappingDTO {
   @Matches(PATH_REGEX, { message: `sourcePath ${PATH_REGEX_MESSAGE}` })
   sourcePath!: string;
 
+  // MaxLength(256) mirrors the sibling DynamicFieldDTO.scope bound (also
+  // PATH_REGEX-validated) — belt-and-suspenders against a pathological giant
+  // path string reaching jsonPathWrite (RUN-SEC-017).
   @IsString()
+  @MaxLength(256)
   @Matches(PATH_REGEX, { message: `targetPath ${PATH_REGEX_MESSAGE}` })
   targetPath!: string;
 

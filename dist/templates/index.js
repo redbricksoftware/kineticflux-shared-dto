@@ -3,6 +3,7 @@ export * from './communityTemplate.dto.js';
 export * from './graphPayload.dto.js';
 export * from './template.entity.js';
 export * from './templateError.dto.js';
+export * from './templateFieldClassification.js';
 export * from './templateInstall.entity.js';
 export * from './templateRating.entity.js';
 export * from './templateReport.entity.js';

@@ -111,6 +111,60 @@ describe('FieldMappingDTO path validation', () => {
 });
 
 // ---------------------------------------------------------------------------
+// RUN-SEC-017 (shared-dto half) — bounded array-index digits + targetPath
+// @MaxLength, mirroring the runner's jsonPathWrite MAX_ARRAY_INDEX=10_000 cap
+// so the DTO edge rejects the same absurd-index shape the runtime cap guards.
+// ---------------------------------------------------------------------------
+describe('FieldMappingDTO PATH_REGEX array-index bound (RUN-SEC-017)', () => {
+  it.each([
+    '$.items[0]',
+    '$.items[1]',
+    '$.items[9999]',
+    '$.items[10000]', // exactly the runner's MAX_ARRAY_INDEX — must stay valid
+    '$.items[999999]', // 6 digits — still within the DTO bound
+  ])('accepts a targetPath with a bounded array index: %s', (targetPath) => {
+    const errs = validateSync(asDto({ targetPath }));
+    expect(errs).toHaveLength(0);
+  });
+
+  it.each([
+    '$.items[1000000]', // 7 digits — over the bound
+    '$.x[2000000000]', // the exact OOM shape from the finding (~16GB alloc)
+    '$.x[99999999999999]',
+  ])('rejects a targetPath with an absurd array index: %s', (targetPath) => {
+    const errs = validateSync(asDto({ targetPath }));
+    expect(errs.length).toBeGreaterThan(0);
+    expect(JSON.stringify(errs)).toMatch(/targetPath/);
+  });
+
+  it('rejects an absurd array index in sourcePath too (shared PATH_REGEX)', () => {
+    const errs = validateSync(asDto({ sourcePath: '$.x[2000000000]' }));
+    expect(errs.length).toBeGreaterThan(0);
+  });
+
+  it('rejects an absurd array index in scope too (shared PATH_REGEX)', () => {
+    const errs = validateSync(asDto({ scope: '$.x[2000000000]', sourcePath: '$.x', targetPath: '$.y' }));
+    expect(errs.length).toBeGreaterThan(0);
+  });
+
+  it('accepts a targetPath at exactly the 256-char MaxLength boundary', () => {
+    // 256 chars total: '$' (1) + 126 '.a' segments (252) + one '.ab' segment (3) = 256.
+    const targetPath = '$' + '.a'.repeat(126) + '.ab';
+    expect(targetPath).toHaveLength(256);
+    const errs = validateSync(asDto({ targetPath }));
+    expect(errs).toHaveLength(0);
+  });
+
+  it('rejects a targetPath over the 256-char MaxLength boundary', () => {
+    const targetPath = '$' + '.a'.repeat(128); // 1 + 128*2 = 257 chars
+    expect(targetPath).toHaveLength(257);
+    const errs = validateSync(asDto({ targetPath }));
+    expect(errs.length).toBeGreaterThan(0);
+    expect(errs.some((e) => e.property === 'targetPath')).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // DynamicFieldDTO.scope — prototype-pollution guard (M6)
 // ---------------------------------------------------------------------------
 
