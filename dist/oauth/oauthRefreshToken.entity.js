@@ -35,6 +35,16 @@ let OAuthRefreshToken = class OAuthRefreshToken {
     resource;
     expiresAt;
     rotatedFromSha256;
+    /**
+     * When this refresh token was consumed (single-use rotation). NULL while the
+     * token is live; set to now() by the rotation CAS. Consumed rows are RETAINED
+     * as tombstones (not deleted) until their natural `expiresAt`, so a replay of
+     * a token that was already rotated any number of generations ago is still
+     * detectable as reuse — closing the multi-generation evasion in SVC-SEC-112.
+     * The `consumedAt IS NULL` predicate is the single-use guard on rotation and
+     * the liveness filter on `peekRefreshRow`.
+     */
+    consumedAt;
     createdAt;
 };
 __decorate([
@@ -141,6 +151,12 @@ __decorate([
     ApiHideProperty(),
     __metadata("design:type", Object)
 ], OAuthRefreshToken.prototype, "rotatedFromSha256", void 0);
+__decorate([
+    Column({ type: 'timestamptz', nullable: true }),
+    Exclude({ toPlainOnly: true }),
+    ApiHideProperty(),
+    __metadata("design:type", Object)
+], OAuthRefreshToken.prototype, "consumedAt", void 0);
 __decorate([
     ApiProperty({
         description: 'When this refresh token was minted.',
