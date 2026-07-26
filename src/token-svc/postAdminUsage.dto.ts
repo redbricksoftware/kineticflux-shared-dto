@@ -22,7 +22,8 @@ export class PostAdminUsageDTO extends PostUsageDTO {
   @ApiPropertyOptional({
     enum: ProviderSourceENUM,
     description:
-      'Billing source: KF_TIER (charge Flux Credits at the given tier) or BYO (client key — waived, cost still recorded). Admin-only.',
+      'Billing source: KF_TIER (charge Flux Credits at the given tier), BYO (client key — waived, cost still recorded), ' +
+      'or PLATFORM (platform-funded — cost recorded at actual price AND credits consumed). Admin-only.',
   })
   @IsOptional()
   @IsEnum(ProviderSourceENUM)
