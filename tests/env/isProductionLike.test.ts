@@ -1,4 +1,41 @@
-import { isProductionLike } from '../../src/env/isProductionLike.js';
+import { NON_PRODUCTION_NODE_ENVS, isProductionLike } from '../../src/env/isProductionLike.js';
+
+// Exported so consumers (svc's config spec) can assert the two-list
+// maintenance rule mechanically rather than trusting a comment. These tests pin
+// the export's shape and its agreement with the function, so a future edit to
+// either cannot silently desync them.
+describe('NON_PRODUCTION_NODE_ENVS', () => {
+  it('is exactly the two recognized non-production environments', () => {
+    expect([...NON_PRODUCTION_NODE_ENVS].sort()).toEqual(['development', 'test']);
+  });
+
+  it('agrees with isProductionLike for every member and non-member', () => {
+    for (const env of NON_PRODUCTION_NODE_ENVS) {
+      expect(isProductionLike(env)).toBe(false);
+    }
+    for (const env of ['production', 'staging', 'staging2', '', 'prod']) {
+      expect(NON_PRODUCTION_NODE_ENVS.has(env)).toBe(false);
+      expect(isProductionLike(env)).toBe(true);
+    }
+  });
+
+  // ReadonlySet is a compile-time guarantee only — the value is a real Set, so
+  // this asserts the TYPE forbids mutation. (Do not name the suppression
+  // directive in prose: TypeScript honors it from ANY comment line, so writing
+  // it out here would arm a second, spurious one.)
+  it('is typed ReadonlySet — mutation does not type-check', () => {
+    // Deliberately never invoked: calling it would poison the module-level set
+    // for every other test in the run. Declaring it is enough — the directive
+    // below is the assertion, and it fails the typecheck:test gate if the
+    // annotation is ever widened back to Set.
+    const mutate = () => {
+      // @ts-expect-error ReadonlySet has no .add — do not widen this back to Set.
+      NON_PRODUCTION_NODE_ENVS.add('staging2');
+    };
+    expect(mutate).toBeInstanceOf(Function);
+    expect(NON_PRODUCTION_NODE_ENVS.has('staging2')).toBe(false);
+  });
+});
 
 describe('isProductionLike', () => {
   it('treats production and staging as production-like, dev as not', () => {

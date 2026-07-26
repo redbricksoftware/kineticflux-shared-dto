@@ -27,7 +27,15 @@
 //
 // Adding 'staging2' here does not give you a staging2 environment. It gives you
 // a split brain.
-const NON_PRODUCTION_NODE_ENVS = new Set(['development', 'test']);
+//
+// EXPORTED so consumers can pin that maintenance rule mechanically instead of
+// trusting this comment: svc's config spec can assert every member here is also
+// in its RECOGNIZED_NODE_ENVS — the direction with no boot refusal to signal a
+// miss. Typed ReadonlySet so callers cannot .add() to the live security
+// predicate through the public type. That is a COMPILE-time guarantee only: the
+// value is a real Set and Object.freeze would not help (freeze does not close a
+// Set's internal slots). Do not widen the annotation back to Set.
+export const NON_PRODUCTION_NODE_ENVS: ReadonlySet<string> = new Set(['development', 'test']);
 
 /**
  * Returns true when the environment must be treated as production-like.

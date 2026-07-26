@@ -54,18 +54,22 @@ export interface LlmUsageWireDTO {
   characterCount?: number;
   /**
    * Billing source stamped by the runner from the actual-served candidate
-   * (`TierLlmClient.provider`/`.model` after failover) — `'KF_TIER'` or
-   * `'BYO'`. Plain `string` here (not `ProviderSourceENUM`) to keep this
-   * wire type free of the token-svc enum import; svc maps it onto
-   * `PostAdminUsageDTO.providerSource`, defaulting to `'BYO'` when absent.
+   * (`TierLlmClient.provider`/`.model` after failover). On THIS wire the value
+   * is `'KF_TIER'` or absent — nothing else. `TierLlmClient` is the only
+   * producer and hardcodes `'KF_TIER'`; a BYO client omits the field, and svc
+   * defaults an absent value to `'BYO'`.
    *
-   * `ProviderSourceENUM` has a THIRD member, `'PLATFORM'` (platform-funded:
-   * cost recorded at actual price AND flux credits consumed), but it is
-   * out-of-vocabulary for THIS wire and never travels runner→svc. Platform
-   * funding is an svc-side concept: it exists only on svc-originated posts to
-   * token-svc, e.g. flow diagnosis (svc `ed6745ac`). Runner components stamp
-   * `'KF_TIER'` or `'BYO'` and nothing else — auditing runner egress for a
-   * `'PLATFORM'` producer will not find one, by design.
+   * `ProviderSourceENUM.PLATFORM` MUST NOT appear here. Platform-funded usage
+   * is svc-originated (auto-diagnosis posts straight to token-svc and writes no
+   * vertex rows), and unlike the other two members PLATFORM CONSUMES credits at
+   * the provider's actual cost — so a value accepted off this wire would bill an
+   * org for spend its own key already paid for. A kineticflux-funded call that
+   * reaches the runner is by definition tier-routed, so the runner has no
+   * legitimate PLATFORM case.
+   *
+   * Plain `string` here (not `ProviderSourceENUM`) to keep this wire type free
+   * of the token-svc enum import; svc maps it onto
+   * `PostAdminUsageDTO.providerSource`, defaulting to `'BYO'` when absent.
    */
   providerSource?: string;
   /**
