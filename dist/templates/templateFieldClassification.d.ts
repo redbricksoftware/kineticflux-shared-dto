@@ -71,3 +71,23 @@ export interface VertexSampleScrubResult {
 export declare function scrubVertexSamplesForTemplate(value: unknown): VertexSampleScrubResult;
 /** Re-exported so consumers get the key and its handling rule from one import. */
 export { VERTEX_SAMPLE_OUTPUTS_KEY };
+/**
+ * True when a NESTED property key names a credential. Splits on camelCase,
+ * underscore/hyphen, and letter↔digit boundaries, then compares each segment
+ * exactly — so `monkey`, `keywords`, and `apikeyboard` never match.
+ */
+export declare function isSensitiveNestedKey(key: string): boolean;
+/**
+ * True when `value` — an object or array field value — contains a credential
+ * anywhere inside it. A nested leaf is a credential when its KEY names one and
+ * it holds a non-empty string, or when its string VALUE matches
+ * `looksLikeSecretLeaf`.
+ *
+ * The top-level manifest field name is deliberately NOT fed to the key gate:
+ * `tokenLimit`, `secretName`, and friends are ordinary config, and the manifest
+ * input TYPE is already the authoritative gate for real secret fields.
+ *
+ * Cycle-safe; fails CLOSED past {@link MAX_SCAN_DEPTH} so adversarial nesting
+ * cannot smuggle a credential past the check.
+ */
+export declare function containsNestedSecret(value: unknown, looksLikeSecretLeaf: (s: string) => boolean, seen?: WeakSet<object>, depth?: number): boolean;

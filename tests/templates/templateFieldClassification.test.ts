@@ -3,6 +3,8 @@ import { InputTypeENUM } from '../../src/shared/enums/inputType.enum.js';
 import {
   LOCKED_INPUT_TYPES,
   RESERVED_NODE_DATA_KEYS,
+  containsNestedSecret,
+  isSensitiveNestedKey,
   isServerAuthoritativeStrip,
   scrubVertexSamplesForTemplate,
 } from '../../src/templates/templateFieldClassification.js';
@@ -119,3 +121,66 @@ describe('isServerAuthoritativeStrip', () => {
   });
 });
 
+// ── SVC-SEC-172 / WEB-SEC-171: object/array-valued fields hide credentials ────
+describe('isSensitiveNestedKey', () => {
+  it('flags credential-naming keys across naming conventions', () => {
+    for (const k of ['Authorization', 'apiKey', 'api_key', 'API_KEY', 'accessToken', 'clientSecret', 'x-api-key', 'password', 'refresh_token']) {
+      expect(isSensitiveNestedKey(k)).toBe(true);
+    }
+  });
+
+  it('exempts a bare structural `key` column so {key,value} table rows survive', () => {
+    // The left column of every TABLE / header-editor / data-mapper row. Without
+    // this carve-out essentially no table-valued field would survive publish.
+    expect(isSensitiveNestedKey('key')).toBe(false);
+    expect(isSensitiveNestedKey('keys')).toBe(false);
+    expect(isSensitiveNestedKey('Key')).toBe(false);
+  });
+
+  it('does not over-match keys that merely contain a sensitive substring', () => {
+    for (const k of ['monkey', 'keywords', 'donkey', 'apikeyboard', 'name', 'targetPath']) {
+      expect(isSensitiveNestedKey(k)).toBe(false);
+    }
+  });
+});
+
+describe('containsNestedSecret', () => {
+  // Stand-in for each consumer's own (already parity-tested) string predicate.
+  const looksLikeSecretLeaf = (s: string) => /^Bearer\s+\S{8,}$/i.test(s) || /^sk-[A-Za-z0-9-]{20,}$/.test(s);
+
+  it('finds a bearer token inside an http-request `headers` object (the reported leak)', () => {
+    expect(containsNestedSecret({ Authorization: 'Bearer sk-abcdefghijklmnop' }, looksLikeSecretLeaf)).toBe(true);
+  });
+
+  it('finds a credential nested several levels down, and inside arrays', () => {
+    expect(containsNestedSecret({ auth: { headers: [{ Authorization: 'Bearer sk-abcdefghijklmnop' }] } }, looksLikeSecretLeaf)).toBe(true);
+    expect(containsNestedSecret([[{ nested: 'sk-abcdefghijklmnopqrstuv' }]], looksLikeSecretLeaf)).toBe(true);
+  });
+
+  it('catches a credential by KEY name even when the value is too short to look like one', () => {
+    expect(containsNestedSecret({ apiKey: 'short' }, looksLikeSecretLeaf)).toBe(true);
+  });
+
+  it('keeps an ordinary table/data-mapper config clean', () => {
+    expect(containsNestedSecret({ headers: { 'Content-Type': 'application/json' } }, looksLikeSecretLeaf)).toBe(false);
+    expect(containsNestedSecret([{ key: 'Content-Type', value: 'application/json' }], looksLikeSecretLeaf)).toBe(false);
+    expect(containsNestedSecret({ targetPath: 'employee.name', sourcePath: 'worker.legalName' }, looksLikeSecretLeaf)).toBe(false);
+  });
+
+  it('ignores a sensitive key whose value is empty or non-string (unset config, not a credential)', () => {
+    expect(containsNestedSecret({ apiKey: '' }, looksLikeSecretLeaf)).toBe(false);
+    expect(containsNestedSecret({ tokenLimit: 4096 }, looksLikeSecretLeaf)).toBe(false);
+  });
+
+  it('fails CLOSED past the depth cap so adversarial nesting cannot smuggle a credential', () => {
+    let deep: unknown = 'leaf';
+    for (let i = 0; i < 70; i++) deep = { n: deep };
+    expect(containsNestedSecret(deep, looksLikeSecretLeaf)).toBe(true);
+  });
+
+  it('terminates on a cyclic object instead of overflowing the stack', () => {
+    const cyclic: Record<string, unknown> = { name: 'ok' };
+    cyclic.self = cyclic;
+    expect(containsNestedSecret(cyclic, looksLikeSecretLeaf)).toBe(false);
+  });
+});

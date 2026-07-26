@@ -77,3 +77,83 @@ export function scrubVertexSamplesForTemplate(value) {
 }
 /** Re-exported so consumers get the key and its handling rule from one import. */
 export { VERTEX_SAMPLE_OUTPUTS_KEY };
+// ── Nested credential scan (SVC-SEC-172 / WEB-SEC-171) ───────────────────────
+//
+// Component inputs are frequently OBJECT- or ARRAY-valued (InputTypeENUM.DATA,
+// TABLE, DATA_MAPPER_CONFIG, JSON_SCHEMA). The http-request component's
+// `headers` is `Input.data(...)`, so `node.data.headers` is literally
+// `{"Authorization": "Bearer sk-..."}`. A string-only heuristic never looks
+// inside, so the credential shipped cross-org — and the pre-publish review UI
+// echoed the first 80 characters of that JSON back to the author as an
+// innocuous OPTIONAL row.
+//
+// The RECURSION lives here so svc and web cannot drift; each side passes its own
+// already-parity-tested string predicate as `looksLikeSecretLeaf`.
+/** Guards against stack overflow on deeply-nested (or adversarial) config. */
+const MAX_SCAN_DEPTH = 64;
+/**
+ * Structural column names that carry no credential semantics of their own.
+ *
+ * A bare `key` is the left-hand column of the ubiquitous `{key, value}` row
+ * shape used by TABLE inputs, header editors, and data-mapper configs — treating
+ * it as sensitive would strip essentially every table-valued field from every
+ * template. The exemption is exact-whole-key ONLY: `apiKey`, `api_key`,
+ * `secretKey`, and `Authorization` are all still sensitive.
+ */
+const STRUCTURAL_KEY_NAMES = /^keys?$/i;
+/** Key segments that name a credential. Mirrors svc's secret-pattern-detector. */
+const SENSITIVE_KEY_SEGMENTS = new Set(['token', 'secret', 'password', 'authorization', 'bearer', 'credential', 'credentials', 'key']);
+/** Sensitive terms spelled with no internal boundary (`apikey`, `accesstoken`, …). */
+const SENSITIVE_KEY_COMPOUNDS = new Set(['apikey', 'accesstoken', 'apitoken', 'apisecret', 'authtoken', 'clientsecret', 'refreshtoken', 'idtoken']);
+/**
+ * True when a NESTED property key names a credential. Splits on camelCase,
+ * underscore/hyphen, and letter↔digit boundaries, then compares each segment
+ * exactly — so `monkey`, `keywords`, and `apikeyboard` never match.
+ */
+export function isSensitiveNestedKey(key) {
+    if (STRUCTURAL_KEY_NAMES.test(key))
+        return false;
+    const segments = key
+        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
+        .replace(/([a-zA-Z])(\d)/g, '$1_$2')
+        .replace(/(\d)([a-zA-Z])/g, '$1_$2')
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean);
+    return segments.some((seg) => SENSITIVE_KEY_SEGMENTS.has(seg) || SENSITIVE_KEY_COMPOUNDS.has(seg));
+}
+/**
+ * True when `value` — an object or array field value — contains a credential
+ * anywhere inside it. A nested leaf is a credential when its KEY names one and
+ * it holds a non-empty string, or when its string VALUE matches
+ * `looksLikeSecretLeaf`.
+ *
+ * The top-level manifest field name is deliberately NOT fed to the key gate:
+ * `tokenLimit`, `secretName`, and friends are ordinary config, and the manifest
+ * input TYPE is already the authoritative gate for real secret fields.
+ *
+ * Cycle-safe; fails CLOSED past {@link MAX_SCAN_DEPTH} so adversarial nesting
+ * cannot smuggle a credential past the check.
+ */
+export function containsNestedSecret(value, looksLikeSecretLeaf, seen = new WeakSet(), depth = 0) {
+    if (depth > MAX_SCAN_DEPTH)
+        return true;
+    if (typeof value === 'string')
+        return looksLikeSecretLeaf(value);
+    if (value === null || typeof value !== 'object')
+        return false;
+    // A true back-edge is not itself a credential; break the cycle.
+    if (seen.has(value))
+        return false;
+    seen.add(value);
+    if (Array.isArray(value))
+        return value.some((v) => containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1));
+    for (const [k, v] of Object.entries(value)) {
+        if (typeof v === 'string' && v.length > 0 && isSensitiveNestedKey(k))
+            return true;
+        if (containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1))
+            return true;
+    }
+    return false;
+}
