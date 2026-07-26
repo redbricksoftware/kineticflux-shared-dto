@@ -24,6 +24,24 @@ describe('NON_PRODUCTION_NODE_ENVS', () => {
     expect(Object.isFrozen(NON_PRODUCTION_NODE_ENVS)).toBe(true);
   });
 
+  // Compile-time half of the guard, paired with the runtime half below. The
+  // runtime freeze is what actually stops a determined caller; this catches the
+  // honest mistake at the type level and fails typecheck:test if the annotation
+  // is ever widened from `readonly string[]` to `string[]`. (Do not name the
+  // suppression directive in prose — TypeScript honors it from ANY comment
+  // line, so writing it out would arm a second, spurious one.)
+  it('is typed readonly — mutation does not type-check', () => {
+    // Never invoked; declaring it is enough, and calling it would throw anyway.
+    const mutate = () => {
+      // @ts-expect-error readonly string[] has no push — do not widen to string[].
+      NON_PRODUCTION_NODE_ENVS.push('staging2');
+      // @ts-expect-error readonly string[] forbids index assignment.
+      NON_PRODUCTION_NODE_ENVS[0] = 'staging2';
+    };
+    expect(mutate).toBeInstanceOf(Function);
+    expect(NON_PRODUCTION_NODE_ENVS).not.toContain('staging2');
+  });
+
   // THE REGRESSION GUARD. An earlier revision exported the live Set the helper
   // closes over. Object.freeze does not protect a Set (its contents live in
   // internal slots), and a ReadonlySet type is erased at runtime, so a consumer

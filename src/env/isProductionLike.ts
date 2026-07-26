@@ -45,6 +45,13 @@
 // reintroduces removal, from code this time instead of from the environment.
 // Object.freeze on an ARRAY is real, so the exported value cannot be edited and
 // the private Set cannot be reached. Keep this shape.
+//
+// Membership is PINNED downstream: svc's and sse-gateway's config specs assert
+// the exact contents, so changing a member here fails their suites by design.
+// That is the intended friction, not a broken test — it is what forces the
+// three-place edit above to be deliberate. The private Set is only a lookup
+// copy of this frozen source of truth; keep them from drifting by never
+// building it from a second literal.
 export const NON_PRODUCTION_NODE_ENVS: readonly string[] = Object.freeze(['development', 'test']);
 const NON_PRODUCTION_SET = new Set(NON_PRODUCTION_NODE_ENVS);
 

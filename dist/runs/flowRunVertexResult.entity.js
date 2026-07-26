@@ -125,14 +125,21 @@ let FlowRunVertexResult = class FlowRunVertexResult {
      * Billing source of this vertex's usage — `'KF_TIER'` or `'BYO'`
      * (`ProviderSourceENUM`'s string values; plain text column, not FK/enum-typed,
      * mirroring `modelSlug`/`providerSlug`). Null for non-LLM vertices AND for
-     * rows written before this column existed (legacy null rows are treated as
-     * unmasked/BYO by readers — acceptable pre-launch, DB is resettable).
+     * rows written before this column existed.
      * Written verbatim from the runner's wire event alongside (not replacing)
      * `modelSlug`/`providerSlug`, which billing-retry paths keep reading
      * unmasked regardless of this column's value. Read-side consumers mask
      * `modelSlug`/`providerSlug` on org-facing DTOs when this is `'KF_TIER'` —
      * the real served identity is disclosed only via the TIER_MODEL_DISCLOSE
      * -gated served-models endpoint. (SEC-B-01, security review, Flux B Task 21)
+     *
+     * On THIS column null means UNKNOWN, and nothing more. Such rows go unmasked,
+     * but that is reader behavior falling through a `=== 'KF_TIER'` test — it is
+     * NOT an implicit `'BYO'`, and no reader may treat absence as a billing
+     * claim about who paid (D2 ruling). Acceptable pre-launch either way, since
+     * the DB is resettable. Do not confuse this with the WIRE-level default,
+     * where an absent `LlmUsageWireDTO.providerSource` genuinely does become
+     * `'BYO'` on svc's post to token-svc — a different surface, documented there.
      *
      * `ProviderSourceENUM.PLATFORM` is deliberately absent from that mask
      * condition, and its absence is a fact about the writer, not an exemption.
@@ -515,7 +522,8 @@ __decorate([
 ], FlowRunVertexResult.prototype, "providerSlug", void 0);
 __decorate([
     ApiPropertyOptional({
-        description: "Billing source of this vertex's usage: 'KF_TIER' or 'BYO'; null for non-LLM vertices or rows predating this column. PLATFORM never appears here — it is svc-originated and writes no vertex rows.",
+        description: "Billing source of this vertex's usage: 'KF_TIER' or 'BYO'. Null means unknown — a non-LLM vertex or a row predating this column — never an implicit BYO. " +
+            'PLATFORM never appears here — it is svc-originated and writes no vertex rows.',
         example: 'KF_TIER',
         type: String,
         nullable: true,
