@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CreateVertexPayloadDTO } from '../../src/runs/dto/createVertexPayload.dto.js';
+import { CreateVertexPayloadDTO, LOOP_ITERATION_PATH_MAX_LENGTH } from '../../src/runs/dto/createVertexPayload.dto.js';
 
 async function violations(payload: unknown) {
   const dto = plainToInstance(CreateVertexPayloadDTO, payload);
@@ -96,6 +96,20 @@ describe('CreateVertexPayloadDTO', () => {
 
     it('rejects a non-string', async () => {
       const v = await violations({ ...valid, loopIterationPath: 12 });
+      expect(v.length).toBeGreaterThan(0);
+      expect(v[0]?.property).toBe('loopIterationPath');
+    });
+
+    // svc applies the SAME cap to run-events off the Redis stream, which never
+    // reach these decorators. It imports the constant rather than re-typing 256.
+    it('exports the max length as a constant, and the validator uses it', async () => {
+      expect(LOOP_ITERATION_PATH_MAX_LENGTH).toBe(256);
+
+      const atLimit = '1'.repeat(LOOP_ITERATION_PATH_MAX_LENGTH);
+      expect(await violations({ ...valid, loopIterationPath: atLimit })).toEqual([]);
+
+      const overLimit = '1'.repeat(LOOP_ITERATION_PATH_MAX_LENGTH + 1);
+      const v = await violations({ ...valid, loopIterationPath: overLimit });
       expect(v.length).toBeGreaterThan(0);
       expect(v[0]?.property).toBe('loopIterationPath');
     });

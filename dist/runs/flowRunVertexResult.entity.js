@@ -578,17 +578,32 @@ FlowRunVertexResult = __decorate([
     Index(['flowRunId', 'eventSeq']),
     Index(['organizationId', 'createdAt']),
     Index(['componentId', 'status', 'createdAt'])
-    // Note: (flowRunId, vertexId, iterationIndex) has NO unique constraint — this is a plain,
-    // non-unique btree index for lookup performance only. The table is PARTITION BY RANGE
-    // ("createdAt"), and Postgres cannot enforce a uniqueness constraint that excludes the
-    // partition key, so a true global unique/exclusion constraint on this triple is not
-    // possible here. Writers (the run-events Redis consumer and the payload-write HTTP path)
-    // converge on one row best-effort via a NULL-safe SELECT-then-INSERT/UPDATE; under a
-    // genuine concurrent SELECT-miss race, duplicate NULL-keyed rows can still persist.
-    // Consumers tolerate the residual duplicates: web dedupes by (vertexId, iterationIndex)
-    // client-side, `findPayload` orders to prefer the payload-bearing row, and migration
-    // 1780320000000 heals existing duplicates.
+    // Neither (flowRunId, vertexId, iterationIndex) nor (flowRunId, vertexId,
+    // loopIterationPath) has a unique constraint — both are plain, non-unique btree
+    // indexes for lookup performance only. The table is PARTITION BY RANGE
+    // ("createdAt") and Postgres cannot enforce uniqueness that excludes the
+    // partition key, so a true global unique/exclusion constraint on either triple
+    // is impossible here.
+    //
+    // `loopIterationPath` is the writers' convergence key (R2). Both the run-events
+    // Redis consumer and the payload-write HTTP path derive it through svc's shared
+    // `resolveLoopIterationPath`, then converge on one row best-effort via a
+    // NULL-safe SELECT-then-INSERT/UPDATE; under a genuine concurrent SELECT-miss
+    // race, duplicate rows can still persist. `iterationIndex` is NOT the key — it
+    // carries only the innermost loop's index, so under nested loops the same triple
+    // recurs on every outer iteration. Its index stays because `findPayload` falls
+    // back to it whenever a caller supplies no path, which is every client today.
+    //
+    // Consumers tolerate the residual duplicates: `findPayload` orders to prefer the
+    // payload-bearing row, and migration 1780320000000 heals existing ones. CAVEAT
+    // for client-side dedup: since R2, multiple rows can legitimately share a
+    // (vertexId, iterationIndex) — they are distinct nested-loop iterations, not
+    // duplicates. Dedup by loopIterationPath once the read DTO carries it.
     ,
     Index('idx_flow_run_vertex_result_run_vertex_iter', ['flowRunId', 'vertexId', 'iterationIndex'])
+    // Created by svc migration 1780400000000-AddFlowRunVertexResultLoopIterationPath.
+    // Declared here so the entity and the live schema agree.
+    ,
+    Index('idx_flow_run_vertex_result_run_vertex_path', ['flowRunId', 'vertexId', 'loopIterationPath'])
 ], FlowRunVertexResult);
 export { FlowRunVertexResult };

@@ -6,6 +6,7 @@
 // value round-trips correctly through the field.
 import { getMetadataArgsStorage } from 'typeorm';
 import { FlowRunVertexResult } from '../../src/runs/flowRunVertexResult.entity.js';
+import type { FlowRunVertexResultDTO } from '../../src/runs/flowRunVertexResult.dto.js';
 import type { VertexSkipReason } from '../../src/runs/flowRunVertexResult.entity.js';
 
 describe('VertexSkipReason', () => {
@@ -57,5 +58,51 @@ describe('FlowRunVertexResult.loopIterationPath', () => {
     const iterationIndex = cols.find((c) => c.propertyName === 'iterationIndex');
     expect(iterationIndex?.options.type).toBe('int');
     expect(iterationIndex?.options.nullable).toBe(true);
+  });
+
+  // Pins entity<->schema agreement with svc migration
+  // 1780400000000-AddFlowRunVertexResultLoopIterationPath, which creates the
+  // path index and deliberately KEEPS the older iterationIndex one (findPayload
+  // falls back to it whenever a caller supplies no path).
+  it('declares both the path index and the retained iterationIndex index', () => {
+    const names = getMetadataArgsStorage()
+      .indices.filter((i) => i.target === FlowRunVertexResult)
+      .map((i) => ({ name: i.name, columns: i.columns }));
+
+    const path = names.find((i) => i.name === 'idx_flow_run_vertex_result_run_vertex_path');
+    expect(path?.columns).toEqual(['flowRunId', 'vertexId', 'loopIterationPath']);
+
+    const iter = names.find((i) => i.name === 'idx_flow_run_vertex_result_run_vertex_iter');
+    expect(iter?.columns).toEqual(['flowRunId', 'vertexId', 'iterationIndex']);
+  });
+
+  it('leaves both lookup indexes non-unique — the partition key blocks a real constraint', () => {
+    const indices = getMetadataArgsStorage().indices.filter(
+      (i) =>
+        i.target === FlowRunVertexResult &&
+        (i.name === 'idx_flow_run_vertex_result_run_vertex_path' || i.name === 'idx_flow_run_vertex_result_run_vertex_iter'),
+    );
+    expect(indices).toHaveLength(2);
+    for (const i of indices) expect(i.unique).toBeFalsy();
+  });
+});
+
+describe('FlowRunVertexResultDTO.loopIterationPath', () => {
+  // The read-side half of R2. These are compile-time assertions as much as
+  // runtime ones — `npm test` runs `typecheck:test` (whole-program tsc) first,
+  // so a wrong declaration fails the gate before jest starts.
+  it('accepts a path string, null, and undefined', () => {
+    const values: Array<FlowRunVertexResultDTO['loopIterationPath']> = ['2.0.7', null, undefined];
+    expect(values).toEqual(['2.0.7', null, undefined]);
+  });
+
+  // Omitting the key entirely must satisfy the type. This is the property svc's
+  // toDTO depends on: it returns a typed object literal that does not yet set
+  // loopIterationPath, and would stop compiling if the field were required.
+  // Declaring it `!: string | null` here would break svc's build on its next
+  // shared-dto install, before resid-r2 lands the mapping.
+  it('is optional, so an object literal omitting it still type-checks', () => {
+    const omitted: Pick<FlowRunVertexResultDTO, 'loopIterationPath'> = {};
+    expect(omitted.loopIterationPath).toBeUndefined();
   });
 });

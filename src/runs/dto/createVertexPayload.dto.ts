@@ -13,6 +13,20 @@ import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
  */
 export const LOOP_ITERATION_PATH_PATTERN = /^\d+(\.\d+)*$/;
 
+/**
+ * Hard cap on a serialized `loopIterationPath`, in characters.
+ *
+ * 256 chars is roughly 85 nesting levels — unreachable in practice (the
+ * executor would exhaust itself long before), so this is a bound on malformed
+ * or hostile input rather than a limit real flows can hit.
+ *
+ * Exported because svc must apply the SAME cap to run-events read off the Redis
+ * stream, which never pass through `CreateVertexPayloadDTO`'s decorators. It
+ * previously hand-mirrored the literal 256, which is exactly the kind of
+ * duplicated constant that drifts.
+ */
+export const LOOP_ITERATION_PATH_MAX_LENGTH = 256;
+
 export class CreateVertexPayloadDTO {
   @ApiProperty({ description: 'Author-assigned vertex ID from flow DAG', example: 'slack-post-1' })
   @IsString()
@@ -54,7 +68,7 @@ export class CreateVertexPayloadDTO {
   })
   @IsOptional()
   @IsString()
-  @MaxLength(256)
+  @MaxLength(LOOP_ITERATION_PATH_MAX_LENGTH)
   @Matches(LOOP_ITERATION_PATH_PATTERN, {
     message: 'loopIterationPath must be dot-separated non-negative integers, e.g. "2.0.7"',
   })
