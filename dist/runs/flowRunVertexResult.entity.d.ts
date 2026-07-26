@@ -113,6 +113,25 @@ export declare class FlowRunVertexResult {
      */
     parkedEventSeqs: string[];
     /**
+     * How many individual LLM usage records have been folded into this row's
+     * token/cost columns, summed across every entry in `appliedEventSeqs`.
+     *
+     * This is the EXPLICIT replayability signal for the billing-retry paths
+     * (ROULETTE-2B-FU(e)). A row can be replayed as a set of faithful per-record
+     * token-svc submissions only when `recordCount === appliedEventSeqs.length`
+     * — i.e. every applied event contributed exactly ONE record, so each seq's
+     * body and its legacy per-record idempotency key can be rebuilt exactly. When
+     * an event carried several distinct billable calls (RAG's embed + chat), the
+     * row's tokens are a SUM across models with no single per-record body, and
+     * re-submitting it under record 0's key is a double-bill.
+     *
+     * It replaces the previous INFERENCE from `modelSlug`/`providerSlug` being
+     * null, which conflated "multi-record aggregate" with "legacy row that never
+     * had the columns" and with "non-LLM vertex". 0 means "no LLM usage recorded,
+     * or a row predating this column" — never assumed replayable.
+     */
+    recordCount: number;
+    /**
      * Served-tier identity (ROULETTE-2B 8c). Populated on the upsert from the ingest
      * usage record for tier-routed calls, so cron/belt reject bodies can replay
      * KF_TIER usage faithfully (token-svc requires both when providerSource=KF_TIER).
