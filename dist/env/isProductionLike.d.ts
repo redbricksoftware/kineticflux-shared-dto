@@ -1,4 +1,4 @@
-export declare const NON_PRODUCTION_NODE_ENVS: ReadonlySet<string>;
+export declare const NON_PRODUCTION_NODE_ENVS: readonly string[];
 /**
  * Returns true when the environment must be treated as production-like.
  *

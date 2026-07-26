@@ -29,13 +29,24 @@
 // a split brain.
 //
 // EXPORTED so consumers can pin that maintenance rule mechanically instead of
-// trusting this comment: svc's config spec can assert every member here is also
-// in its RECOGNIZED_NODE_ENVS — the direction with no boot refusal to signal a
-// miss. Typed ReadonlySet so callers cannot .add() to the live security
-// predicate through the public type. That is a COMPILE-time guarantee only: the
-// value is a real Set and Object.freeze would not help (freeze does not close a
-// Set's internal slots). Do not widen the annotation back to Set.
-export const NON_PRODUCTION_NODE_ENVS = new Set(['development', 'test']);
+// trusting this comment: svc's and sse-gateway's config specs assert every
+// member here is also in their own recognized-env list — the direction with no
+// boot refusal to signal a miss.
+//
+// A FROZEN ARRAY is the exported source of truth, and the lookup Set is built
+// from it and kept PRIVATE. That split is the whole point, not a style choice:
+// exporting the Set itself would hand every consumer a live handle on the
+// fail-closed predicate. `Object.freeze` does NOT protect a Set — its contents
+// live in internal slots, so `.add('ci')` on a "frozen" Set still succeeds, and
+// because the helper closes over that same instance the process would silently
+// start treating 'ci' as non-production for every gated control. A ReadonlySet
+// TYPE is no better: it is erased at runtime and one cast walks through it.
+// R5's property is that a mistake can only ever ADD controls; a mutable export
+// reintroduces removal, from code this time instead of from the environment.
+// Object.freeze on an ARRAY is real, so the exported value cannot be edited and
+// the private Set cannot be reached. Keep this shape.
+export const NON_PRODUCTION_NODE_ENVS = Object.freeze(['development', 'test']);
+const NON_PRODUCTION_SET = new Set(NON_PRODUCTION_NODE_ENVS);
 /**
  * Returns true when the environment must be treated as production-like.
  *
@@ -87,5 +98,5 @@ export const NON_PRODUCTION_NODE_ENVS = new Set(['development', 'test']);
  */
 export function isProductionLike(nodeEnv = process.env.NODE_ENV) {
     const normalized = nodeEnv?.trim().toLowerCase() ?? '';
-    return !NON_PRODUCTION_NODE_ENVS.has(normalized);
+    return !NON_PRODUCTION_SET.has(normalized);
 }
