@@ -1,4 +1,5 @@
 // shared-dto/src/templates/templateFieldClassification.ts
+import { VERTEX_SAMPLE_OUTPUTS_KEY, VertexSampleSourceENUM } from '../components/component-sample.dto.js';
 import { InputTypeENUM } from '../shared/enums/inputType.enum.js';
 /**
  * Canonical primitives for classifying which `node.data` fields on a saved
@@ -32,5 +33,47 @@ export const LOCKED_INPUT_TYPES = new Set([
     InputTypeENUM.SECRET_FILE,
     InputTypeENUM.CONNECTOR_INSTANCE,
 ]);
-/** Keys on `node.data` that are framework metadata, never component inputs. */
+/**
+ * Keys on `node.data` that are framework metadata, never component inputs.
+ *
+ * Membership means "SKIP classification" — under the publish blanker's denylist
+ * model (copy every key, delete the classified-secret ones) a reserved key is
+ * therefore always KEPT verbatim. Do NOT add a key here to make it strip; that
+ * achieves the exact opposite. `__sampleOutputs` is deliberately ABSENT for that
+ * reason — it needs the value-rewriting treatment in
+ * {@link scrubVertexSamplesForTemplate}, which callers must apply BEFORE this
+ * check. See SVC-SEC-171.
+ */
 export const RESERVED_NODE_DATA_KEYS = new Set(['componentId', 'componentVersion', 'errorPolicy']);
+/** Kinds the server strips regardless of what the client asked for. */
+export function isServerAuthoritativeStrip(kind) {
+    return kind === 'SECRET_LOCKED' || kind === 'SECRET_SUSPECTED' || kind === 'CAPTURED_SAMPLE';
+}
+/**
+ * An entry may ship only when it positively identifies as hand-authored.
+ * Fail-closed: a non-object, a missing/unknown `source`, or a USER_PASTED entry
+ * that nonetheless carries capture provenance is treated as captured.
+ */
+function isTemplateSafeSample(entry) {
+    if (entry === null || typeof entry !== 'object' || Array.isArray(entry))
+        return false;
+    const e = entry;
+    if (e.source !== VertexSampleSourceENUM.USER_PASTED)
+        return false;
+    return e.capturedFromRunId === undefined && e.capturedAt === undefined;
+}
+/**
+ * Split a stored `__sampleOutputs` value into what may ship and what may not.
+ * Pure; never mutates the input array or its entries.
+ *
+ * A non-array value is malformed — no shape can be trusted, so the caller is
+ * told to drop the key entirely (`changed: true`, empty `retained`).
+ */
+export function scrubVertexSamplesForTemplate(value) {
+    if (!Array.isArray(value))
+        return { retained: [], removedCount: 0, changed: true };
+    const retained = value.filter(isTemplateSafeSample);
+    return { retained, removedCount: value.length - retained.length, changed: retained.length !== value.length };
+}
+/** Re-exported so consumers get the key and its handling rule from one import. */
+export { VERTEX_SAMPLE_OUTPUTS_KEY };
