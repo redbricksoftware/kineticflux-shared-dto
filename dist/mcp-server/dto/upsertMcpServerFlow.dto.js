@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsOptional, IsString, Matches, MaxLength, ValidateIf } from 'class-validator';
 import { McpServerFlowKindENUM } from '../../shared/enums/mcpServerFlow.enum.js';
+import { MCP_DESCRIPTION_MAX_LENGTH } from '../mcpServer.constants.js';
 import { MCP_TOOL_NAME_REGEX } from '../mcpServerFlow.constants.js';
 export class UpsertMcpServerFlowDTO {
     kind;
@@ -32,10 +33,11 @@ __decorate([
     __metadata("design:type", Object)
 ], UpsertMcpServerFlowDTO.prototype, "toolName", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true }),
+    ApiPropertyOptional({ nullable: true, maxLength: MCP_DESCRIPTION_MAX_LENGTH }),
     IsOptional(),
     ValidateIf((_, v) => v !== null),
     IsString(),
+    MaxLength(MCP_DESCRIPTION_MAX_LENGTH),
     __metadata("design:type", Object)
 ], UpsertMcpServerFlowDTO.prototype, "toolDescription", void 0);
 __decorate([

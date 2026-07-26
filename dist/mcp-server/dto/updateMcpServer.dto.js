@@ -10,7 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateIf } from 'class-validator';
 import { McpServerModeENUM } from '../../shared/enums/mcpServer.enum.js';
-import { MCP_SERVER_SLUG_REGEX } from '../mcpServer.constants.js';
+import { MCP_DESCRIPTION_MAX_LENGTH, MCP_SERVER_SLUG_REGEX } from '../mcpServer.constants.js';
 export class UpdateMcpServerDTO {
     name;
     description;
@@ -28,10 +28,11 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateMcpServerDTO.prototype, "name", void 0);
 __decorate([
-    ApiPropertyOptional({ nullable: true }),
+    ApiPropertyOptional({ nullable: true, maxLength: MCP_DESCRIPTION_MAX_LENGTH }),
     IsOptional(),
     ValidateIf((_, v) => v !== null),
     IsString(),
+    MaxLength(MCP_DESCRIPTION_MAX_LENGTH),
     __metadata("design:type", Object)
 ], UpdateMcpServerDTO.prototype, "description", void 0);
 __decorate([

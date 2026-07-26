@@ -10,7 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, registerDecorator } from 'class-validator';
 import { McpServerModeENUM } from '../../shared/enums/mcpServer.enum.js';
-import { MCP_SERVER_RESERVED_SLUGS, MCP_SERVER_SLUG_REGEX } from '../mcpServer.constants.js';
+import { MCP_DESCRIPTION_MAX_LENGTH, MCP_SERVER_RESERVED_SLUGS, MCP_SERVER_SLUG_REGEX } from '../mcpServer.constants.js';
 const RESERVED = [...MCP_SERVER_RESERVED_SLUGS];
 function IsNotReservedSlug(opts) {
     return function (object, propertyName) {
@@ -48,9 +48,10 @@ __decorate([
     __metadata("design:type", String)
 ], CreateMcpServerDTO.prototype, "slug", void 0);
 __decorate([
-    ApiPropertyOptional(),
+    ApiPropertyOptional({ maxLength: MCP_DESCRIPTION_MAX_LENGTH }),
     IsOptional(),
     IsString(),
+    MaxLength(MCP_DESCRIPTION_MAX_LENGTH),
     __metadata("design:type", String)
 ], CreateMcpServerDTO.prototype, "description", void 0);
 __decorate([

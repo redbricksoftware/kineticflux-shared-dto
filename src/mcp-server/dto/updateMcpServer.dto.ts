@@ -1,15 +1,16 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateIf } from 'class-validator';
 import { McpServerModeENUM } from '../../shared/enums/mcpServer.enum.js';
-import { MCP_SERVER_SLUG_REGEX } from '../mcpServer.constants.js';
+import { MCP_DESCRIPTION_MAX_LENGTH, MCP_SERVER_SLUG_REGEX } from '../mcpServer.constants.js';
 
 export class UpdateMcpServerDTO {
   @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(120) name?: string;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({ nullable: true, maxLength: MCP_DESCRIPTION_MAX_LENGTH })
   @IsOptional()
   @ValidateIf((_, v) => v !== null)
   @IsString()
+  @MaxLength(MCP_DESCRIPTION_MAX_LENGTH)
   description?: string | null;
 
   @ApiPropertyOptional({ enum: McpServerModeENUM }) @IsOptional() @IsEnum(McpServerModeENUM) mode?: McpServerModeENUM;

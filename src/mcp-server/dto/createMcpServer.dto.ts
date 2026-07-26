@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, registerDecorator, ValidationOptions } from 'class-validator';
 import { McpServerModeENUM } from '../../shared/enums/mcpServer.enum.js';
-import { MCP_SERVER_RESERVED_SLUGS, MCP_SERVER_SLUG_REGEX } from '../mcpServer.constants.js';
+import { MCP_DESCRIPTION_MAX_LENGTH, MCP_SERVER_RESERVED_SLUGS, MCP_SERVER_SLUG_REGEX } from '../mcpServer.constants.js';
 
 const RESERVED: string[] = [...MCP_SERVER_RESERVED_SLUGS];
 
@@ -33,9 +33,10 @@ export class CreateMcpServerDTO {
   @IsNotReservedSlug()
   slug?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ maxLength: MCP_DESCRIPTION_MAX_LENGTH })
   @IsOptional()
   @IsString()
+  @MaxLength(MCP_DESCRIPTION_MAX_LENGTH)
   description?: string;
 
   @ApiPropertyOptional({ enum: McpServerModeENUM })
