@@ -174,6 +174,7 @@ export type RunEvent = ({
     error: RunErrorSummary;
     usage?: LlmUsageWireDTO[];
     droppedUsage?: DroppedLlmUsageWireDTO[];
+    connectorApiCalls?: ConnectorApiCallWireDTO[];
 } & LoopIterationFields) & {
     category: 'terminal';
 }) | (({

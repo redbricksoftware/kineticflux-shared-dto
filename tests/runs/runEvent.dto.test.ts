@@ -1,5 +1,6 @@
 import type { RunEvent, VertexContentBlockEvent, LlmUsageWireDTO } from '../../src/runs/runEvent.dto.js';
 import { RUN_EVENT_TYPES } from '../../src/runs/runEvent.dto.js';
+import type { ConnectorApiCallWireDTO } from '../../src/runs/connectorApiCallWire.dto.js';
 
 describe('VertexContentBlockEvent', () => {
   it('round-trips a text-delta block with category=content', () => {
@@ -52,6 +53,50 @@ describe('LlmUsageWireDTO', () => {
     expect(usage.providerSource).toBeUndefined();
     expect(usage.tierKey).toBeUndefined();
     expect(usage.tierVersion).toBeUndefined();
+  });
+});
+
+describe('connectorApiCalls parity across per-vertex terminal events', () => {
+  // The runner's apiTracker accumulates connector calls regardless of how the
+  // vertex terminated. Every per-vertex terminal outcome that can follow a
+  // component actually executing must be able to carry them, or the calls are
+  // silently dropped and connector accounting under-counts.
+  const call: ConnectorApiCallWireDTO = {
+    connectorSlug: 'slack',
+    method: 'POST',
+    endpoint: '/chat.postMessage',
+    statusCode: 200,
+    occurredAt: '2026-07-26T00:00:00.000Z',
+    vertexId: 'v1',
+    callSeq: 0,
+  };
+  const error = {
+    errorType: 'HttpError', code: '500', message: 'boom',
+    retryable: false, userMessage: null,
+  };
+
+  it('vertex-built carries connectorApiCalls', () => {
+    const ev: RunEvent = {
+      type: 'vertex-built', category: 'terminal',
+      runId: 'r', vertexId: 'v1', ts: 't', connectorApiCalls: [call],
+    };
+    expect(ev).toMatchObject({ connectorApiCalls: [call] });
+  });
+
+  it('vertex-failed carries connectorApiCalls', () => {
+    const ev: RunEvent = {
+      type: 'vertex-failed', category: 'terminal',
+      runId: 'r', vertexId: 'v1', ts: 't', error, connectorApiCalls: [call],
+    };
+    expect(ev).toMatchObject({ connectorApiCalls: [call] });
+  });
+
+  it('vertex-failed-handled carries connectorApiCalls (continue-on-error still made the calls)', () => {
+    const ev: RunEvent = {
+      type: 'vertex-failed-handled', category: 'terminal',
+      runId: 'r', vertexId: 'v1', ts: 't', error, connectorApiCalls: [call],
+    };
+    expect(ev).toMatchObject({ connectorApiCalls: [call] });
   });
 });
 
