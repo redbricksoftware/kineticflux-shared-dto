@@ -7,7 +7,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsInt, IsOptional, Max, Min, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+import { SCHEMA_VALIDATE_TIMEOUT_MS_MAX, SCHEMA_VALIDATE_TIMEOUT_MS_MIN, } from '../../platform-settings/schemaValidateTimeout.js';
 export class RunSnapshotFlowRunDto {
     flowRunId;
     flowId;
@@ -74,10 +77,45 @@ __decorate([
     ApiProperty(),
     __metadata("design:type", String)
 ], RunSnapshotActorContextDto.prototype, "organizationId", void 0);
+/**
+ * FU#13 — per-run engine limits resolved by svc and shipped to the on-prem
+ * agent on its run snapshot. A NAMESPACE, not a flat field: future engine
+ * limits join this object rather than sprawling across RunSnapshotDto.
+ *
+ * Every member is optional, so the DTO stays additive in BOTH skew directions:
+ * an older agent ignores the key entirely, and a newer agent tolerates an svc
+ * that does not yet populate it (falling back to its own env → compiled
+ * default). Values are already clamped by svc; the bounds are restated here so
+ * a wire payload outside the accepted range is rejected structurally.
+ */
+export class RunSnapshotLimitsDto {
+    schemaValidateTimeoutMs;
+}
+__decorate([
+    ApiPropertyOptional({
+        description: 'Hard wall-clock deadline (ms) for one off-thread JSON-Schema compile+validate. ' +
+            'Platform setting `schema_validate_timeout_ms`, clamped to [10, 5000] by svc.',
+        example: 250,
+        minimum: SCHEMA_VALIDATE_TIMEOUT_MS_MIN,
+        maximum: SCHEMA_VALIDATE_TIMEOUT_MS_MAX,
+        type: Number,
+    }),
+    IsOptional(),
+    IsInt(),
+    Min(SCHEMA_VALIDATE_TIMEOUT_MS_MIN),
+    Max(SCHEMA_VALIDATE_TIMEOUT_MS_MAX),
+    __metadata("design:type", Number)
+], RunSnapshotLimitsDto.prototype, "schemaValidateTimeoutMs", void 0);
 export class RunSnapshotDto {
     flowRun;
     flow;
     actorContext;
+    /**
+     * FU#13 — optional per-run engine limits. OMITTED (not null) when svc cannot
+     * resolve them, so the agent falls through to its own env → default
+     * precedence rather than being handed a meaningless value.
+     */
+    limits;
     // Plaintext map of every secret this run needs, intentionally serialized to
     // the on-prem agent over the wire, so it is hidden from Swagger. Do NOT add
     // @Exclude here — the agent depends on this payload at run time.
@@ -105,6 +143,13 @@ __decorate([
     ApiProperty({ type: RunSnapshotActorContextDto }),
     __metadata("design:type", RunSnapshotActorContextDto)
 ], RunSnapshotDto.prototype, "actorContext", void 0);
+__decorate([
+    ApiPropertyOptional({ type: () => RunSnapshotLimitsDto }),
+    IsOptional(),
+    ValidateNested(),
+    Type(() => RunSnapshotLimitsDto),
+    __metadata("design:type", RunSnapshotLimitsDto)
+], RunSnapshotDto.prototype, "limits", void 0);
 __decorate([
     ApiHideProperty(),
     __metadata("design:type", Object)
