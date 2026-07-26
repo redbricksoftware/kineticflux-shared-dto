@@ -31,6 +31,14 @@ export var FlowRunKindENUM;
 (function (FlowRunKindENUM) {
     FlowRunKindENUM["FULL"] = "FULL";
     FlowRunKindENUM["PARTIAL"] = "PARTIAL";
+    /**
+     * Editor "test this node" execution: exactly the `targetVertexId` vertex runs,
+     * with NO upstream ancestors and NO incoming edges. The caller's inputs are
+     * supplied directly as the vertex's seed (keyed under its vertex id in
+     * `FlowRun.inputs`), which is what distinguishes it from PARTIAL — a PARTIAL
+     * run executes the whole upstream cone and derives the target's inputs from it.
+     */
+    FlowRunKindENUM["SINGLE_VERTEX"] = "SINGLE_VERTEX";
 })(FlowRunKindENUM || (FlowRunKindENUM = {}));
 /** User-selected input mode for a manual rerun (spec 2026-07-18-rerun-ux D1/D2). */
 export var RerunInputModeENUM;

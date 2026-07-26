@@ -238,12 +238,12 @@ __decorate([
     __metadata("design:type", String)
 ], FlowRun.prototype, "priorityTier", void 0);
 __decorate([
-    ApiProperty({ enum: FlowRunKindENUM, enumName: 'FlowRunKindENUM', description: 'FULL = whole graph; PARTIAL = a subgraph rooted at targetVertexId', example: FlowRunKindENUM.FULL }),
+    ApiProperty({ enum: FlowRunKindENUM, enumName: 'FlowRunKindENUM', description: 'FULL = whole graph; PARTIAL = the upstream cone rooted at targetVertexId; SINGLE_VERTEX = targetVertexId alone, seeded from the caller-supplied inputs', example: FlowRunKindENUM.FULL }),
     Column({ type: 'enum', enum: FlowRunKindENUM, enumName: 'flow_run_kind_enum', nullable: false, default: FlowRunKindENUM.FULL }),
     __metadata("design:type", String)
 ], FlowRun.prototype, "kind", void 0);
 __decorate([
-    ApiProperty({ description: 'Vertex id that is the target of a PARTIAL run; null for FULL runs', example: null, type: String, nullable: true }),
+    ApiProperty({ description: 'Vertex id that is the target of a PARTIAL or SINGLE_VERTEX run; null for FULL runs', example: null, type: String, nullable: true }),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "targetVertexId", void 0);
