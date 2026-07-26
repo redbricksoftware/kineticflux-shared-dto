@@ -6,7 +6,7 @@ import type { FlowIoFieldDTO } from '../../runs/flowInterface.dto.js';
 // like '__proto__' (-> Object.prototype) and 'constructor' (-> Object) on lookup,
 // so normalizeFlowIoType('__proto__') would return a truthy non-enum value and
 // silently bypass the loud-fail contract. A null prototype has no such keys.
-const FLOW_IO_TYPE_ALIASES: Readonly<Record<string, FlowIoTypeENUM>> = Object.freeze(
+export const FLOW_IO_TYPE_ALIASES: Readonly<Record<string, FlowIoTypeENUM>> = Object.freeze(
   Object.assign(Object.create(null) as Record<string, FlowIoTypeENUM>, {
     string: FlowIoTypeENUM.STRING,
     text: FlowIoTypeENUM.STRING,
@@ -105,8 +105,9 @@ export function flowIoFieldToZod(field: FlowIoFieldDTO): ZodTypeAny {
     default:
       // Defensive: normalizeFlowIoType() only returns a FlowIoTypeENUM member (or throws),
       // so this is not expected to hit today. Keep an explicit throw so a future enum member
-      // added without a matching case fails loudly instead of degrading to z.unknown().
-      throw new Error(`Unknown flow I/O type '${String(field.type)}' on field '${field.name}'`);
+      // added without a matching case fails loudly instead of degrading to z.unknown() — routed
+      // through safeFlowIoTypeString so a hostile/unknown field.type can never itself throw here.
+      throw new Error(`Unknown flow I/O type '${safeFlowIoTypeString(field.type)}' on field '${field.name}'`);
   }
   if (field.default !== undefined) base = base.prefault(field.default as never); // was .default()
   if (!field.required && field.default === undefined) base = base.optional();

@@ -58,6 +58,7 @@ export type ValidationError =
   | { code: 'FLOW_INTERFACE_INVALID_FIELD_NAME'; nodeId: string; fieldName: string }
   | { code: 'FLOW_INTERFACE_DUPLICATE_FIELD'; nodeId: string; fieldName: string }
   | { code: 'FLOW_INTERFACE_ENUM_MISSING_VALUES'; nodeId: string; fieldName: string }
+  | { code: 'FLOW_INTERFACE_INVALID_FIELD_TYPE'; nodeId: string; fieldName: string }
   | { code: 'FLOW_INTERFACE_MULTIPLE_TRIGGERS'; nodeId: string }
   // A node id equal to a reserved template ref (`now`). Real ids are system
   // UUIDs; this is save-time defense-in-depth. (date-token spec §3.1)

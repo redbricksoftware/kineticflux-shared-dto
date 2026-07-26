@@ -176,6 +176,10 @@ export type ValidationError = {
     nodeId: string;
     fieldName: string;
 } | {
+    code: 'FLOW_INTERFACE_INVALID_FIELD_TYPE';
+    nodeId: string;
+    fieldName: string;
+} | {
     code: 'FLOW_INTERFACE_MULTIPLE_TRIGGERS';
     nodeId: string;
 } | {

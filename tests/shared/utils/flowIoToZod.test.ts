@@ -1,4 +1,10 @@
-import { flowIoFieldToZod, flowInterfaceInputsToZod, normalizeFlowIoType, safeFlowIoTypeString } from '../../../src/shared/utils/flowIoToZod.js';
+import {
+  flowIoFieldToZod,
+  flowInterfaceInputsToZod,
+  normalizeFlowIoType,
+  safeFlowIoTypeString,
+  FLOW_IO_TYPE_ALIASES,
+} from '../../../src/shared/utils/flowIoToZod.js';
 import { FlowIoTypeENUM } from '../../../src/shared/enums/flowIo.enum.js';
 
 const f = (p: Record<string, unknown>) => ({ name: 'x', type: FlowIoTypeENUM.STRING, required: true, ...p }) as never;
@@ -223,6 +229,27 @@ describe('normalizeFlowIoType', () => {
     expect(caught).toBeInstanceOf(Error);
     expect(caught).not.toBeInstanceOf(TypeError);
     expect((caught as Error).message).toMatch(/Unknown flow I\/O type/);
+  });
+});
+
+describe('FlowIoTypeENUM <-> alias-table parity (FLOWIO-TYPES-FU a)', () => {
+  it('every FlowIoTypeENUM canonical value normalizes to itself', () => {
+    for (const canonical of Object.values(FlowIoTypeENUM)) {
+      expect(normalizeFlowIoType(canonical)).toBe(canonical);
+    }
+  });
+
+  it('every alias in FLOW_IO_TYPE_ALIASES maps to a real FlowIoTypeENUM member', () => {
+    const members = new Set<string>(Object.values(FlowIoTypeENUM));
+    for (const [alias, mapped] of Object.entries(FLOW_IO_TYPE_ALIASES)) {
+      expect(members.has(mapped)).toBe(true);
+      // and normalizeFlowIoType actually resolves the alias to that same value
+      expect(normalizeFlowIoType(alias)).toBe(mapped);
+    }
+  });
+
+  it('unknown types still fail loudly (not silently absorbed as an alias)', () => {
+    expect(() => normalizeFlowIoType('not-a-real-type')).toThrow(/Unknown flow I\/O type/);
   });
 });
 

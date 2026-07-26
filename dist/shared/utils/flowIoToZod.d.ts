@@ -1,6 +1,7 @@
 import { z, type ZodTypeAny } from 'zod';
 import { FlowIoTypeENUM } from '../enums/flowIo.enum.js';
 import type { FlowIoFieldDTO } from '../../runs/flowInterface.dto.js';
+export declare const FLOW_IO_TYPE_ALIASES: Readonly<Record<string, FlowIoTypeENUM>>;
 /**
  * Never-throwing string projection of a raw flow I/O `type` value, safe to embed
  * in an error message (FLOWIO-TYPES). `String(x)` throws TypeError when `x` is an
