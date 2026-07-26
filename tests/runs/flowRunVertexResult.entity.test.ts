@@ -4,6 +4,8 @@
 // type assignment below will fail to compile until 'conditional-branch-not-taken'
 // is added to VertexSkipReason. The runtime assertion that follows confirms the
 // value round-trips correctly through the field.
+import { getMetadataArgsStorage } from 'typeorm';
+import { FlowRunVertexResult } from '../../src/runs/flowRunVertexResult.entity.js';
 import type { VertexSkipReason } from '../../src/runs/flowRunVertexResult.entity.js';
 
 describe('VertexSkipReason', () => {
@@ -38,5 +40,22 @@ describe('VertexSkipReason', () => {
     for (const r of runEventReasons) {
       expect(typeof r).toBe('string');
     }
+  });
+});
+
+describe('FlowRunVertexResult.loopIterationPath', () => {
+  // The svc migration must match this declaration exactly: nullable text.
+  // iterationIndex stays an int column alongside it (display value); the path
+  // is the nested-loop upsert-key discriminator.
+  it('is declared as a nullable text column, and iterationIndex is unchanged', () => {
+    const cols = getMetadataArgsStorage().columns.filter((c) => c.target === FlowRunVertexResult);
+    const path = cols.find((c) => c.propertyName === 'loopIterationPath');
+    expect(path).toBeDefined();
+    expect(path?.options.type).toBe('text');
+    expect(path?.options.nullable).toBe(true);
+
+    const iterationIndex = cols.find((c) => c.propertyName === 'iterationIndex');
+    expect(iterationIndex?.options.type).toBe('int');
+    expect(iterationIndex?.options.nullable).toBe(true);
   });
 });

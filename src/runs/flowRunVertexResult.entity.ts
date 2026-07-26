@@ -170,6 +170,32 @@ export class FlowRunVertexResult {
   @Column({ type: 'int', nullable: true })
   iterationTotal!: number | null;
 
+  /**
+   * Dot-separated outer→inner loop iteration indices (e.g. `'2.0.7'` = iteration
+   * 7 of the innermost loop, inside iteration 0 of its parent, inside iteration
+   * 2 of the outermost). Null for non-loop vertices, and for rows written before
+   * this column existed.
+   *
+   * Exists because `iterationIndex` alone cannot key a nested loop's rows: it
+   * carries only the INNERMOST index, so (flowRunId, vertexId, iterationIndex)
+   * recurs identically on every outer iteration and both writers (the
+   * run-events Redis consumer and the payload-write HTTP path) converge their
+   * upserts onto a single row, losing every iteration but one. The path is
+   * injective for arbitrary nesting depth, so it discriminates them.
+   *
+   * `iterationIndex` STAYS — web still displays it next to `iterationTotal`.
+   * Text (not FK/enum-typed), mirroring `vertexId`/`loopVertexId`.
+   */
+  @ApiPropertyOptional({
+    description:
+      'Dot-separated outer→inner loop iteration indices, e.g. "2.0.7"; null for non-loop vertices or rows predating this column.',
+    example: '2.0.7',
+    type: String,
+    nullable: true,
+  })
+  @Column({ type: 'text', nullable: true })
+  loopIterationPath!: string | null;
+
   // Manifest componentId at run time, e.g. 'slack.postMessage'. Captured here
   // (not joined live) because the manifest may evolve after the run completes.
   @ApiProperty({

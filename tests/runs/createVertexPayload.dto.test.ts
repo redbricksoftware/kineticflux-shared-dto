@@ -69,4 +69,49 @@ describe('CreateVertexPayloadDTO', () => {
     expect(v.length).toBeGreaterThan(0);
     expect(v[0]?.property).toBe('vertexId');
   });
+
+  // loopIterationPath — the nested-loop upsert-key discriminator. Optional so
+  // runners predating the field keep validating; iterationIndex is untouched.
+  describe('loopIterationPath', () => {
+    it('accepts the payload when omitted entirely (non-loop vertex / legacy runner)', async () => {
+      expect(await violations(valid)).toEqual([]);
+    });
+
+    it('accepts null', async () => {
+      expect(await violations({ ...valid, loopIterationPath: null })).toEqual([]);
+    });
+
+    it.each(['0', '3', '2.0.7', '10.4', '0.0.0.0.12'])('accepts %p', async (path) => {
+      expect(await violations({ ...valid, loopIterationPath: path })).toEqual([]);
+    });
+
+    it.each(['', '.', '1.', '.1', '1..2', '1.2.', 'a', '1.a', '-1', '1.-2', '1 .2', ' 1.2', '1.2 '])(
+      'rejects %p',
+      async (path) => {
+        const v = await violations({ ...valid, loopIterationPath: path });
+        expect(v.length).toBeGreaterThan(0);
+        expect(v[0]?.property).toBe('loopIterationPath');
+      },
+    );
+
+    it('rejects a non-string', async () => {
+      const v = await violations({ ...valid, loopIterationPath: 12 });
+      expect(v.length).toBeGreaterThan(0);
+      expect(v[0]?.property).toBe('loopIterationPath');
+    });
+
+    it('rejects a path longer than 256 chars', async () => {
+      const tooLong = Array.from({ length: 129 }, () => '1').join('.'); // 257 chars
+      expect(tooLong.length).toBe(257);
+      const v = await violations({ ...valid, loopIterationPath: tooLong });
+      expect(v.length).toBeGreaterThan(0);
+      expect(v[0]?.property).toBe('loopIterationPath');
+    });
+
+    it('does not disturb iterationIndex validation', async () => {
+      expect(await violations({ ...valid, iterationIndex: null, loopIterationPath: null })).toEqual([]);
+      const v = await violations({ ...valid, iterationIndex: -1, loopIterationPath: '2.0.7' });
+      expect(v.map((e) => e.property)).toEqual(['iterationIndex']);
+    });
+  });
 });

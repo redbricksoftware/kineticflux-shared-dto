@@ -120,6 +120,21 @@ export interface LoopIterationFields {
     loopVertexId?: string;
     iterationIndex?: number;
     iterationTotal?: number;
+    /**
+     * Dot-separated outer→inner loop iteration indices (e.g. `'2.0.7'`); matches
+     * `/^\d+(\.\d+)*$/`. Absent for non-loop vertices and for runners predating
+     * the field.
+     *
+     * The Run Audit upsert-key discriminator. `iterationIndex` cannot fill that
+     * role — only the INNERMOST index travels on it, so under nested loops the
+     * same (flowRunId, vertexId, iterationIndex) triple recurs on every outer
+     * iteration and svc's two writers collapse distinct iterations onto one row.
+     * The path is injective for arbitrary nesting depth.
+     *
+     * `iterationIndex` STAYS — it is still web's display value alongside
+     * `iterationTotal`. Additive, not a replacement.
+     */
+    loopIterationPath?: string;
 }
 export type RunEvent = ({
     type: 'run-started';
@@ -199,6 +214,7 @@ export type RunEvent = ({
     loopVertexId: string;
     iterationIndex: number;
     iterationTotal: number;
+    loopIterationPath?: string;
     ts: string;
 } & {
     category: 'terminal';
@@ -208,6 +224,7 @@ export type RunEvent = ({
     loopVertexId: string;
     iterationIndex: number;
     iterationTotal: number;
+    loopIterationPath?: string;
     status: 'BUILT' | 'FAILED' | 'CANCELLED';
     ts: string;
 } & {

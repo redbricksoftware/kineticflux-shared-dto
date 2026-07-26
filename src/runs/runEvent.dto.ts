@@ -135,6 +135,21 @@ export interface LoopIterationFields {
   loopVertexId?: string;
   iterationIndex?: number;
   iterationTotal?: number;
+  /**
+   * Dot-separated outer→inner loop iteration indices (e.g. `'2.0.7'`); matches
+   * `/^\d+(\.\d+)*$/`. Absent for non-loop vertices and for runners predating
+   * the field.
+   *
+   * The Run Audit upsert-key discriminator. `iterationIndex` cannot fill that
+   * role — only the INNERMOST index travels on it, so under nested loops the
+   * same (flowRunId, vertexId, iterationIndex) triple recurs on every outer
+   * iteration and svc's two writers collapse distinct iterations onto one row.
+   * The path is injective for arbitrary nesting depth.
+   *
+   * `iterationIndex` STAYS — it is still web's display value alongside
+   * `iterationTotal`. Additive, not a replacement.
+   */
+  loopIterationPath?: string;
 }
 
 // See kineticflux-meta docs/imported/shared-dto/run-model-notes.md#ts-wire-type for the ts string/number inconsistency.
@@ -164,10 +179,15 @@ export type RunEvent =
   | (({ type: 'vertex-skipped';         runId: string; vertexId: string; ts: string;
                                       reason: 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run' | 'conditional-branch-not-taken';
                                       reusedFromRunId?: string } & LoopIterationFields) & { category: 'terminal' })
+  // loopIterationPath is optional on these two (unlike the required
+  // iterationIndex/iterationTotal) so a runner predating the field still
+  // type-checks — see LoopIterationFields.loopIterationPath.
   | ({ type: 'loop-iteration-started';  runId: string; loopVertexId: string;
-                                      iterationIndex: number; iterationTotal: number; ts: string } & { category: 'terminal' })
+                                      iterationIndex: number; iterationTotal: number;
+                                      loopIterationPath?: string; ts: string } & { category: 'terminal' })
   | ({ type: 'loop-iteration-finished'; runId: string; loopVertexId: string;
                                       iterationIndex: number; iterationTotal: number;
+                                      loopIterationPath?: string;
                                       status: 'BUILT' | 'FAILED' | 'CANCELLED'; ts: string } & { category: 'terminal' })
   | ({ type: 'run-finished';           runId: string; ts: string;
                                       status: 'SUCCEEDED' | 'FAILED' | 'TIMED_OUT' | 'CANCELLED' } & { category: 'terminal' })
