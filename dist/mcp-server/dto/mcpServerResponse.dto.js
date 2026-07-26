@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { McpServerFlowKindENUM } from '../../shared/enums/mcpServerFlow.enum.js';
 import { McpServerModeENUM } from '../../shared/enums/mcpServer.enum.js';
+import { MCP_FLOW_INELIGIBILITY_REASONS } from '../mcpServerFlow.constants.js';
 /** Read-side preview of a single tool exposed by an MCP server (one per attached, enabled flow). */
 export class McpServerToolPreviewDTO {
     toolName;
@@ -67,6 +68,7 @@ export class EligibleFlowDTO {
     flowName;
     eligible;
     reason;
+    reasonDetail;
     assignment;
 }
 __decorate([
@@ -84,10 +86,16 @@ __decorate([
 __decorate([
     ApiPropertyOptional({
         description: 'Present when eligible is false — why this flow cannot be exposed.',
-        enum: ['NOT_PUBLISHED', 'NOT_CALLABLE'],
+        enum: MCP_FLOW_INELIGIBILITY_REASONS,
     }),
     __metadata("design:type", String)
 ], EligibleFlowDTO.prototype, "reason", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: "Human-readable detail for the reason — currently only populated for SCHEMA_UNDERIVABLE, where it names the offending field and why its type could not be derived. Safe to surface to org admins: it echoes the flow author's own field names, never platform internals.",
+    }),
+    __metadata("design:type", String)
+], EligibleFlowDTO.prototype, "reasonDetail", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'Present when this flow is already attached to the server.', type: () => McpServerFlowAssignmentDTO }),
     __metadata("design:type", McpServerFlowAssignmentDTO)

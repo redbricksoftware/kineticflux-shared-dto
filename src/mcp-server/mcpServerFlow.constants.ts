@@ -6,3 +6,19 @@ export const MCP_GET_RUN_RESULT_TOOL = 'kf_get_run_result';
 export const MCP_LIST_FLOWS_TOOL = 'kf_list_flows';
 /** Companion tool that lists recent runs attributed to this server. */
 export const MCP_LIST_RUNS_TOOL = 'kf_list_runs';
+
+/**
+ * Why a flow cannot be exposed as an MCP tool. ONE vocabulary shared by the
+ * eligibility read (`GET /:id/eligible-flows`), the 422 thrown when an INCLUDE
+ * assignment is attempted, and the toolset builder's omission path — so a flow
+ * can never be reported eligible and then silently dropped from `tools/list`.
+ *
+ * - `NOT_PUBLISHED`     — the flow has no published version.
+ * - `NOT_CALLABLE`      — the published version's interface has no FlowInputTrigger.
+ * - `SCHEMA_UNDERIVABLE`— the published interface is callable but its declared
+ *   inputs cannot be turned into a JSON Schema (e.g. a field `type` that fell
+ *   out of the flow I/O vocabulary, or an ENUM field with no `enumValues`).
+ *   Advertising such a flow would mean advertising an untruthful schema.
+ */
+export const MCP_FLOW_INELIGIBILITY_REASONS = ['NOT_PUBLISHED', 'NOT_CALLABLE', 'SCHEMA_UNDERIVABLE'] as const;
+export type McpFlowIneligibilityReason = (typeof MCP_FLOW_INELIGIBILITY_REASONS)[number];

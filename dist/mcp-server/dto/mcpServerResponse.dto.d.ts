@@ -1,5 +1,6 @@
 import { McpServerFlowKindENUM } from '../../shared/enums/mcpServerFlow.enum.js';
 import { McpServerModeENUM } from '../../shared/enums/mcpServer.enum.js';
+import { type McpFlowIneligibilityReason } from '../mcpServerFlow.constants.js';
 /** Read-side preview of a single tool exposed by an MCP server (one per attached, enabled flow). */
 export declare class McpServerToolPreviewDTO {
     toolName: string;
@@ -20,7 +21,8 @@ export declare class EligibleFlowDTO {
     flowId: string;
     flowName: string;
     eligible: boolean;
-    reason?: 'NOT_PUBLISHED' | 'NOT_CALLABLE';
+    reason?: McpFlowIneligibilityReason;
+    reasonDetail?: string;
     assignment?: McpServerFlowAssignmentDTO;
 }
 /** Read-side DTO for a single `McpServer` row. */
