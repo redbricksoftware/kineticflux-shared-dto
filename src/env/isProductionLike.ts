@@ -1,6 +1,32 @@
-// The complete allowlist of environments that are NOT production-like. Mirrors
-// svc's DEV_RELAXED_NODE_ENVS (SVC-SEC-009). Adding a member here WEAKENS every
-// security control gated on isProductionLike() — see its contract below.
+// The complete allowlist of environments that are NOT production-like.
+//
+// Adding a member here is never a one-line change.
+//
+// It fires in BOTH directions at once. Directly, it switches OFF every
+// production-like security control gated on isProductionLike(). And because
+// svc's isDeployedEnv() now delegates to this helper (svc 815ca38d — it deleted
+// its own DEV_RELAXED_NODE_ENVS copy), the same edit switches ON every dev-only
+// relaxation gated on THAT: fetchPinned's allowPrivateTargets SSRF carve-out,
+// the Assist baseUrl bypass, the connector egress guard, and the Vault / mail /
+// OAuth-audit / agent-auth dev branches (~14 call sites). One edit, opposite
+// signs. That is the whole point of the delegation — one predicate, two
+// intent-named surfaces — and it is why this set is now the single security
+// predicate on the NODE_ENV axis.
+//
+// Two OTHER allowlists describe the same axis and do not track this one:
+//   - svc's RECOGNIZED_NODE_ENVS (assertRecognizedNodeEnv, SVC-SEC-133) refuses
+//     to BOOT outside {development, test, staging, production}. A value added
+//     here but not there is inert in svc while taking effect for any consumer
+//     with no such boot gate — today that is sse-gateway; tomorrow, any new
+//     consumer. That is the direction to edit carefully: no refusal signals it.
+//   - runner keeps its own independent Set (runner/src/shared/isDeployedEnv.ts,
+//     a deliberate separate implementation, not drift) and has no boot gate.
+//
+// So a complete change touches three places. Updating this set and svc's boot
+// list still leaves runner's behind.
+//
+// Adding 'staging2' here does not give you a staging2 environment. It gives you
+// a split brain.
 const NON_PRODUCTION_NODE_ENVS = new Set(['development', 'test']);
 
 /**

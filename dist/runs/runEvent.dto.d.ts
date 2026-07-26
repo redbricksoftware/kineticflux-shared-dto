@@ -63,6 +63,14 @@ export interface LlmUsageWireDTO {
      * `'BYO'`. Plain `string` here (not `ProviderSourceENUM`) to keep this
      * wire type free of the token-svc enum import; svc maps it onto
      * `PostAdminUsageDTO.providerSource`, defaulting to `'BYO'` when absent.
+     *
+     * `ProviderSourceENUM` has a THIRD member, `'PLATFORM'` (platform-funded:
+     * cost recorded at actual price AND flux credits consumed), but it is
+     * out-of-vocabulary for THIS wire and never travels runner→svc. Platform
+     * funding is an svc-side concept: it exists only on svc-originated posts to
+     * token-svc, e.g. flow diagnosis (svc `ed6745ac`). Runner components stamp
+     * `'KF_TIER'` or `'BYO'` and nothing else — auditing runner egress for a
+     * `'PLATFORM'` producer will not find one, by design.
      */
     providerSource?: string;
     /**

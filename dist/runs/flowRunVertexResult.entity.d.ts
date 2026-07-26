@@ -97,17 +97,44 @@ export declare class FlowRunVertexResult {
     modelSlug: string | null;
     providerSlug: string | null;
     /**
-     * Billing source of this vertex's usage — `'KF_TIER'` or `'BYO'`
-     * (`ProviderSourceENUM`'s string values; plain text column, not FK/enum-typed,
-     * mirroring `modelSlug`/`providerSlug`). Null for non-LLM vertices AND for
-     * rows written before this column existed (legacy null rows are treated as
-     * unmasked/BYO by readers — acceptable pre-launch, DB is resettable).
-     * Written verbatim from the runner's wire event alongside (not replacing)
-     * `modelSlug`/`providerSlug`, which billing-retry paths keep reading
-     * unmasked regardless of this column's value. Read-side consumers mask
-     * `modelSlug`/`providerSlug` on org-facing DTOs when this is `'KF_TIER'` —
-     * the real served identity is disclosed only via the TIER_MODEL_DISCLOSE
-     * -gated served-models endpoint. (SEC-B-01, security review, Flux B Task 21)
+     * Billing source of this vertex's usage (`ProviderSourceENUM`'s string
+     * values; plain text column, not FK/enum-typed, mirroring
+     * `modelSlug`/`providerSlug`). Written verbatim from the runner's wire event
+     * alongside (not replacing) `modelSlug`/`providerSlug`, which billing-retry
+     * paths keep reading unmasked regardless of this column's value.
+     *
+     * The three sources differ in who paid and how it is priced:
+     *  - `'KF_TIER'` — kineticflux key, charged in flux credits at the published
+     *    TIER rate rather than the provider's actual price.
+     *  - `'BYO'`     — the org's own key. Credits waived; cost still recorded.
+     *  - `'PLATFORM'` — kineticflux key, tier-less: cost recorded at the
+     *    provider's ACTUAL price AND flux credits consumed.
+     *
+     * In practice only the first two ever land HERE. `'PLATFORM'` never travels
+     * the runner→svc wire (see `LlmUsageWireDTO.providerSource`) — platform
+     * funding is an svc-side concept on svc-originated token-svc posts, so no
+     * producer writes it to this column today.
+     *
+     * NULL means UNKNOWN — a non-LLM vertex, or a row predating the column. It is
+     * NOT an implicit `'BYO'`: readers must not infer a source from absence
+     * (D2 ruling). Null rows go unmasked, which is acceptable pre-launch because
+     * the DB is resettable.
+     *
+     * MASKING (SEC-B-01, security review, Flux B Task 21): read-side consumers
+     * blank `modelSlug`/`providerSlug` on org-facing DTOs when this is
+     * `'KF_TIER'`; the real served identity is disclosed only via the
+     * TIER_MODEL_DISCLOSE-gated served-models endpoint. BYO rows stay unmasked —
+     * the org already knows the vendor it paid.
+     *
+     * TRIPWIRE: that predicate is `=== 'KF_TIER'` (svc
+     * `flowRunVertexResult.service.ts`, `maskServedIdentity`), narrower than
+     * token-svc's, which the D3 ruling ("full mask everywhere", 2026-07-26)
+     * widened to `tier_key IS NOT NULL OR provider_source = 'PLATFORM'` on all
+     * three of its billing surfaces (token-svc `77780f6`, canonical predicate in
+     * its `shared/served-identity-mask.helpers.ts`). The divergence is latent
+     * ONLY because nothing writes `'PLATFORM'` here. The first producer that does
+     * must widen this read path in the same commit, or org-facing run-audit rows
+     * will disclose the real vendor/model for platform-funded calls.
      */
     providerSource: string | null;
     /**
