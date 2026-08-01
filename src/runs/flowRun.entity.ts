@@ -271,6 +271,17 @@ export class FlowRun {
   @Column({ type: 'timestamptz', nullable: true })
   heartbeatAt!: Date | null;
 
+  /**
+   * Durability marker for the flow-compute flux-credit charge. Set only after
+   * token-svc has accepted the debit for this run; NULL means "terminal but not
+   * yet charged", which is exactly the predicate the sweep re-drives. The charge
+   * itself is idempotent on flowRunId, so a crash between the POST and this
+   * stamp self-heals (the sweep's replay is a no-op that re-stamps).
+   */
+  @ApiPropertyOptional({ description: 'When flow-compute flux credits were charged for this run; null until charged (never-started runs stay null forever).', type: String, format: 'date-time', nullable: true })
+  @Column({ type: 'timestamptz', nullable: true })
+  computeChargedAt!: Date | null;
+
   @ApiProperty({ description: 'When the run was enqueued', example: '2026-05-09T12:00:00.000Z', type: String, format: 'date-time' })
   @CreateDateColumn({ type: 'timestamptz', name: 'enqueuedAt' })
   enqueuedAt!: Date;

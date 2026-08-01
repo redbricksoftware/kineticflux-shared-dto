@@ -14,3 +14,4 @@ export * from './postConnectorUsage.dto.js';
 export * from './creditCheck.dto.js';
 export * from './creditPolicy.dto.js';
 export * from './creditOverage.dto.js';
+export * from './flowCompute.dto.js';
