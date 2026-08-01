@@ -316,6 +316,12 @@ export interface ComponentManifestDTO {
    *  placed by the Loop paired-drop). */
   paletteHidden?: boolean;
 
+  /** OAuth scopes this component needs at runtime (`requiredScopes ⊆ grantedScopes`
+   *  check in the runner). Surfaced on the manifest so svc can compute per-vendor
+   *  scope supersets (Google OAuth consent) from pure metadata instead of importing
+   *  component classes (F4 metadata/implementation split). */
+  requiredScopes?: string[];
+
   /** True when invoking this component mutates external state (creates/updates/
    *  deletes). Surfaced as a write badge when the component is exposed as an
    *  agent tool. Manifest emits `mutating: c.mutating ?? true` (fail-safe: an
