@@ -9,6 +9,7 @@ import { NotificationTypeENUM } from '../shared/enums/notificationType.enum.js';
  */
 export declare class BillingEventDTO {
     organizationId: string;
+    eventId?: string;
     type: NotificationTypeENUM;
     title: string;
     body: string;
