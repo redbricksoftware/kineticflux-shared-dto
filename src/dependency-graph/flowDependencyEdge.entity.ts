@@ -18,6 +18,21 @@ export interface FlowDependencyEdgeSourceLocation {
 // Uniqueness is enforced by partial unique indexes in the migration
 // (UQ_flow_dependency_edges_identity_vertex + ..._no_vertex) so NULL sourceVertexId rows
 // dedup correctly — Postgres NULL != NULL would defeat a regular UNIQUE.
+//
+// DTO-ARCH-005 — why `sourceFlowVersionId` is deliberately NOT part of that
+// identity: edges are extracted PUBLISHED-ONLY (DependencyGraphService.
+// extractEdgesForFlow loads `flow.publishedVersion`; a flow with no published
+// version produces zero edges) and are replaced WHOLESALE per source —
+// `DELETE WHERE (sourceId, organizationId)` then re-INSERT, inside one
+// pg_advisory_xact_lock'd transaction. So every live edge of a flow shares ONE
+// sourceFlowVersionId and that version is always the published one: the column
+// is PROVENANCE, not identity. Adding it to the unique key would permit two
+// live edges per (flow, vertex, target) originating from different versions —
+// a state the extractor cannot produce and that would double-count dependents
+// in the atlas/dependents UI if it ever did. (Cross-ref DTO-ARCH-002: the
+// draft-vs-published ambiguity is carried by FlowSecretBinding, which IS
+// version-scoped because it holds rows for both versions at once; the hard
+// delete-safety guard is that table's ON DELETE RESTRICT FK, not this edge.)
 @Entity('flow_dependency_edges')
 export class FlowDependencyEdge {
   @ApiProperty({ type: String, format: 'uuid', description: 'Dependency edge primary key (UUID v7).' })
@@ -40,7 +55,12 @@ export class FlowDependencyEdge {
   @Column('uuid')
   sourceId!: string;
 
-  @ApiProperty({ type: String, format: 'uuid', description: 'FlowVersion id the source vertex/location was computed from (the snapshot this edge reflects).' })
+  // Provenance only — see the DTO-ARCH-005 note above the @Entity decorator.
+  // Always the PUBLISHED version at extraction time; uniform across all live
+  // edges of one source; not in the identity and intentionally un-indexed (no
+  // query reads it; a bare index here would be write amplification of the kind
+  // DTO-PERF-005 already flags on this table).
+  @ApiProperty({ type: String, format: 'uuid', description: 'FlowVersion id the source vertex/location was computed from (always the PUBLISHED version — the snapshot this edge reflects).' })
   @Column('uuid')
   sourceFlowVersionId!: string;
 
