@@ -17,6 +17,14 @@ export class CreditPolicyDTO {
   @ApiProperty({ type: Number }) rolloverPercent!: number;
   @ApiProperty({ type: [Number] }) thresholdPercents!: number[];
   @ApiProperty({ type: String, nullable: true }) negotiatedOverageRateMicroCents!: string | null;
+
+  // FLUX-UX-1 C1 velocity caps. Optional rather than required-nullable so a
+  // consumer pinned to an older shared-dto keeps typechecking while the
+  // release rolls out. null = no cap for that window.
+  @ApiPropertyOptional({ type: String, nullable: true, description: 'Max credits spendable within one UTC calendar day; null = uncapped.' }) dailyCutoffCredits?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true, description: 'Max credits spendable within one ISO week (Mon 00:00 UTC); null = uncapped.' }) weeklyCutoffCredits?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true, description: 'Advisory daily notification threshold in credits; never blocks.' }) dailyWarningCredits?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true, description: 'Advisory weekly notification threshold in credits; never blocks.' }) weeklyWarningCredits?: string | null;
 }
 
 /**
@@ -35,6 +43,16 @@ export class UpdateCreditPolicyDTO {
   @ApiPropertyOptional({ type: String, nullable: true }) @IsOptional() @IsNumberString({ no_symbols: true }) overageCapCredits?: string | null;
   @ApiPropertyOptional({ type: Number }) @IsOptional() @IsInt() @Min(0) @Max(100) rolloverPercent?: number;
   @ApiPropertyOptional({ type: String, nullable: true }) @IsOptional() @IsNumberString({ no_symbols: true }) negotiatedOverageRateMicroCents?: string | null;
-  // ORG_BUDGET_MANAGE field:
+  // ORG_BUDGET_MANAGE fields:
   @ApiPropertyOptional({ type: [Number] }) @IsOptional() @IsArray() @IsInt({ each: true }) @Min(1, { each: true }) @Max(99, { each: true }) thresholdPercents?: number[];
+  // FLUX-UX-1 C1 velocity caps. Deliberately NOT billing terms: they are the
+  // org-facing replacement for the retiring cents cutoffs, so the svc proxy's
+  // PLATFORM_ONLY_CREDIT_POLICY_FIELDS split must keep them on the
+  // ORG_BUDGET_MANAGE side, and token-svc's updatePolicy 422 guard must keep
+  // them out of its BILLING_TERMS_FIELDS set. `no_symbols` rejects a leading
+  // '-': a negative cap has no meaning. null clears the cap.
+  @ApiPropertyOptional({ type: String, nullable: true }) @IsOptional() @IsNumberString({ no_symbols: true }) dailyCutoffCredits?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) @IsOptional() @IsNumberString({ no_symbols: true }) weeklyCutoffCredits?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) @IsOptional() @IsNumberString({ no_symbols: true }) dailyWarningCredits?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) @IsOptional() @IsNumberString({ no_symbols: true }) weeklyWarningCredits?: string | null;
 }

@@ -1,6 +1,7 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsNumberString, IsOptional, Matches } from 'class-validator';
 import { BillingModeENUM } from '../shared/enums/billingMode.enum.js';
+import { CreditCapWindowENUM } from '../shared/enums/creditCapWindow.enum.js';
 import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
 
 /**
@@ -18,6 +19,13 @@ export class CreditVerdictDTO {
 
   @ApiProperty({ enum: TokenBudgetBlockerENUM, enumName: 'TokenBudgetBlockerENUM', nullable: true, description: 'CREDITS when over the credit limit; null otherwise.' })
   blockedBy!: TokenBudgetBlockerENUM | null;
+
+  // FLUX-UX-1 C1: which spend window actually bound the refusal, so the UI and
+  // the mid-run checker can say WHY rather than just "out of credits". Set only
+  // when blockedBy === CREDITS. Optional so consumers pinned to an older
+  // shared-dto keep typechecking while the release rolls out.
+  @ApiPropertyOptional({ enum: CreditCapWindowENUM, enumName: 'CreditCapWindowENUM', nullable: true, description: 'DAY/WEEK when a velocity cap bound the refusal, PERIOD when the billing-period credit limit did; null when not credit-blocked.' })
+  boundWindow?: CreditCapWindowENUM | null;
 
   @ApiProperty({ enum: BillingModeENUM, enumName: 'BillingModeENUM' })
   billingMode!: BillingModeENUM;

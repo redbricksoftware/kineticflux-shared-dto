@@ -75,6 +75,7 @@ export * from './creditWaiverReason.enum.js';
 export * from './billingMode.enum.js';
 export * from './creditBillingPeriod.enum.js';
 export * from './creditOverageStatus.enum.js';
+export * from './creditCapWindow.enum.js';
 export * from './notificationType.enum.js';
 export * from './planKey.enum.js';
 export * from './subscriptionStatus.enum.js';

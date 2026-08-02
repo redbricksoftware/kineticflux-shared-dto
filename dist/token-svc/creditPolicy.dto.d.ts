@@ -14,6 +14,10 @@ export declare class CreditPolicyDTO {
     rolloverPercent: number;
     thresholdPercents: number[];
     negotiatedOverageRateMicroCents: string | null;
+    dailyCutoffCredits?: string | null;
+    weeklyCutoffCredits?: string | null;
+    dailyWarningCredits?: string | null;
+    weeklyWarningCredits?: string | null;
 }
 /**
  * PATCH body for `CreditPolicyService.upsert` — a partial merge onto the
@@ -31,4 +35,8 @@ export declare class UpdateCreditPolicyDTO {
     rolloverPercent?: number;
     negotiatedOverageRateMicroCents?: string | null;
     thresholdPercents?: number[];
+    dailyCutoffCredits?: string | null;
+    weeklyCutoffCredits?: string | null;
+    dailyWarningCredits?: string | null;
+    weeklyWarningCredits?: string | null;
 }

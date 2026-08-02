@@ -1,4 +1,5 @@
 import { BillingModeENUM } from '../shared/enums/billingMode.enum.js';
+import { CreditCapWindowENUM } from '../shared/enums/creditCapWindow.enum.js';
 import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
 /**
  * Credit-denominated verdict (Flux D Task 5, `CreditGateService.creditVerdict`).
@@ -10,6 +11,7 @@ export declare class CreditVerdictDTO {
     configured: boolean;
     canProceed: boolean;
     blockedBy: TokenBudgetBlockerENUM | null;
+    boundWindow?: CreditCapWindowENUM | null;
     billingMode: BillingModeENUM;
     allotmentCredits: string;
     grantedCredits: string;

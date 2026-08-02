@@ -7,9 +7,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsNumberString, IsOptional, Matches } from 'class-validator';
 import { BillingModeENUM } from '../shared/enums/billingMode.enum.js';
+import { CreditCapWindowENUM } from '../shared/enums/creditCapWindow.enum.js';
 import { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
 /**
  * Credit-denominated verdict (Flux D Task 5, `CreditGateService.creditVerdict`).
@@ -21,6 +22,11 @@ export class CreditVerdictDTO {
     configured;
     canProceed;
     blockedBy;
+    // FLUX-UX-1 C1: which spend window actually bound the refusal, so the UI and
+    // the mid-run checker can say WHY rather than just "out of credits". Set only
+    // when blockedBy === CREDITS. Optional so consumers pinned to an older
+    // shared-dto keep typechecking while the release rolls out.
+    boundWindow;
     billingMode;
     allotmentCredits;
     grantedCredits;
@@ -47,6 +53,10 @@ __decorate([
     ApiProperty({ enum: TokenBudgetBlockerENUM, enumName: 'TokenBudgetBlockerENUM', nullable: true, description: 'CREDITS when over the credit limit; null otherwise.' }),
     __metadata("design:type", Object)
 ], CreditVerdictDTO.prototype, "blockedBy", void 0);
+__decorate([
+    ApiPropertyOptional({ enum: CreditCapWindowENUM, enumName: 'CreditCapWindowENUM', nullable: true, description: 'DAY/WEEK when a velocity cap bound the refusal, PERIOD when the billing-period credit limit did; null when not credit-blocked.' }),
+    __metadata("design:type", Object)
+], CreditVerdictDTO.prototype, "boundWindow", void 0);
 __decorate([
     ApiProperty({ enum: BillingModeENUM, enumName: 'BillingModeENUM' }),
     __metadata("design:type", String)
