@@ -59,6 +59,7 @@ export * from './nodeType.enum.js';
 export * from './edgeKind.enum.js';
 export * from './flowEdgeKind.enum.js';
 export * from './usageBreakdownDimension.enum.js';
+export * from './usageSource.enum.js';
 export * from './engineErrorCode.enum.js';
 export * from './httpErrorCode.enum.js';
 export * from './connectorErrorCode.enum.js';

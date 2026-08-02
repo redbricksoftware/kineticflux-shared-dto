@@ -7,15 +7,23 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsEnum, IsNumberString, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { UsageBreakdownDimensionENUM } from '../shared/enums/usageBreakdownDimension.enum.js';
+import { UsageSourceENUM } from '../shared/enums/usageSource.enum.js';
 export class UsageBreakdownItemDTO {
     key;
     label;
+    /** LLM cents only — flow-compute charges have no cents figure. */
     totalCostCents;
+    /** LLM (`usage_events`) row count. Flow-compute rows are counted separately. */
     eventCount;
+    totalCreditsMicro;
+    llmCreditsMicro;
+    /** Always '0' on a VENDOR or MODEL breakdown — see `UsageBreakdownResponseDTO.sources`. */
+    flowComputeCreditsMicro;
+    flowComputeEventCount;
 }
 __decorate([
     ApiProperty({ description: 'Dimension key value (e.g. vendor slug, model id, flow run id)' }),
@@ -29,20 +37,53 @@ __decorate([
     __metadata("design:type", Object)
 ], UsageBreakdownItemDTO.prototype, "label", void 0);
 __decorate([
-    ApiProperty({ description: 'Total cost in cents, BIGINT-safe stringified' }),
+    ApiProperty({ description: 'Total LLM cost in cents, BIGINT-safe stringified' }),
     IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], UsageBreakdownItemDTO.prototype, "totalCostCents", void 0);
 __decorate([
-    ApiProperty({ description: 'Total event count, BIGINT-safe stringified' }),
+    ApiProperty({ description: 'LLM usage event count, BIGINT-safe stringified' }),
     IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], UsageBreakdownItemDTO.prototype, "eventCount", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'llmCreditsMicro + flowComputeCreditsMicro, BIGINT-safe stringified micro-credits' }),
+    IsOptional(),
+    IsNumberString({ no_symbols: true }),
+    __metadata("design:type", String)
+], UsageBreakdownItemDTO.prototype, "totalCreditsMicro", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Micro-credits charged by LLM calls (usage_events), BIGINT-safe stringified' }),
+    IsOptional(),
+    IsNumberString({ no_symbols: true }),
+    __metadata("design:type", String)
+], UsageBreakdownItemDTO.prototype, "llmCreditsMicro", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Micro-credits charged by flow execution time (flow_compute_events), BIGINT-safe stringified' }),
+    IsOptional(),
+    IsNumberString({ no_symbols: true }),
+    __metadata("design:type", String)
+], UsageBreakdownItemDTO.prototype, "flowComputeCreditsMicro", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Flow-compute event count for this key, BIGINT-safe stringified' }),
+    IsOptional(),
+    IsNumberString({ no_symbols: true }),
+    __metadata("design:type", String)
+], UsageBreakdownItemDTO.prototype, "flowComputeEventCount", void 0);
 export class UsageBreakdownResponseDTO {
     items;
     from;
     to;
     by;
+    /**
+     * Which meters this breakdown covers — dimension-dependent, and the reason a
+     * caller must not read a zero here as "spent nothing on flow compute".
+     *
+     * `FLOW_RUN_ID` unions both meters (a flow run has a first-class
+     * `flow_compute_events.flow_run_id`). `VENDOR` and `MODEL` are `[LLM]` only:
+     * a flow-compute event has no model, so there is nothing to group it under.
+     */
+    sources;
 }
 __decorate([
     ApiProperty({ type: [UsageBreakdownItemDTO] }),
@@ -66,3 +107,10 @@ __decorate([
     IsEnum(UsageBreakdownDimensionENUM),
     __metadata("design:type", String)
 ], UsageBreakdownResponseDTO.prototype, "by", void 0);
+__decorate([
+    ApiPropertyOptional({ enum: UsageSourceENUM, isArray: true, description: 'Meters covered by this breakdown; VENDOR/MODEL are LLM-only' }),
+    IsOptional(),
+    IsArray(),
+    IsEnum(UsageSourceENUM, { each: true }),
+    __metadata("design:type", Array)
+], UsageBreakdownResponseDTO.prototype, "sources", void 0);
