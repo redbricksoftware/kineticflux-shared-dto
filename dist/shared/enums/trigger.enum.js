@@ -19,6 +19,20 @@ export var SignatureStrategyENUM;
     SignatureStrategyENUM["HMAC_SHA256"] = "HMAC_SHA256";
     SignatureStrategyENUM["ADP_SHARED_SECRET"] = "ADP_SHARED_SECRET";
     SignatureStrategyENUM["NONE"] = "NONE";
+    /**
+     * Vendor-native webhook signature schemes (connector depth campaign,
+     * trigger workstream 2026-08-02). Each names the svc SignatureStrategy
+     * implementing that vendor's documented scheme; the value persists inside
+     * Trigger.config (jsonb) — additive members only, never repurpose.
+     */
+    /** Stripe `Stripe-Signature`: t=<ts>,v1=<hex hmacSha256(t + '.' + rawBody)> with replay window. */
+    SignatureStrategyENUM["STRIPE_V1"] = "STRIPE_V1";
+    /** Shopify `X-Shopify-Hmac-Sha256`: base64 hmacSha256(rawBody). */
+    SignatureStrategyENUM["SHOPIFY_HMAC"] = "SHOPIFY_HMAC";
+    /** Calendly `Calendly-Webhook-Signature`: t=<ts>,v1=<hex hmac> (Stripe-shaped; own member so the persisted vocabulary stays vendor-truthful even if one parameterized class serves both). */
+    SignatureStrategyENUM["CALENDLY_V1"] = "CALENDLY_V1";
+    /** Zoom `x-zm-signature`: v0=<hex hmacSha256('v0:' + ts + ':' + rawBody)> with x-zm-request-timestamp. */
+    SignatureStrategyENUM["ZOOM_V0"] = "ZOOM_V0";
 })(SignatureStrategyENUM || (SignatureStrategyENUM = {}));
 export var WebhookDeliveryResultENUM;
 (function (WebhookDeliveryResultENUM) {
