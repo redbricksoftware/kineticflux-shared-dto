@@ -1,4 +1,4 @@
-export { CreateFlowDTO, Flow, FlowRowDTO, UpdateFlowDTO } from './flow.entity.js';
+export { CreateFlowDTO, Flow, FlowRowDTO, FlowVersionConflictDTO, UpdateFlowDTO } from './flow.entity.js';
 export { FlowVersion, FlowVersionRowDTO, FlowVersionDetailDTO } from './flowVersion.entity.js';
 export type { FlowEdge, FlowGraph, FlowNode, FlowNodeData } from './flow.entity.js';
 export { CreatePartialRunDTO } from './createPartialRun.dto.js';

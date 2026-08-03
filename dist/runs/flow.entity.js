@@ -481,6 +481,24 @@ export class UpdateFlowDTO {
     autoDiagnoseCooldownHours;
     // Three-state field: absent = leave alone, null = clear, string = set.
     flowFailureContact;
+    /**
+     * Optimistic-concurrency token (W9.4 / WEB-BUG-004). The `draftVersionId` —
+     * or `publishedVersionId` when the flow has no draft, the same precedence the
+     * editor uses to resolve which graph to render — that the client last observed.
+     *
+     * Checked ONLY when `data` is also present: a graph save is the read-modify-write
+     * that can silently clobber a concurrent editor, whereas scalar patches (name,
+     * isActive, flowFailureContact) touch fields nobody races over and must never be
+     * rejected for a stale graph token. On mismatch svc throws 409 FLOW_VERSION_STALE
+     * carrying the current token so the client can reconcile without a second call.
+     *
+     * OPTIONAL by design (team-lead ruling 2026-08-03): the programmatic callers of
+     * FlowService.updateData() — the Assist publish-flow tool, assist-undo, and
+     * assist.service — hold a working graph across a conversation and have no token
+     * to send. Omitting the field skips the check entirely. Tracked as a follow-up in
+     * meta/todo_and_plans/2026-08-03-w94-flow-optimistic-lock-plan.md.
+     */
+    expectedVersionId;
 }
 __decorate([
     ApiPropertyOptional({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String }),
@@ -559,6 +577,55 @@ __decorate([
     MaxLength(255),
     __metadata("design:type", Object)
 ], UpdateFlowDTO.prototype, "flowFailureContact", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Optimistic-concurrency token: the draftVersionId (or publishedVersionId fallback) the client last observed. Checked only when `data` is also present; a mismatch returns 409 FLOW_VERSION_STALE. Omit to skip the concurrency check.',
+        example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10',
+        type: String,
+        format: 'uuid',
+    }),
+    IsUUID(),
+    IsOptional(),
+    __metadata("design:type", String)
+], UpdateFlowDTO.prototype, "expectedVersionId", void 0);
+/**
+ * Body of the 409 returned when a graph save carries a stale `expectedVersionId`.
+ * Carries enough for the client to reconcile without a follow-up GET — critically
+ * `currentVersionId`, which both identifies the version to display and is the token
+ * the client re-sends if the user chooses to overwrite.
+ *
+ * NOTE the code is `FLOW_VERSION_STALE`, not `FLOW_VERSION_CONFLICT` — the latter is
+ * already thrown by FlowVersionService.createNewVersion() for a (flowId, versionNumber)
+ * unique-violation, an unrelated retryable condition. Reusing it would make clients
+ * surface a concurrent-editor dialog for a version-number collision.
+ */
+export class FlowVersionConflictDTO {
+    code;
+    currentVersionId;
+    currentVersionNumber;
+    updatedByUserId;
+    updatedAt;
+}
+__decorate([
+    ApiProperty({ description: 'Discriminator for this conflict class.', example: 'FLOW_VERSION_STALE', type: String }),
+    __metadata("design:type", String)
+], FlowVersionConflictDTO.prototype, "code", void 0);
+__decorate([
+    ApiProperty({ description: 'The flow version id currently on the server; re-send this as expectedVersionId to overwrite.', example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10', type: String, format: 'uuid' }),
+    __metadata("design:type", String)
+], FlowVersionConflictDTO.prototype, "currentVersionId", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Version number of the current server version; null when the row could not be read.', example: 7, type: Number, nullable: true }),
+    __metadata("design:type", Object)
+], FlowVersionConflictDTO.prototype, "currentVersionNumber", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'User id that authored the current server version; null when unknown.', example: '11111111-1111-1111-1111-111111111111', type: String, format: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
+], FlowVersionConflictDTO.prototype, "updatedByUserId", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'When the current server version was created; null when unknown.', example: '2026-08-03T12:00:00.000Z', type: String, format: 'date-time', nullable: true }),
+    __metadata("design:type", Object)
+], FlowVersionConflictDTO.prototype, "updatedAt", void 0);
 export class FlowRowDTO {
     flowId;
     organizationId;

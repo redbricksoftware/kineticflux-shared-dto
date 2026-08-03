@@ -111,6 +111,42 @@ export declare class UpdateFlowDTO {
     autoDiagnoseEnabled?: boolean;
     autoDiagnoseCooldownHours?: number;
     flowFailureContact?: string | null;
+    /**
+     * Optimistic-concurrency token (W9.4 / WEB-BUG-004). The `draftVersionId` —
+     * or `publishedVersionId` when the flow has no draft, the same precedence the
+     * editor uses to resolve which graph to render — that the client last observed.
+     *
+     * Checked ONLY when `data` is also present: a graph save is the read-modify-write
+     * that can silently clobber a concurrent editor, whereas scalar patches (name,
+     * isActive, flowFailureContact) touch fields nobody races over and must never be
+     * rejected for a stale graph token. On mismatch svc throws 409 FLOW_VERSION_STALE
+     * carrying the current token so the client can reconcile without a second call.
+     *
+     * OPTIONAL by design (team-lead ruling 2026-08-03): the programmatic callers of
+     * FlowService.updateData() — the Assist publish-flow tool, assist-undo, and
+     * assist.service — hold a working graph across a conversation and have no token
+     * to send. Omitting the field skips the check entirely. Tracked as a follow-up in
+     * meta/todo_and_plans/2026-08-03-w94-flow-optimistic-lock-plan.md.
+     */
+    expectedVersionId?: string;
+}
+/**
+ * Body of the 409 returned when a graph save carries a stale `expectedVersionId`.
+ * Carries enough for the client to reconcile without a follow-up GET — critically
+ * `currentVersionId`, which both identifies the version to display and is the token
+ * the client re-sends if the user chooses to overwrite.
+ *
+ * NOTE the code is `FLOW_VERSION_STALE`, not `FLOW_VERSION_CONFLICT` — the latter is
+ * already thrown by FlowVersionService.createNewVersion() for a (flowId, versionNumber)
+ * unique-violation, an unrelated retryable condition. Reusing it would make clients
+ * surface a concurrent-editor dialog for a version-number collision.
+ */
+export declare class FlowVersionConflictDTO {
+    code: 'FLOW_VERSION_STALE';
+    currentVersionId: string;
+    currentVersionNumber: number | null;
+    updatedByUserId: string | null;
+    updatedAt: Date | null;
 }
 export declare class FlowRowDTO {
     flowId: string;
