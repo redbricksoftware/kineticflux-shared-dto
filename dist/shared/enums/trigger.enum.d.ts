@@ -34,7 +34,11 @@ export declare enum SignatureStrategyENUM {
     /** Airtable `X-Airtable-Content-MAC`: hmac-sha256=<hex hmacSha256(rawBody)> with the stored secret base64-DECODED to bytes before keying — different prefix AND keying than HMAC_SHA256. */
     AIRTABLE_HMAC_SHA256 = "AIRTABLE_HMAC_SHA256",
     /** monday.com: HS256 JWT in the Authorization header signed with the app Signing Secret (aud/exp/iat claims) — JWT verification, not body HMAC. */
-    MONDAY_JWT = "MONDAY_JWT"
+    MONDAY_JWT = "MONDAY_JWT",
+    /** Generic shape: HMAC-SHA256 of rawBody, base64-encoded, `sha256=` prefix, no timestamp. Used by Typeform (`Typeform-Signature`); shape-named — reusable wire format. */
+    HMAC_SHA256_BASE64 = "HMAC_SHA256_BASE64",
+    /** Generic shape: HMAC-SHA256 of rawBody, hex-encoded, NO prefix, no timestamp. Shared by Linear (`Linear-Signature`) and ClickUp (`X-Signature`); shape-named — one strategy, per-vendor signatureHeader override. */
+    HMAC_SHA256_HEX = "HMAC_SHA256_HEX"
 }
 export declare enum WebhookDeliveryResultENUM {
     /** Run was enqueued successfully (HTTP 202). */
