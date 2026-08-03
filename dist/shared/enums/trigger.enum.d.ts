@@ -30,7 +30,11 @@ export declare enum SignatureStrategyENUM {
     /** Calendly `Calendly-Webhook-Signature`: t=<ts>,v1=<hex hmac> (Stripe-shaped; own member so the persisted vocabulary stays vendor-truthful even if one parameterized class serves both). */
     CALENDLY_V1 = "CALENDLY_V1",
     /** Zoom `x-zm-signature`: v0=<hex hmacSha256('v0:' + ts + ':' + rawBody)> with x-zm-request-timestamp. */
-    ZOOM_V0 = "ZOOM_V0"
+    ZOOM_V0 = "ZOOM_V0",
+    /** Airtable `X-Airtable-Content-MAC`: hmac-sha256=<hex hmacSha256(rawBody)> with the stored secret base64-DECODED to bytes before keying — different prefix AND keying than HMAC_SHA256. */
+    AIRTABLE_HMAC_SHA256 = "AIRTABLE_HMAC_SHA256",
+    /** monday.com: HS256 JWT in the Authorization header signed with the app Signing Secret (aud/exp/iat claims) — JWT verification, not body HMAC. */
+    MONDAY_JWT = "MONDAY_JWT"
 }
 export declare enum WebhookDeliveryResultENUM {
     /** Run was enqueued successfully (HTTP 202). */
