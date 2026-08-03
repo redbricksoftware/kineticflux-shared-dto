@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsInt, IsOptional, IsString, IsUrl, Length, Max, MaxLength, Min, ValidateIf } from 'class-validator';
+import { IsBoolean, IsEnum, IsInt, IsOptional, IsString, IsUrl, Length, Max, MaxLength, Min, ValidateIf } from 'class-validator';
 import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { AssistModeENUM } from '../shared/enums/assistMode.enum.js';
@@ -141,6 +141,13 @@ export class UpdateAssistOrgConfigDTO {
     baseUrl;
     autonomyMaxSelfDrivenRuns;
     autonomyMaxLoopWallClockMs;
+    /**
+     * SVC-SEC-094 — persisted on `Organization`, not on this row (see
+     * `Organization.assistDisallowUserByoKey` for why). Patched through the same
+     * org-config route because that is the surface an org admin already uses to
+     * govern Assist, and it is the sibling policy to `mode`.
+     */
+    disallowUserByoKey;
 }
 __decorate([
     ApiPropertyOptional({
@@ -234,6 +241,16 @@ __decorate([
     Max(300000),
     __metadata("design:type", Object)
 ], UpdateAssistOrgConfigDTO.prototype, "autonomyMaxLoopWallClockMs", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'When true, personal (user-level) BYO Assist keys are ignored for this org; Assist always resolves against the org/platform key.',
+        example: true,
+        type: Boolean,
+    }),
+    IsOptional(),
+    IsBoolean(),
+    __metadata("design:type", Boolean)
+], UpdateAssistOrgConfigDTO.prototype, "disallowUserByoKey", void 0);
 export class AssistOrgConfigViewDTO {
     mode;
     provider;
@@ -243,6 +260,8 @@ export class AssistOrgConfigViewDTO {
     baseUrl;
     autonomyMaxSelfDrivenRuns;
     autonomyMaxLoopWallClockMs;
+    /** SVC-SEC-094 — read back from `Organization.assistDisallowUserByoKey`. */
+    disallowUserByoKey;
 }
 __decorate([
     ApiProperty({
@@ -317,3 +336,11 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], AssistOrgConfigViewDTO.prototype, "autonomyMaxLoopWallClockMs", void 0);
+__decorate([
+    ApiProperty({
+        description: 'When true, personal (user-level) BYO Assist keys are ignored for this org.',
+        example: false,
+        type: Boolean,
+    }),
+    __metadata("design:type", Boolean)
+], AssistOrgConfigViewDTO.prototype, "disallowUserByoKey", void 0);

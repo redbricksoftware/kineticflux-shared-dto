@@ -5,6 +5,7 @@ import { TemplateStatusENUM } from '../shared/enums/templateStatus.enum.js';
 import type { FlowEdge, FlowNode } from '../runs/flow.entity.js';
 import { CategoryRowDTO } from './category.entity.js';
 import { BlankedFieldDTO } from './template.entity.js';
+import type { PendingTemplateMetadata } from './pendingTemplateMetadata.js';
 import type { TemplateScanVerdict } from './templateScanVerdict.js';
 /** Body of POST /organizations/:orgId/templates/community (publish + publish-update). */
 export declare class PublishCommunityTemplateDTO {
@@ -88,6 +89,15 @@ export declare class AdminCommunityTemplateRowDTO {
     pendingReviewStatus: TemplateReviewStatusENUM | null;
     scanVerdict: TemplateScanVerdict | null;
     pendingScanVerdict: TemplateScanVerdict | null;
+    /**
+     * SVC-SEC-242 — the staged name/description/icon/gradient/attribution of an
+     * update awaiting review. Admin-only, and REQUIRED here: a moderator cannot
+     * make an approve/reject call on text they cannot see, and since the update
+     * path no longer publishes metadata ahead of the scan, the top-level `name`
+     * and `description` on this row are the CURRENT LIVE ones, not the proposed
+     * ones. Null when no update is staged.
+     */
+    pendingMetadata: PendingTemplateMetadata | null;
     reviewNote: string | null;
     installCount: number;
     reportCount: number;

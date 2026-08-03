@@ -1,6 +1,7 @@
 export * from './category.entity.js';
 export * from './communityTemplate.dto.js';
 export * from './graphPayload.dto.js';
+export * from './pendingTemplateMetadata.js';
 export * from './template.entity.js';
 export * from './templateError.dto.js';
 export * from './templateFieldClassification.js';

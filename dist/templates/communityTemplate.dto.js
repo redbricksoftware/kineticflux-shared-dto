@@ -321,6 +321,15 @@ export class AdminCommunityTemplateRowDTO {
     pendingReviewStatus;
     scanVerdict;
     pendingScanVerdict;
+    /**
+     * SVC-SEC-242 — the staged name/description/icon/gradient/attribution of an
+     * update awaiting review. Admin-only, and REQUIRED here: a moderator cannot
+     * make an approve/reject call on text they cannot see, and since the update
+     * path no longer publishes metadata ahead of the scan, the top-level `name`
+     * and `description` on this row are the CURRENT LIVE ones, not the proposed
+     * ones. Null when no update is staged.
+     */
+    pendingMetadata;
     reviewNote;
     installCount;
     reportCount;
@@ -372,6 +381,10 @@ __decorate([
     ApiPropertyOptional({ type: 'object', additionalProperties: true }),
     __metadata("design:type", Object)
 ], AdminCommunityTemplateRowDTO.prototype, "pendingScanVerdict", void 0);
+__decorate([
+    ApiPropertyOptional({ type: 'object', additionalProperties: true }),
+    __metadata("design:type", Object)
+], AdminCommunityTemplateRowDTO.prototype, "pendingMetadata", void 0);
 __decorate([
     ApiPropertyOptional(),
     __metadata("design:type", Object)

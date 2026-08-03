@@ -11,6 +11,7 @@ import { TemplateScopeENUM } from '../shared/enums/templateScope.enum.js';
 import { TemplateStatusENUM } from '../shared/enums/templateStatus.enum.js';
 import { Category, CategoryRowDTO } from './category.entity.js';
 import { GraphPayloadDTO } from './graphPayload.dto.js';
+import type { PendingTemplateMetadata } from './pendingTemplateMetadata.js';
 import type { TemplateScanVerdict } from './templateScanVerdict.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 
@@ -224,6 +225,30 @@ export class Template {
   @ApiPropertyOptional({ enum: TemplateReviewStatusENUM })
   @Column({ type: 'enum', enum: TemplateReviewStatusENUM, enumName: 'template_review_status_enum', nullable: true })
   pendingReviewStatus!: TemplateReviewStatusENUM | null;
+
+  /**
+   * SVC-SEC-242 — staged METADATA for a publisher update awaiting scan/review,
+   * the companion to `pendingNodes`/`pendingEdges` above.
+   *
+   * Before this existed, only the graph was staged: a `publishUpdate` on a LIVE
+   * row wrote the new name/description/icon/gradient/attribution straight onto
+   * the live entity, so they hit the cross-org catalog IMMEDIATELY, ahead of
+   * the async scan — and if the scan later flagged the update, or a moderator
+   * rejected it, only the pending GRAPH columns were cleared, leaving the
+   * unreviewed text live. A moderator's only remedy was to suspend the whole
+   * template.
+   *
+   * One jsonb column rather than five nullable scalar ones: this is a staging
+   * buffer written and cleared as a unit, never queried by field, and five
+   * more nullable columns on `templates` would have to be kept in lockstep at
+   * every promote/discard site.
+   *
+   * Non-null ⇒ an update's metadata is staged. Promoted onto the live columns
+   * when the update is approved (scan-clean or moderator approve) and DISCARDED
+   * on reject — see `CommunityTemplateReviewService` / `CommunityTemplateScanService`.
+   */
+  @Column({ type: 'jsonb', nullable: true })
+  pendingMetadata!: PendingTemplateMetadata | null;
 
   /** When the current live graph cleared scan/review. */
   @ApiPropertyOptional({ type: 'string', format: 'date-time' })

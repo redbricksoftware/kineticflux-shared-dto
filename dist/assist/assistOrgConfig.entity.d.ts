@@ -29,6 +29,13 @@ export declare class UpdateAssistOrgConfigDTO {
     baseUrl?: string;
     autonomyMaxSelfDrivenRuns?: number | null;
     autonomyMaxLoopWallClockMs?: number | null;
+    /**
+     * SVC-SEC-094 — persisted on `Organization`, not on this row (see
+     * `Organization.assistDisallowUserByoKey` for why). Patched through the same
+     * org-config route because that is the surface an org admin already uses to
+     * govern Assist, and it is the sibling policy to `mode`.
+     */
+    disallowUserByoKey?: boolean;
 }
 export declare class AssistOrgConfigViewDTO {
     mode: AssistModeENUM;
@@ -39,4 +46,6 @@ export declare class AssistOrgConfigViewDTO {
     baseUrl: string | null;
     autonomyMaxSelfDrivenRuns: number | null;
     autonomyMaxLoopWallClockMs: number | null;
+    /** SVC-SEC-094 — read back from `Organization.assistDisallowUserByoKey`. */
+    disallowUserByoKey: boolean;
 }
