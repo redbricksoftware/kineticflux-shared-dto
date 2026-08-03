@@ -8,7 +8,8 @@ import {
   Relation,
   UpdateDateColumn,
 } from 'typeorm';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude } from 'class-transformer';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Organization } from '../../auth/organization.entity.js';
 import { User } from '../../auth/user.entity.js';
 import { Flow } from '../../runs/flow.entity.js';
@@ -162,12 +163,19 @@ export class ProServiceQuote {
   @Column({ type: 'text', nullable: true })
   orgNotes!: string | null;
 
-  @ApiPropertyOptional({
-    description: 'Internal admin notes — NOT returned to the requesting org.',
-    example: 'Customer seems flexible on timeline; upsell opportunity.',
-    type: String,
-    nullable: true,
-  })
+  // DTO-SEC-038/SVC-SEC-243: internal-only field — NOT returned to the
+  // requesting org. `@Exclude`/`@ApiHideProperty` are a BACKSTOP only (matches
+  // the sibling ProServiceQuoteSettings.webhookSecretEncrypted pattern): they
+  // protect any FUTURE/other code path that serializes this entity directly
+  // through the global ClassSerializerInterceptor. They do NOT protect the
+  // real read path today — svc's `toRead()` builds a plain object by hand
+  // (not class-transformer serialization), so class-transformer decorators
+  // never run on it. The actual fix is `ProServiceQuoteOrgRead` (below /
+  // pro-service-quote-read.dto.ts), which omits `adminNotes` from the shape
+  // returned to org-facing routes; svc's org controller must project through
+  // that type (`toOrgRead()`), never `ProServiceQuoteRead`/`toRead()`.
+  @Exclude({ toPlainOnly: true })
+  @ApiHideProperty()
   @Column({ type: 'text', nullable: true })
   adminNotes!: string | null;
 
