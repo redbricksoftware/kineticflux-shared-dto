@@ -1,44 +1,29 @@
 import type { CredentialFieldType, CredentialSchemaDTO } from './credential-schema.dto.js';
 /**
  * Field types whose values are SECRETS and MUST be routed to encrypted vault
- * storage — never to cleartext metadata. This is THE single source of truth
- * for what counts as a "secret" — `classifyFieldType`/`isSecretFieldType`
- * below both derive from this const rather than re-deciding independently.
- *
- * DTO-ARCH-008/QUAL-003: web's CredentialModal.tsx (FlowsCanvasPage/
- * connectorInstance) hand-declares its own copy of this set instead of
- * importing it from this (browser-safe — no runtime deps beyond a type-only
- * DTO import) module via `@kineticflux/shared-dto/connectors/credential-classification.util`.
- * That is a real second copy that can drift from this one; fixing it is a
- * web/ change, out of this package's scope, but this comment used to
- * describe that drift as intentional ("mirrors the web modal's set") — it
- * is not, it is exactly the class of bug this exhaustive-switch guard exists
- * to prevent.
- *
- * SECURITY: a field type that should be a secret but is missing here would
- * silently leak its plaintext value into metadata. The exhaustive switch in
- * `classifyFieldType` (below) forces a compile error if `CredentialFieldType`
- * grows a new variant that isn't explicitly acknowledged, so a new field type
- * cannot be added without a deliberate decision about where it lands.
+ * storage — never to cleartext metadata. Derived from `FIELD_TYPE_CLASSIFICATION`
+ * (the single source of truth) rather than maintained independently, so it
+ * can never disagree with `classifyFieldType`/`isSecretFieldType` below.
  */
-export declare const SECRET_FIELD_TYPES: readonly ["password", "file", "pem"];
-/** Membership check against the single source of truth (SECRET_FIELD_TYPES). */
-export declare function isSecretFieldType(type: CredentialFieldType): boolean;
+export declare const SECRET_FIELD_TYPES: readonly CredentialFieldType[];
 /**
- * Returns 'vault' for secret field types, 'metadata' otherwise. The
- * classification decision itself is made by `isSecretFieldType` (i.e.
- * `SECRET_FIELD_TYPES` above) — this switch's only job is exhaustiveness: it
- * fails to compile if `CredentialFieldType` grows a variant not listed in
- * either arm (`assertNever`). Previously this switch independently
- * re-declared which types were secret, so the const and the switch could
- * silently disagree; now there is exactly one classification decision.
+ * Returns 'vault' for secret field types, 'metadata' otherwise. Reads
+ * directly from `FIELD_TYPE_CLASSIFICATION` — the single source of truth.
+ * The runtime throw below is a defense-in-depth fallback for a value that
+ * reached this function unnarrowed (e.g. parsed from persisted JSON rather
+ * than passed through a typed call site): compile-time exhaustiveness is
+ * already enforced by `FIELD_TYPE_CLASSIFICATION`'s `satisfies` clause above,
+ * so this can only trip on a genuinely out-of-band value.
  */
 export declare function classifyFieldType(type: CredentialFieldType): 'vault' | 'metadata';
+/** Membership check against the single source of truth (FIELD_TYPE_CLASSIFICATION). */
+export declare function isSecretFieldType(type: CredentialFieldType): boolean;
 /**
  * Partition a credsJson record into the subset that belongs in encrypted vault storage
  * (passwords + files + PEM certificate/key material) vs cleartext metadata
  * (text/url/select/number). Classification is driven entirely by the schema's field
- * types via `classifyFieldType`/`SECRET_FIELD_TYPES` — the single source of truth.
+ * types via `classifyFieldType` (backed by `FIELD_TYPE_CLASSIFICATION` — the single
+ * source of truth).
  */
 export declare function splitCredsByClassification(schema: CredentialSchemaDTO, credsJson: Record<string, unknown>): {
     metadata: Record<string, unknown>;
