@@ -53,7 +53,48 @@ export interface SecretFileInputDTO extends CommonInputFields {
   fileTypes: string[];      // e.g., ['pem', 'crt']
 }
 
-export interface StringInputDTO extends CommonInputFields {
+/**
+ * Opt-out from the flow-level `{{nodeId.output}}` template grammar, available on
+ * the raw-text input variants (STRING / MULTILINE_STRING) only.
+ *
+ * Absent (the default) ⇒ `{{…}}` in this input is parsed as a node reference:
+ * svc rejects unknown refs at publish (TEMPLATE_UNKNOWN_NODE_REF) and the
+ * executor substitutes upstream outputs before `build()` runs.
+ *
+ * `false` ⇒ the component owns the braces. Every gate passes the LITERAL value
+ * through untouched: svc skips the input during graph validation, the executor
+ * never calls resolveTemplate on it, and the canvas suppresses the node-ref chip
+ * preview and the template-picker affordance. Set this on inputs whose
+ * documented syntax is another `{{…}}` dialect — Handlebars in
+ * `core.template-render`, `{{key}}` interpolation in `core.logger` — where the
+ * flow-level grammar would otherwise make the component's own syntax
+ * unpublishable AND unrunnable.
+ *
+ * Consequence to weigh before setting it: an opted-out input can no longer pull
+ * values from upstream vertices via `{{…}}`. It must receive them through a
+ * wired edge (or, for template-render, through the `data` context input), so
+ * turning the flag on for an existing input is a `breaking: true` manifest bump.
+ *
+ * Deliberately NOT on `DataInputDTO`, even though svc and the executor scan DATA
+ * values for `{{…}}` too. A DATA input's stored value is PARSED JSON (the canvas
+ * editor rejects anything that doesn't `JSON.parse`), so braces inside its
+ * object values are never scanned in the first place and no collision exists.
+ * The only way a DATA value is a string is the template picker binding it whole
+ * (`'{{node.out}}'`) or embedding refs in JSON text — always a genuine node
+ * reference. Opting a DATA input out would leave that string unresolved and then
+ * fail manifest validation with INVALID_TYPE (expected object), so the flag is
+ * unrepresentable there rather than merely discouraged.
+ *
+ * Only `false` is meaningful — the flag exists solely to disable. Consumers that
+ * receive manifests over the wire must read it defensively
+ * (`'templateExpressions' in x && x.templateExpressions === false`); an older
+ * runner pin simply omits it and gets today's always-on behavior.
+ */
+export interface TemplateExpressionOptOut {
+  templateExpressions?: false;
+}
+
+export interface StringInputDTO extends CommonInputFields, TemplateExpressionOptOut {
   type: InputTypeENUM.STRING;
   value?: string;
   /** When true, the input renders without a left-edge handle dot. Used for
@@ -69,7 +110,7 @@ export interface StringInputDTO extends CommonInputFields {
   copyButton?: boolean;
 }
 
-export interface MultilineStringInputDTO extends CommonInputFields {
+export interface MultilineStringInputDTO extends CommonInputFields, TemplateExpressionOptOut {
   type: InputTypeENUM.MULTILINE_STRING;
   value?: string;
   /** When true, the input renders without a left-edge handle dot. Used for
@@ -214,6 +255,12 @@ export type InputDefinitionDTO =
   | ConnectorInstanceInputDTO
   | DataMapperConfigInputDTO
   | JsonSchemaInputDTO;
+
+/** The input variants whose values are scanned for `{{…}}` node references by
+ *  svc's graph validator and the runner's executor. Consumers narrow to this
+ *  union before reading `templateExpressions` — note the DATA arm does not carry
+ *  the flag (see `TemplateExpressionOptOut`), so read it with an `in` check. */
+export type TemplateEligibleInputDTO = StringInputDTO | MultilineStringInputDTO | DataInputDTO;
 
 // ─── Output variants ─────────────────────────────────────────────────────────
 export interface HandleOutputDTO {
