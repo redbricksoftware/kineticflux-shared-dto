@@ -22,7 +22,8 @@ export default [
       ],
       // This block's `no-restricted-syntax` REPLACES (does not merge) the `lib`
       // preset's ipaddr.js ESM guard for src/**, so re-include those selectors
-      // here — src/network/ imports ipaddr.js for the egress allowlist (G5).
+      // here — src/network/ imports ipaddr.js for the egress allowlist (the G5
+      // class). See the eslint-config "Consumer hazard" README note.
       'no-restricted-syntax': [
         'error',
         ...ipaddrRestrictedSyntaxSelectors,
