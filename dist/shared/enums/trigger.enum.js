@@ -69,4 +69,16 @@ export var WebhookDeliveryResultENUM;
      * callers cannot tell draft-only triggers apart from non-existent ones.
      */
     WebhookDeliveryResultENUM["TRIGGER_UNPUBLISHED"] = "TRIGGER_UNPUBLISHED";
+    /**
+     * A vendor endpoint-ownership challenge (Zoom `endpoint.url_validation`,
+     * monday `create_webhook`) was recognized and answered (HTTP 200, verbatim
+     * vendor-specific body). NOT a run-path outcome — no run is enqueued and no
+     * ACCEPTED dedup claim is taken. Deliberately its own member rather than
+     * reusing ACCEPTED: ACCEPTED is the key of the partial unique index
+     * `UNIQUE ("triggerId","bodyHash") WHERE result = 'ACCEPTED'`, and a
+     * claim-less ACCEPTED row would strand that index with a null flowRunId and
+     * 409 the next genuine delivery of that body for the rest of the dedup
+     * window. ruling #15.
+     */
+    WebhookDeliveryResultENUM["CHALLENGE"] = "CHALLENGE";
 })(WebhookDeliveryResultENUM || (WebhookDeliveryResultENUM = {}));
