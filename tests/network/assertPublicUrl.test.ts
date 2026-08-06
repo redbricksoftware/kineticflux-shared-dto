@@ -26,13 +26,20 @@ describe('normalizeNumericHost range guard', () => {
     }
   });
 
-  it('leaves legitimate numeric forms untouched (ipaddr.js validates + decodes them downstream)', () => {
-    // Every well-formed inet_aton encoding is `ipaddr.isValid`, so the normalizer returns it
-    // verbatim and the blocklist (via ipaddr.parse) sees the real address. The fold is a
-    // defensive net only; it must never alter a valid input.
-    for (const h of ['2130706433', '0x7f000001', '017700000001', '127.1', '168430081']) {
-      expect(normalizeNumericHost(h)).toBe(h);
-    }
+  it('folds well-formed inet_aton encodings to canonical dotted-quad', () => {
+    // This assertion used to require these inputs to come back VERBATIM, on the
+    // premise that `ipaddr.isValid` already implied a canonical textual IP so the
+    // fold was a no-op safety net. That premise was wrong — ipaddr.js's parser
+    // implements the inet_aton encodings, so the early return matched precisely the
+    // forms the fold existed to canonicalize and the helper never folded anything.
+    // Callers that PIN the returned value (assertPublicUrlResolved -> fetchPinned,
+    // runner's pinnedHost) need a real address here, not the encoding.
+    // Full coverage lives in tests/network/normalizeHost.test.ts.
+    expect(normalizeNumericHost('2130706433')).toBe('127.0.0.1');
+    expect(normalizeNumericHost('0x7f000001')).toBe('127.0.0.1');
+    expect(normalizeNumericHost('017700000001')).toBe('127.0.0.1');
+    expect(normalizeNumericHost('127.1')).toBe('127.0.0.1');
+    expect(normalizeNumericHost('168430081')).toBe('10.10.10.1');
   });
 });
 
