@@ -4,6 +4,7 @@ import { Organization } from '../auth/organization.entity.js';
 import { User } from '../auth/user.entity.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Template } from '../templates/template.entity.js';
+import { FlowVersion } from './flowVersion.entity.js';
 import { Agent } from '../agents/agent.entity.js';
 /** Free-form config payload carried on a node's `data` (holds `componentId`, input values, etc.). */
 export type FlowNodeData = Record<string, unknown>;
@@ -50,6 +51,7 @@ export interface FlowGraph {
     };
 }
 export declare const GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES: number;
+export declare const GRAPH_PAYLOAD_MAX_JSON_BYTES: number;
 export declare function IsBoundedFlowGraph(opts?: ValidationOptions): PropertyDecorator;
 export declare class Flow {
     flowId: string;
@@ -65,9 +67,9 @@ export declare class Flow {
     basedOnTemplateId: string | null;
     basedOnTemplate: Relation<Template> | null;
     publishedVersionId: string | null;
-    publishedVersion: Relation<unknown> | null;
+    publishedVersion: Relation<FlowVersion> | null;
     draftVersionId: string | null;
-    draftVersion: Relation<unknown> | null;
+    draftVersion: Relation<FlowVersion> | null;
     isEphemeralTestRun: boolean;
     isLocked: boolean;
     lockedByUserId: string | null;

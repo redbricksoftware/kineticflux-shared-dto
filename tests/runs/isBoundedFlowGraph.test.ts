@@ -1,13 +1,61 @@
 import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CreateFlowDTO } from '../../src/runs/flow.entity.js';
+import { CreateFlowDTO, GRAPH_PAYLOAD_MAX_JSON_BYTES } from '../../src/runs/flow.entity.js';
 
 async function violations(payload: unknown) {
   const dto = plainToInstance(CreateFlowDTO, payload);
   const errs = await validate(dto as object, { whitelist: true });
   return errs.map((e) => ({ property: e.property, constraints: e.constraints }));
 }
+
+// F1 (roulette flow.entity): a PRESENT `data` graph must carry BOTH `nodes` and
+// `edges` as arrays. Before this, `{}` (or a graph missing one array) passed
+// validation, then svc's enforceSizeLimits dereferenced `data.nodes.length` and
+// TypeError'd into an HTTP 500. Rejecting at the DTO boundary makes it a clean 422.
+describe('IsBoundedFlowGraph — nodes/edges required (F1)', () => {
+  it('rejects an empty object `{}` (both nodes and edges missing)', async () => {
+    const v = await violations({ name: 'Flow', data: {} });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects a graph with nodes but no edges key', async () => {
+    const data = { nodes: [{ id: 'n1' }] };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects a graph with edges but no nodes key', async () => {
+    const data = { edges: [{ id: 'e1', source: 'n1', target: 'n1' }] };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects a graph whose nodes is a non-array and edges is present', async () => {
+    const v = await violations({ name: 'Flow', data: { nodes: 'oops', edges: [] } });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('rejects a graph whose edges is a non-array and nodes is present', async () => {
+    const v = await violations({ name: 'Flow', data: { nodes: [], edges: 'oops' } });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('accepts a minimal valid graph `{ nodes: [], edges: [] }`', async () => {
+    expect(await violations({ name: 'Flow', data: { nodes: [], edges: [] } })).toEqual([]);
+  });
+
+  it('still treats `data` itself as OPTIONAL (omitting it entirely is fine)', async () => {
+    // The graph is optional (defaults to an empty graph); the requirement is only
+    // that a PRESENT graph carry both arrays.
+    expect(await violations({ name: 'Flow' })).toEqual([]);
+  });
+});
 
 describe('IsBoundedFlowGraph per-node payload + shape', () => {
   it('accepts a small well-formed graph', async () => {
@@ -26,7 +74,7 @@ describe('IsBoundedFlowGraph per-node payload + shape', () => {
 
   it('rejects a graph whose single node carries an oversized data blob', async () => {
     // Legal node/edge count, but one node carries a ~512 KB data blob — over the
-    // per-node cap. Kept comfortably under the 2 MB whole-graph MaxJsonSize cap so
+    // per-node cap. Kept comfortably under the 1 MB whole-graph MaxJsonSize cap so
     // we are exercising the per-node rule, not the whole-graph rule.
     const huge = 'x'.repeat(512 * 1024);
     const data = {
@@ -240,5 +288,32 @@ describe('IsBoundedFlowGraph — vertex sample caps', () => {
 
     const badSource = { nodes: [{ id: 'n1', data: { __sampleOutputs: [{ label: 'a', data: {}, source: 'NOPE' }] } }], edges: [] };
     expect((await violations({ name: 'Flow', data: badSource })).length).toBeGreaterThan(0);
+  });
+});
+
+// F3 (roulette flow.entity): the whole-graph MaxJsonSize cap must be HONEST — it
+// is aligned to svc's GLOBAL_JSON_BODY_LIMIT ('1mb'), the actual gate for flow
+// routes (a >1 MB body 413s at the express parser before validation). The prior
+// 2 MB value could never be honored and would silently widen the effective ceiling
+// if the body limit were raised. These lock the cap at 1 MB.
+describe('IsBoundedFlowGraph — whole-graph MaxJsonSize cap (F3)', () => {
+  it('is aligned to the 1 MB global body limit', () => {
+    expect(GRAPH_PAYLOAD_MAX_JSON_BYTES).toBe(1 * 1024 * 1024);
+  });
+
+  // Each node blob stays under the 256 KB per-node cap; the total serialized graph
+  // (~1.25 MB) crosses the whole-graph MaxJsonSize cap, isolating the whole-graph rule.
+  const perNodeBlob = 'x'.repeat(250 * 1024);
+
+  it('rejects a graph whose serialized JSON exceeds 1 MB', async () => {
+    const nodes = Array.from({ length: 5 }, (_, i) => ({ id: `n${i}`, data: { blob: perNodeBlob } }));
+    const v = await violations({ name: 'Flow', data: { nodes, edges: [] } });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('accepts a graph whose serialized JSON stays under 1 MB', async () => {
+    const nodes = Array.from({ length: 3 }, (_, i) => ({ id: `n${i}`, data: { blob: perNodeBlob } }));
+    expect(await violations({ name: 'Flow', data: { nodes, edges: [] } })).toEqual([]);
   });
 });

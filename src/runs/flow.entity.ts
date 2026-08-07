@@ -87,6 +87,16 @@ export interface FlowGraph {
 // stays under node/edge counts but smuggles a huge payload in one node.
 export const GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES = 256 * 1024;
 
+// Whole-graph serialized-JSON ceiling for the `data` field on flow create/update.
+// Deliberately aligned to svc's GLOBAL_JSON_BODY_LIMIT ('1mb'): flow routes are NOT
+// in svc's WEBHOOK_INGRESS_PREFIXES, so the global 1 MB express body parser rejects
+// (413) any larger body BEFORE class-validator ever runs. A larger cap here would be
+// dead — unreachable and misleading — and would silently widen the effective graph
+// ceiling if the global body limit were ever raised. Keep this at the global limit.
+// (The theoretical per-node ceiling of 256 KB × 500 nodes is ~128 MB, but the global
+// 1 MB parser is the real gate; this annotation must not claim more headroom than that.)
+export const GRAPH_PAYLOAD_MAX_JSON_BYTES = 1 * 1024 * 1024;
+
 /**
  * Structural + cap check for a node's reserved `__sampleOutputs` array.
  * Defense against non-UI writers (Assist, API clients) — the web editor
@@ -121,58 +131,57 @@ class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
     if (value === null || value === undefined) return true;
     if (typeof value !== 'object' || Array.isArray(value)) return false;
     const v = value as { nodes?: unknown; edges?: unknown };
-    if (v.nodes !== undefined) {
-      if (!Array.isArray(v.nodes)) return false;
-      if (v.nodes.length > GRAPH_PAYLOAD_MAX_NODES) return false;
-      for (const node of v.nodes) {
-        // Basic shape: each node must be an object carrying a string id.
-        if (node === null || typeof node !== 'object' || Array.isArray(node)) return false;
-        const id = (node as { id?: unknown }).id;
-        if (typeof id !== 'string' || id.length === 0) return false;
-        // Per-node payload size guard.
-        const data = (node as { data?: unknown }).data;
-        if (data !== undefined) {
-          let serialized: string;
-          try {
-            serialized = JSON.stringify(data);
-          } catch {
-            return false;
-          }
-          if (typeof serialized !== 'string') return false;
-          if (Buffer.byteLength(serialized, 'utf8') > GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES) return false;
-          const samples = (data as Record<string, unknown>)[VERTEX_SAMPLE_OUTPUTS_KEY];
-          if (!vertexSamplesAreValid(samples)) return false;
+    // A present graph MUST carry both `nodes` and `edges` as arrays — neither is
+    // optional. svc's enforceSizeLimits() reads `data.nodes.length` /
+    // `data.edges.length` unconditionally, so a graph missing either (e.g. `{}`,
+    // or a non-array) would dereference undefined and TypeError into an HTTP 500.
+    // Rejecting here turns that into a clean 422 at the DTO boundary.
+    if (!Array.isArray(v.nodes)) return false;
+    if (!Array.isArray(v.edges)) return false;
+    if (v.nodes.length > GRAPH_PAYLOAD_MAX_NODES) return false;
+    for (const node of v.nodes) {
+      // Basic shape: each node must be an object carrying a string id.
+      if (node === null || typeof node !== 'object' || Array.isArray(node)) return false;
+      const id = (node as { id?: unknown }).id;
+      if (typeof id !== 'string' || id.length === 0) return false;
+      // Per-node payload size guard.
+      const data = (node as { data?: unknown }).data;
+      if (data !== undefined) {
+        let serialized: string;
+        try {
+          serialized = JSON.stringify(data);
+        } catch {
+          return false;
         }
+        if (typeof serialized !== 'string') return false;
+        if (Buffer.byteLength(serialized, 'utf8') > GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES) return false;
+        const samples = (data as Record<string, unknown>)[VERTEX_SAMPLE_OUTPUTS_KEY];
+        if (!vertexSamplesAreValid(samples)) return false;
       }
     }
-    if (v.edges !== undefined) {
-      if (!Array.isArray(v.edges)) return false;
-      if (v.edges.length > GRAPH_PAYLOAD_MAX_EDGES) return false;
-      // Build the set of node ids from the nodes array (may be undefined/empty).
-      const nodeIds = new Set<string>();
-      if (Array.isArray(v.nodes)) {
-        for (const node of v.nodes) {
-          const id = (node as { id?: unknown }).id;
-          if (typeof id === 'string' && id.length > 0) nodeIds.add(id);
-        }
-      }
-      for (const edge of v.edges) {
-        if (edge === null || typeof edge !== 'object' || Array.isArray(edge)) return false;
-        const e = edge as { id?: unknown; source?: unknown; target?: unknown };
-        // Each edge must have a non-empty string id.
-        if (typeof e.id !== 'string' || e.id.length === 0) return false;
-        // source and target must be non-empty strings.
-        if (typeof e.source !== 'string' || e.source.length === 0) return false;
-        if (typeof e.target !== 'string' || e.target.length === 0) return false;
-        // Both endpoints must reference existing node ids (no dangling edges).
-        if (!nodeIds.has(e.source)) return false;
-        if (!nodeIds.has(e.target)) return false;
-      }
+    if (v.edges.length > GRAPH_PAYLOAD_MAX_EDGES) return false;
+    // Build the set of node ids from the (validated) nodes array.
+    const nodeIds = new Set<string>();
+    for (const node of v.nodes) {
+      const id = (node as { id?: unknown }).id;
+      if (typeof id === 'string' && id.length > 0) nodeIds.add(id);
+    }
+    for (const edge of v.edges) {
+      if (edge === null || typeof edge !== 'object' || Array.isArray(edge)) return false;
+      const e = edge as { id?: unknown; source?: unknown; target?: unknown };
+      // Each edge must have a non-empty string id.
+      if (typeof e.id !== 'string' || e.id.length === 0) return false;
+      // source and target must be non-empty strings.
+      if (typeof e.source !== 'string' || e.source.length === 0) return false;
+      if (typeof e.target !== 'string' || e.target.length === 0) return false;
+      // Both endpoints must reference existing node ids (no dangling edges).
+      if (!nodeIds.has(e.source)) return false;
+      if (!nodeIds.has(e.target)) return false;
     }
     return true;
   }
   defaultMessage(): string {
-    return `data must be { nodes?: array (<= ${GRAPH_PAYLOAD_MAX_NODES}, each with a string id, <= ${GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES}-byte data, and at most ${MAX_VERTEX_SAMPLES} well-formed ${VERTEX_SAMPLE_OUTPUTS_KEY} entries of <= ${MAX_VERTEX_SAMPLE_BYTES} bytes each), edges?: array (<= ${GRAPH_PAYLOAD_MAX_EDGES}, each edge must have non-empty id/source/target referencing node ids) }`;
+    return `data must be { nodes: array (required, <= ${GRAPH_PAYLOAD_MAX_NODES}, each with a string id, <= ${GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES}-byte data, and at most ${MAX_VERTEX_SAMPLES} well-formed ${VERTEX_SAMPLE_OUTPUTS_KEY} entries of <= ${MAX_VERTEX_SAMPLE_BYTES} bytes each), edges: array (required, <= ${GRAPH_PAYLOAD_MAX_EDGES}, each edge must have non-empty id/source/target referencing node ids) }`;
   }
 }
 
@@ -251,17 +260,22 @@ export class Flow {
 
   // Circular flow ↔ flowVersion ref: `() => FlowVersion` is called lazily by
   // TypeORM at metadata-build time, after both modules finish evaluating.
+  // `Relation<FlowVersion>` (not `<unknown>`) is exactly the ESM-circular seam
+  // `Relation<T>` exists for — the type reference is erased at runtime, so no
+  // boot-time cycle; it lets consumers read `.data` without an `as FlowVersion` cast.
+  @ApiPropertyOptional({ description: 'Currently published FlowVersion (relation); null until first publish', type: () => FlowVersion, nullable: true })
   @ManyToOne(() => FlowVersion, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'publishedVersionId', referencedColumnName: 'flowVersionId' })
-  publishedVersion: Relation<unknown> | null;
+  publishedVersion!: Relation<FlowVersion> | null;
 
   @ApiProperty({ description: 'Working draft FlowVersion id; null when no edits since last publish', example: null, type: String, format: 'uuid', nullable: true })
   @Column({ type: 'uuid', nullable: true })
   draftVersionId!: string | null;
 
+  @ApiPropertyOptional({ description: 'Working draft FlowVersion (relation); null when no edits since last publish', type: () => FlowVersion, nullable: true })
   @ManyToOne(() => FlowVersion, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'draftVersionId', referencedColumnName: 'flowVersionId' })
-  draftVersion: Relation<unknown> | null;
+  draftVersion!: Relation<FlowVersion> | null;
 
   // ─── Ephemeral test-run flag ─────────────────────────────────────────────
 
@@ -413,7 +427,7 @@ export class CreateFlowDTO {
   })
   @IsObject()
   @IsOptional()
-  @MaxJsonSize(2 * 1024 * 1024)
+  @MaxJsonSize(GRAPH_PAYLOAD_MAX_JSON_BYTES)
   @IsBoundedFlowGraph()
   data?: FlowGraph;
 
@@ -473,7 +487,7 @@ export class UpdateFlowDTO {
   })
   @IsObject()
   @IsOptional()
-  @MaxJsonSize(2 * 1024 * 1024)
+  @MaxJsonSize(GRAPH_PAYLOAD_MAX_JSON_BYTES)
   @IsBoundedFlowGraph()
   data?: FlowGraph;
 
