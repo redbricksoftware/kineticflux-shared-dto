@@ -365,9 +365,10 @@ export class FlowRunVertexResult {
   // Monotonic per-run sequence used for deterministic ordering of multiple
   // updates to the same row. Derived from the Redis stream entry id timestamp
   // portion (the `<ms>-<seq>` prefix split off the stream id). Strictly
-  // increasing within a run. The read endpoint orders by this.
+  // increasing within a run.
   // bigint is serialized as a string per pg-bigint convention.
-  // DB-internal; not in API responses
+  // Served on FlowRunVertexResultResponseDTO — the vertex-results read endpoint
+  // both returns this and orders by it.
   @Column({ type: 'bigint', nullable: false })
   eventSeq!: string;
 
@@ -415,7 +416,7 @@ export class FlowRunVertexResult {
   costMicros!: string;
 
   /** token-svc usage_events.id. NULL when the token-svc record failed and retry cron has not yet succeeded. */
-  // DB-internal; not in API responses
+  // Served on FlowRunVertexResultResponseDTO (the vertex-results read endpoint).
   @Column({ type: 'uuid', nullable: true })
   usageEventId!: string | null;
 
@@ -485,7 +486,7 @@ export class FlowRunVertexResult {
    * occurred-at to token-svc instead of the row's createdAt. NULL for rows that
    * predate the column.
    */
-  // DB-internal; not in API responses
+  // Served on FlowRunVertexResultResponseDTO (the vertex-results read endpoint).
   @Column({ type: 'timestamptz', nullable: true })
   usageOccurredAt!: Date | null;
 

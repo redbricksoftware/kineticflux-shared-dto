@@ -105,9 +105,10 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     // Monotonic per-run sequence used for deterministic ordering of multiple
     // updates to the same row. Derived from the Redis stream entry id timestamp
     // portion (the `<ms>-<seq>` prefix split off the stream id). Strictly
-    // increasing within a run. The read endpoint orders by this.
+    // increasing within a run.
     // bigint is serialized as a string per pg-bigint convention.
-    // DB-internal; not in API responses
+    // Served on FlowRunVertexResultResponseDTO — the vertex-results read endpoint
+    // both returns this and orders by it.
     eventSeq;
     // === Cost tracking — added 2026-05-21 ===
     inputTokens; // pg-bigint serialized as string
@@ -117,7 +118,7 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     /** Authoritative for display. Computed locally from PricingCacheService — 1e-6 USD precision. */
     costMicros;
     /** token-svc usage_events.id. NULL when the token-svc record failed and retry cron has not yet succeeded. */
-    // DB-internal; not in API responses
+    // Served on FlowRunVertexResultResponseDTO (the vertex-results read endpoint).
     usageEventId;
     modelSlug;
     providerSlug;
@@ -159,7 +160,7 @@ let FlowRunVertexResult = class FlowRunVertexResult {
      * occurred-at to token-svc instead of the row's createdAt. NULL for rows that
      * predate the column.
      */
-    // DB-internal; not in API responses
+    // Served on FlowRunVertexResultResponseDTO (the vertex-results read endpoint).
     usageOccurredAt;
     /**
      * Set of eventSeq values that have already contributed to tokens / cost.
