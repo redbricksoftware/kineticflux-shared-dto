@@ -29,7 +29,6 @@ export declare class Template {
     publishedByUserId: string | null;
     attribution: TemplateAttributionENUM | null;
     reviewStatus: TemplateReviewStatusENUM | null;
-    /** Admin-read-only — never serialized in org-facing responses (spec §9). */
     scanVerdict: TemplateScanVerdict | null;
     sourceFlowId: string | null;
     installCount: number;

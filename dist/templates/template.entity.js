@@ -7,8 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude, Type } from 'class-transformer';
 import { ArrayUnique, IsArray, IsEnum, IsInt, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, ValidateNested } from 'class-validator';
 import { Check, Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, UpdateDateColumn, VersionColumn } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
@@ -45,11 +45,26 @@ let Template = class Template {
     aiSummary;
     aiUsageNotes;
     // ----- COMMUNITY scope columns (spec 2026-07-04-community-templates-design.md §3) -----
+    // DTO-SEC / SVC-SEC: publisher identity is admin-only (spec §9 — the community
+    // review controller is the ONLY surface allowed to expose it). `@Exclude`/
+    // `@ApiHideProperty` are a serialization BACKSTOP (matches the
+    // ProServiceQuoteSettings.adminNotes pattern): every live read path projects
+    // through an explicit DTO mapper that already whitelists this out, so this
+    // only fires if some FUTURE/other path serializes a raw `Template` through the
+    // global ClassSerializerInterceptor — then it fails safe instead of leaking.
     publishedByUserId;
     attribution;
     reviewStatus;
-    /** Admin-read-only — never serialized in org-facing responses (spec §9). */
+    // Admin-read-only — never serialized in org-facing responses (spec §9). The
+    // scan findings can quote flagged secret/PII strings, so this is the most
+    // sensitive of the backstopped columns. `@Exclude`/`@ApiHideProperty` fail
+    // safe on any raw-entity serialization path; the admin review queue surfaces
+    // it deliberately via the `AdminCommunityTemplateRowDTO` mapper (a plain
+    // object, unaffected by these entity-scoped decorators).
     scanVerdict;
+    // Provenance into the publisher's private flow graph; never exposed cross-org.
+    // Same serialization backstop as `publishedByUserId` above — DTO mappers
+    // already whitelist it out; `@Exclude` fails safe on any raw-entity path.
     sourceFlowId;
     installCount;
     /** Display-only counter; source of truth is template_reports (spec §3). */
@@ -59,6 +74,8 @@ let Template = class Template {
     /** Staged graph for a publisher update awaiting scan/review (plan decision 2). */
     pendingNodes;
     pendingEdges;
+    // Admin-read-only, same backstop as `scanVerdict` — the staged update's scan
+    // findings, surfaced only through the admin review-queue DTO mapper.
     pendingScanVerdict;
     pendingReviewStatus;
     /**
@@ -82,6 +99,9 @@ let Template = class Template {
      * when the update is approved (scan-clean or moderator approve) and DISCARDED
      * on reject — see `CommunityTemplateReviewService` / `CommunityTemplateScanService`.
      */
+    // Admin-read-only, same backstop as the scan verdicts — the publisher's
+    // proposed (unreviewed) catalog text, surfaced only through the admin
+    // review-queue DTO mapper. Fails safe on any raw-entity serialization path.
     pendingMetadata;
     /** When the current live graph cleared scan/review. */
     approvedAt;
@@ -248,7 +268,8 @@ __decorate([
     __metadata("design:type", Object)
 ], Template.prototype, "aiUsageNotes", void 0);
 __decorate([
-    ApiPropertyOptional({ format: 'uuid', description: 'Publisher provenance (COMMUNITY only).' }),
+    ApiHideProperty(),
+    Exclude({ toPlainOnly: true }),
     Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], Template.prototype, "publishedByUserId", void 0);
@@ -264,11 +285,14 @@ __decorate([
     __metadata("design:type", Object)
 ], Template.prototype, "reviewStatus", void 0);
 __decorate([
+    ApiHideProperty(),
+    Exclude({ toPlainOnly: true }),
     Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], Template.prototype, "scanVerdict", void 0);
 __decorate([
-    ApiPropertyOptional({ format: 'uuid', description: 'Provenance; never exposed cross-org.' }),
+    ApiHideProperty(),
+    Exclude({ toPlainOnly: true }),
     Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], Template.prototype, "sourceFlowId", void 0);
@@ -296,6 +320,8 @@ __decorate([
     __metadata("design:type", Object)
 ], Template.prototype, "pendingEdges", void 0);
 __decorate([
+    ApiHideProperty(),
+    Exclude({ toPlainOnly: true }),
     Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], Template.prototype, "pendingScanVerdict", void 0);
@@ -305,6 +331,8 @@ __decorate([
     __metadata("design:type", Object)
 ], Template.prototype, "pendingReviewStatus", void 0);
 __decorate([
+    ApiHideProperty(),
+    Exclude({ toPlainOnly: true }),
     Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], Template.prototype, "pendingMetadata", void 0);
@@ -686,6 +714,7 @@ __decorate([
     }),
     ValidateIf((_, v) => v !== null),
     IsString(),
+    MaxLength(2000),
     IsOptional(),
     __metadata("design:type", Object)
 ], PatchTemplateDTO.prototype, "description", void 0);
@@ -725,6 +754,7 @@ __decorate([
     }),
     ValidateIf((_, v) => v !== null),
     IsString(),
+    MaxLength(2000),
     IsOptional(),
     __metadata("design:type", Object)
 ], PatchTemplateDTO.prototype, "aiSummary", void 0);
@@ -736,6 +766,7 @@ __decorate([
     }),
     ValidateIf((_, v) => v !== null),
     IsString(),
+    MaxLength(4000),
     IsOptional(),
     __metadata("design:type", Object)
 ], PatchTemplateDTO.prototype, "aiUsageNotes", void 0);

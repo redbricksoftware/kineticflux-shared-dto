@@ -1,5 +1,5 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude, Type } from 'class-transformer';
 import { ArrayUnique, IsArray, IsEnum, IsInt, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, ValidateNested } from 'class-validator';
 import { Check, Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, Relation, UpdateDateColumn, VersionColumn } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
@@ -177,7 +177,15 @@ export class Template {
 
   // ----- COMMUNITY scope columns (spec 2026-07-04-community-templates-design.md §3) -----
 
-  @ApiPropertyOptional({ format: 'uuid', description: 'Publisher provenance (COMMUNITY only).' })
+  // DTO-SEC / SVC-SEC: publisher identity is admin-only (spec §9 — the community
+  // review controller is the ONLY surface allowed to expose it). `@Exclude`/
+  // `@ApiHideProperty` are a serialization BACKSTOP (matches the
+  // ProServiceQuoteSettings.adminNotes pattern): every live read path projects
+  // through an explicit DTO mapper that already whitelists this out, so this
+  // only fires if some FUTURE/other path serializes a raw `Template` through the
+  // global ClassSerializerInterceptor — then it fails safe instead of leaking.
+  @ApiHideProperty()
+  @Exclude({ toPlainOnly: true })
   @Column({ type: 'uuid', nullable: true })
   publishedByUserId!: string | null;
 
@@ -190,11 +198,22 @@ export class Template {
   @Column({ type: 'enum', enum: TemplateReviewStatusENUM, enumName: 'template_review_status_enum', nullable: true })
   reviewStatus!: TemplateReviewStatusENUM | null;
 
-  /** Admin-read-only — never serialized in org-facing responses (spec §9). */
+  // Admin-read-only — never serialized in org-facing responses (spec §9). The
+  // scan findings can quote flagged secret/PII strings, so this is the most
+  // sensitive of the backstopped columns. `@Exclude`/`@ApiHideProperty` fail
+  // safe on any raw-entity serialization path; the admin review queue surfaces
+  // it deliberately via the `AdminCommunityTemplateRowDTO` mapper (a plain
+  // object, unaffected by these entity-scoped decorators).
+  @ApiHideProperty()
+  @Exclude({ toPlainOnly: true })
   @Column({ type: 'jsonb', nullable: true })
   scanVerdict!: TemplateScanVerdict | null;
 
-  @ApiPropertyOptional({ format: 'uuid', description: 'Provenance; never exposed cross-org.' })
+  // Provenance into the publisher's private flow graph; never exposed cross-org.
+  // Same serialization backstop as `publishedByUserId` above — DTO mappers
+  // already whitelist it out; `@Exclude` fails safe on any raw-entity path.
+  @ApiHideProperty()
+  @Exclude({ toPlainOnly: true })
   @Column({ type: 'uuid', nullable: true })
   sourceFlowId!: string | null;
 
@@ -219,6 +238,10 @@ export class Template {
   @Column({ type: 'jsonb', nullable: true })
   pendingEdges!: FlowEdge[] | null;
 
+  // Admin-read-only, same backstop as `scanVerdict` — the staged update's scan
+  // findings, surfaced only through the admin review-queue DTO mapper.
+  @ApiHideProperty()
+  @Exclude({ toPlainOnly: true })
   @Column({ type: 'jsonb', nullable: true })
   pendingScanVerdict!: TemplateScanVerdict | null;
 
@@ -247,6 +270,11 @@ export class Template {
    * when the update is approved (scan-clean or moderator approve) and DISCARDED
    * on reject — see `CommunityTemplateReviewService` / `CommunityTemplateScanService`.
    */
+  // Admin-read-only, same backstop as the scan verdicts — the publisher's
+  // proposed (unreviewed) catalog text, surfaced only through the admin
+  // review-queue DTO mapper. Fails safe on any raw-entity serialization path.
+  @ApiHideProperty()
+  @Exclude({ toPlainOnly: true })
   @Column({ type: 'jsonb', nullable: true })
   pendingMetadata!: PendingTemplateMetadata | null;
 
@@ -560,6 +588,7 @@ export class PatchTemplateDTO {
   })
   @ValidateIf((_, v) => v !== null)
   @IsString()
+  @MaxLength(2000)
   @IsOptional()
   description?: string | null;
 
@@ -596,6 +625,7 @@ export class PatchTemplateDTO {
   })
   @ValidateIf((_, v) => v !== null)
   @IsString()
+  @MaxLength(2000)
   @IsOptional()
   aiSummary?: string | null;
 
@@ -606,6 +636,7 @@ export class PatchTemplateDTO {
   })
   @ValidateIf((_, v) => v !== null)
   @IsString()
+  @MaxLength(4000)
   @IsOptional()
   aiUsageNotes?: string | null;
 
