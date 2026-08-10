@@ -69,3 +69,5 @@ export * from './anaplan-basic-credentials.dto.js';
 export * from './ldap-bind-credentials.dto.js';
 export * from './adroll-oauth2-credentials.dto.js';
 export * from './onelogin-oauth2-credentials.dto.js';
+export * from './gusto-oauth2-credentials.dto.js';
+export * from './square-oauth2-credentials.dto.js';

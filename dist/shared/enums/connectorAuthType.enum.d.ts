@@ -721,5 +721,67 @@ export declare enum ConnectorAuthTypeENUM {
      * Resolved envelope:
      * `{ authType: 'ONELOGIN_OAUTH2', creds: { subdomain, clientId, clientSecret, accessToken } }`.
      */
-    ONELOGIN_OAUTH2 = "ONELOGIN_OAUTH2"
+    ONELOGIN_OAUTH2 = "ONELOGIN_OAUTH2",
+    /**
+     * Gusto OAuth2 authorization-code credential (payroll / HR). The user grants
+     * access via the browser OAuth flow; after the handshake svc calls
+     * `GET /v1/token_info` to discover the company the token is scoped to and
+     * stores its `resource.uuid` on instance.metadata as `companyUuid`.
+     *
+     * Auth endpoints (environment-dependent — see `environment` below):
+     *   Authorize: `{apiBase}/oauth/authorize`
+     *   Token:     `{apiBase}/oauth/token`
+     * where `apiBase` is `https://api.gusto.com` (production) or
+     * `https://api.gusto-demo.com` (demo). Both are FIXED vendor hostnames
+     * selected from a closed two-entry map by the `environment` value — never
+     * interpolated from user input, so there is no SSRF surface.
+     *
+     * CRITICAL token semantics: the access token lives only **2 hours** and the
+     * refresh token is **single-use** (Gusto invalidates it the moment it is
+     * redeemed and returns a replacement). svc therefore refreshes JIT at
+     * resolve-time and MUST persist the rotated refresh token — a dropped
+     * rotation strands the connection and forces the user to reconnect. The
+     * runner never receives the refresh token.
+     *
+     * Every API request additionally carries `X-Gusto-API-Version` pinning the
+     * dated API version the components were written against.
+     *
+     * Vault stores: `{ accessToken, refreshToken, accessTokenExpiresAt? }`.
+     * Instance metadata stores: `{ companyUuid, environment, grantedScope? }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'GUSTO_OAUTH2', creds: { companyUuid, environment, accessToken } }`.
+     */
+    GUSTO_OAUTH2 = "GUSTO_OAUTH2",
+    /**
+     * Square OAuth2 authorization-code credential (payments / commerce). The
+     * user grants access via the browser OAuth flow; the token response itself
+     * carries `merchant_id`, and svc additionally reads `GET /v2/locations` to
+     * record the seller's primary location for display and as the default
+     * `location_id` on components that need one.
+     *
+     * Auth endpoints (environment-dependent — see `environment` below):
+     *   Authorize: `{apiBase}/oauth2/authorize`
+     *   Token:     `{apiBase}/oauth2/token`
+     * where `apiBase` is `https://connect.squareup.com` (production) or
+     * `https://connect.squareupsandbox.com` (sandbox). Both are FIXED vendor
+     * hostnames selected from a closed two-entry map by the `environment`
+     * value — never interpolated from user input, so there is no SSRF surface.
+     *
+     * Token semantics: access tokens expire after **30 days**; refresh tokens
+     * obtained through the authorization-code flow do not expire until revoked
+     * and are multi-use. svc refreshes JIT at resolve-time behind an
+     * expiry-aware gate and persists the result; the runner never receives the
+     * refresh token or the client secret.
+     *
+     * Every API request carries `Square-Version` pinning the dated API version
+     * the components were written against.
+     *
+     * Vault stores: `{ accessToken, refreshToken, accessTokenExpiresAt? }`.
+     * Instance metadata stores: `{ merchantId, environment, locationId?, merchantName? }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'SQUARE_OAUTH2', creds: { merchantId, environment, accessToken, locationId? } }`.
+     */
+    SQUARE_OAUTH2 = "SQUARE_OAUTH2"
 }
