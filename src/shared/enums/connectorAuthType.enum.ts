@@ -1,14 +1,157 @@
 export enum ConnectorAuthTypeENUM {
+  /**
+   * Legacy marker for a platform-brokered authorization-code OAuth2 install.
+   * The only catalog user today is Slack, which offers it as a co-equal option
+   * alongside BOT_TOKEN behind the `SLACK_CLIENT_ID` env gate (connector seed
+   * `allowedAuthTypes: [BOT_TOKEN, OAUTH2]`); the install callback stores the
+   * workspace access token as the SecretRef value verbatim — a bare string,
+   * not the JSON object every materialiser below expects.
+   *
+   * NO resolved envelope: OAUTH2 is absent from svc's `SUPPORTED_AUTH_TYPES`
+   * and has no materialiser entry, so
+   * `GET /internal/connector-instances/:id/resolved-credentials` answers 400
+   * for such an instance. Every OAuth arm that DOES reach the runner carries
+   * its own member below (GOOGLE_OAUTH2, ZENDESK_OAUTH2, JIRA_OAUTH2, …) —
+   * add a vendor-specific member rather than reusing this one.
+   */
   OAUTH2 = 'OAUTH2',
+  /**
+   * Generic vendor API-key arm (Stripe / HubSpot / Datadog / BambooHR /
+   * ServiceNow / …) — the dispatch target whenever the vendor is not
+   * `generic_http` and has no dedicated arm of its own.
+   *
+   * SCHEMA-DRIVEN since SVC-BUG-319: the materialiser rebuilds the vendor's
+   * FULL credential set from its registered credential schema — non-secret
+   * fields from instance.metadata, secret-typed fields (password/file/pem)
+   * from the Vault payload, Vault winning on collision — keeps only
+   * schema-declared fields, then validates (conditional) required-ness. A
+   * vendor with no registered schema falls back to the legacy single
+   * `parsed.apiKey` extraction.
+   *
+   * Resolved envelope:
+   * `{ authType: 'API_KEY', creds: Record<string, unknown> }` — an
+   * arbitrary-keyed record of that vendor's schema fields, forwarded verbatim
+   * by the runner's pass-through resolver arm (NOT a fixed `{ apiKey }`).
+   * Vendors needing a fixed typed shape register a dedicated arm (jobvite,
+   * trello, copper, connectwise, contentful, sentry, splunk, yotpo, zoho-*),
+   * which wins over this one. `generic_http` also uses API_KEY but resolves
+   * through its own arm: `{ vendor: 'generic_http', authType: 'API_KEY',
+   * creds: { headerName, value } }` (headerName from metadata, value from Vault).
+   */
   API_KEY = 'API_KEY',
+  /**
+   * HTTP Basic auth. Reachable ONLY through the `generic_http` (BYO HTTP)
+   * connector — the resolver couples BASIC to `vendor === 'generic_http'`, so
+   * a named vendor wanting Basic must add its own arm rather than inherit
+   * this one.
+   *
+   * The materialiser reads BOTH fields from the decrypted Vault payload (it
+   * does not merge instance.metadata the way the SFTP / S3 arms do), even
+   * though the generic_http credential schema types `username` as `text`,
+   * which `splitCredsByClassification` routes to metadata at save time.
+   *
+   * Resolved envelope:
+   * `{ vendor: 'generic_http', authType: 'BASIC', creds: { username, password } }`.
+   */
   BASIC = 'BASIC',
+  /**
+   * ADP mutual-TLS + OAuth2 client-credentials. Vault holds the whole
+   * credential set (`clientId`, `clientSecret`, `certificatePem`,
+   * `privateKeyPem`, optional `tokenUrl` — see `AdpMTLSOAuth2CredentialsDTO`).
+   *
+   * NO resolved envelope, deliberately: MTLS_OAUTH2 is excluded from svc's
+   * `SUPPORTED_AUTH_TYPES`, so the resolve-credentials endpoint answers 400 —
+   * the cert / key / clientSecret must never leave svc. ADP calls instead go
+   * through the mTLS egress proxy
+   * (`POST /internal/connector-instances/:id/adp-request` → AdpProxyService),
+   * which mints and caches the token, fixes the resource host, and returns
+   * only the response body + status. (SEC-ADP, 2026-06-05.)
+   */
   MTLS_OAUTH2 = 'MTLS_OAUTH2',
+  /**
+   * No credential at all. Two vendor-coupled arms, both vault-less — the
+   * instance carries `secretRefId=null` by construction and the resolver
+   * short-circuits before the SecretRef lookup:
+   *   - `{ vendor: 'generic_http', authType: 'NONE', creds: {} }`
+   *   - `{ vendor: 'mcp', authType: 'NONE', creds: { serverUrl } }`, with
+   *     `serverUrl` read from instance.metadata.
+   * Both still run the egress SSRF guard over instance.metadata before
+   * returning (CONNSAVE-SSRF).
+   */
   NONE = 'NONE',
+  /**
+   * SFTP server credential. Schema-driven split: host / port / username /
+   * authMode / hostKeyFingerprint are non-secret (instance.metadata);
+   * password / privateKey / passphrase are secret-typed (Vault). Which of the
+   * three secrets is required is decided by `authMode`
+   * (`'password' | 'ssh_key' | 'ssh_key_with_passphrase'`); the materialiser
+   * reads from a merged metadata+Vault view, Vault winning on collision.
+   *
+   * Resolved envelope:
+   * `{ authType: 'SFTP', creds: { host, port?, username, hostKeyFingerprint,
+   *   authMode, password?, privateKey?, passphrase? } }`.
+   * `hostKeyFingerprint` is always present — `null` when the host key is unpinned.
+   */
   SFTP = 'SFTP',
+  /**
+   * S3 (and S3-compatible: Minio, Cloudflare R2, …) access-key credential.
+   * `secretAccessKey` is the ONLY Vault field; accessKeyId / region / bucket /
+   * endpoint are text/url-typed and therefore live on instance.metadata (the
+   * access key id is a public-side identifier). The materialiser reads from a
+   * merged view, Vault winning on collision.
+   *
+   * Resolved envelope:
+   * `{ authType: 'S3_ACCESS_KEY', creds: { accessKeyId, secretAccessKey,
+   *   region, bucket, endpoint? } }`. This is the one arm whose discriminator
+   * is a bare string literal rather than an enum reference in svc's
+   * `ResolvedConnectorCredentialsEnvelope` — a historical artifact of the enum
+   * member landing after the envelope type was written.
+   */
   S3_ACCESS_KEY = 'S3_ACCESS_KEY',
+  /**
+   * Slack bot (`xoxb-`) token. The entire Vault payload is the token; no
+   * metadata. Mirrors `SlackBotTokenCredentialsDTO`.
+   *
+   * Vault stores: `{ botToken }`.
+   *
+   * Resolved envelope: `{ authType: 'BOT_TOKEN', creds: { botToken } }`.
+   */
   BOT_TOKEN = 'BOT_TOKEN',
+  /**
+   * Static bearer token. Two vendor-coupled arms — there is no vendor-agnostic
+   * BEARER arm, so a new vendor must register its own:
+   *   - `{ vendor: 'generic_http', authType: 'BEARER', creds: { token } }` —
+   *     token in Vault, no metadata.
+   *   - `{ vendor: 'mcp', authType: 'BEARER', creds: { serverUrl, token } }` —
+   *     token in Vault, `serverUrl` on instance.metadata.
+   */
   BEARER = 'BEARER',
+  /**
+   * OAuth2 client-credentials grant against a user-supplied token endpoint.
+   * Reachable only through `generic_http`. The materialiser reads clientId +
+   * clientSecret from the Vault payload and tokenUrl + optional scopes from
+   * instance.metadata (`clientId` carries the same text-typed-but-read-from-
+   * Vault asymmetry noted on BASIC's `username`).
+   *
+   * svc mints the token JIT at resolve time (`GenericHttpTokenService`) and
+   * forwards ONLY the short-lived token — clientId / clientSecret / tokenUrl /
+   * scopes never cross the runner boundary.
+   *
+   * Resolved envelope:
+   * `{ vendor: 'generic_http', authType: 'OAUTH2_CLIENT_CREDENTIALS',
+   *   creds: { accessToken } }`.
+   */
   OAUTH2_CLIENT_CREDENTIALS = 'OAUTH2_CLIENT_CREDENTIALS',
+  /**
+   * Azure Blob Storage shared-key credential. `accountName` is non-secret
+   * (instance.metadata); `accountKey` is the Vault payload.
+   *
+   * Vault stores: `{ accountKey }`.
+   * Instance metadata stores: `{ accountName }`.
+   *
+   * Resolved envelope:
+   * `{ authType: 'AZURE_BLOB_KEY', creds: { accountName, accountKey } }`.
+   */
   AZURE_BLOB_KEY = 'AZURE_BLOB_KEY',
   /**
    * Salesforce OAuth 2.0 Client Credentials flow against an External Client
@@ -20,14 +163,42 @@ export enum ConnectorAuthTypeENUM {
    * Spec: docs/superpowers/specs/2026-07-11-salesforce-oauth-client-credentials-design.md
    */
   SALESFORCE_CLIENT_CREDENTIALS = 'SALESFORCE_CLIENT_CREDENTIALS',
+  /**
+   * Google authorization-code OAuth2, in two variants distinguished by whether
+   * a per-instance `clientSecret` was stored:
+   *   - Platform OAuth (no clientSecret in Vault): svc forwards the
+   *     refreshToken and the runner refreshes with the deployment-wide
+   *     GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET env vars →
+   *     `{ authType: 'GOOGLE_OAUTH2', creds: { refreshToken, grantedScopes } }`.
+   *   - BYO Google Cloud project (clientSecret in Vault): svc refreshes
+   *     server-side (expiry-aware, reusing a still-valid stored token) and
+   *     forwards only the short-lived accessToken plus the non-secret
+   *     clientId — the user's clientSecret never crosses the boundary →
+   *     `{ authType: 'GOOGLE_OAUTH2', creds: { clientId, accessToken, grantedScopes } }`.
+   *
+   * Vault stores: `{ refreshToken, clientSecret?, accessToken?,
+   * accessTokenExpiresAt? }` — the minted accessToken + expiry are written back
+   * best-effort so later resolves reuse them, and neither is forwarded on the
+   * platform arm.
+   * Instance metadata stores: `{ clientId?, grantedScopes, googleAccountEmail? }`.
+   */
   GOOGLE_OAUTH2 = 'GOOGLE_OAUTH2',
   /**
    * Ollama "connection" — the credential is a single non-secret baseUrl
-   * stored in ConnectorInstance.metadata. Unlike every other authType,
-   * OLLAMA_CONNECTION instances carry secretRefId=null (no Vault payload).
-   * The runner-side resolver returns `{ authType: 'OLLAMA_CONNECTION',
-   * creds: { baseUrl } }`. SSRF protection on the baseUrl is enforced at
-   * the svc test-credential boundary, not at resolve time.
+   * stored in ConnectorInstance.metadata. Along with the vault-less
+   * `generic_http`/`mcp` NONE arms, OLLAMA_CONNECTION instances carry
+   * secretRefId=null (no Vault payload); it is the only NON-generic_http
+   * authType that does. The runner-side resolver returns
+   * `{ authType: 'OLLAMA_CONNECTION', creds: { baseUrl } }`.
+   *
+   * SSRF protection on the baseUrl is enforced at BOTH boundaries: at the svc
+   * test-credential boundary (`ConnectorRegistryService.ollamaTestWithSsrfGate`)
+   * and again at resolve/egress time — `resolveCredentialsEnvelope` calls
+   * `guardEgress` → `CredentialSsrfGuardService` before returning the envelope
+   * (CONNSAVE-SSRF, 2026-07-25). The two differ in env gating: the test-boundary
+   * gate resolves DNS and blocks private targets in EVERY env, while the
+   * resolve/egress gate is `isDeployedEnv()`-gated and relaxes for loopback/LAN
+   * in dev/test so a locally-running Ollama stays usable.
    */
   OLLAMA_CONNECTION = 'OLLAMA_CONNECTION',
   /**
@@ -548,9 +719,10 @@ export enum ConnectorAuthTypeENUM {
    * URI at runtime.
    *
    * Using a dedicated authType (rather than the generic API_KEY) lets
-   * `materialiseMongoDb` in `connectorInstanceInternal.service.ts` read
+   * `materialiseMongoDb` (svc
+   * `src/connectors/internal/credentials/vendors/mongodb.credentials.ts`) read
    * `parsed.connectionString` and `instance.metadata.database` without
-   * conflicting with the generic `parsed.apiKey` contract.
+   * conflicting with the generic API_KEY contract.
    *
    * Vault stores: `{ connectionString }`.
    * Instance metadata stores: `{ database? }`.
@@ -564,10 +736,11 @@ export enum ConnectorAuthTypeENUM {
    * password-typed, both in Vault) + store URL (text, in instance.metadata).
    *
    * Using a dedicated authType (rather than the generic API_KEY) lets
-   * `materialiseWoocommerce` in `connectorInstanceInternal.service.ts` read
-   * `parsed.consumerKey`, `parsed.consumerSecret`, and
+   * `materialiseWoocommerce` (svc
+   * `src/connectors/internal/credentials/vendors/woocommerce.credentials.ts`)
+   * read `parsed.consumerKey`, `parsed.consumerSecret`, and
    * `instance.metadata.storeUrl` without conflicting with the generic
-   * `parsed.apiKey` contract.
+   * API_KEY contract.
    *
    * Vault stores: `{ consumerKey, consumerSecret }`.
    * Instance metadata stores: `{ storeUrl }`.
