@@ -79,6 +79,8 @@ import { AirtablePatCredentialsDTO } from '../../src/connectors/credentials/airt
 import { AirtableOAuth2CredentialsDTO } from '../../src/connectors/credentials/airtable-oauth2-credentials.dto.js';
 import { JiraApiTokenCredentialsDTO } from '../../src/connectors/credentials/jira-api-token-credentials.dto.js';
 import { JiraOAuth2CredentialsDTO } from '../../src/connectors/credentials/jira-oauth2-credentials.dto.js';
+import { GustoOAuth2CredentialsDTO } from '../../src/connectors/credentials/gusto-oauth2-credentials.dto.js';
+import { SquareOAuth2CredentialsDTO } from '../../src/connectors/credentials/square-oauth2-credentials.dto.js';
 import { ShopifyAccessTokenCredentialsDTO } from '../../src/connectors/credentials/shopify-access-token-credentials.dto.js';
 import { ShopifyOAuth2CredentialsDTO } from '../../src/connectors/credentials/shopify-oauth2-credentials.dto.js';
 import { IntercomAccessTokenCredentialsDTO } from '../../src/connectors/credentials/intercom-access-token-credentials.dto.js';
@@ -476,6 +478,26 @@ const CASES: readonly CredentialCase[] = [
     label: 'JiraOAuth2CredentialsDTO',
     cls: JiraOAuth2CredentialsDTO,
     valid: { accessToken: 'A'.repeat(20), refreshToken: 'B'.repeat(20) },
+  },
+  {
+    label: 'GustoOAuth2CredentialsDTO',
+    cls: GustoOAuth2CredentialsDTO,
+    valid: {
+      companyUuid: 'a0a1b2c3-d4e5-4f60-8718-9a0b1c2d3e4f',
+      environment: 'production',
+      accessToken: 'A'.repeat(24),
+      refreshToken: 'B'.repeat(24),
+    },
+  },
+  {
+    label: 'SquareOAuth2CredentialsDTO',
+    cls: SquareOAuth2CredentialsDTO,
+    valid: {
+      merchantId: 'MLKC4S9FQXXXX',
+      environment: 'production',
+      accessToken: 'A'.repeat(24),
+      refreshToken: 'B'.repeat(24),
+    },
   },
   {
     label: 'ShopifyAccessTokenCredentialsDTO',
