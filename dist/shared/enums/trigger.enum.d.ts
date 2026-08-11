@@ -38,7 +38,18 @@ export declare enum SignatureStrategyENUM {
     /** Generic shape: HMAC-SHA256 of rawBody, base64-encoded, `sha256=` prefix, no timestamp. Used by Typeform (`Typeform-Signature`); shape-named — reusable wire format. */
     HMAC_SHA256_BASE64 = "HMAC_SHA256_BASE64",
     /** Generic shape: HMAC-SHA256 of rawBody, hex-encoded, NO prefix, no timestamp. Shared by Linear (`Linear-Signature`) and ClickUp (`X-Signature`); shape-named — one strategy, per-vendor signatureHeader override. */
-    HMAC_SHA256_HEX = "HMAC_SHA256_HEX"
+    HMAC_SHA256_HEX = "HMAC_SHA256_HEX",
+    /**
+     * Generic shape: HMAC-**SHA1** of rawBody, hex-encoded, `sha1=` prefix, no
+     * timestamp — the legacy `X-Hub-Signature` wire format. Used by Intercom,
+     * which signs with the app's client secret and documents SHA-1 as its only
+     * scheme. Shape-named, but deliberately SEPARATE from the SHA-256 members so
+     * a weaker digest can never be selected by accident: nothing routes here
+     * except a vendor whose documentation says SHA-1.
+     */
+    HMAC_SHA1 = "HMAC_SHA1",
+    /** HubSpot `X-HubSpot-Signature-v3`: base64 hmacSha256('POST' + requestUri + rawBody + timestamp) keyed by the app client secret, with `X-HubSpot-Request-Timestamp` and a 5-minute window. Binds the signature to the ENDPOINT URL, so it cannot be replayed against another trigger. */
+    HUBSPOT_V3 = "HUBSPOT_V3"
 }
 export declare enum WebhookDeliveryResultENUM {
     /** Run was enqueued successfully (HTTP 202). */
