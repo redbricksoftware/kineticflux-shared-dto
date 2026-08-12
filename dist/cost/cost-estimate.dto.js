@@ -10,6 +10,16 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsObject, IsOptional, IsString, Matches, ValidateNested } from 'class-validator';
+import { IsFiniteNumberRecord } from '../shared/validators/finiteNumberRecord.validator.js';
+/**
+ * Request-side sanity ceilings for the cost-estimator's numeric maps. They are
+ * NOT the estimator's product limits — svc clamps loop iterations to 100_000
+ * and warns — they exist so a value that could never describe a real graph is
+ * refused as a 400 instead of riding into the cost arithmetic (where it becomes
+ * an Infinity/NaN money string or an unbounded simulation loop).
+ */
+export const COST_ESTIMATE_MAX_SAMPLE_CHARS = 1_000_000_000;
+export const COST_ESTIMATE_MAX_ITERATIONS = 1_000_000;
 export class CostEstimateRequestDTO {
     flowData;
     sampleSizesByVertexId;
@@ -22,19 +32,22 @@ __decorate([
     __metadata("design:type", Object)
 ], CostEstimateRequestDTO.prototype, "flowData", void 0);
 __decorate([
-    ApiProperty({ description: 'Resolved char-size sample per vertex id.', type: 'object', additionalProperties: { type: 'number' } }),
+    ApiProperty({ description: `Resolved char-size sample per vertex id. Each value must be a finite number in [0, ${COST_ESTIMATE_MAX_SAMPLE_CHARS}].`, type: 'object', additionalProperties: { type: 'number' } }),
     IsObject(),
+    IsFiniteNumberRecord({ min: 0, max: COST_ESTIMATE_MAX_SAMPLE_CHARS }),
     __metadata("design:type", Object)
 ], CostEstimateRequestDTO.prototype, "sampleSizesByVertexId", void 0);
 __decorate([
-    ApiPropertyOptional({ type: 'object', additionalProperties: { type: 'number' } }),
+    ApiPropertyOptional({ description: `Per-Loop iteration override. Each value must be a finite number in [0, ${COST_ESTIMATE_MAX_ITERATIONS}]; the estimator additionally clamps to 100000 and warns.`, type: 'object', additionalProperties: { type: 'number' } }),
     IsObject(),
+    IsFiniteNumberRecord({ min: 0, max: COST_ESTIMATE_MAX_ITERATIONS }),
     IsOptional(),
     __metadata("design:type", Object)
 ], CostEstimateRequestDTO.prototype, "iterationsByLoopVertexId", void 0);
 __decorate([
-    ApiPropertyOptional({ type: 'object', additionalProperties: { type: 'number' } }),
+    ApiPropertyOptional({ description: `Per-Agent expected-iteration override. Each value must be a finite number in [0, ${COST_ESTIMATE_MAX_ITERATIONS}].`, type: 'object', additionalProperties: { type: 'number' } }),
     IsObject(),
+    IsFiniteNumberRecord({ min: 0, max: COST_ESTIMATE_MAX_ITERATIONS }),
     IsOptional(),
     __metadata("design:type", Object)
 ], CostEstimateRequestDTO.prototype, "expectedIterationsByAgentVertexId", void 0);

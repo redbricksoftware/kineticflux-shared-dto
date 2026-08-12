@@ -6,4 +6,5 @@ export * from './uuid.js';
 export * from './decorators/index.js';
 export * from './validators/maxJsonSize.validator.js';
 export * from './validators/isStringOrStringArray.validator.js';
+export * from './validators/finiteNumberRecord.validator.js';
 export * from './cursor-page.dto.js';
