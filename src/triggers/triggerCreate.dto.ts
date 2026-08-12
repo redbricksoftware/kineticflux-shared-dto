@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsArray, IsBoolean, IsEnum, IsIn, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Matches, Max, Min, Validate, ValidateIf, ValidateNested, ValidationArguments, ValidatorConstraint, ValidatorConstraintInterface } from 'class-validator';
 import { Type } from 'class-transformer';
+import { SessionKeyStrategyENUM } from '../shared/enums/conversation.enum.js';
 import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 import { SCHEDULE_FREQUENCY_VALUES, type ScheduleFrequency } from './scheduleTriggerConfig.js';
 
@@ -97,6 +98,22 @@ export class WebhookTriggerConfigDTO {
   @IsOptional()
   @IsBoolean()
   captureBody?: boolean;
+
+  // Chat-trigger session scoping. WHITELISTED ON PURPOSE, unlike `componentId`:
+  // that field identifies WHICH connector trigger a row is and must stay
+  // server-derived, whereas this one is the author's own choice of how far
+  // conversation memory reaches — the same class of user-authored filter as
+  // `eventTypes`. `@IsEnum` is what stops a value the ingress cannot evaluate
+  // (the removed CUSTOM, or a typo) from ever reaching storage.
+  @ApiPropertyOptional({
+    description: 'Chat-trigger session scoping (slack.slack_chat_trigger). Omit for THREAD, the default.',
+    enum: SessionKeyStrategyENUM,
+    enumName: 'SessionKeyStrategyENUM',
+    default: SessionKeyStrategyENUM.THREAD,
+  })
+  @IsOptional()
+  @IsEnum(SessionKeyStrategyENUM)
+  sessionKeyStrategy?: SessionKeyStrategyENUM;
 }
 
 // shared-dto-13-F1: 5-part standard (vixie) cron pattern. Each field is a

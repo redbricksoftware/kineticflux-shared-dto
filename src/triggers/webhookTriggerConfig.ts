@@ -1,3 +1,4 @@
+import { SessionKeyStrategyENUM } from '../shared/enums/conversation.enum.js';
 import { SignatureStrategyENUM } from '../shared/enums/trigger.enum.js';
 
 /**
@@ -63,6 +64,20 @@ export interface WebhookTriggerConfig {
    * webhook triggers.
    */
   componentId?: string;
+  /**
+   * Chat-trigger session scoping (`slack.slack_chat_trigger`). Absent on every
+   * non-chat trigger; absent ALSO means "the schema default", THREAD, which is
+   * what the runner's config schema declares and what the ingress falls back
+   * to — so a chat trigger saved without an explicit choice behaves correctly.
+   *
+   * Until v0.0.301 this key had no home in either shape, which is why the chat
+   * trigger could not be provisioned end-to-end: the global
+   * `whitelist`+`forbidNonWhitelisted` ValidationPipe stripped/400'd it on the
+   * trigger CRUD path, and svc's flow-graph sync never copied it either. The
+   * runner trigger separately carried no `webhookSignature` flag, so no Trigger
+   * row was provisioned to hold it. All three are closed together.
+   */
+  sessionKeyStrategy?: SessionKeyStrategyENUM;
 }
 
 export const DEFAULT_WEBHOOK_TRIGGER_CONFIG: WebhookTriggerConfig = {

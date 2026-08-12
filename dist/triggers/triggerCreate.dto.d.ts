@@ -1,3 +1,4 @@
+import { SessionKeyStrategyENUM } from '../shared/enums/conversation.enum.js';
 import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 import { type ScheduleFrequency } from './scheduleTriggerConfig.js';
 /**
@@ -14,6 +15,7 @@ export declare class WebhookTriggerConfigDTO {
     vendor?: string;
     eventTypes?: string[];
     captureBody?: boolean;
+    sessionKeyStrategy?: SessionKeyStrategyENUM;
 }
 export declare class ScheduleSpecDTO {
     frequency: ScheduleFrequency;

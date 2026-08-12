@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsArray, IsBoolean, IsEnum, IsIn, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Length, Matches, Max, Min, Validate, ValidateIf, ValidateNested, ValidatorConstraint } from 'class-validator';
 import { Type } from 'class-transformer';
+import { SessionKeyStrategyENUM } from '../shared/enums/conversation.enum.js';
 import { SignatureStrategyENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 import { SCHEDULE_FREQUENCY_VALUES } from './scheduleTriggerConfig.js';
 /**
@@ -26,6 +27,13 @@ export class WebhookTriggerConfigDTO {
     vendor;
     eventTypes;
     captureBody;
+    // Chat-trigger session scoping. WHITELISTED ON PURPOSE, unlike `componentId`:
+    // that field identifies WHICH connector trigger a row is and must stay
+    // server-derived, whereas this one is the author's own choice of how far
+    // conversation memory reaches — the same class of user-authored filter as
+    // `eventTypes`. `@IsEnum` is what stops a value the ingress cannot evaluate
+    // (the removed CUSTOM, or a typo) from ever reaching storage.
+    sessionKeyStrategy;
 }
 __decorate([
     ApiPropertyOptional({
@@ -123,6 +131,17 @@ __decorate([
     IsBoolean(),
     __metadata("design:type", Boolean)
 ], WebhookTriggerConfigDTO.prototype, "captureBody", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Chat-trigger session scoping (slack.slack_chat_trigger). Omit for THREAD, the default.',
+        enum: SessionKeyStrategyENUM,
+        enumName: 'SessionKeyStrategyENUM',
+        default: SessionKeyStrategyENUM.THREAD,
+    }),
+    IsOptional(),
+    IsEnum(SessionKeyStrategyENUM),
+    __metadata("design:type", String)
+], WebhookTriggerConfigDTO.prototype, "sessionKeyStrategy", void 0);
 // shared-dto-13-F1: 5-part standard (vixie) cron pattern. Each field is a
 // comma-separated list of segments; a segment is `*` or a value or a value
 // range, each optionally followed by a `/step`.
