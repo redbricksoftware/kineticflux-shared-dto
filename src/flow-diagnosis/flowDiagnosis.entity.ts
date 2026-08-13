@@ -73,7 +73,24 @@ export class FlowDiagnosis {
   @Column({ type: 'enum', enum: FlowDiagnosisStatusENUM, enumName: 'flow_diagnosis_status_enum', default: FlowDiagnosisStatusENUM.PENDING })
   status!: FlowDiagnosisStatusENUM;
 
-  @ApiPropertyOptional({ description: 'Reason the diagnosis itself failed to complete; null unless status is FAILED', example: null, type: String, nullable: true })
+  // MUST be read together with `status`, never alone. On a FAILED row this says why
+  // the diagnosis is terminal (LLM_ERROR | LLM_TIMEOUT | CONTEXT_ERROR | ORPHANED).
+  // On a COMPLETED row it carries the single advisory member, USAGE_POST_FAILED:
+  // the diagnosis SUCCEEDED and its result is durable, but svc's usage post to
+  // token-svc did not land, so that spend has no usage_event behind it. Reading
+  // this column as "the row failed" would misreport a completed diagnosis.
+  //
+  // The reuse is deliberate — the alternative was a dedicated column for a marker
+  // no surface currently renders — and svc keeps the two uses from colliding by
+  // writing the advisory under a `status = COMPLETED` guard, so it can neither
+  // invent a failure nor overwrite a real one. The producing vocabulary lives in
+  // svc `flow-diagnosis/services/diagnosisJob.service.ts` (`DiagnosisFailReason`).
+  @ApiPropertyOptional({
+    description: 'Terminal reason when status is FAILED (LLM_ERROR | LLM_TIMEOUT | CONTEXT_ERROR | ORPHANED); on a COMPLETED row, the advisory marker USAGE_POST_FAILED, meaning the diagnosis succeeded but its usage post to token-svc did not. Always interpret alongside status. Null otherwise.',
+    example: null,
+    type: String,
+    nullable: true,
+  })
   @Column({ type: 'text', nullable: true })
   failReason!: string | null;
 
