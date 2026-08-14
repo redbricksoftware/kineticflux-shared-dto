@@ -155,8 +155,19 @@ class IsBoundedFlowGraphConstraint implements ValidatorConstraintInterface {
         }
         if (typeof serialized !== 'string') return false;
         if (Buffer.byteLength(serialized, 'utf8') > GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES) return false;
-        const samples = (data as Record<string, unknown>)[VERTEX_SAMPLE_OUTPUTS_KEY];
-        if (!vertexSamplesAreValid(samples)) return false;
+        // Only a PLAIN object `data` can carry the reserved `__sampleOutputs`
+        // array; null / arrays / primitives cannot. Indexing a non-object with
+        // the key (e.g. `null[VERTEX_SAMPLE_OUTPUTS_KEY]`) throws a TypeError,
+        // and class-validator invokes validate() WITHOUT a try/catch, so the
+        // throw escapes uncaught and svc's ValidationPipe returns a 500 instead
+        // of a clean 422 — the exact crash this validator exists to prevent.
+        // Gate ONLY the sample-outputs arm on the plain-object shape (same idiom
+        // as the node/edge/sample checks above); the byte-size cap above still
+        // applies to every defined `data` regardless of shape.
+        if (data !== null && typeof data === 'object' && !Array.isArray(data)) {
+          const samples = (data as Record<string, unknown>)[VERTEX_SAMPLE_OUTPUTS_KEY];
+          if (!vertexSamplesAreValid(samples)) return false;
+        }
       }
     }
     if (v.edges.length > GRAPH_PAYLOAD_MAX_EDGES) return false;

@@ -291,6 +291,56 @@ describe('IsBoundedFlowGraph — vertex sample caps', () => {
   });
 });
 
+// flowentity-1-1 (roulette flow.entity, MED crash-to-500): a node whose `data` is
+// a non-plain-object (null / array / primitive) must NOT crash the validator. The
+// old guard `if (data !== undefined)` admitted `null`, then indexed
+// `null[VERTEX_SAMPLE_OUTPUTS_KEY]` → TypeError; class-validator calls validate()
+// with NO try/catch, so the throw escaped and svc's ValidationPipe returned a 500
+// instead of a clean 422. These lock in "not-crash": the sample-outputs arm is now
+// gated on a plain-object `data`, so null/array/primitive `data` validates cleanly
+// for BOUNDING purposes (it passes the id + per-node byte-size checks and simply
+// carries no `__sampleOutputs`). A bounding validator is not a full FlowNode schema
+// validator, so returning valid here is correct.
+describe('IsBoundedFlowGraph — non-plain-object node data does not crash (flowentity-1-1)', () => {
+  it('does NOT throw and validates cleanly for a node whose data is null', async () => {
+    // Reverting the plain-object guard makes this REJECT with an uncaught
+    // TypeError (`Cannot read properties of null`) — the mutation signal.
+    await expect(
+      violations({ name: 'Flow', data: { nodes: [{ id: 'n1', data: null }], edges: [] } }),
+    ).resolves.toEqual([]);
+  });
+
+  it('does NOT throw and validates cleanly for a node whose data is an array', async () => {
+    await expect(
+      violations({ name: 'Flow', data: { nodes: [{ id: 'n1', data: [] }], edges: [] } }),
+    ).resolves.toEqual([]);
+  });
+
+  it('does NOT throw and validates cleanly for a node whose data is a primitive', async () => {
+    await expect(
+      violations({ name: 'Flow', data: { nodes: [{ id: 'n1', data: 5 }], edges: [] } }),
+    ).resolves.toEqual([]);
+  });
+
+  it('still enforces the per-node byte-size cap when data is a (huge) string primitive', async () => {
+    // The byte-size cap must apply to EVERY defined `data`, not just objects —
+    // the plain-object guard gates only the __sampleOutputs arm, not this check.
+    const data = { nodes: [{ id: 'n1', data: 'x'.repeat(512 * 1024) }], edges: [] };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+
+  it('STILL rejects an oversized __sampleOutputs on an OBJECT data (cap not weakened)', async () => {
+    // Guards against the guard accidentally skipping the sample arm for objects.
+    const bigSample = { label: 'big', data: { blob: 'x'.repeat(17 * 1024) }, source: 'USER_PASTED' };
+    const data = { nodes: [{ id: 'n1', data: { __sampleOutputs: [bigSample] } }], edges: [] };
+    const v = await violations({ name: 'Flow', data });
+    expect(v.length).toBeGreaterThan(0);
+    expect(v[0]?.property).toBe('data');
+  });
+});
+
 // F3 (roulette flow.entity): the whole-graph MaxJsonSize cap must be HONEST — it
 // is aligned to svc's GLOBAL_JSON_BODY_LIMIT ('1mb'), the actual gate for flow
 // routes (a >1 MB body 413s at the express parser before validation). The prior
