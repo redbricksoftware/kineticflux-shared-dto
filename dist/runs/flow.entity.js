@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsEmail, IsIn, IsObject, IsOptional, IsString, IsUUID, MaxLength, Validate, ValidateIf, ValidatorConstraint, } from 'class-validator';
-import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto.js';
+import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_JSON_BYTES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 import { MAX_VERTEX_SAMPLES, MAX_VERTEX_SAMPLE_BYTES, VERTEX_SAMPLE_OUTPUTS_KEY, VertexSampleSourceENUM, } from '../components/component-sample.dto.js';
 import { Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
@@ -32,7 +32,12 @@ export const GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES = 256 * 1024;
 // ceiling if the global body limit were ever raised. Keep this at the global limit.
 // (The theoretical per-node ceiling of 256 KB × 500 nodes is ~128 MB, but the global
 // 1 MB parser is the real gate; this annotation must not claim more headroom than that.)
-export const GRAPH_PAYLOAD_MAX_JSON_BYTES = 1 * 1024 * 1024;
+//
+// The value now lives in the shared `graphPayload.dto` leaf so flow `data` and
+// template `graph` stay in lockstep off one source of truth (a value import back
+// into this decorated entity would form a runtime cycle); re-exported here so the
+// existing `from '../runs/flow.entity.js'` import surface is unchanged.
+export { GRAPH_PAYLOAD_MAX_JSON_BYTES } from '../templates/graphPayload.dto.js';
 /**
  * Structural + cap check for a node's reserved `__sampleOutputs` array.
  * Defense against non-UI writers (Assist, API clients) — the web editor

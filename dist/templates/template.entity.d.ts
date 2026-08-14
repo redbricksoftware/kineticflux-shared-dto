@@ -36,7 +36,6 @@ export declare class Template {
     reportCount: number;
     /** Publisher-visible review outcome note (e.g. rejection reason). */
     reviewNote: string | null;
-    /** Staged graph for a publisher update awaiting scan/review (plan decision 2). */
     pendingNodes: FlowNode[] | null;
     pendingEdges: FlowEdge[] | null;
     pendingScanVerdict: TemplateScanVerdict | null;

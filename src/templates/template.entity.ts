@@ -10,7 +10,7 @@ import { TemplateReviewStatusENUM } from '../shared/enums/templateReviewStatus.e
 import { TemplateScopeENUM } from '../shared/enums/templateScope.enum.js';
 import { TemplateStatusENUM } from '../shared/enums/templateStatus.enum.js';
 import { Category, CategoryRowDTO } from './category.entity.js';
-import { GraphPayloadDTO } from './graphPayload.dto.js';
+import { GRAPH_PAYLOAD_MAX_JSON_BYTES, GraphPayloadDTO } from './graphPayload.dto.js';
 import type { PendingTemplateMetadata } from './pendingTemplateMetadata.js';
 import type { TemplateScanVerdict } from './templateScanVerdict.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
@@ -231,10 +231,22 @@ export class Template {
   @Column({ type: 'text', nullable: true })
   reviewNote!: string | null;
 
-  /** Staged graph for a publisher update awaiting scan/review (plan decision 2). */
+  // Staged graph for a publisher update awaiting scan/review (plan decision 2).
+  // This is the UNREVIEWED, NOT-YET-SCANNED community-template graph — the exact
+  // payload the community scan pipeline exists to inspect for embedded secrets /
+  // PII — so it carries the SAME serialization backstop as the scan verdicts
+  // below: `@Exclude`/`@ApiHideProperty` fail safe if a raw `Template` is ever
+  // serialized through svc's global ClassSerializerInterceptor (or a structured
+  // log), instead of leaking the staged graph cross-org. No DTO mapper surfaces
+  // it — the scan/review services read it by direct property access, which these
+  // class-transformer decorators do not intercept.
+  @ApiHideProperty()
+  @Exclude({ toPlainOnly: true })
   @Column({ type: 'jsonb', nullable: true })
   pendingNodes!: FlowNode[] | null;
 
+  @ApiHideProperty()
+  @Exclude({ toPlainOnly: true })
   @Column({ type: 'jsonb', nullable: true })
   pendingEdges!: FlowEdge[] | null;
 
@@ -245,7 +257,14 @@ export class Template {
   @Column({ type: 'jsonb', nullable: true })
   pendingScanVerdict!: TemplateScanVerdict | null;
 
-  @ApiPropertyOptional({ enum: TemplateReviewStatusENUM })
+  // Moderation state of the staged update above. Legitimately publisher-visible,
+  // but ONLY through the org-scoped `MyCommunityTemplateRowDTO` / admin
+  // `AdminCommunityTemplateRowDTO` mappers, which copy it by explicit field
+  // access (unaffected by these decorators). The RAW column must never ride a
+  // cross-org raw-`Template` serialization, so it gets the same `@Exclude`/
+  // `@ApiHideProperty` backstop as the rest of the staged buffer.
+  @ApiHideProperty()
+  @Exclude({ toPlainOnly: true })
   @Column({ type: 'enum', enum: TemplateReviewStatusENUM, enumName: 'template_review_status_enum', nullable: true })
   pendingReviewStatus!: TemplateReviewStatusENUM | null;
 
@@ -473,7 +492,11 @@ export class UpdateTemplateDTO {
   @ValidateIf((o) => !o.sourceFlowId)
   @ValidateNested()
   @Type(() => GraphPayloadDTO)
-  @MaxJsonSize(2 * 1024 * 1024)
+  // Aligned to the shared 1 MB whole-graph ceiling (== svc's GLOBAL_JSON_BODY_LIMIT).
+  // Template routes are NOT in WEBHOOK_INGRESS_PREFIXES, so a >1 MB body 413s at the
+  // express parser before class-validator runs; the prior 2 MB value was dead and
+  // advertised a ceiling that could never be honored. Same constant flow `data` uses.
+  @MaxJsonSize(GRAPH_PAYLOAD_MAX_JSON_BYTES)
   @IsOptional()
   graph?: GraphPayloadDTO;
 

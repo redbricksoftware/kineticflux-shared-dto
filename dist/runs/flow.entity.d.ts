@@ -51,7 +51,7 @@ export interface FlowGraph {
     };
 }
 export declare const GRAPH_PAYLOAD_MAX_NODE_DATA_BYTES: number;
-export declare const GRAPH_PAYLOAD_MAX_JSON_BYTES: number;
+export { GRAPH_PAYLOAD_MAX_JSON_BYTES } from '../templates/graphPayload.dto.js';
 export declare function IsBoundedFlowGraph(opts?: ValidationOptions): PropertyDecorator;
 export declare class Flow {
     flowId: string;

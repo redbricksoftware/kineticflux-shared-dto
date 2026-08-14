@@ -1,13 +1,20 @@
 /**
- * Template @Exclude backstop (roulette F3): the admin-only sensitive columns
- * (`scanVerdict`, `pendingScanVerdict`, `pendingMetadata`, `publishedByUserId`,
- * `sourceFlowId`) carry `@Exclude({ toPlainOnly: true })` so a raw `Template`
- * serialized through svc's global ClassSerializerInterceptor (or a structured
- * log) fails safe and never leaks scan findings / publisher identity /
- * private-flow provenance. Matches the ProServiceQuoteSettings.adminNotes house
- * pattern. The admin review queue still surfaces these fields deliberately —
- * but through the `AdminCommunityTemplateRowDTO` plain-object mapper, which is
+ * Template @Exclude backstop (roulette F3 + templateenti-1-1): the admin-only /
+ * unreviewed sensitive columns carry `@Exclude({ toPlainOnly: true })` so a raw
+ * `Template` serialized through svc's global ClassSerializerInterceptor (or a
+ * structured log) fails safe and never leaks scan findings / publisher identity
+ * / private-flow provenance / the NOT-YET-SCANNED staged graph. Matches the
+ * ProServiceQuoteSettings.adminNotes house pattern. The admin review queue and
+ * the org-scoped publisher row still surface some of these deliberately — but
+ * through plain-object DTO mappers (`AdminCommunityTemplateRowDTO`,
+ * `MyCommunityTemplateRowDTO`) that copy each field by explicit access, which is
  * unaffected by these entity-scoped class-transformer decorators.
+ *
+ * templateenti-1-1 extended the backstop to the staged-update graph buffer —
+ * `pendingNodes` / `pendingEdges` (the exact payload the community scan pipeline
+ * exists to check) and `pendingReviewStatus` — which previously had only
+ * `@Column` while their staged siblings (`pendingScanVerdict`, `pendingMetadata`)
+ * were already backstopped.
  */
 import 'reflect-metadata';
 import { instanceToPlain } from 'class-transformer';
@@ -17,7 +24,17 @@ import { TemplateReviewStatusENUM } from '../../src/shared/enums/templateReviewS
 import { TemplateScopeENUM } from '../../src/shared/enums/templateScope.enum.js';
 import { TemplateStatusENUM } from '../../src/shared/enums/templateStatus.enum.js';
 
-const SENSITIVE_FIELDS = ['scanVerdict', 'pendingScanVerdict', 'pendingMetadata', 'publishedByUserId', 'sourceFlowId'] as const;
+const SENSITIVE_FIELDS = [
+  'scanVerdict',
+  'pendingScanVerdict',
+  'pendingMetadata',
+  'publishedByUserId',
+  'sourceFlowId',
+  // templateenti-1-1 additions — the staged, not-yet-scanned update buffer:
+  'pendingNodes',
+  'pendingEdges',
+  'pendingReviewStatus',
+] as const;
 
 function buildTemplate(): Template {
   return Object.assign(new Template(), {
@@ -44,6 +61,10 @@ function buildTemplate(): Template {
     scanVerdict: { scannerVersion: 1, scannedAt: '2026-01-01T00:00:00.000Z', findings: [{ code: 'secret_shaped_value', detail: 'sk_live_XXXX in node-1.apiKey' }], llm: 'FLAGGED' },
     pendingScanVerdict: { scannerVersion: 1, scannedAt: '2026-01-02T00:00:00.000Z', findings: [], llm: 'CLEAN' },
     pendingMetadata: { name: 'Renamed', description: 'new text', icon: null, gradient: null, attribution: TemplateAttributionENUM.ORG_NAME },
+    // templateenti-1-1: staged update buffer — non-null so a leak would be observable:
+    pendingNodes: [{ id: 'staged-node-1', position: { x: 0, y: 0 }, data: { apiKey: 'sk_live_STAGED_SECRET' } }],
+    pendingEdges: [{ id: 'staged-edge-1', source: 'staged-node-1', target: 'staged-node-2' }],
+    pendingReviewStatus: TemplateReviewStatusENUM.SCANNING,
   });
 }
 
