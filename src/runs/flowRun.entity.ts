@@ -83,7 +83,15 @@ export class FlowRun {
   parentFlowRunId!: string | null;
 
   @ApiPropertyOptional({ description: 'Original FlowRun (relation); null when not a rerun', type: () => FlowRun, nullable: true })
-  @ManyToOne(() => FlowRun, { nullable: true })
+  // flowrunverte-1-1: navigation-only self-reference, NOT a managed physical FK.
+  // `createForeignKeyConstraints: false` because this table (`flow_runs`) is
+  // PARTITION BY RANGE("enqueuedAt") with a COMPOSITE PK ("flowRunId",
+  // "enqueuedAt"); Postgres cannot create a foreign key referencing only
+  // `flowRunId` (not a unique key alone), so no such FK exists physically. Made
+  // explicit so `migration:generate` can't propose a bogus/failing constraint;
+  // matches `FlowRunVertexResult.flowRun`, the sibling reference into this same
+  // partitioned table.
+  @ManyToOne(() => FlowRun, { nullable: true, createForeignKeyConstraints: false })
   @JoinColumn({ name: 'parentFlowRunId', referencedColumnName: 'flowRunId' })
   parentFlowRun!: Relation<FlowRun> | null;
 

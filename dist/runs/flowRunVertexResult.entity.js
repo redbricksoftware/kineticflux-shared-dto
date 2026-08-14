@@ -25,6 +25,21 @@ import { FlowRun } from './flowRun.entity.js';
  * (see spec §8.4 Option C).
  */
 let FlowRunVertexResult = class FlowRunVertexResult {
+    // flowrunverte-1-2: this entity intentionally models a SINGLE-column surrogate
+    // PK, but the physical table's primary key is the COMPOSITE
+    // ("flowRunVertexResultId", "createdAt") — Postgres requires the RANGE
+    // partition key ("createdAt", see @Entity) to be part of every unique/primary
+    // key on a partitioned table (svc InitialSchema:
+    // `PK_flow_run_vertex_results PRIMARY KEY ("flowRunVertexResultId", "createdAt")`).
+    // Modelling only the surrogate id here is safe and deliberate: uuidv7 ids are
+    // globally unique, so a lookup by id alone still resolves exactly one row, and
+    // this matches the accepted `FlowRun` pattern (its physical PK is
+    // ("flowRunId", "enqueuedAt")). CONSEQUENCE: TypeORM builds PK-targeted UPDATE/
+    // DELETE with `WHERE "flowRunVertexResultId" = $1` only — it does NOT include
+    // "createdAt", so such ORM writes cannot partition-prune (they scan all
+    // partitions). The hot svc write paths avoid this by using raw-SQL upserts that
+    // carry both key columns; this note is a warning for any new ORM-level
+    // PK-targeted write.
     flowRunVertexResultId;
     // PK strategy is uuidv7 to match FlowRun (time-ordered ids, better index
     // locality). The column's DB-side default is `uuidv7()` via
@@ -39,6 +54,19 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     organizationId;
     organization;
     flowRunId;
+    // flowrunverte-1-1: navigation-only relation, NOT a managed physical FK.
+    // `createForeignKeyConstraints: false` because `flow_runs` is
+    // PARTITION BY RANGE("enqueuedAt") with a COMPOSITE PK ("flowRunId",
+    // "enqueuedAt"); Postgres cannot create a foreign key that references only
+    // `flowRunId` (it is not a unique key on its own), so no such FK exists in
+    // the physical schema (svc InitialSchema declares only
+    // FK_flow_run_vertex_results_org on `organizationId`). The prior
+    // `onDelete: 'CASCADE'` claimed a delete-cascade that has never existed at
+    // the DB level — a metadata lie that would make `migration:generate`
+    // propose a bogus/failing constraint. It is removed; cleanup of vertex-result
+    // rows on run deletion is handled by application/retention logic, not a DB
+    // cascade. This mirrors the sibling `FlowRun.parentFlowRun` self-reference
+    // into the same partitioned table.
     flowRun;
     // Graph vertex id from flow.data — NOT a uuid. Vertex ids are author-assigned
     // strings in the flow's JSON DAG. Stored as text to match the source.
@@ -201,6 +229,21 @@ let FlowRunVertexResult = class FlowRunVertexResult {
      * usage record for tier-routed calls, so cron/belt reject bodies can replay
      * KF_TIER usage faithfully (token-svc requires both when providerSource=KF_TIER).
      * Null for BYO / non-tier-routed / multi-record / legacy rows.
+     *
+     * flowrunverte-1-3: `select: false` (defense-in-depth). This IS the KF-tier
+     * served identity — the very thing svc `toDTO` deliberately OMITS from
+     * org-facing DTOs (SEC-B-01). Keeping it out of default hydration ensures a
+     * future raw-entity read endpoint cannot accidentally leak it. This is SAFE:
+     * every svc reader of these columns selects them EXPLICITLY, and TypeORM
+     * re-includes a `select:false` column whenever it is named explicitly —
+     *   • `usage-retry-reconciler.service` — `find({ select: { tierKey: true,
+     *     tierVersion: true, ... } })` (explicit object select → column emitted);
+     *   • `usage-event-retry.schedule` — raw SQL with an explicit column list
+     *     (raw SQL ignores ORM select metadata entirely);
+     *   • `flowRunVertexResult.service` upsert — raw SQL, likewise explicit.
+     * No reader relies on DEFAULT hydration of these two columns (svc `toDTO`
+     * never touches them). Retry/debug paths that need them use `addSelect`/
+     * explicit select as above. Mirrors `inputPayload`/`outputPayload`'s select:false.
      */
     tierKey;
     tierVersion;
@@ -210,7 +253,7 @@ let FlowRunVertexResult = class FlowRunVertexResult {
 };
 __decorate([
     ApiProperty({
-        description: 'Per-vertex result primary key (UUID v7).',
+        description: 'Per-vertex result primary key (UUID v7). Physical PK is the composite ("flowRunVertexResultId", "createdAt"); the entity models only the surrogate id.',
         example: '018f1a2b-3c4d-7e5f-8a9b-0c1d2e3f4a5b',
         type: String,
         format: 'uuid',
@@ -241,7 +284,7 @@ __decorate([
 ], FlowRunVertexResult.prototype, "organization", void 0);
 __decorate([
     ApiProperty({
-        description: 'FK to the parent FlowRun.',
+        description: 'Parent FlowRun id (logical reference; no physical FK — see the flowRun relation).',
         example: '018f1a2b-3c4d-7e5f-9a0b-1c2d3e4f5a6b',
         type: String,
         format: 'uuid',
@@ -250,7 +293,7 @@ __decorate([
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "flowRunId", void 0);
 __decorate([
-    ManyToOne(() => FlowRun, { nullable: false, onDelete: 'CASCADE' }),
+    ManyToOne(() => FlowRun, { nullable: false, createForeignKeyConstraints: false }),
     JoinColumn({ name: 'flowRunId', referencedColumnName: 'flowRunId' }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "flowRun", void 0);
@@ -528,7 +571,16 @@ __decorate([
         example: 'KF_TIER',
         type: String,
         nullable: true,
-    }),
+    })
+    // flowrunverte-1-3: providerSource MUST stay default-selected (NO select:false).
+    // It is the mask discriminator: svc `toDTO` reads `row.providerSource` on the
+    // default-hydrated read path (`FlowRunVertexResultService.getByRunId`) to decide
+    // whether to null out modelSlug/providerSlug (KF_TIER served identity). Marking
+    // it select:false would leave it `undefined` on that row → the `=== 'KF_TIER'`
+    // test silently falls through → the served identity leaks unmasked. The
+    // served-identity DEFENSE is the masking in toDTO (which omits tierKey/tierVersion
+    // entirely and masks modelSlug/providerSlug), NOT column-level select:false here.
+    ,
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "providerSource", void 0);
@@ -549,11 +601,11 @@ __decorate([
     __metadata("design:type", Number)
 ], FlowRunVertexResult.prototype, "recordCount", void 0);
 __decorate([
-    Column({ type: 'text', nullable: true }),
+    Column({ type: 'text', nullable: true, select: false }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "tierKey", void 0);
 __decorate([
-    Column({ type: 'text', nullable: true }),
+    Column({ type: 'text', nullable: true, select: false }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "tierVersion", void 0);
 __decorate([
@@ -589,12 +641,18 @@ __decorate([
 ], FlowRunVertexResult.prototype, "standardFields", void 0);
 FlowRunVertexResult = __decorate([
     Entity('flow_run_vertex_results')
-    // FK-cascade coverage (shared-dto-6, verified 2026-06-04): the `flowRunId`
-    // FK (onDelete: CASCADE) needs an index whose LEADING column is `flowRunId`
-    // for the child-table cascade scan. The `(flowRunId, eventSeq)` composite
-    // below satisfies this — `EXPLAIN` of `WHERE "flowRunId" = $1` chooses
-    // `Index ... Scan using ..._flowRunId_eventSeq_idx`. No standalone
-    // `flowRunId` index is required (it would be redundant).
+    // Query-pattern coverage (flowrunverte-1-1, corrected 2026-08-14): the
+    // `(flowRunId, eventSeq)` composite (physical index
+    // `IDX_flow_run_vertex_results_flowRunId_eventSeq`) serves the vertex-results
+    // LIST read — `WHERE "flowRunId" = $1 [AND "organizationId" = $2] ORDER BY
+    // "eventSeq" ASC` (svc `FlowRunVertexResultService.getByRunId`) — plus every
+    // other `flowRunId`-scoped lookup/prune. The leading `flowRunId` column makes
+    // it the chosen plan for `WHERE "flowRunId" = $1`; ordering by `eventSeq` is
+    // index-covered, no sort node. It is NOT justified by any FK cascade: there is
+    // no `flowRunId` foreign key on this table (see the `flowRun` relation below,
+    // which is `createForeignKeyConstraints: false` — a real FK into the
+    // RANGE-partitioned, composite-PK `flow_runs` is impossible). No standalone
+    // `flowRunId` index is required (this composite already leads with it).
     ,
     Index(['flowRunId', 'eventSeq']),
     Index(['organizationId', 'createdAt']),

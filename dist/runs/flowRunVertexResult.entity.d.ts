@@ -6,8 +6,14 @@ import { FlowRun } from './flowRun.entity.js';
 /**
  * Single-line, sanitized error summary persisted on a per-vertex result row.
  * `errorType` is the engine's classification ('ComponentExecutionError',
- * 'TimeoutError', 'AbortError', 'Unknown'). `redactedStack` is optional and
- * is the engine's `trimStack()` output (first 5 frames, no env values).
+ * 'TimeoutError', 'AbortError', 'Unknown').
+ *
+ * NOTE: there is intentionally NO stack field. The engine's `trimStack()`
+ * output (runner `worker/handler.ts`) is only ever attached to the runner's
+ * own structured logs — it is NEVER persisted onto this payload. A prior
+ * `redactedStack?: string` field was declared but never written by any
+ * producer (runner or svc) and never read by any consumer; it was dropped
+ * (flowrunverte-1-4) as dead, misleading metadata.
  */
 export interface VertexErrorPayload {
     errorType: string;
@@ -15,7 +21,6 @@ export interface VertexErrorPayload {
     message: string;
     retryable: boolean;
     userMessage: string | null;
-    redactedStack?: string;
 }
 /**
  * Compact summary of a per-vertex input or output payload. Full payloads are
@@ -172,6 +177,21 @@ export declare class FlowRunVertexResult {
      * usage record for tier-routed calls, so cron/belt reject bodies can replay
      * KF_TIER usage faithfully (token-svc requires both when providerSource=KF_TIER).
      * Null for BYO / non-tier-routed / multi-record / legacy rows.
+     *
+     * flowrunverte-1-3: `select: false` (defense-in-depth). This IS the KF-tier
+     * served identity — the very thing svc `toDTO` deliberately OMITS from
+     * org-facing DTOs (SEC-B-01). Keeping it out of default hydration ensures a
+     * future raw-entity read endpoint cannot accidentally leak it. This is SAFE:
+     * every svc reader of these columns selects them EXPLICITLY, and TypeORM
+     * re-includes a `select:false` column whenever it is named explicitly —
+     *   • `usage-retry-reconciler.service` — `find({ select: { tierKey: true,
+     *     tierVersion: true, ... } })` (explicit object select → column emitted);
+     *   • `usage-event-retry.schedule` — raw SQL with an explicit column list
+     *     (raw SQL ignores ORM select metadata entirely);
+     *   • `flowRunVertexResult.service` upsert — raw SQL, likewise explicit.
+     * No reader relies on DEFAULT hydration of these two columns (svc `toDTO`
+     * never touches them). Retry/debug paths that need them use `addSelect`/
+     * explicit select as above. Mirrors `inputPayload`/`outputPayload`'s select:false.
      */
     tierKey: string | null;
     tierVersion: string | null;
