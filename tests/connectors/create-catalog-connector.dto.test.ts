@@ -47,12 +47,101 @@ describe('CreateCatalogConnectorDTO — allowedAuthTypes validation', () => {
     expect(keys).toContain('allowedAuthTypes');
   });
 
-  it('passes with multiple valid enum values', () => {
+  it('passes with multiple valid enum values (authType === allowedAuthTypes[0])', () => {
     const dto = plainToInstance(CreateCatalogConnectorDTO, {
       ...VALID_BASE,
+      authType: ConnectorAuthTypeENUM.API_KEY,
       allowedAuthTypes: [ConnectorAuthTypeENUM.API_KEY, ConnectorAuthTypeENUM.OAUTH2],
     });
     const errors = validateSync(dto);
     expect(errors).toHaveLength(0);
+  });
+});
+
+describe('CreateCatalogConnectorDTO — authType/allowedAuthTypes cross-field invariant', () => {
+  it('passes when the single allowed entry equals authType (single-auth vendor)', () => {
+    const dto = plainToInstance(CreateCatalogConnectorDTO, {
+      ...VALID_BASE,
+      authType: ConnectorAuthTypeENUM.OAUTH2,
+      allowedAuthTypes: [ConnectorAuthTypeENUM.OAUTH2],
+    });
+    const errors = validateSync(dto);
+    expect(errors).toHaveLength(0);
+  });
+
+  it('passes when authType is the FIRST of a multi-auth allowed set', () => {
+    const dto = plainToInstance(CreateCatalogConnectorDTO, {
+      ...VALID_BASE,
+      authType: ConnectorAuthTypeENUM.OAUTH2,
+      allowedAuthTypes: [ConnectorAuthTypeENUM.OAUTH2, ConnectorAuthTypeENUM.BOT_TOKEN],
+    });
+    const errors = validateSync(dto);
+    expect(errors).toHaveLength(0);
+  });
+
+  it('fails when authType is absent from allowedAuthTypes entirely', () => {
+    const dto = plainToInstance(CreateCatalogConnectorDTO, {
+      ...VALID_BASE,
+      authType: ConnectorAuthTypeENUM.OAUTH2,
+      allowedAuthTypes: [ConnectorAuthTypeENUM.BOT_TOKEN],
+    });
+    const errors = validateSync(dto);
+    expect(errors.length).toBeGreaterThan(0);
+    const keys = errors.map((e) => e.property);
+    expect(keys).toContain('allowedAuthTypes');
+  });
+
+  it('fails when authType is present but NOT the first entry (order matters)', () => {
+    const dto = plainToInstance(CreateCatalogConnectorDTO, {
+      ...VALID_BASE,
+      authType: ConnectorAuthTypeENUM.OAUTH2,
+      allowedAuthTypes: [ConnectorAuthTypeENUM.BOT_TOKEN, ConnectorAuthTypeENUM.OAUTH2],
+    });
+    const errors = validateSync(dto);
+    expect(errors.length).toBeGreaterThan(0);
+    const keys = errors.map((e) => e.property);
+    expect(keys).toContain('allowedAuthTypes');
+    const authTypeError = errors.find((e) => e.property === 'allowedAuthTypes');
+    expect(Object.keys(authTypeError?.constraints ?? {})).toContain('authTypeIsFirstAllowed');
+  });
+});
+
+describe('CreateCatalogConnectorDTO — vendor slug + displayName guards', () => {
+  it('passes for a valid lowercase slug with dash/underscore/digits', () => {
+    for (const vendor of ['slack', 'generic_http', 'aws-bedrock', 'zoho-crm', 'auth0']) {
+      const dto = plainToInstance(CreateCatalogConnectorDTO, { ...VALID_BASE, vendor });
+      const errors = validateSync(dto);
+      expect(errors).toHaveLength(0);
+    }
+  });
+
+  it('rejects an empty vendor', () => {
+    const dto = plainToInstance(CreateCatalogConnectorDTO, { ...VALID_BASE, vendor: '' });
+    const errors = validateSync(dto);
+    const keys = errors.map((e) => e.property);
+    expect(keys).toContain('vendor');
+  });
+
+  it('rejects an uppercase vendor', () => {
+    const dto = plainToInstance(CreateCatalogConnectorDTO, { ...VALID_BASE, vendor: 'UPPER' });
+    const errors = validateSync(dto);
+    const keys = errors.map((e) => e.property);
+    expect(keys).toContain('vendor');
+    const vendorError = errors.find((e) => e.property === 'vendor');
+    expect(Object.keys(vendorError?.constraints ?? {})).toContain('matches');
+  });
+
+  it('rejects a vendor with surrounding whitespace', () => {
+    const dto = plainToInstance(CreateCatalogConnectorDTO, { ...VALID_BASE, vendor: ' x ' });
+    const errors = validateSync(dto);
+    const keys = errors.map((e) => e.property);
+    expect(keys).toContain('vendor');
+  });
+
+  it('rejects an empty displayName', () => {
+    const dto = plainToInstance(CreateCatalogConnectorDTO, { ...VALID_BASE, displayName: '' });
+    const errors = validateSync(dto);
+    const keys = errors.map((e) => e.property);
+    expect(keys).toContain('displayName');
   });
 });
