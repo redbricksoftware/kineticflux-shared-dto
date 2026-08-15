@@ -1,3 +1,25 @@
+/**
+ * ADVISORY NOTICE — the per-member prose below is NOT authoritative.
+ *
+ * Each member is annotated with notes describing how svc and the runner treat
+ * that auth type: credential materialisation, secret-vs-Vault (metadata) field
+ * classification, and outbound SSRF gating. That behavior is OWNED BY OTHER
+ * REPOS/MODULES and can drift ahead of these notes. Treat every per-member
+ * comment as documentation that may lag the implementation — never as a
+ * contract, and never as the basis for a security decision.
+ *
+ * Authoritative sources (verify against these, not the comments):
+ *  - Credential materialisation -> svc `resolveMaterialiser(authType, vendor)`
+ *    plus the per-vendor `MaterialiserEntry` maps under
+ *    `svc/src/connectors/internal/credentials/` (`.../vendors/*.credentials.ts`).
+ *  - Secret-vs-Vault (metadata) field classification -> the schema-driven
+ *    `splitCredsByClassification` util in THIS package
+ *    (`src/connectors/credential-classification.util.ts`); the vendor's
+ *    credential schema, not this prose, decides which fields land in Vault vs
+ *    instance metadata.
+ *  - Outbound SSRF gating -> svc `CredentialSsrfGuardService`
+ *    (`svc/src/connectors/services/credentialSsrfGuard.service.ts`).
+ */
 export enum ConnectorAuthTypeENUM {
   /**
    * Legacy marker for a platform-brokered authorization-code OAuth2 install.
