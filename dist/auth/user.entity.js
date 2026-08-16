@@ -13,6 +13,18 @@ import { Column, Entity, Generated, OneToMany } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { RoleMembership } from './roleMembership.entity.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
+// ─── Serialization model: BLOCKLIST (default-expose) ────────────────────────
+// The global ClassSerializerInterceptor serializes with default-expose, so EVERY
+// field on this entity is emitted UNLESS it carries @Exclude(). Consequently every
+// SENSITIVE column MUST carry @Exclude() (currently: hashedPassword, verificationCode,
+// verificationCodeExpiry, passwordResetCodeHash, passwordResetCodeExpiresAt). This is
+// deliberately NOT converted to a class-level @Exclude allowlist: User is DTO-gated —
+// responses return UserSummaryDTO / ProfileResponseDTO, never the raw entity — and a
+// class-level @Exclude would silently drop any safe field a developer forgets to
+// @Expose from every direct serialization (a worse footgun). The blocklist is enforced
+// by tests/auth/user.serialization.test.ts, which pins the FULL exposed/excluded key
+// set: a new sensitive column added without @Exclude() (or a removed @Exclude()) reds
+// that test instead of leaking into an API payload.
 let User = class User {
     userId;
     emailOrUserName;
