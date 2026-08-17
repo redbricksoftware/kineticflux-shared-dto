@@ -10,7 +10,9 @@ import {
   Max,
   Min,
   ValidateNested,
+  isUUID,
   registerDecorator,
+  ValidationArguments,
   ValidationOptions,
 } from 'class-validator';
 import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum.js';
@@ -130,11 +132,75 @@ export type Destination =
   | { kind: 'LOCAL_FS'; path: string };
 
 // ---------------------------------------------------------------------------
+// Phase gate — single source of truth shared by DestinationDTO and
+// validateDestinationValue() so the two representations cannot diverge.
+// ---------------------------------------------------------------------------
+
+/**
+ * PHASE 1 RESTRICTION: only `kind === 'S3'` is accepted.
+ *
+ * To enable SFTP in Phase 2: remove the SFTP entry here.
+ * To enable LOCAL_FS in Phase 3: remove the LOCAL_FS entry here.
+ *
+ * Every runtime surface that can observe a `Destination`'s `kind` — the
+ * `@IsDestination()` gate (via `validateDestinationValue`) AND `DestinationDTO`
+ * (via `@IsPhase1AllowedDestinationKind()` below) — consults this SAME set, so a
+ * future consumer wiring `@ValidateNested(DestinationDTO)` cannot silently
+ * reopen the phase gate by going around `@IsDestination()`.
+ *
+ * See: `meta/docs/superpowers/specs/2026-05-08-artifact-storage-design.md` §13.2
+ */
+const PHASE_1_UNSUPPORTED_KINDS = new Set<string>([
+  DestinationKindENUM.SFTP,
+  DestinationKindENUM.LOCAL_FS,
+]);
+
+/**
+ * Class-validator constraint: rejects any `destination.kind` not yet allowed by
+ * `PHASE_1_UNSUPPORTED_KINDS`. Applied to `DestinationDTO.destination` itself (not just
+ * to `CreateRunArtifactDTO.destination` via `@IsDestination()`) so `DestinationDTO` can
+ * never become a phase-gate bypass — see the doc comment on `DestinationDTO` below.
+ */
+function IsPhase1AllowedDestinationKind(validationOptions?: ValidationOptions) {
+  return function (object: object, propertyName: string) {
+    registerDecorator({
+      name: 'IsPhase1AllowedDestinationKind',
+      target: (object as { constructor: new (...args: unknown[]) => unknown }).constructor,
+      propertyName,
+      options: validationOptions,
+      constraints: [],
+      validator: {
+        validate(value: unknown, args: ValidationArguments) {
+          const kind = (value as { kind?: unknown } | null | undefined)?.kind;
+          if (typeof kind === 'string' && PHASE_1_UNSUPPORTED_KINDS.has(kind)) {
+            args.constraints[0] = `destination kind '${kind}' is not supported in Phase 1`;
+            return false;
+          }
+          return true;
+        },
+        defaultMessage(args?: ValidationArguments) {
+          return (args?.constraints?.[0] as string | undefined) ?? 'destination kind is not supported in Phase 1';
+        },
+      },
+    });
+  };
+}
+
+// ---------------------------------------------------------------------------
 // DestinationDTO — class-validator discriminated union wrapper
 // ---------------------------------------------------------------------------
 
 /**
- * Top-level destination DTO used on every artifact-producing component input.
+ * Swagger schema shell for the `Destination` union.
+ *
+ * NOT the runtime gate. `@IsDestination()` on `CreateRunArtifactDTO.destination` (see
+ * that file) is the canonical, sole and sufficient structural + phase-gate validator for
+ * the runner→svc write boundary; a discriminated `@ValidateNested` approach would
+ * duplicate that logic and could diverge. `DestinationDTO` exists so `oneOf` Swagger refs
+ * have a class to point at, and so any *future* consumer that does reach for
+ * `@ValidateNested(DestinationDTO)` still gets the Phase 1 gate for free (via
+ * `@IsPhase1AllowedDestinationKind()` below, sharing `PHASE_1_UNSUPPORTED_KINDS` with
+ * `validateDestinationValue()`) rather than silently accepting SFTP/LOCAL_FS.
  *
  * class-transformer's `@Type` discriminator config maps the `kind` literal to
  * the correct sub-DTO so `@ValidateNested` resolves properly.
@@ -149,6 +215,7 @@ export class DestinationDTO {
     ],
   })
   @ValidateNested()
+  @IsPhase1AllowedDestinationKind()
   @Type(() => Object, {
     discriminator: {
       property: 'kind',
@@ -168,26 +235,70 @@ export class DestinationDTO {
 // ---------------------------------------------------------------------------
 
 /**
- * PHASE 1 RESTRICTION: only `kind === 'S3'` is accepted.
+ * Per-kind structural invariants, independent of the Phase 1 gate.
  *
- * To enable SFTP in Phase 2: remove the SFTP rejection branch below.
- * To enable LOCAL_FS in Phase 3: remove the LOCAL_FS rejection branch below.
+ * Mirrors the sub-DTOs' own class-validator decorators exactly:
+ * - `S3DestinationDTO`: `bucketKey` non-empty string; `expirySeconds`, if present,
+ *   an integer in `[1, 2592000]`.
+ * - `SftpDestinationDTO`: `remotePath` non-empty string.
+ * - `LocalFsDestinationDTO`: `path` non-empty string; `connectorInstanceId` absent.
  *
- * The rejection logic is concentrated in the `PHASE_1_UNSUPPORTED_KINDS` set so
- * a future phase only needs to remove a value from it.
- *
- * Additional invariants (enforced in all phases):
- * - `LOCAL_FS`: `connectorInstanceId` MUST be absent.
- * - `S3` | `SFTP`: `connectorInstanceId` MUST be a valid UUID.
- *
- * See: `meta/docs/superpowers/specs/2026-05-08-artifact-storage-design.md` §13.2
+ * Exported (in addition to being used internally by `validateDestinationValue`) so kinds
+ * that are currently Phase-1-gated — e.g. SFTP — and therefore unreachable through the
+ * public `@IsDestination()` / `DestinationDTO` surfaces can still be unit-tested directly.
  */
+export function validateDestinationShape(
+  dest: Record<string, unknown>,
+  kind: DestinationKindENUM,
+): string | true {
+  const { connectorInstanceId } = dest;
 
-// Phase gate: remove SFTP here for Phase 2, remove LOCAL_FS for Phase 3.
-const PHASE_1_UNSUPPORTED_KINDS = new Set<string>([
-  DestinationKindENUM.SFTP,
-  DestinationKindENUM.LOCAL_FS,
-]);
+  if (kind === DestinationKindENUM.LOCAL_FS) {
+    // LOCAL_FS: connectorInstanceId must be absent (no credentials object needed).
+    if (connectorInstanceId !== undefined) {
+      return 'destination.connectorInstanceId must not be present for LOCAL_FS destinations';
+    }
+    if (!dest['path'] || typeof dest['path'] !== 'string') {
+      return 'destination.path is required and must be a string for LOCAL_FS destinations';
+    }
+    return true;
+  }
+
+  // S3 | SFTP: connectorInstanceId must be a valid UUID (same semantics as @IsUUID()).
+  if (!connectorInstanceId || typeof connectorInstanceId !== 'string') {
+    return `destination.connectorInstanceId is required for ${kind} destinations`;
+  }
+  if (!isUUID(connectorInstanceId)) {
+    return 'destination.connectorInstanceId must be a valid UUID';
+  }
+
+  if (kind === DestinationKindENUM.S3) {
+    // Mirrors S3DestinationDTO's @IsString/@IsNotEmpty bucketKey and
+    // @IsOptional/@IsInt/@Min(1)/@Max(2592000) expirySeconds.
+    const { bucketKey, expirySeconds } = dest;
+    if (!bucketKey || typeof bucketKey !== 'string') {
+      return 'destination.bucketKey is required and must be a non-empty string for S3 destinations';
+    }
+    if (expirySeconds !== undefined) {
+      if (typeof expirySeconds !== 'number' || !Number.isInteger(expirySeconds)) {
+        return 'destination.expirySeconds must be an integer for S3 destinations';
+      }
+      if (expirySeconds < 1 || expirySeconds > 2592000) {
+        return 'destination.expirySeconds must be between 1 and 2592000 for S3 destinations';
+      }
+    }
+    return true;
+  }
+
+  // SFTP — mirrors SftpDestinationDTO's @IsString/@IsNotEmpty remotePath.
+  // Latent: SFTP is Phase-1-gated in validateDestinationValue() below, so this branch is
+  // only reachable directly (see validateDestinationShape's doc comment) until Phase 2.
+  const { remotePath } = dest;
+  if (!remotePath || typeof remotePath !== 'string') {
+    return 'destination.remotePath is required and must be a non-empty string for SFTP destinations';
+  }
+  return true;
+}
 
 function validateDestinationValue(value: unknown): string | true {
   if (value === null || value === undefined) {
@@ -199,7 +310,7 @@ function validateDestinationValue(value: unknown): string | true {
   }
 
   const dest = value as Record<string, unknown>;
-  const { kind, connectorInstanceId } = dest;
+  const { kind } = dest;
 
   if (!kind || typeof kind !== 'string') {
     return 'destination.kind is required and must be a string';
@@ -214,28 +325,8 @@ function validateDestinationValue(value: unknown): string | true {
     return `destination.kind must be one of: ${Object.values(DestinationKindENUM).join(', ')}`;
   }
 
-  // Structural invariants per kind.
-  if (kind === DestinationKindENUM.LOCAL_FS) {
-    // LOCAL_FS: connectorInstanceId must be absent (no credentials object needed).
-    if (connectorInstanceId !== undefined) {
-      return 'destination.connectorInstanceId must not be present for LOCAL_FS destinations';
-    }
-    if (!dest['path'] || typeof dest['path'] !== 'string') {
-      return 'destination.path is required and must be a string for LOCAL_FS destinations';
-    }
-  } else {
-    // S3 | SFTP: connectorInstanceId must be a valid UUID.
-    if (!connectorInstanceId || typeof connectorInstanceId !== 'string') {
-      return `destination.connectorInstanceId is required for ${kind} destinations`;
-    }
-    const uuidRe =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    if (!uuidRe.test(connectorInstanceId)) {
-      return 'destination.connectorInstanceId must be a valid UUID';
-    }
-  }
-
-  return true;
+  // Structural invariants per kind (bucketKey/expirySeconds, remotePath, path, UUIDs — F1).
+  return validateDestinationShape(dest, kind as DestinationKindENUM);
 }
 
 /**
@@ -256,12 +347,22 @@ export function IsDestination(validationOptions?: ValidationOptions) {
       target: (object as { constructor: new (...args: unknown[]) => unknown }).constructor,
       propertyName,
       options: validationOptions,
+      constraints: [],
       validator: {
-        validate(value: unknown) {
-          return validateDestinationValue(value) === true;
+        validate(value: unknown, args: ValidationArguments) {
+          const result = validateDestinationValue(value);
+          if (result !== true) {
+            // Stash the specific reason so defaultMessage() (below) can surface it instead
+            // of a generic constant — F3. Safe: class-validator invokes defaultMessage()
+            // synchronously, immediately after a failing validate() call, before this
+            // decorator's shared `constraints` array can be reused by another validation.
+            args.constraints[0] = result;
+            return false;
+          }
+          return true;
         },
-        defaultMessage() {
-          return 'destination is invalid';
+        defaultMessage(args?: ValidationArguments) {
+          return (args?.constraints?.[0] as string | undefined) ?? 'destination is invalid';
         },
       },
     });

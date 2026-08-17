@@ -35,7 +35,10 @@ const validBase = {
 
 const validS3Destination = {
   kind: 'S3',
-  connectorInstanceId: 'ffffffff-0000-1111-2222-333333333333',
+  // RFC-4122 v4-shaped (version nibble '4', variant nibble '8') — the pre-tightening
+  // fixture ('ffffffff-0000-1111-2222-...') had a non-RFC variant nibble ('2') that the
+  // loose hand-rolled regex accepted but @IsUUID()/isUUID() correctly reject (F5).
+  connectorInstanceId: '6f1e2d3c-4b5a-4c6d-8e7f-0a1b2c3d4e5f',
   bucketKey: 'exports/run-1/output.csv',
 };
 
