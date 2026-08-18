@@ -8,6 +8,7 @@ import {
   ManyToOne,
   Relation,
   UpdateDateColumn,
+  ValueTransformer,
 } from 'typeorm';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Organization } from '../auth/organization.entity.js';
@@ -58,6 +59,23 @@ export type VertexSkipReason =
   | 'upstream-cancelled'
   | 'reused-from-prior-run'
   | 'conditional-branch-not-taken';
+
+/**
+ * RW-DURMS (2026-08-18): `durationMs` is `bigint` at rest (see the column
+ * below), and node-postgres returns bigint as a STRING to avoid silent
+ * precision loss on values that don't fit a JS number. This transformer
+ * converts that string back to a `number` on read so the TS/DTO contract
+ * (`FlowRunVertexResultResponseDTO.durationMs: number | null`) and every
+ * existing consumer (dashboard p50-latency, runner-compute rollup, web) stay
+ * unchanged. Safe: ms-duration values are bounded by wall-clock elapsed time,
+ * nowhere near `Number.MAX_SAFE_INTEGER` (2^53 ms ≈ 285,616 years) — unlike
+ * `eventSeq`/token-count columns (kept as `string`), which carry no such
+ * natural bound and must not round-trip through `Number`.
+ */
+const durationMsTransformer: ValueTransformer = {
+  to: (value: number | null | undefined) => value,
+  from: (value: string | null): number | null => (value === null ? null : Number(value)),
+};
 
 /**
  * Durable per-vertex execution metadata for a single FlowRun. Populated by
@@ -318,13 +336,21 @@ export class FlowRunVertexResult {
     nullable: true,
   })
   // P4: STORED generated column — Postgres computes this as
-  // (EXTRACT(EPOCH FROM (finishedAt - startedAt)) * 1000)::int (null until both
-  // timestamps are set). Defined in migration 1780235869000-DurationMsGeneratedColumn.
-  // insert/update:false so TypeORM never writes it (a generated column rejects
-  // writes). Previously an app-written column the RunEvents consumer always left
-  // NULL — now derived deterministically, which also fixes the dashboard
-  // p50-latency / runner-compute metrics that read it.
-  @Column({ type: 'int', nullable: true, insert: false, update: false })
+  // (EXTRACT(EPOCH FROM (finishedAt - startedAt)) * 1000)::bigint (null until
+  // both timestamps are set). Defined in migration
+  // 1780235869000-DurationMsGeneratedColumn, widened from int4 to bigint by
+  // migration 1780610000000-WidenDurationMsToBigint (RW-DURMS, 2026-08-18):
+  // int4 caps at 2,147,483,647 ms (~24.855 days), and any vertex whose
+  // finishedAt - startedAt exceeds that (a long-running Wait/human-approval
+  // component, or an orphan swept long after it started) overflowed the ::int
+  // cast with `QueryFailedError: integer out of range` on the write that set
+  // finishedAt. insert/update:false so TypeORM never writes it (a generated
+  // column rejects writes). Previously an app-written column the RunEvents
+  // consumer always left NULL — now derived deterministically, which also
+  // fixes the dashboard p50-latency / runner-compute metrics that read it.
+  // See `durationMsTransformer` above for why this stays a TS `number`
+  // despite being `bigint` at rest.
+  @Column({ type: 'bigint', nullable: true, insert: false, update: false, transformer: durationMsTransformer })
   durationMs!: number | null;
 
   // Compact summary of the resolved input. NULL until the runner emits
