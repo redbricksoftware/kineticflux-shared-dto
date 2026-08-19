@@ -36,6 +36,24 @@ let OrganizationVault = class OrganizationVault {
     pendingCanaryCiphertext;
     pendingKekVersion;
     rotatedAt;
+    // RES-X-4 (K_derived sealed persistence): Transit-sealed K_derived, ciphertext
+    // only. Written opportunistically by any path that already holds K_derived in
+    // RAM (spec §5.5) and consumed by OrgVaultUnsealService.ensureUnsealed on a
+    // cold-pod cache miss (spec §5.3) so a multi-replica svc self-heals without a
+    // human re-running /verify-token on every pod. A crypto internal — never
+    // expose in API responses or the OpenAPI schema (mirrors canaryCiphertext).
+    sealedKDerived;
+    // The kekVersion sealedKDerived unseals to. Must equal `kekVersion` for the
+    // blob to be usable — a lagging value (mid-rotation, or a stale/rolled-back
+    // row) fails closed to VAULT_LOCKED rather than being trusted (spec §5.3
+    // step 3). Not secret, but internal bookkeeping — excluded like its sibling.
+    sealedKekVersion;
+    // Name of the DEDICATED per-org Transit key ("org-unseal-<orgId>") the seal
+    // blob above is encrypted under. Deliberately NOT org-kek-<orgId> — that key's
+    // min_decryption_version advances on every rotation and would silently brick
+    // auto-unseal for a blob sealed under a retired version (spec §5.1).
+    sealTransitKeyName;
+    autoUnsealEnabled;
     // M23: standardize onto the embedded StandardFields audit block (createdDate,
     // updatedDate, deletedDate, modifiedByUser) like every other svc entity,
     // replacing the bespoke `createdAt` column. createdDate is the createdAt
@@ -153,6 +171,34 @@ __decorate([
     Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Date)
 ], OrganizationVault.prototype, "rotatedAt", void 0);
+__decorate([
+    ApiHideProperty(),
+    Exclude(),
+    Column({ type: 'text', nullable: true }),
+    __metadata("design:type", String)
+], OrganizationVault.prototype, "sealedKDerived", void 0);
+__decorate([
+    ApiHideProperty(),
+    Exclude(),
+    Column({ type: 'integer', nullable: true }),
+    __metadata("design:type", Number)
+], OrganizationVault.prototype, "sealedKekVersion", void 0);
+__decorate([
+    ApiHideProperty(),
+    Exclude(),
+    Column({ type: 'text', nullable: true }),
+    __metadata("design:type", String)
+], OrganizationVault.prototype, "sealTransitKeyName", void 0);
+__decorate([
+    ApiProperty({
+        description: 'Per-org opt-out for K_derived auto-unseal (RES-X-4). When true (the default), svc may durably unseal this org on a cold pod using the Transit-sealed K_derived blob without a human re-running /verify-token — the operational trade is documented in the 2026-05-08 vault-isolation spec §1.2 (amended). When false, behavior is byte-for-byte identical to pre-RES-X-4: K_derived is RAM-only and every cold pod needs a human unlock. Pre-launch this is an ops-only lever (platform-admin route + column); no customer-facing toggle yet (ruling §8.4).',
+        example: true,
+        type: Boolean,
+        default: true,
+    }),
+    Column({ type: 'boolean', nullable: false, default: true }),
+    __metadata("design:type", Boolean)
+], OrganizationVault.prototype, "autoUnsealEnabled", void 0);
 __decorate([
     ApiProperty({
         description: 'Standard audit fields (createdDate, updatedDate, deletedDate, modifiedByUser).',

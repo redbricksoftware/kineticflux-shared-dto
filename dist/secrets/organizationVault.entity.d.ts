@@ -15,5 +15,9 @@ export declare class OrganizationVault {
     pendingCanaryCiphertext?: string;
     pendingKekVersion?: number;
     rotatedAt?: Date;
+    sealedKDerived?: string;
+    sealedKekVersion?: number;
+    sealTransitKeyName?: string;
+    autoUnsealEnabled: boolean;
     standardFields: StandardFields;
 }

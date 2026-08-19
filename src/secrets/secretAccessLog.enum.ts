@@ -30,6 +30,11 @@ export enum SecretAccessActionENUM {
   MIGRATION_ROLLBACK = 'MIGRATION_ROLLBACK',
   MIGRATION_DESTROY = 'MIGRATION_DESTROY',
   PHASE1_FALLBACK = 'PHASE1_FALLBACK',
+  // RES-X-4: a machine (never a human) auto-unsealed K_derived from the
+  // Transit-sealed blob on a cold-pod cache miss. actorType is always SYSTEM
+  // for this action — kept distinguishable from KEK_VERIFY (human unlock) so
+  // "who unsealed this vault, and when" stays answerable (spec §5.3 step 7).
+  KEK_AUTO_UNSEAL = 'KEK_AUTO_UNSEAL',
 }
 
 export enum SecretAccessSourceENUM {
