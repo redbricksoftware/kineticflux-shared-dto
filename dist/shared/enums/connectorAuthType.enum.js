@@ -980,4 +980,41 @@ export var ConnectorAuthTypeENUM;
      * `{ authType: 'SQUARE_OAUTH2', creds: { merchantId, environment, accessToken, locationId? } }`.
      */
     ConnectorAuthTypeENUM["SQUARE_OAUTH2"] = "SQUARE_OAUTH2";
+    /**
+     * monday.com OAuth2 authorization-code credential (work management). The
+     * user grants access via the browser OAuth flow against the monday App
+     * registered by the platform.
+     *
+     * Auth endpoints (FIXED hosts — no per-tenant subdomain, so no SSRF surface):
+     *   Authorize: `https://auth.monday.com/oauth2/authorize`
+     *   Token:     `https://auth.monday.com/oauth2/token`
+     *
+     * Token semantics: monday access tokens **do not expire** and there are **no
+     * refresh tokens** — "Tokens do not expire and are valid until the user
+     * uninstalls your app. Our OAuth flow does not support refresh tokens."
+     * (https://developer.monday.com/apps/docs/oauth). Same permanent-token model
+     * as {@link NOTION_OAUTH2}, so there is no JIT refresh on the resolve path
+     * and nothing to rotate or persist back.
+     *
+     * WHY THIS EXISTS ALONGSIDE `API_KEY`: monday signs webhook deliveries with
+     * an HS256 JWT (the `MONDAY_JWT` signature strategy) ONLY when the webhook
+     * was created by an app/OAuth token. A board webhook created with a personal
+     * API token — the `API_KEY` arm — is delivered UNSIGNED and is therefore
+     * rejected fail-closed by the webhook ingress. `monday_webhook_trigger` only
+     * works end-to-end on a connection made through this authType.
+     *
+     * HEADER FORM DIFFERS FROM THE `API_KEY` ARM. monday's token response sets
+     * `token_type: "Bearer"` and its OAuth docs state "All monday OAuth tokens
+     * are *bearer* tokens", so an OAuth token is presented as
+     * `Authorization: Bearer <accessToken>`, whereas a personal API token is
+     * presented RAW (`Authorization: <apiToken>`). The two arms are therefore NOT
+     * shape-compatible and must not be collapsed behind one `applyAuth`.
+     *
+     * Vault stores: `{ accessToken }`.
+     * Instance metadata stores: `{ accountId?, accountName?, userId?, grantedScope? }`.
+     *
+     * Resolved envelope:
+     * `{ authType: 'MONDAY_OAUTH2', creds: { accessToken } }`.
+     */
+    ConnectorAuthTypeENUM["MONDAY_OAUTH2"] = "MONDAY_OAUTH2";
 })(ConnectorAuthTypeENUM || (ConnectorAuthTypeENUM = {}));

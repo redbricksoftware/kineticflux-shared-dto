@@ -81,6 +81,7 @@ import { JiraApiTokenCredentialsDTO } from '../../src/connectors/credentials/jir
 import { JiraOAuth2CredentialsDTO } from '../../src/connectors/credentials/jira-oauth2-credentials.dto.js';
 import { GustoOAuth2CredentialsDTO } from '../../src/connectors/credentials/gusto-oauth2-credentials.dto.js';
 import { SquareOAuth2CredentialsDTO } from '../../src/connectors/credentials/square-oauth2-credentials.dto.js';
+import { MondayOAuth2CredentialsDTO } from '../../src/connectors/credentials/monday-oauth2-credentials.dto.js';
 import { ShopifyAccessTokenCredentialsDTO } from '../../src/connectors/credentials/shopify-access-token-credentials.dto.js';
 import { ShopifyOAuth2CredentialsDTO } from '../../src/connectors/credentials/shopify-oauth2-credentials.dto.js';
 import { IntercomAccessTokenCredentialsDTO } from '../../src/connectors/credentials/intercom-access-token-credentials.dto.js';
@@ -498,6 +499,13 @@ const CASES: readonly CredentialCase[] = [
       accessToken: 'A'.repeat(24),
       refreshToken: 'B'.repeat(24),
     },
+  },
+  {
+    // Single-field like Notion's: monday issues no refresh token and its
+    // access tokens never expire, so there is nothing else in the envelope.
+    label: 'MondayOAuth2CredentialsDTO',
+    cls: MondayOAuth2CredentialsDTO,
+    valid: { accessToken: 'A'.repeat(24) },
   },
   {
     label: 'ShopifyAccessTokenCredentialsDTO',

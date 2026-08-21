@@ -71,3 +71,4 @@ export * from './adroll-oauth2-credentials.dto.js';
 export * from './onelogin-oauth2-credentials.dto.js';
 export * from './gusto-oauth2-credentials.dto.js';
 export * from './square-oauth2-credentials.dto.js';
+export * from './monday-oauth2-credentials.dto.js';
