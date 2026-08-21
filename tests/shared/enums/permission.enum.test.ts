@@ -62,6 +62,10 @@ describe('PermissionENUM — full inventory snapshot (DTO-ARCH-012)', () => {
         'PROVIDER_ALLOWLIST_MANAGE',
         'MCP_SERVER_READ',
         'MCP_SERVER_MANAGE',
+        // Added by the connector-apps epic (8a8fca8); its svc ALTER TYPE
+        // migration is 1781200000000-CreateConnectorOauthApps. The epic
+        // updated the enum but missed this pin — repaired 2026-08-21.
+        'CONNECTOR_APP_CONFIGURE',
       ].sort(),
     );
   });
