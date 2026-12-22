@@ -28,6 +28,7 @@ import { SnowflakeKeypairCredentialsDTO } from '../../src/connectors/credentials
 import { GitHubAppCredentialsDTO } from '../../src/connectors/credentials/github-app-credentials.dto.js';
 import { DatabricksPatCredentialsDTO } from '../../src/connectors/credentials/databricks-pat-credentials.dto.js';
 import { AdpMTLSOAuth2CredentialsDTO } from '../../src/connectors/credentials/adp-mtls-oauth2-credentials.dto.js';
+import { SfmcOAuth2CredentialsDTO } from '../../src/connectors/credentials/sfmc-oauth2-credentials.dto.js';
 import { S3CredentialsDTO } from '../../src/connectors/credentials/s3-credentials.dto.js';
 import { SmtpCredentialsDTO } from '../../src/connectors/credentials/smtp-credentials.dto.js';
 import { RabbitMqUserpassCredentialsDTO } from '../../src/connectors/credentials/rabbitmq-userpass-credentials.dto.js';
@@ -394,7 +395,7 @@ describe('GitHubAppCredentialsDTO.privateKey — PEM format guard', () => {
 
 describe('DatabricksPatCredentialsDTO.token — Databricks PAT format guard', () => {
   const base = {
-    host: 'https://adb-1234567890123456.7.azuredatabricks.net',
+    host: 'adb-1234567890123456.7.azuredatabricks.net',
     httpPath: '/sql/1.0/warehouses/abc123def456',
   };
 
@@ -428,6 +429,16 @@ describe('DatabricksPatCredentialsDTO.token — Databricks PAT format guard', ()
       token: 'dapi' + 'a1b2c3d4e5f6'.repeat(3),
     });
     expect(await fieldErrors(inst)).toBe(0);
+  });
+
+  it('accepts an Azure token with its "-<digit>" suffix (shared-dto-004-02)', async () => {
+    const token = 'dapi' + 'a1b2c3d4'.repeat(4) + '-2';
+    expect(await fieldErrors(plainToInstance(DatabricksPatCredentialsDTO, { ...base, token }))).toBe(0);
+  });
+
+  it.each(['-', '-x', '-2-3', '-2 '])('rejects a malformed token suffix %j', async (suffix) => {
+    const token = 'dapi' + 'a1b2c3d4'.repeat(4) + suffix;
+    expect(await fieldErrors(plainToInstance(DatabricksPatCredentialsDTO, { ...base, token }))).toBeGreaterThan(0);
   });
 
   it('accepts a valid dapi token longer than 32 hex chars', async () => {
@@ -548,5 +559,20 @@ describe('S3CredentialsDTO.accessKeyId — charset + endpoint-aware length', () 
 
   it('rejects an accessKeyId over the 128-char ceiling even with endpoint set', async () => {
     expect(await accessKeyIdErrors('a'.repeat(129), 'https://minio.example.com')).toBeGreaterThan(0);
+  });
+});
+
+// ── SfmcOAuth2CredentialsDTO.subdomain (shared-dto-005-01) ──
+describe('SfmcOAuth2CredentialsDTO.subdomain — tenant-specific subdomain', () => {
+  const base = { clientId: 'client-id', clientSecret: 'client-secret' };
+  const errs = (subdomain: string) => fieldErrors(plainToInstance(SfmcOAuth2CredentialsDTO, { ...base, subdomain }));
+
+  // First value is the example in Salesforce's own documentation.
+  it.each(['mc563885gzs27c5t9-63k636ttgm', 'mc0123456789', 'MC0abc'])('accepts %s', async (s) => {
+    expect(await errs(s)).toBe(0);
+  });
+
+  it.each(['mc', 'mc-abc', 'mcabc-', 'abc123', 'mc123.evil.com', 'mc123/evil', 'mc123@evil', 'mc123#', 'mc123\n', 'mc_123'])('rejects %j (must stay one DNS label)', async (s) => {
+    expect(await errs(s)).toBeGreaterThan(0);
   });
 });
