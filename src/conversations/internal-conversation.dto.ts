@@ -15,6 +15,12 @@ export class NewConversationMessageDTO {
   @ApiPropertyOptional({ type: 'array', items: { type: 'object' } }) @IsOptional() @IsArray() contentBlocks?: Record<string, unknown>[];
 }
 
+/**
+ * The most messages one window answer holds. svc caps a larger `n` instead of
+ * refusing it: a runner of an older version asks for 201 (window of 200, plus one).
+ */
+export const CONVERSATION_WINDOW_MAX = 200;
+
 export class ConversationWindowRequestDTO {
   @ApiProperty() @IsString() sessionId!: string;
   @ApiProperty({ format: 'uuid' }) @IsUUID() flowId!: string;
@@ -23,8 +29,16 @@ export class ConversationWindowRequestDTO {
   // org, so a worker executing org A's run cannot read org B's window by supplying
   // org B's flowId. Mirrors ConversationAppendRequestDTO.flowRunId.
   @ApiProperty({ format: 'uuid' }) @IsUUID() flowRunId!: string;
-  @ApiProperty() @IsInt() @Min(1) n!: number;
+  @ApiProperty({ description: `At most ${CONVERSATION_WINDOW_MAX} messages are returned, also for a larger n.` })
+  @IsInt() @Min(1) n!: number;
   @ApiProperty({ enum: ['ASC', 'DESC'] }) @IsIn(['ASC', 'DESC']) order!: 'ASC' | 'DESC';
+  /**
+   * Read forward: the OLDEST n messages with seq > afterSeq, ascending (whatever
+   * `order` says), including those that the summary already covers. `hasMore`
+   * then means that later messages exist. Without it: the latest n messages.
+   */
+  @ApiPropertyOptional({ minimum: 0, description: 'Return the oldest n messages with a higher seq, ascending.' })
+  @IsOptional() @IsInt() @Min(0) afterSeq?: number;
 }
 
 export class ConversationAppendRequestDTO {
@@ -62,7 +76,10 @@ export interface ConversationWindowResponseDTO {
   summary: string | null;
   summarizedThroughSeq: number;
   messages: StoredMessageWireDTO[];
+  /** Without `afterSeq`: older messages exist. With it: later messages exist. */
   hasMore: boolean;
+  /** The `afterSeq` of the request, when svc honoured it. An older svc leaves it out. */
+  afterSeq?: number;
 }
 export interface ConversationAppendResponseDTO {
   conversationId: string;

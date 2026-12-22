@@ -37,4 +37,19 @@ describe('internal conversation DTOs', () => {
       messages: [{ role: ConversationRoleENUM.USER, text: 'hi' }],
     })).toBeGreaterThan(0);
   });
+  describe('afterSeq of the window body', () => {
+    const body = {
+      sessionId: 's', flowId: '11111111-1111-4111-8111-111111111111',
+      flowRunId: '22222222-2222-4222-8222-222222222222', n: 20, order: 'ASC',
+    };
+    it.each([undefined, 0, 7])('accepts %p', (afterSeq) => {
+      expect(check(ConversationWindowRequestDTO, { ...body, ...(afterSeq === undefined ? {} : { afterSeq }) })).toBe(0);
+    });
+    it.each([-1, 1.5, '3', Number.NaN])('rejects %p', (afterSeq) => {
+      expect(check(ConversationWindowRequestDTO, { ...body, afterSeq })).toBeGreaterThan(0);
+    });
+    it('still accepts the 201 messages an older runner asks for', () => {
+      expect(check(ConversationWindowRequestDTO, { ...body, n: 201 })).toBe(0);
+    });
+  });
 });
