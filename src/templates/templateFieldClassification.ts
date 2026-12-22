@@ -173,9 +173,11 @@ const IDENTIFIER_KEY_QUALIFIERS = new Set(
     'partition range primary foreign unique composite natural business evaluated cache tier translation'
   ).split(' '),
 );
-/** Identifiers in some vendors and credentials in others (PagerDuty's `routing_key`): the value decides. */
+/** Identifiers in some vendors and credentials in others (PagerDuty's `routing_key`): the value decides, in {@link isMadeOfWords}. */
 const AMBIGUOUS_KEY_QUALIFIERS = new Set(['routing', 'project', 'environment']);
-const LOOKS_GENERATED = /^(?=.*\d)[\w-]{20,}$/;
+const WORD_SEPARATORS = /[\s._/:*#-]+/;
+/** `eu`, `PROJ`, `preProduction`, `region2`, `2024`. */
+const WORD = /^(?:[a-z]{1,16}|[A-Z]{1,10}|[A-Z]?[a-z]{2,16}(?:[A-Z][a-z]{2,16}){0,3})?\d{0,4}$/;
 
 /** `nextPageToken`: a paging cursor. */
 const CURSOR_TOKEN_QUALIFIERS = new Set(['page', 'next', 'continuation', 'sync']);
@@ -187,12 +189,16 @@ const COUNTED_TOKENS_QUALIFIERS = new Set(['input', 'output', 'prompt', 'complet
 const DESCRIPTIVE_SUFFIXES = new Set(['type', 'cap', 'limit', 'budget', 'count', 'usage', 'used', 'length', 'ttl', 'expiry', 'policy', 'strategy', 'field', 'column', 'format', 'path', 'fingerprint', 'expression', 'phrases']);
 const URL_SUFFIXES = new Set(['url', 'uri', 'endpoint']);
 
+// The scan runs synchronously over text the author of a flow controls, up to the
+// size limit of a flow. Every pattern and loop below must take linear time, and
+// what a name says is worked out once per name, not once per value.
+
 const singular = (term: string): string => term.replace(/s$/, '');
 
 function keySegments(key: string): string[] {
   return key
     .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
-    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
     .replace(/([a-zA-Z])(\d)/g, '$1_$2')
     .replace(/(\d)([a-zA-Z])/g, '$1_$2')
     .toLowerCase()
@@ -206,7 +212,7 @@ function keySegments(key: string): string[] {
  */
 type NameKind = 'ordinary' | 'ambiguousKey' | 'bareTokens' | 'credentialUrl' | 'cookie' | 'credential';
 
-function segmentKind(segments: string[], i: number): NameKind {
+function segmentKind(segments: string[], i: number, countsTokens: boolean): NameKind {
   const seg = segments[i];
   const prev = segments[i - 1] ?? '';
   if (SENSITIVE_KEY_SEGMENTS.has(singular(seg)) || SENSITIVE_KEY_COMPOUNDS.has(singular(seg)) || SENSITIVE_KEY_COMPOUNDS.has(singular(prev + seg))) return 'credential';
@@ -215,7 +221,7 @@ function segmentKind(segments: string[], i: number): NameKind {
     return AMBIGUOUS_KEY_QUALIFIERS.has(prev) ? 'ambiguousKey' : 'credential';
   }
   if (singular(seg) === 'token') {
-    if (CURSOR_TOKEN_QUALIFIERS.has(prev) || segments.some((s) => TOTAL_TOKEN_QUALIFIERS.has(s))) return 'ordinary';
+    if (CURSOR_TOKEN_QUALIFIERS.has(prev) || countsTokens) return 'ordinary';
     if (seg === 'token') return 'credential';
     return COUNTED_TOKENS_QUALIFIERS.has(prev) ? 'ordinary' : 'bareTokens';
   }
@@ -226,7 +232,8 @@ function nameKind(name: string): NameKind {
   if (STRUCTURAL_KEY_NAMES.test(name)) return 'ordinary';
   const segments = keySegments(name);
   const last = segments.at(-1) ?? '';
-  const kinds = segments.map((_, i) => segmentKind(segments, i));
+  const countsTokens = segments.some((s) => TOTAL_TOKEN_QUALIFIERS.has(s));
+  const kinds = segments.map((_, i) => segmentKind(segments, i, countsTokens));
   const strongest = (['credential', 'cookie', 'bareTokens', 'ambiguousKey'] as const).find((k) => kinds.includes(k)) ?? 'ordinary';
   if (strongest === 'ordinary' || DESCRIPTIVE_SUFFIXES.has(last) || DESCRIPTIVE_SUFFIXES.has(singular(last))) return 'ordinary';
   return URL_SUFFIXES.has(last) ? 'credentialUrl' : strongest;
@@ -251,7 +258,25 @@ const VARIABLE = /\{\{([^{}]+)\}\}/g;
 function variablesOnly(text: string): string[] | null {
   const expressions = [...text.matchAll(VARIABLE)].map((m) => m[1].trim());
   if (expressions.length === 0 || expressions.some((e) => e === '' || /['"`]/.test(e.replace(/''|""/g, '')))) return null;
-  return /^\s*(?:(?:basic|bearer|token)\s+)?[\s:]*$/i.test(text.replace(VARIABLE, '')) ? expressions : null;
+  return /^(?:basic|bearer|token)?[\s:]*$/i.test(text.replace(VARIABLE, '').trim()) ? expressions : null;
+}
+
+/**
+ * False when `text` may be a generated key. Such a key can be short, have no digit
+ * or contain punctuation (Flagsmith's `ser.…`), so what is recognised is ordinary
+ * text: words, with a short number at most (`orders.*.eu1`, `my-project-2`), and
+ * variables without a quoted literal.
+ */
+function isMadeOfWords(text: string): boolean {
+  return text
+    .replace(/\{\{[^{}'"`]+\}\}/g, '')
+    .split(WORD_SEPARATORS)
+    .every((word) => WORD.test(word));
+}
+
+/** A count (`4096`), or a label that says so (`Tokens used`). */
+function isTokenCountOrLabel(text: string): boolean {
+  return /^\d+$/.test(text) || (/^[a-z]+(?: [a-z]+)+$/i.test(text) && /\btokens?\b/i.test(text));
 }
 
 /** Cookies that hold a preference, and values that carry no information. */
@@ -260,32 +285,30 @@ const PREFERENCE_VALUE = /^[\w /.:+-]{1,32}$/;
 const TRIVIAL_COOKIE_VALUE = /^(?:|yes|no|true|false|on|off|[01]|accepted|declined)$/i;
 const COOKIE_ATTRIBUTES = new Set(['name', 'path', 'domain', 'expires', 'maxage', 'samesite', 'secure', 'httponly', 'priority']);
 
-function isCredentialCookie(name: string, value: string): boolean {
-  if (TRIVIAL_COOKIE_VALUE.test(value) || variablesOnly(value)) return false;
+/** Whether one of `values`, stored in the cookie `name`, may identify someone. */
+function isCredentialCookie(name: string, values: unknown[]): boolean {
   const normalized = name.toLowerCase().replace(/[^a-z0-9]/g, '');
   if (COOKIE_ATTRIBUTES.has(normalized)) return false;
-  return !(PREFERENCE_COOKIES.has(normalized) && PREFERENCE_VALUE.test(value));
+  const isPreference = PREFERENCE_COOKIES.has(normalized);
+  return values.some((value) => typeof value === 'string' && !TRIVIAL_COOKIE_VALUE.test(value) && !variablesOnly(value) && !(isPreference && PREFERENCE_VALUE.test(value)));
 }
 
 /** A `Cookie` or `Set-Cookie` header value. Text without a `name=` is a value of unknown origin. */
 function isCredentialCookieHeader(text: string): boolean {
   return text.split(';').some((part) => {
     const [name, ...value] = part.trim().split('=');
-    return value.length > 0 ? isCredentialCookie(name, value.join('=')) : isCredentialCookie('', name) && !COOKIE_ATTRIBUTES.has(name.toLowerCase());
+    return value.length > 0 ? isCredentialCookie(name, [value.join('=')]) : isCredentialCookie('', [name]) && !COOKIE_ATTRIBUTES.has(name.toLowerCase());
   });
 }
 
-/** True when `text`, stored under `name`, is a credential as far as the name can tell. */
-function isCredentialText(name: string, text: string): boolean {
-  if (text.length === 0 || variablesOnly(text)) return false;
-  switch (nameKind(name)) {
-    case 'ordinary':
-      return false;
+/** True when `text`, stored under a name of this kind, is a credential as far as the name can tell. */
+function isCredentialText(kind: NameKind, text: string): boolean {
+  if (kind === 'ordinary' || text.length === 0 || variablesOnly(text)) return false;
+  switch (kind) {
     case 'ambiguousKey':
-      return LOOKS_GENERATED.test(text);
+      return !isMadeOfWords(text);
     case 'bareTokens':
-      // A count ("4096") or a label ("Tokens used"); a token has no spaces.
-      return !/^\d+$/.test(text) && !/\s/.test(text.trim());
+      return !isTokenCountOrLabel(text.trim());
     case 'credentialUrl':
       // User info or a query string can carry a credential; the rest is an address.
       return /[@?]/.test(text);
@@ -297,10 +320,10 @@ function isCredentialText(name: string, text: string): boolean {
 }
 
 /** Applies {@link isCredentialText} to a string or an array (of arrays) of them. Past the depth cap it fails closed, like the scan. */
-function holdsCredentialText(name: string, value: unknown, depth = 0): boolean {
-  if (typeof value === 'string') return isCredentialText(name, value);
+function holdsCredentialText(kind: NameKind, value: unknown, depth = 0): boolean {
+  if (typeof value === 'string') return isCredentialText(kind, value);
   if (!Array.isArray(value)) return false;
-  return depth > MAX_SCAN_DEPTH || value.some((v) => holdsCredentialText(name, v, depth + 1));
+  return depth > MAX_SCAN_DEPTH || value.some((v) => holdsCredentialText(kind, v, depth + 1));
 }
 
 /** Properties that hold the name, and the value, of a `{name, value}` row. */
@@ -308,8 +331,8 @@ const ROW_LABEL_KEYS = /^(key|name|header|header[-_]?name)$/i;
 const ROW_VALUE_KEYS = /^values?$/i;
 
 function isCredentialRow(entries: Array<[string, unknown]>): boolean {
-  const labels = entries.flatMap(([k, v]) => (ROW_LABEL_KEYS.test(k) && typeof v === 'string' ? [v] : []));
-  return entries.some(([k, v]) => ROW_VALUE_KEYS.test(k) && labels.some((label) => holdsCredentialText(label, v)));
+  const kinds = new Set(entries.flatMap(([k, v]) => (ROW_LABEL_KEYS.test(k) && typeof v === 'string' ? [nameKind(v)] : [])));
+  return entries.some(([k, v]) => ROW_VALUE_KEYS.test(k) && [...kinds].some((kind) => holdsCredentialText(kind, v)));
 }
 
 /**
@@ -317,7 +340,7 @@ function isCredentialRow(entries: Array<[string, unknown]>): boolean {
  * `Object.entries` output: on its own, `['password', 'email']` is a list of names.
  */
 function isCredentialPair(value: unknown): boolean {
-  return Array.isArray(value) && value.length === 2 && typeof value[0] === 'string' && holdsCredentialText(value[0], value[1]);
+  return Array.isArray(value) && value.length === 2 && typeof value[0] === 'string' && holdsCredentialText(nameKind(value[0]), value[1]);
 }
 
 const JSON_SCHEMA_TYPES = new Set(['string', 'number', 'integer', 'boolean', 'object', 'array', 'null']);
@@ -334,8 +357,8 @@ function isCookieContainer(key: string, value: unknown): boolean {
     if (item === null || typeof item !== 'object' || Array.isArray(item)) return false;
     const cookies = item as Record<string, unknown>;
     if (typeof cookies.type === 'string' && JSON_SCHEMA_TYPES.has(cookies.type)) return false;
-    if (typeof cookies.name === 'string' && typeof cookies.value === 'string') return isCredentialCookie(cookies.name, cookies.value);
-    return Object.entries(cookies).some(([name, v]) => (Array.isArray(v) ? v : [v]).some((text) => typeof text === 'string' && isCredentialCookie(name, text)));
+    if (typeof cookies.name === 'string' && typeof cookies.value === 'string') return isCredentialCookie(cookies.name, [cookies.value]);
+    return Object.entries(cookies).some(([name, v]) => isCredentialCookie(name, Array.isArray(v) ? v : [v]));
   });
 }
 
@@ -380,7 +403,7 @@ export function containsNestedSecret(
   const entries = Object.entries(value);
   if (isCredentialRow(entries)) return true;
   for (const [k, v] of entries) {
-    if (holdsCredentialText(k, v)) return true;
+    if (holdsCredentialText(nameKind(k), v)) return true;
     if (isCookieContainer(k, v)) return true;
     if (containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1)) return true;
   }
