@@ -1,9 +1,14 @@
+/**
+ * Body of token-svc's set-price endpoint. svc forwards it unchanged and both
+ * services reject unknown fields. There is no currency: the catalog is USD-only.
+ */
 export declare class SetModelPriceDTO {
     inputMicroCentsPerToken: string;
     outputMicroCentsPerToken: string;
     cacheWriteMicroCentsPerToken: string;
     cacheReadMicroCentsPerToken: string;
-    currency?: string;
+    audioSecondMicroCents?: string;
+    charMicroCents?: string;
 }
 export declare class ModelPriceRowDTO {
     id: string;
@@ -12,7 +17,9 @@ export declare class ModelPriceRowDTO {
     outputMicroCentsPerToken: string;
     cacheWriteMicroCentsPerToken: string;
     cacheReadMicroCentsPerToken: string;
-    currency: string;
+    audioSecondMicroCents?: string;
+    charMicroCents?: string;
+    currency?: string;
     effectiveFrom: string;
     effectiveTo: string | null;
 }

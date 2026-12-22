@@ -68,7 +68,7 @@ __decorate([
     __metadata("design:type", String)
 ], CreditEstimateRequestDTO.prototype, "llm", void 0);
 __decorate([
-    ApiProperty({ description: 'Model slug as it appears in the public catalog.', example: 'claude-sonnet-4-6' }),
+    ApiProperty({ description: 'Model slug as it appears in the public catalog.', example: 'claude-sonnet-5-6' }),
     IsString(),
     MaxLength(256),
     __metadata("design:type", String)

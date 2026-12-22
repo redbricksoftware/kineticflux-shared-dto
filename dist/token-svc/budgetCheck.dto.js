@@ -62,7 +62,7 @@ __decorate([
     __metadata("design:type", String)
 ], BudgetCheckDTO.prototype, "llm", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Model slug. Required when estimate is provided.', example: 'claude-sonnet-4-6', type: String }),
+    ApiPropertyOptional({ description: 'Model slug. Required when estimate is provided.', example: 'claude-sonnet-5-6', type: String }),
     IsOptional(),
     IsString(),
     __metadata("design:type", String)

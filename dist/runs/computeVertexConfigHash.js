@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto';
-const UI_ONLY_FIELDS = new Set(['position', 'selected', 'width', 'height', 'dragging', 'positionAbsolute']);
 /**
  * Stable, locally-scoped hash for a vertex's configuration. Used by the
  * partial-run reuse cache to decide whether a vertex's prior output is
@@ -8,7 +7,9 @@ const UI_ONLY_FIELDS = new Set(['position', 'selected', 'width', 'height', 'drag
  * Hash inputs:
  * - componentId
  * - manifestVersion
- * - vertex.data with UI-only fields stripped, deeply key-sorted
+ * - vertex.data, deeply key-sorted. Nothing is stripped: canvas state (position,
+ *   selected, width, ...) lives on the graph node, so a key with such a name here
+ *   is a component input (image-resize has `width` and `height`)
  * - incoming edges sorted by (toInputName, fromVertexId, fromOutputName)
  *
  * Local hash only — transitive invalidation (an upstream config change
@@ -22,7 +23,6 @@ function compareCodeUnits(a, b) {
     return a < b ? -1 : a > b ? 1 : 0;
 }
 export function computeVertexConfigHash(vertex, incomingEdges) {
-    const cleanData = stripUiFields(vertex.data);
     // DTO-BUG-017: use code-unit ordering, NOT localeCompare — the latter's
     // ordering depends on the process locale / ICU build, so two services under
     // different LANG could order edges differently and produce divergent digests
@@ -37,19 +37,10 @@ export function computeVertexConfigHash(vertex, incomingEdges) {
     const payload = stableStringify({
         componentId: vertex.componentId,
         manifestVersion: String(vertex.manifestVersion),
-        data: cleanData,
+        data: vertex.data,
         incomingEdges: sortedEdges,
     });
     return createHash('sha256').update(payload).digest('hex');
-}
-function stripUiFields(data) {
-    const out = {};
-    for (const k of Object.keys(data)) {
-        if (UI_ONLY_FIELDS.has(k))
-            continue;
-        out[k] = data[k];
-    }
-    return out;
 }
 /**
  * Thrown by {@link computeVertexConfigHash} when the vertex config cannot be

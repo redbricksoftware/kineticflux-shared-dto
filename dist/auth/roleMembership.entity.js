@@ -8,17 +8,17 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Column, Entity, Index, JoinColumn, ManyToOne, Unique } from 'typeorm';
+import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { Organization } from './organization.entity.js';
 import { Role } from './role.entity.js';
 import { User } from './user.entity.js';
-// H12: a user may hold a given role at most once per org scope. The org-scoped
-// uniqueness is enforced by this constraint; platform-level grants (organizationId
-// IS NULL) are covered by a partial UNIQUE INDEX in the migration, because
-// Postgres treats NULLs as distinct and would otherwise permit duplicate
-// platform grants of the same (userId, roleId).
+// H12: a user may ACTIVELY hold a given role at most once per scope. Revoked and
+// removed memberships keep their row (isActive = false) as history, so both indexes
+// cover active rows only; otherwise a role could never be granted again. Platform
+// grants (organizationId IS NULL) need their own index because Postgres treats
+// NULLs as distinct.
 let RoleMembership = class RoleMembership {
     roleMembershipId;
     roleId;
@@ -112,7 +112,8 @@ __decorate([
     __metadata("design:type", StandardFields)
 ], RoleMembership.prototype, "standardFields", void 0);
 RoleMembership = __decorate([
-    Unique('UQ_role_memberships_user_role_org', ['userId', 'roleId', 'organizationId']),
+    Index('UQ_role_memberships_active_user_role_org', ['userId', 'roleId', 'organizationId'], { unique: true, where: '"isActive" = true' }),
+    Index('UQ_role_memberships_active_user_role_platform', ['userId', 'roleId'], { unique: true, where: '"organizationId" IS NULL AND "isActive" = true' }),
     Entity('role_memberships'),
     Index(['userId', 'organizationId'])
 ], RoleMembership);

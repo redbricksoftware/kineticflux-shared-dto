@@ -15,6 +15,10 @@ import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 import { AgentStatusENUM } from '../shared/enums/agent-status.enum.js';
 import { uuidv7 } from '../shared/uuid.js';
+/** '203.0.113.5' -> '203.0.113.5/32', '2001:db8::1' -> '2001:db8::1/128'; CIDRs are unchanged. */
+function withHostPrefixes(entries) {
+    return entries?.map((entry) => (entry.includes('/') ? entry : `${entry}/${entry.includes(':') ? 128 : 32}`)) ?? null;
+}
 let Agent = class Agent {
     agentId;
     ensureAgentId() {
@@ -36,7 +40,9 @@ let Agent = class Agent {
     lastDisconnectedAt;
     runsMaxConcurrent;
     // N1: inet[] (was text[]) — validates each entry as a host/CIDR and enables
-    // network containment ops (<<=) for egress allowlist checks.
+    // network containment ops (<<=) for egress allowlist checks. Postgres prints a
+    // single-host inet without its netmask, so the transformer restores it: every
+    // entry reads back as the CIDR the DTO accepted.
     egressIpAllowlist;
     // Bearer-token lookup index. Populated at token issuance by svc
     // (Lane S `deriveLookupKey`) so the auth path can find the matching agent
@@ -132,7 +138,7 @@ __decorate([
     __metadata("design:type", Number)
 ], Agent.prototype, "runsMaxConcurrent", void 0);
 __decorate([
-    Column({ type: 'inet', array: true, nullable: true }),
+    Column({ type: 'inet', array: true, nullable: true, transformer: { to: (value) => value, from: withHostPrefixes } }),
     ApiPropertyOptional({ type: [String] }),
     __metadata("design:type", Object)
 ], Agent.prototype, "egressIpAllowlist", void 0);

@@ -9,6 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { IsString, Length, Matches } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { SFMC_SUBDOMAIN_PATTERN } from './sfmcSubdomain.js';
 /**
  * Credentials supplied by the user in the Salesforce Marketing Cloud (SFMC)
  * connector modal.
@@ -17,7 +18,7 @@ import { ApiProperty } from '@nestjs/swagger';
  * browser-based authorization-code flow. The user pastes three values:
  *   - subdomain    — TSSD (Tenant-Specific Subdomain), e.g. `mc0123456789`.
  *                    Determines the per-tenant auth endpoint and is validated
- *                    upfront against `/^mc[a-z0-9]+$/i` to prevent SSRF via
+ *                    upfront against `SFMC_SUBDOMAIN_PATTERN` to prevent SSRF via
  *                    arbitrary host injection.
  *   - clientId     — Installed-package client ID (non-secret, displayed in modal).
  *   - clientSecret — Installed-package client secret (sensitive; stored in Vault).
@@ -52,15 +53,15 @@ export class SfmcOAuth2CredentialsDTO {
 __decorate([
     ApiProperty({
         description: 'SFMC Tenant-Specific Subdomain (TSSD) — the per-tenant identifier that forms the auth endpoint URL. ' +
-            'Starts with "mc" followed by alphanumeric characters (e.g. mc0123456789). ' +
+            'Starts with "mc" followed by letters, digits or hyphens (e.g. mc563885gzs27c5t9-63k636ttgm). ' +
             'Found in Setup → Company Settings → Account Details under "Tenant Specific Mid" or ' +
             '"Authentication Base URI" (strip the leading "https://" and trailing ".auth.marketingcloudapis.com").',
-        example: 'mc0123456789',
+        example: 'mc563885gzs27c5t9-63k636ttgm',
     }),
     IsString(),
     Length(1, 30),
-    Matches(/^mc[a-z0-9]+$/i, {
-        message: 'subdomain must start with "mc" followed by alphanumeric characters only (e.g. mc0123456789)',
+    Matches(SFMC_SUBDOMAIN_PATTERN, {
+        message: 'subdomain must start with "mc" followed by letters, digits or interior hyphens only (e.g. mc563885gzs27c5t9-63k636ttgm)',
     }),
     __metadata("design:type", String)
 ], SfmcOAuth2CredentialsDTO.prototype, "subdomain", void 0);

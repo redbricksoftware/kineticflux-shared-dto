@@ -38,7 +38,7 @@ __decorate([
     __metadata("design:type", String)
 ], BillingExportBreakdownRowDTO.prototype, "llm", void 0);
 __decorate([
-    ApiProperty({ description: 'Model slug.', type: String, example: 'claude-sonnet-4-6' }),
+    ApiProperty({ description: 'Model slug.', type: String, example: 'claude-sonnet-5-6' }),
     IsString(),
     __metadata("design:type", String)
 ], BillingExportBreakdownRowDTO.prototype, "model", void 0);

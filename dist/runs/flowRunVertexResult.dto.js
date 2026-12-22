@@ -183,7 +183,7 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRunVertexResultDTO.prototype, "usageEventId", void 0);
 __decorate([
-    ApiPropertyOptional({ type: String, nullable: true, description: 'LLM model slug at time of call, e.g. "claude-sonnet-4-5"' }),
+    ApiPropertyOptional({ type: String, nullable: true, description: 'LLM model slug at time of call, e.g. "claude-sonnet-5-6"' }),
     __metadata("design:type", Object)
 ], FlowRunVertexResultDTO.prototype, "modelSlug", void 0);
 __decorate([

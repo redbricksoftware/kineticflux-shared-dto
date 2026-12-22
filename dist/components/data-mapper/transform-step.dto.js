@@ -57,8 +57,10 @@ __decorate([
     __metadata("design:type", String)
 ], TransformStepJsDTO.prototype, "kind", void 0);
 __decorate([
-    ApiProperty({ description: 'JS expression body. Bindings: value, $source. Capped at 4096 chars.', type: String, maxLength: 4096 }),
-    IsString(),
-    MaxLength(4096),
+    ApiProperty({ description: 'JS expression body. Bindings: value, $source. Capped at 10000 chars.', type: String, maxLength: 10_000 }),
+    IsString()
+    // Same limit as the runner's JS sandbox (JS_TRANSFORM_SOURCE_MAX).
+    ,
+    MaxLength(10_000),
     __metadata("design:type", String)
 ], TransformStepJsDTO.prototype, "source", void 0);

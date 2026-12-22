@@ -53,7 +53,7 @@ __decorate([
     __metadata("design:type", String)
 ], PostUsageDTO.prototype, "llm", void 0);
 __decorate([
-    ApiProperty({ description: 'Model slug (unique within the LLM).', type: String, example: 'claude-sonnet-4-6' }),
+    ApiProperty({ description: 'Model slug (unique within the LLM).', type: String, example: 'claude-sonnet-5-6' }),
     IsNotEmpty(),
     IsString(),
     MaxLength(64),
@@ -218,7 +218,7 @@ __decorate([
     __metadata("design:type", String)
 ], UsageEventRowDTO.prototype, "llm", void 0);
 __decorate([
-    ApiProperty({ description: 'Model slug copied for display.', type: String, example: 'claude-sonnet-4-6' }),
+    ApiProperty({ description: 'Model slug copied for display.', type: String, example: 'claude-sonnet-5-6' }),
     __metadata("design:type", String)
 ], UsageEventRowDTO.prototype, "model", void 0);
 __decorate([

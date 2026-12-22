@@ -32,6 +32,8 @@ export class PublicModelPriceDTO {
     outputMicroCentsPerToken;
     cacheWriteMicroCentsPerToken;
     cacheReadMicroCentsPerToken;
+    audioSecondMicroCents;
+    charMicroCents;
     currency;
     effectiveFrom;
     effectiveTo;
@@ -60,6 +62,14 @@ __decorate([
     ApiProperty({ description: 'Integer micro-cents per token.', example: '0', type: String }),
     __metadata("design:type", String)
 ], PublicModelPriceDTO.prototype, "cacheReadMicroCentsPerToken", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Integer micro-cents per second of audio (speech-to-text). 0 for token-priced models.', type: String, example: '0' }),
+    __metadata("design:type", String)
+], PublicModelPriceDTO.prototype, "audioSecondMicroCents", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Integer micro-cents per character (text-to-speech). 0 for token-priced models.', type: String, example: '0' }),
+    __metadata("design:type", String)
+], PublicModelPriceDTO.prototype, "charMicroCents", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'ISO-4217 currency code (catalog is USD-only; wire omits it; consumers default to USD).', type: String }),
     __metadata("design:type", String)
@@ -91,11 +101,11 @@ __decorate([
     __metadata("design:type", String)
 ], PublicModelDTO.prototype, "llmId", void 0);
 __decorate([
-    ApiProperty({ description: 'Model slug.', example: 'claude-sonnet-4-6', type: String }),
+    ApiProperty({ description: 'Model slug.', example: 'claude-sonnet-5-6', type: String }),
     __metadata("design:type", String)
 ], PublicModelDTO.prototype, "slug", void 0);
 __decorate([
-    ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 4.6', type: String }),
+    ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 5.6', type: String }),
     __metadata("design:type", String)
 ], PublicModelDTO.prototype, "displayName", void 0);
 __decorate([

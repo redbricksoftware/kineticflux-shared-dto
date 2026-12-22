@@ -6,6 +6,8 @@ export interface IsPublicUrlOptions extends ValidationOptions {
      */
     protocols?: string[];
 }
+/** The check behind `@IsPublicUrl`, for validators that inspect nested values themselves. */
+export declare function isPublicUrlLiteral(v: unknown, protocols?: readonly string[]): boolean;
 /**
  * DTO-layer defense: rejects non-http(s) schemes, embedded credentials, the
  * 'localhost' hostname family, and literal private/loopback IP hosts

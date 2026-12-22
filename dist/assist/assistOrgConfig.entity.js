@@ -61,7 +61,7 @@ __decorate([
 __decorate([
     ApiProperty({
         description: 'Curated provider-specific model id.',
-        example: 'claude-opus-4-7',
+        example: 'claude-opus-5-6',
         type: String,
     }),
     Column({ type: 'text', nullable: false }),
@@ -174,7 +174,7 @@ __decorate([
 __decorate([
     ApiPropertyOptional({
         description: 'Curated model id; honored only when target mode is ORG_KEY.',
-        example: 'claude-opus-4-7',
+        example: 'claude-opus-5-6',
         type: String,
         maxLength: 100,
     }),
@@ -285,7 +285,7 @@ __decorate([
 __decorate([
     ApiPropertyOptional({
         description: 'Resolved curated model id (null when mode=DISABLED).',
-        example: 'claude-opus-4-7',
+        example: 'claude-opus-5-6',
         type: String,
         nullable: true,
     }),

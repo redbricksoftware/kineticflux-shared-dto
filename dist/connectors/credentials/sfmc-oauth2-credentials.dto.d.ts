@@ -6,7 +6,7 @@
  * browser-based authorization-code flow. The user pastes three values:
  *   - subdomain    — TSSD (Tenant-Specific Subdomain), e.g. `mc0123456789`.
  *                    Determines the per-tenant auth endpoint and is validated
- *                    upfront against `/^mc[a-z0-9]+$/i` to prevent SSRF via
+ *                    upfront against `SFMC_SUBDOMAIN_PATTERN` to prevent SSRF via
  *                    arbitrary host injection.
  *   - clientId     — Installed-package client ID (non-secret, displayed in modal).
  *   - clientSecret — Installed-package client secret (sensitive; stored in Vault).

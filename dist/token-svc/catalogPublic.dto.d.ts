@@ -10,6 +10,8 @@ export declare class PublicModelPriceDTO {
     outputMicroCentsPerToken: string;
     cacheWriteMicroCentsPerToken: string;
     cacheReadMicroCentsPerToken: string;
+    audioSecondMicroCents?: string;
+    charMicroCents?: string;
     currency?: string;
     effectiveFrom: string;
     effectiveTo: string | null;
