@@ -1,11 +1,11 @@
 import type { ComponentManifestDTO } from '../components/component.dto.js';
-import type { FlowEdge, FlowGraph, FlowNode } from '../runs/flow.entity.js';
+import type { FlowGraph, FlowNode } from '../runs/flow.entity.js';
 import { ComponentKindENUM } from '../shared/enums/componentKind.enum.js';
 import { FlowEdgeKindENUM } from '../shared/enums/flowEdgeKind.enum.js';
 import { InputTypeENUM } from '../shared/enums/inputType.enum.js';
 import type { FlowGraphWarning } from '../validators/types.js';
 import { analyzeJoins, type JoinEdge, type JoinStep } from './joinAnalysis.js';
-import { loopBodies } from './loopBody.js';
+import { loopScopes } from './loopBody.js';
 
 const LOOP = 'core.loop';
 const LOOP_END = 'core.loop-end';
@@ -32,48 +32,61 @@ export function joinStepOf(id: string, manifest: Pick<ComponentManifestDTO, 'out
  * These are warnings. The rest of the flow works, so publishing is not refused.
  */
 export function findDeadSteps(graph: FlowGraph, manifestOf: ManifestLookup): FlowGraphWarning[] {
-  const warnings: FlowGraphWarning[] = [];
-  const bodies = [...bodiesOf(graph)];
-  // Larger bodies first, so that the innermost loop is the one that stays.
-  const innermost = new Map(bodies
-    .sort(([, a], [, b]) => b.steps.size - a.steps.size)
-    .flatMap(([loopId, { steps }]) => [...steps].map((id): [string, string] => [id, loopId])));
-  for (const [loopId, body] of [[undefined, undefined] as const, ...bodies]) {
-    const nodes = body === undefined ? graph.nodes : graph.nodes.filter((n) => body.steps.has(n.id));
+  const nodeById = new Map(graph.nodes.map((n) => [n.id, n]));
+  const edges = graph.edges.filter((e) => nodeById.has(e.source) && nodeById.has(e.target)).map((e): JoinEdge => {
+    const output = e.sourceHandle ?? '';
+    const errorPort = manifestOf(componentIdOf(nodeById.get(e.source)!))?.outputs.find((o) => o.type === 'HANDLE' && o.errorPort === true);
+    return {
+      from: e.source, output, to: e.target, input: e.targetHandle ?? '',
+      isError: e.data?.kind === FlowEdgeKindENUM.ERROR || (errorPort !== undefined && errorPort.name === output),
+    };
+  });
+  const loops = graph.nodes.flatMap((n) => {
+    const endId = n.data?.['endVertexId'];
+    return componentIdOf(n) === LOOP && typeof endId === 'string' && nodeById.has(endId) ? [{ loopId: n.id, endId }] : [];
+  });
+  const scopes = loopScopes(loops, edges);
+
+  // A step that runs in several scopes is dead when it is dead in all of them.
+  const found = new Map<string, FlowGraphWarning[]>();
+  for (const scope of [undefined, ...loops.map((l) => l.loopId)]) {
+    const inside = scope === undefined ? undefined : scopes.bodyOf(scope);
+    const nodes = inside ? graph.nodes.filter((n) => inside.has(n.id)) : graph.nodes;
+    const own = nodes.filter((n) => scopes.scopesOf(n.id).includes(scope));
+    const ownIds = new Set(own.map((n) => n.id));
     const ids = new Set(nodes.map((n) => n.id));
-    const edges = graph.edges.filter((e) => ids.has(e.source) && ids.has(e.target));
-    const incoming = body?.incoming.map((e) => e.edge) ?? [];
-    const sources = new Set(incoming.map((e) => e.source));
-    const own = nodes.filter((n) => innermost.get(n.id) === loopId && componentIdOf(n) !== LOOP_END);
-    warnings.push(...deadStepsIn(nodes, edges, own, { edges: incoming, nodes: graph.nodes.filter((n) => sources.has(n.id)) }, manifestOf));
+    // A step of a loop further in keeps its edges here: the scope of its Loop does not run it.
+    const into = nodes.flatMap((n) => (ownIds.has(n.id) ? scopes.edgesInto(n.id, scope) : edges.filter((e) => e.to === n.id && ids.has(e.from))));
+    const sources = new Set(into.map((e) => e.from).filter((id) => !ids.has(id)));
+    const judged = own.filter((n) => componentIdOf(n) !== LOOP_END);
+    for (const warning of deadStepsIn(nodes, into, judged, graph.nodes.filter((n) => sources.has(n.id)), manifestOf)) {
+      found.set(warning.nodeId!, [...(found.get(warning.nodeId!) ?? []), warning]);
+    }
   }
-  return warnings;
+  return graph.nodes.flatMap((n) => {
+    const warnings = found.get(n.id) ?? [];
+    return warnings.length === scopes.scopesOf(n.id).length ? warnings.slice(0, 1) : [];
+  });
 }
 
 function deadStepsIn(
   nodes: readonly FlowNode[],
-  edges: readonly FlowEdge[],
+  edges: readonly JoinEdge[],
   own: readonly FlowNode[],
-  /** For a loop body: what brings values into it. Those steps have run before. */
-  outside: { readonly nodes: readonly FlowNode[]; readonly edges: readonly FlowEdge[] },
+  /** For a loop body: the Loop and the steps outside whose values come in. They have run before. */
+  outside: readonly FlowNode[],
   manifestOf: ManifestLookup,
 ): FlowGraphWarning[] {
-  const nodeById = new Map([...nodes, ...outside.nodes].map((n) => [n.id, n]));
   const wired = new Map<string, Set<string>>(nodes.map((n) => [n.id, new Set()]));
-  const fedInside = new Set(edges.map((e) => e.target));
-  const joinEdges = [...edges, ...outside.edges].map((e): JoinEdge => {
-    const output = e.sourceHandle ?? '';
-    const input = e.targetHandle ?? '';
-    wired.get(e.target)!.add(input);
-    const errorPort = manifestOf(componentIdOf(nodeById.get(e.source)!))?.outputs.find((o) => o.type === 'HANDLE' && o.errorPort === true);
-    return { from: e.source, output, to: e.target, input, isError: e.data?.kind === FlowEdgeKindENUM.ERROR || (errorPort !== undefined && errorPort.name === output) };
-  });
+  for (const e of edges) wired.get(e.to)!.add(e.input);
+  const outsideIds = new Set(outside.map((n) => n.id));
+  const fedInside = new Set(edges.filter((e) => !outsideIds.has(e.from)).map((e) => e.to));
   const needed = new Map(nodes.map((node): [string, string[]] => {
     const manifest = manifestOf(componentIdOf(node));
     const inputs = wired.get(node.id)!;
     // A trigger gets its inputs from the event that starts the run.
     if (!manifest || manifest.kind === ComponentKindENUM.TRIGGER) return [node.id, []];
-    const startsIteration = outside.edges.length > 0 && !fedInside.has(node.id);
+    const startsIteration = outside.length > 0 && !fedInside.has(node.id);
     return [node.id, requiredInputs(node, manifest, inputs).filter((name) => !(startsIteration && ITERATION_INPUTS.has(name)))];
   }));
   const joins = analyzeJoins([...nodes.map((n) => ({
@@ -81,7 +94,7 @@ function deadStepsIn(
     // A required input with nothing wired to it makes the step fail, so its error edges do deliver.
     needs: needed.get(n.id)!.filter((name) => wired.get(n.id)!.has(name)),
   // Without its type: `item` of a Loop delivers inside its body.
-  })), ...outside.nodes.map((n) => joinStepOf(n.id, manifestOf(componentIdOf(n)), ''))], joinEdges);
+  })), ...outside.map((n) => joinStepOf(n.id, manifestOf(componentIdOf(n)), ''))], edges);
 
   return own.flatMap((node): FlowGraphWarning[] => {
     const manifest = manifestOf(componentIdOf(node));
@@ -119,12 +132,4 @@ function requiredInputs(node: FlowNode, manifest: ComponentManifestDTO, wired: R
 function componentIdOf(node: FlowNode): string {
   const id = node.data?.['componentId'];
   return typeof id === 'string' ? id : '';
-}
-
-function bodiesOf(graph: FlowGraph) {
-  const loops = graph.nodes.flatMap((n) => {
-    const endId = n.data?.['endVertexId'];
-    return componentIdOf(n) === LOOP && typeof endId === 'string' ? [{ loopId: n.id, endId }] : [];
-  });
-  return loopBodies(loops, graph.edges.map((edge) => ({ from: edge.source, output: edge.sourceHandle ?? '', to: edge.target, edge })));
 }
