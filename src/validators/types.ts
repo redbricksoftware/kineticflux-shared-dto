@@ -64,6 +64,13 @@ export type ValidationError =
   // UUIDs; this is save-time defense-in-depth. (date-token spec §3.1)
   | { code: 'RESERVED_NODE_ID'; nodeId: string };
 
+/** Something the author should know about a flow that can still be saved and published. */
+export type FlowGraphWarning =
+  // No run can ever execute this step: no outcome of the steps before it both starts it
+  // and supplies all its required inputs. `inputNames` are the inputs that are never
+  // supplied; empty when nothing ever starts the step. See flow-graph/deadSteps.ts.
+  | { code: 'STEP_NEVER_RUNS'; nodeId: string; inputNames: string[] };
+
 export interface SecretRefRow {
   secretRefId: string;
   organizationId: string;
