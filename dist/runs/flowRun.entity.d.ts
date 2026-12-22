@@ -70,6 +70,14 @@ export declare class FlowRun {
      * always carries a fresh nonce.
      */
     enqueueNonce: string | null;
+    /**
+     * The `enqueueNonce` of the attempt that has written nothing yet. The worker sets it
+     * when it claims the run and clears it before the first step whose repetition could
+     * write twice; the reaper repeats the attempt of a lost worker only while the two are
+     * equal. Anything else, also what a worker that does not know the column leaves behind,
+     * means "may have written". Internal to the runner, so it is never loaded by default.
+     */
+    unwrittenNonce?: string | null;
     rescueAttempt: number;
     executionTargetAgentId?: string | null;
     retryAvailableAt?: Date | null;

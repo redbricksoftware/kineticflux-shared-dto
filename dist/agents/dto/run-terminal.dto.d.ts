@@ -10,4 +10,6 @@ export declare class RunTerminalDto {
     status: (typeof TERMINAL_STATUSES)[number];
     result?: unknown;
     error?: RunErrorDto;
+    retryable?: boolean;
+    attempt?: number;
 }

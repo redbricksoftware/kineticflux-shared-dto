@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsIn, IsISO8601, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, } from 'class-validator';
+import { IsBoolean, IsIn, IsISO8601, IsOptional, IsString, IsUUID, MaxLength, ValidateIf, } from 'class-validator';
 export const TERMINAL_STATUS_VALUES = [
     'FAILED',
     'SUCCEEDED',
@@ -36,6 +36,7 @@ export class PostRunTerminalDTO {
     errorType;
     errorMessage;
     finishedAt;
+    runFinishedSent;
 }
 __decorate([
     ApiProperty({ description: 'Org of the FlowRun. Cross-checked server-side.' }),
@@ -99,3 +100,12 @@ __decorate([
     IsISO8601(),
     __metadata("design:type", String)
 ], PostRunTerminalDTO.prototype, "finishedAt", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Does the runner send `run-finished` on the event stream itself? False when no engine came to its end (lost worker, lost job, failure before the start); svc then sends it, so that open live views end. Not sent by runners older than 2026-12.',
+        type: Boolean,
+    }),
+    IsOptional(),
+    IsBoolean(),
+    __metadata("design:type", Boolean)
+], PostRunTerminalDTO.prototype, "runFinishedSent", void 0);

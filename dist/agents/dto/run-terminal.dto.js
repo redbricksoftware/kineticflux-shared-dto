@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsIn, IsObject, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsObject, IsOptional, IsString, MaxLength, Min, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RunStatusENUM } from '../../shared/enums/flowRun.enum.js';
@@ -49,6 +49,8 @@ export class RunTerminalDto {
     status;
     result;
     error;
+    retryable;
+    attempt;
 }
 __decorate([
     IsIn([...TERMINAL_STATUSES]),
@@ -68,3 +70,23 @@ __decorate([
     ApiPropertyOptional({ type: () => RunErrorDto }),
     __metadata("design:type", RunErrorDto)
 ], RunTerminalDto.prototype, "error", void 0);
+__decorate([
+    ApiPropertyOptional({
+        type: Boolean,
+        description: 'May the whole run be started again after this failure? svc starts it from the first step, so this is false as soon as a step has written something, or may have. ' +
+            'An agent that does not send it (older than 2026-12) can not say, and its run is not repeated.',
+    }),
+    IsOptional(),
+    IsBoolean(),
+    __metadata("design:type", Boolean)
+], RunTerminalDto.prototype, "retryable", void 0);
+__decorate([
+    ApiPropertyOptional({
+        type: Number,
+        description: 'The attempt that this report is about, from the run snapshot. An agent sends a report again when it got no answer; by then a later attempt may have begun, which the report must not end. Not sent by agents older than 2026-12.',
+    }),
+    IsOptional(),
+    IsInt(),
+    Min(1),
+    __metadata("design:type", Number)
+], RunTerminalDto.prototype, "attempt", void 0);

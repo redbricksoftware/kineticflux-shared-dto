@@ -114,6 +114,14 @@ let FlowRun = class FlowRun {
      * always carries a fresh nonce.
      */
     enqueueNonce;
+    /**
+     * The `enqueueNonce` of the attempt that has written nothing yet. The worker sets it
+     * when it claims the run and clears it before the first step whose repetition could
+     * write twice; the reaper repeats the attempt of a lost worker only while the two are
+     * equal. Anything else, also what a worker that does not know the column leaves behind,
+     * means "may have written". Internal to the runner, so it is never loaded by default.
+     */
+    unwrittenNonce;
     rescueAttempt;
     executionTargetAgentId;
     retryAvailableAt;
@@ -380,6 +388,10 @@ __decorate([
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "enqueueNonce", void 0);
+__decorate([
+    Column({ type: 'text', nullable: true, select: false }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "unwrittenNonce", void 0);
 __decorate([
     ApiProperty({ description: 'Number of times the stuck-queued sweeper has attempted to rescue this run', example: 0, type: Number }),
     Column({ type: 'smallint', nullable: false, default: 0 }),

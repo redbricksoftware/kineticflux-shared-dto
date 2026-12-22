@@ -26,6 +26,7 @@ export declare class PostRunTerminalDTO {
     errorType?: string | null;
     errorMessage?: string | null;
     finishedAt: string;
+    runFinishedSent?: boolean;
 }
 /**
  * Payload shape that svc-side `@OnEvent` listeners receive when the controller
