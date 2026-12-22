@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsIn, IsInt, IsOptional, IsString } from 'class-validator';
+import { RUN_QUEUE_NAMES } from '../shared/enums/flowRun.enum.js';
 
 /**
  * Process-level heartbeat payload — runner workers SETEX one of these into
@@ -19,7 +20,7 @@ export class ProcessHeartbeatPayload {
    * (`runs-default` | `runs-high` | `runs-low`).
    * Added 2026-05-23 for the Queue & Worker Health surface.
    */
-  @ApiProperty() @IsString() @IsIn(['runs-default', 'runs-high', 'runs-low']) queue!: string;
+  @ApiProperty() @IsString() @IsIn(RUN_QUEUE_NAMES) queue!: string;
   @ApiPropertyOptional({ description: 'Stable friendly runner instance name, e.g. "brave-amber-otter". Optional — older runners omit it.' })
   @IsOptional()
   @IsString()

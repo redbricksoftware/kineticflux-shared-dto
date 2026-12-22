@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import type { RunQueueName } from '../shared/enums/flowRun.enum.js';
 
 export type WorkerLivenessStateValue = 'online' | 'idle' | 'wedged';
 export type QueueHealthEventTypeValue =
@@ -9,7 +10,7 @@ export type QueueHealthEventTypeValue =
   | 'wedgedDelta';
 
 export class QueueDepthDTO {
-  @ApiProperty() name!: 'runs-default' | 'runs-high' | 'runs-low';
+  @ApiProperty({ type: String }) name!: RunQueueName;
   @ApiProperty() wait!: number;
   @ApiProperty() active!: number;
   @ApiProperty() delayed!: number;
