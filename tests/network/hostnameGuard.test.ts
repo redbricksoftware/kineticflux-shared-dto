@@ -62,3 +62,15 @@ describe('isLiteralHostBlocked', () => {
     expect(isLiteralHostBlocked('10.0.0.1.')).toBe(true);
   });
 });
+
+describe('stripTrailingDots on hostile input', () => {
+  it('takes linear time on a long run of dots that is not at the end', () => {
+    const host = `a${'.'.repeat(250_000)}com`;
+    const start = performance.now();
+    expect(stripTrailingDots(host)).toBe(host);
+    expect(stripTrailingDots(`a${'.'.repeat(250_000)}`)).toBe('a');
+    expect(stripTrailingDots('...')).toBe('');
+    // Quadratic code needs tens of seconds, linear code a few milliseconds.
+    expect(performance.now() - start).toBeLessThan(2_000);
+  });
+});
