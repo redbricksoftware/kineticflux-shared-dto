@@ -54,6 +54,11 @@ __decorate([
     IsArray(),
     __metadata("design:type", Array)
 ], NewConversationMessageDTO.prototype, "contentBlocks", void 0);
+/**
+ * The most messages one window answer holds. svc caps a larger `n` instead of
+ * refusing it: a runner of an older version asks for 201 (window of 200, plus one).
+ */
+export const CONVERSATION_WINDOW_MAX = 200;
 export class ConversationWindowRequestDTO {
     sessionId;
     flowId;
@@ -64,6 +69,12 @@ export class ConversationWindowRequestDTO {
     flowRunId;
     n;
     order;
+    /**
+     * Read forward: the OLDEST n messages with seq > afterSeq, ascending (whatever
+     * `order` says), including those that the summary already covers. `hasMore`
+     * then means that later messages exist. Without it: the latest n messages.
+     */
+    afterSeq;
 }
 __decorate([
     ApiProperty(),
@@ -81,7 +92,7 @@ __decorate([
     __metadata("design:type", String)
 ], ConversationWindowRequestDTO.prototype, "flowRunId", void 0);
 __decorate([
-    ApiProperty(),
+    ApiProperty({ description: `At most ${CONVERSATION_WINDOW_MAX} messages are returned, also for a larger n.` }),
     IsInt(),
     Min(1),
     __metadata("design:type", Number)
@@ -91,6 +102,13 @@ __decorate([
     IsIn(['ASC', 'DESC']),
     __metadata("design:type", String)
 ], ConversationWindowRequestDTO.prototype, "order", void 0);
+__decorate([
+    ApiPropertyOptional({ minimum: 0, description: 'Return the oldest n messages with a higher seq, ascending.' }),
+    IsOptional(),
+    IsInt(),
+    Min(0),
+    __metadata("design:type", Number)
+], ConversationWindowRequestDTO.prototype, "afterSeq", void 0);
 export class ConversationAppendRequestDTO {
     sessionId;
     flowId;

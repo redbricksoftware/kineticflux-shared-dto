@@ -9,6 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsIn, IsInt, IsOptional, IsString } from 'class-validator';
+import { RUN_QUEUE_NAMES } from '../shared/enums/flowRun.enum.js';
 /**
  * Process-level heartbeat payload — runner workers SETEX one of these into
  * `kf:health:worker:${workerId}` in HEALTH_REDIS_URL every 10s with a 30s TTL.
@@ -48,7 +49,7 @@ __decorate([
 __decorate([
     ApiProperty(),
     IsString(),
-    IsIn(['runs-default', 'runs-high', 'runs-low']),
+    IsIn(RUN_QUEUE_NAMES),
     __metadata("design:type", String)
 ], ProcessHeartbeatPayload.prototype, "queue", void 0);
 __decorate([

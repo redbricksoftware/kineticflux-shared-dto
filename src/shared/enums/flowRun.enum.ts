@@ -27,6 +27,20 @@ export enum RunPriorityTierENUM {
   LOW = 'LOW',
 }
 
+/**
+ * The BullMQ queue of each priority tier. svc adds a run to the queue of its tier, a
+ * worker serves one of them, and the reaper watches all: nobody may spell a name itself.
+ */
+export const RUN_QUEUE_BY_TIER = {
+  [RunPriorityTierENUM.DEFAULT]: 'runs-default',
+  [RunPriorityTierENUM.HIGH]: 'runs-high',
+  [RunPriorityTierENUM.LOW]: 'runs-low',
+} as const satisfies Record<RunPriorityTierENUM, string>;
+
+export type RunQueueName = (typeof RUN_QUEUE_BY_TIER)[RunPriorityTierENUM];
+
+export const RUN_QUEUE_NAMES: readonly RunQueueName[] = Object.values(RUN_QUEUE_BY_TIER);
+
 export enum FlowRunKindENUM {
   FULL = 'FULL',
   PARTIAL = 'PARTIAL',

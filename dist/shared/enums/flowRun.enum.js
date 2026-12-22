@@ -27,6 +27,16 @@ export var RunPriorityTierENUM;
     RunPriorityTierENUM["DEFAULT"] = "DEFAULT";
     RunPriorityTierENUM["LOW"] = "LOW";
 })(RunPriorityTierENUM || (RunPriorityTierENUM = {}));
+/**
+ * The BullMQ queue of each priority tier. svc adds a run to the queue of its tier, a
+ * worker serves one of them, and the reaper watches all: nobody may spell a name itself.
+ */
+export const RUN_QUEUE_BY_TIER = {
+    [RunPriorityTierENUM.DEFAULT]: 'runs-default',
+    [RunPriorityTierENUM.HIGH]: 'runs-high',
+    [RunPriorityTierENUM.LOW]: 'runs-low',
+};
+export const RUN_QUEUE_NAMES = Object.values(RUN_QUEUE_BY_TIER);
 export var FlowRunKindENUM;
 (function (FlowRunKindENUM) {
     FlowRunKindENUM["FULL"] = "FULL";
