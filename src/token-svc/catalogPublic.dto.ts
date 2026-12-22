@@ -30,6 +30,12 @@ export class PublicModelPriceDTO {
   @ApiProperty({ description: 'Integer micro-cents per token.', example: '0', type: String })
   cacheReadMicroCentsPerToken!: string;
 
+  @ApiPropertyOptional({ description: 'Integer micro-cents per second of audio (speech-to-text). 0 for token-priced models.', type: String, example: '0' })
+  audioSecondMicroCents?: string;
+
+  @ApiPropertyOptional({ description: 'Integer micro-cents per character (text-to-speech). 0 for token-priced models.', type: String, example: '0' })
+  charMicroCents?: string;
+
   @ApiPropertyOptional({ description: 'ISO-4217 currency code (catalog is USD-only; wire omits it; consumers default to USD).', type: String })
   currency?: string;
 

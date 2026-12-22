@@ -11,13 +11,37 @@ describe('Catalog DTOs', () => {
     expect(validateSync(plainToInstance(CreateLlmDTO, { slug: '', displayName: '' })).length).toBeGreaterThan(0);
   });
 
-  it('CreateModelDTO requires llmId + slug', () => {
-    const ok = plainToInstance(CreateModelDTO, {
-      llmId: '11111111-2222-4333-8444-555555555555',
-      slug: 'claude-sonnet-4-6',
-      displayName: 'Claude Sonnet 4.6',
-    });
-    expect(validateSync(ok)).toHaveLength(0);
+  // These options are the global pipe of BOTH hops (svc and token-svc): svc
+  // forwards the body unchanged, so a name mismatch is a 400 on every request.
+  const pipe = { whitelist: true, forbidNonWhitelisted: true };
+
+  it('CreateModelDTO identifies the provider by llmSlug, as token-svc requires (shared-dto-018-01)', () => {
+    const body = { llmSlug: 'anthropic', slug: 'claude-sonnet-4-6', displayName: 'Claude Sonnet 4.6' };
+    expect(validateSync(plainToInstance(CreateModelDTO, body), pipe)).toHaveLength(0);
+
+    const { llmSlug: _omitted, ...withoutLlm } = body;
+    expect(validateSync(plainToInstance(CreateModelDTO, withoutLlm), pipe).map((e) => e.property)).toEqual(['llmSlug']);
+    expect(validateSync(plainToInstance(CreateModelDTO, { ...body, llmId: '11111111-2222-4333-8444-555555555555' }), pipe).map((e) => e.property)).toEqual(['llmId']);
+  });
+
+  it('CreateModelDTO carries the optional capability fields token-svc accepts (shared-dto-018-01)', () => {
+    const body = { llmSlug: 'anthropic', slug: 'claude-sonnet-4-6', displayName: 'Claude Sonnet 4.6' };
+    const caps = { maxContextTokens: 200000, supportsToolCalling: true, supportsStructuredOutput: true, supportsStreaming: true, supportsVision: false };
+    expect(validateSync(plainToInstance(CreateModelDTO, { ...body, ...caps }), pipe)).toHaveLength(0);
+    expect(validateSync(plainToInstance(CreateModelDTO, { ...body, maxContextTokens: -1 }), pipe)).toHaveLength(1);
+    expect(validateSync(plainToInstance(CreateModelDTO, { ...body, supportsVision: 'yes' }), pipe)).toHaveLength(1);
+  });
+
+  it('SetModelPriceDTO rejects currency, which token-svc rejects too (shared-dto-018-02)', () => {
+    const rates = { inputMicroCentsPerToken: '300', outputMicroCentsPerToken: '1500', cacheWriteMicroCentsPerToken: '0', cacheReadMicroCentsPerToken: '0' };
+    expect(validateSync(plainToInstance(SetModelPriceDTO, { ...rates, currency: 'USD' }), pipe).map((e) => e.property)).toEqual(['currency']);
+  });
+
+  it('SetModelPriceDTO carries the speech rates, so repricing need not zero them (shared-dto-018-03)', () => {
+    const rates = { inputMicroCentsPerToken: '0', outputMicroCentsPerToken: '0', cacheWriteMicroCentsPerToken: '0', cacheReadMicroCentsPerToken: '0' };
+    expect(validateSync(plainToInstance(SetModelPriceDTO, { ...rates, audioSecondMicroCents: '7166', charMicroCents: '1500' }), pipe)).toHaveLength(0);
+    expect(validateSync(plainToInstance(SetModelPriceDTO, { ...rates, audioSecondMicroCents: '-1' }), pipe)).toHaveLength(1);
+    expect(validateSync(plainToInstance(SetModelPriceDTO, { ...rates, charMicroCents: '1.5' }), pipe)).toHaveLength(1);
   });
 
   it('SetModelPriceDTO accepts integer-string micro-cents', () => {

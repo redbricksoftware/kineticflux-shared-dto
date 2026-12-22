@@ -1,10 +1,15 @@
-import { OmitType, PartialType, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsOptional, IsString, IsUUID, Length, Matches } from 'class-validator';
+import { PartialType, PickType, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsBoolean, IsInt, IsOptional, IsString, Length, Matches, Min } from 'class-validator';
 
+/**
+ * Body of token-svc's create-model endpoint. svc forwards it unchanged, and both
+ * services reject unknown fields, so every name here must match token-svc's own DTO.
+ */
 export class CreateModelDTO {
-  @ApiProperty({ description: 'Owning LLM id.', type: String, format: 'uuid' })
-  @IsUUID()
-  llmId!: string;
+  @ApiProperty({ description: 'Slug of the owning LLM.', example: 'anthropic', type: String, minLength: 1, maxLength: 100 })
+  @IsString()
+  @Length(1, 100)
+  llmSlug!: string;
 
   @ApiProperty({ description: 'Model slug (unique within an LLM).', example: 'claude-sonnet-4-6', type: String, minLength: 1, maxLength: 200 })
   @IsString()
@@ -16,13 +21,40 @@ export class CreateModelDTO {
   @IsString()
   @Length(1, 200)
   displayName!: string;
+
+  @ApiPropertyOptional({ description: 'Context window in tokens. token-svc stores 0 (unknown) when omitted.', type: Number, minimum: 0 })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  maxContextTokens?: number;
+
+  @ApiPropertyOptional({ description: 'token-svc stores false when omitted.', type: Boolean })
+  @IsOptional()
+  @IsBoolean()
+  supportsToolCalling?: boolean;
+
+  @ApiPropertyOptional({ description: 'token-svc stores false when omitted.', type: Boolean })
+  @IsOptional()
+  @IsBoolean()
+  supportsStructuredOutput?: boolean;
+
+  @ApiPropertyOptional({ description: 'token-svc stores false when omitted.', type: Boolean })
+  @IsOptional()
+  @IsBoolean()
+  supportsStreaming?: boolean;
+
+  @ApiPropertyOptional({ description: 'token-svc stores false when omitted.', type: Boolean })
+  @IsOptional()
+  @IsBoolean()
+  supportsVision?: boolean;
 }
 
 /**
- * Patch DTO for an existing model. Identity fields (llmId, slug) are omitted
+ * Patch DTO for an existing model. Identity fields (llmSlug, slug) are omitted
  * because a model cannot be reassigned to a different LLM or renamed after creation.
+ * Capabilities are omitted because token-svc updates them only as a full set.
  */
-export class UpdateModelDTO extends PartialType(OmitType(CreateModelDTO, ['llmId', 'slug'] as const)) {}
+export class UpdateModelDTO extends PartialType(PickType(CreateModelDTO, ['displayName'] as const)) {}
 
 export class ModelRowDTO {
   @ApiProperty({ description: 'Model id.', type: String, format: 'uuid' })
