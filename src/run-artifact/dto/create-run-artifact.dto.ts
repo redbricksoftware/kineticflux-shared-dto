@@ -15,6 +15,7 @@ import {
 import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum.js';
 import type { Destination } from './destination.dto.js';
 import { IsDestination } from './destination.dto.js';
+import { IsDestinationRef } from './destinationRef.validator.js';
 
 /**
  * Internal-endpoint write body shape for runner → svc artifact metadata creation.
@@ -68,7 +69,9 @@ export class CreateRunArtifactDTO {
     additionalProperties: true,
     example: { bucketKey: 'exports/run-1/output.csv', bucket: 'acme-kf', region: 'us-east-1' },
   })
-  @IsObject()
+  // The reporter may be a customer-run agent, and svc later sends a signed DELETE
+  // to what is recorded here, so the shape is closed (no unknown keys).
+  @IsDestinationRef()
   destinationRef!: Record<string, unknown>;
 
   @ApiProperty({
