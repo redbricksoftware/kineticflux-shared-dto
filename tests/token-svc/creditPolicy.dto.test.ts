@@ -101,3 +101,18 @@ describe('UpdateCreditPolicyDTO', () => {
     expect(errors.some((e) => e.property === 'thresholdPercents')).toBe(true);
   });
 });
+
+describe('UpdateCreditPolicyDTO — explicit null (shared-dto-018-04)', () => {
+  it.each(['billingMode', 'billingPeriod', 'allotmentCredits', 'rolloverPercent', 'thresholdPercents'])('rejects null for the non-nullable %s', async (field) => {
+    const errors = await validate(plainToInstance(UpdateCreditPolicyDTO, { [field]: null }), { whitelist: true, forbidNonWhitelisted: true });
+    expect(errors.map((e) => e.property)).toEqual([field]);
+  });
+
+  it.each(['overageCapCredits', 'negotiatedOverageRateMicroCents', 'dailyCutoffCredits', 'weeklyCutoffCredits', 'dailyWarningCredits', 'weeklyWarningCredits'])('still accepts null to clear %s', async (field) => {
+    expect(await validate(plainToInstance(UpdateCreditPolicyDTO, { [field]: null }), { whitelist: true, forbidNonWhitelisted: true })).toHaveLength(0);
+  });
+
+  it('treats an explicit undefined as omitted', async () => {
+    expect(await validate(plainToInstance(UpdateCreditPolicyDTO, { allotmentCredits: undefined, thresholdPercents: undefined }))).toHaveLength(0);
+  });
+});
