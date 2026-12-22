@@ -49,4 +49,9 @@ describe('FlowRun entity — flowVersionNumber (WEB-ARCH-003)', () => {
     run.flowVersionNumber = 3;
     expect(run.flowVersionNumber).toBe(3);
   });
+
+  it('keeps unwrittenNonce to the runner: nullable, and never loaded by default', () => {
+    const col = getMetadataArgsStorage().columns.find((c) => c.target === FlowRun && c.propertyName === 'unwrittenNonce');
+    expect(col?.options).toMatchObject({ type: 'text', nullable: true, select: false });
+  });
 });

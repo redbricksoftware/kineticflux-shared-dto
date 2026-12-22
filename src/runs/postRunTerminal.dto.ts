@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  IsBoolean,
   IsIn,
   IsISO8601,
   IsOptional,
@@ -91,6 +92,15 @@ export class PostRunTerminalDTO {
   })
   @IsISO8601()
   finishedAt!: string;
+
+  @ApiPropertyOptional({
+    description:
+      'Does the runner send `run-finished` on the event stream itself? False when no engine came to its end (lost worker, lost job, failure before the start); svc then sends it, so that open live views end. Not sent by runners older than 2026-12.',
+    type: Boolean,
+  })
+  @IsOptional()
+  @IsBoolean()
+  runFinishedSent?: boolean;
 }
 
 /**

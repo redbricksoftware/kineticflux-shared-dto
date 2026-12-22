@@ -99,4 +99,16 @@ describe('RunTerminalDto — terminal-status contract (H11)', () => {
     expect(v.length).toBeGreaterThan(0);
     expect(v.find((e) => e.property === 'error')).toBeDefined();
   });
+
+  it('takes the attempt and whether a repeat is safe, and does without them', () => {
+    const report = { ...validPayload, retryable: false, attempt: 2 };
+    const dto = plainToInstance(RunTerminalDto, report);
+    expect(validateSync(dto, { whitelist: true, forbidNonWhitelisted: true })).toEqual([]);
+    expect(dto).toMatchObject(report);
+    expect(violations(validPayload)).toEqual([]);
+  });
+
+  it.each([{ retryable: 'yes' }, { attempt: 0 }, { attempt: 1.5 }, { attempt: '2' }])('refuses %j', (field) => {
+    expect(violations({ ...validPayload, ...field }).map((v) => v.property)).toEqual(Object.keys(field));
+  });
 });

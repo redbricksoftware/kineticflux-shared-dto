@@ -305,6 +305,16 @@ export class FlowRun {
   @Column({ type: 'text', nullable: true })
   enqueueNonce!: string | null;
 
+  /**
+   * The `enqueueNonce` of the attempt that has written nothing yet. The worker sets it
+   * when it claims the run and clears it before the first step whose repetition could
+   * write twice; the reaper repeats the attempt of a lost worker only while the two are
+   * equal. Anything else, also what a worker that does not know the column leaves behind,
+   * means "may have written". Internal to the runner, so it is never loaded by default.
+   */
+  @Column({ type: 'text', nullable: true, select: false })
+  unwrittenNonce?: string | null;
+
   @ApiProperty({ description: 'Number of times the stuck-queued sweeper has attempted to rescue this run', example: 0, type: Number })
   @Column({ type: 'smallint', nullable: false, default: 0 })
   rescueAttempt!: number;

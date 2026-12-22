@@ -89,4 +89,11 @@ describe('PostRunTerminalDTO', () => {
     expect(v.length).toBeGreaterThan(0);
     expect(v[0]?.property).toBe('finishedAt');
   });
+
+  it.each([true, false])('takes runFinishedSent: %s, and nothing but a boolean', async (runFinishedSent) => {
+    const dto = plainToInstance(PostRunTerminalDTO, { ...valid, runFinishedSent });
+    expect(await validate(dto, { whitelist: true, forbidNonWhitelisted: true })).toEqual([]);
+    expect(dto.runFinishedSent).toBe(runFinishedSent);
+    expect((await violations({ ...valid, runFinishedSent: String(runFinishedSent) })).map((v) => v.property)).toEqual(['runFinishedSent']);
+  });
 });
