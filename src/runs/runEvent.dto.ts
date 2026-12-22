@@ -187,7 +187,11 @@ export type RunEvent =
                                       usage?: LlmUsageWireDTO[];
                                       droppedUsage?: DroppedLlmUsageWireDTO[];
                                       connectorApiCalls?: ConnectorApiCallWireDTO[] } & LoopIterationFields) & { category: 'terminal' })
-  | (({ type: 'vertex-cancelled';       runId: string; vertexId: string; ts: string } & LoopIterationFields) & { category: 'terminal' })
+  // What the step was billed before the cancellation reached it (D28).
+  | (({ type: 'vertex-cancelled';       runId: string; vertexId: string; ts: string;
+                                      usage?: LlmUsageWireDTO[];
+                                      droppedUsage?: DroppedLlmUsageWireDTO[];
+                                      connectorApiCalls?: ConnectorApiCallWireDTO[] } & LoopIterationFields) & { category: 'terminal' })
   | (({ type: 'vertex-skipped';         runId: string; vertexId: string; ts: string;
                                       reason: 'upstream-failed' | 'upstream-cancelled' | 'reused-from-prior-run' | 'conditional-branch-not-taken';
                                       reusedFromRunId?: string } & LoopIterationFields) & { category: 'terminal' })
