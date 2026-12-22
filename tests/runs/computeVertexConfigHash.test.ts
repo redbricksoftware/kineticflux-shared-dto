@@ -58,13 +58,12 @@ describe('computeVertexConfigHash', () => {
       .toBe(computeVertexConfigHash(baseVertex, b));
   });
 
-  it('ignores UI-only fields (position, selected, width, height, dragging, positionAbsolute)', () => {
-    const withUi = {
-      ...baseVertex,
-      data: { ...baseVertex.data, position: { x: 1, y: 2 }, selected: true, width: 200, height: 100, dragging: false, positionAbsolute: { x: 0, y: 0 } },
-    };
-    expect(computeVertexConfigHash(withUi, noEdges))
-      .toBe(computeVertexConfigHash(baseVertex, noEdges));
+  // shared-dto-012-01: canvas state (position, selected, width, ...) lives on the
+  // graph node, never in node.data. A key with such a name in data is a component
+  // input, so ignoring it would reuse stale output.
+  it.each(['width', 'height', 'position', 'selected'])('changes when a component input named %s changes', (name) => {
+    const vertex = (value: number) => ({ componentId: 'image-resize', manifestVersion: 1, data: { [name]: value } });
+    expect(computeVertexConfigHash(vertex(800), noEdges)).not.toBe(computeVertexConfigHash(vertex(200), noEdges));
   });
 
   // L3: undefined coercion — a config with an explicit undefined value must hash
