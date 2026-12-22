@@ -186,6 +186,16 @@ export class RunArtifact {
   @Column({ type: 'jsonb', nullable: true })
   metadataJson!: Record<string, unknown> | null;
 
+  /**
+   * How often the retention sweep of svc failed to delete the object, and when it may
+   * try again (null: at any time). Internal to the sweep, so never loaded by default.
+   */
+  @Column({ type: 'int', nullable: false, default: 0, select: false })
+  sweepAttempts?: number;
+
+  @Column({ type: 'timestamptz', nullable: true, select: false })
+  sweepRetryAt?: Date | null;
+
   @ApiProperty({
     description: 'Standard audit fields (createdDate, updatedDate, modifiedByUser).',
     type: () => StandardFields,
