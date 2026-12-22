@@ -23,6 +23,19 @@ export function joinStepOf(id: string, manifest: Pick<ComponentManifestDTO, 'out
   return exclusiveOutputs.length > 0 ? { id, exclusiveOutputs } : { id };
 }
 
+/** The edges between the steps of a graph, for `analyzeJoins` and `loopScopes`. */
+export function joinEdgesOf(graph: Pick<FlowGraph, 'nodes' | 'edges'>, manifestOf: ManifestLookup): JoinEdge[] {
+  const nodeById = new Map(graph.nodes.map((n) => [n.id, n]));
+  return graph.edges.filter((e) => nodeById.has(e.source) && nodeById.has(e.target)).map((e): JoinEdge => {
+    const output = e.sourceHandle ?? '';
+    const errorPort = manifestOf(componentIdOf(nodeById.get(e.source)!))?.outputs.find((o) => o.type === 'HANDLE' && o.errorPort === true);
+    return {
+      from: e.source, output, to: e.target, input: e.targetHandle ?? '',
+      isError: e.data?.kind === FlowEdgeKindENUM.ERROR || (errorPort !== undefined && errorPort.name === output),
+    };
+  });
+}
+
 /**
  * Steps that no run can ever execute successfully: no combination of outcomes both
  * starts them (THE JOIN RULE in joinAnalysis.ts) and supplies every required input.
@@ -33,14 +46,7 @@ export function joinStepOf(id: string, manifest: Pick<ComponentManifestDTO, 'out
  */
 export function findDeadSteps(graph: FlowGraph, manifestOf: ManifestLookup): FlowGraphWarning[] {
   const nodeById = new Map(graph.nodes.map((n) => [n.id, n]));
-  const edges = graph.edges.filter((e) => nodeById.has(e.source) && nodeById.has(e.target)).map((e): JoinEdge => {
-    const output = e.sourceHandle ?? '';
-    const errorPort = manifestOf(componentIdOf(nodeById.get(e.source)!))?.outputs.find((o) => o.type === 'HANDLE' && o.errorPort === true);
-    return {
-      from: e.source, output, to: e.target, input: e.targetHandle ?? '',
-      isError: e.data?.kind === FlowEdgeKindENUM.ERROR || (errorPort !== undefined && errorPort.name === output),
-    };
-  });
+  const edges = joinEdgesOf(graph, manifestOf);
   const loops = graph.nodes.flatMap((n) => {
     const endId = n.data?.['endVertexId'];
     return componentIdOf(n) === LOOP && typeof endId === 'string' && nodeById.has(endId) ? [{ loopId: n.id, endId }] : [];
