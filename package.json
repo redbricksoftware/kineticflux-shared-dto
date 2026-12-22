@@ -121,6 +121,10 @@
       "types": "./dist/flow-diagnosis/*.d.ts",
       "default": "./dist/flow-diagnosis/*.js"
     },
+    "./flow-graph/*": {
+      "types": "./dist/flow-graph/*.d.ts",
+      "default": "./dist/flow-graph/*.js"
+    },
     "./flow-todos/*": {
       "types": "./dist/flow-todos/*.d.ts",
       "default": "./dist/flow-todos/*.js"
