@@ -13,7 +13,7 @@ import { Organization } from '../auth/organization.entity.js';
 import { Flow } from '../runs/flow.entity.js';
 import { SecretRef } from '../secrets/secretRef.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
-import { TriggerKindENUM } from '../shared/enums/trigger.enum.js';
+import { TriggerDisabledReasonENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 /**
  * A Trigger initiates a flow run from outside the executor. Each row maps
@@ -41,6 +41,7 @@ let Trigger = class Trigger {
     /** Human-friendly label for the trigger; optional, free-form. */
     name;
     enabled;
+    disabledReason;
     /**
      * Kind-specific configuration. For `kind === WEBHOOK`, see
      * `WebhookTriggerConfig`. The shape is intentionally not constrained at the
@@ -160,6 +161,17 @@ __decorate([
     Column({ type: 'boolean', nullable: false, default: true }),
     __metadata("design:type", Boolean)
 ], Trigger.prototype, "enabled", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Why the product switched the trigger off: VERTEX_REMOVED when its step was removed from the flow, FLOW_DELETED when the flow was deleted. It switches the trigger on again when the step or the flow is back. Null while the trigger is enabled, and when a person switched it off.',
+        enum: TriggerDisabledReasonENUM,
+        enumName: 'TriggerDisabledReasonENUM',
+        nullable: true,
+        example: null,
+    }),
+    Column({ type: 'enum', enum: TriggerDisabledReasonENUM, enumName: 'trigger_disabled_reason_enum', nullable: true }),
+    __metadata("design:type", Object)
+], Trigger.prototype, "disabledReason", void 0);
 __decorate([
     ApiProperty({
         description: 'Kind-specific configuration. For `kind === WEBHOOK`, see `WebhookTriggerConfig`. The shape is not constrained at the DB layer.',

@@ -47,6 +47,8 @@ export interface LoopScopes<E extends LoopGraphEdge = LoopGraphEdge> {
     edgesInto(stepId: string, scope: Scope): readonly E[];
     /** The steps in the body of a loop, with those of the loops in it. */
     bodyOf(loopId: string): ReadonlySet<string>;
+    /** The loops around what runs in a scope, the innermost first. Empty for the flow. */
+    loopsAround(scope: Scope): readonly string[];
     /** The steps that a body uses and that run in the scope of its Loop, so before it. */
     sourcesOf(loopId: string): readonly string[];
 }

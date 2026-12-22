@@ -2,7 +2,7 @@ import { Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { Flow } from '../runs/flow.entity.js';
 import { SecretRef } from '../secrets/secretRef.entity.js';
-import { TriggerKindENUM } from '../shared/enums/trigger.enum.js';
+import { TriggerDisabledReasonENUM, TriggerKindENUM } from '../shared/enums/trigger.enum.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 /**
  * A Trigger initiates a flow run from outside the executor. Each row maps
@@ -30,6 +30,7 @@ export declare class Trigger {
     /** Human-friendly label for the trigger; optional, free-form. */
     name: string | null;
     enabled: boolean;
+    disabledReason?: TriggerDisabledReasonENUM | null;
     /**
      * Kind-specific configuration. For `kind === WEBHOOK`, see
      * `WebhookTriggerConfig`. The shape is intentionally not constrained at the

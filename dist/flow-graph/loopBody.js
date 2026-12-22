@@ -176,6 +176,7 @@ export function loopScopes(loops, edges) {
         scopesOf: (id) => scopes.get(id) ?? [undefined],
         edgesInto: (id, scope) => kept.get(id)?.get(scope) ?? incoming.get(id) ?? [],
         bodyOf: (loopId) => bodies.get(loopId) ?? new Set(),
+        loopsAround: (scope) => chain(scope).filter((s) => s !== undefined),
         sourcesOf: (loopId) => [...(sources.get(loopId) ?? [])],
     };
 }

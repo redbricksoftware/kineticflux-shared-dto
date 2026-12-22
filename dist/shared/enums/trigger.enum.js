@@ -8,6 +8,14 @@ export var TriggerKindENUM;
     /** Long-lived push-model session (Kafka consumer groups); owned by svc's TriggerStreamRuntime, invisible to the poll scheduler. */
     TriggerKindENUM["STREAMING"] = "STREAMING";
 })(TriggerKindENUM || (TriggerKindENUM = {}));
+/** Why the product switched a trigger off. It may switch it on again when the reason is gone, which it must not do when a person switched it off. */
+export var TriggerDisabledReasonENUM;
+(function (TriggerDisabledReasonENUM) {
+    /** Its step is in neither the published version nor the draft. */
+    TriggerDisabledReasonENUM["VERTEX_REMOVED"] = "VERTEX_REMOVED";
+    /** The flow is in the bin. */
+    TriggerDisabledReasonENUM["FLOW_DELETED"] = "FLOW_DELETED";
+})(TriggerDisabledReasonENUM || (TriggerDisabledReasonENUM = {}));
 export var SignatureStrategyENUM;
 (function (SignatureStrategyENUM) {
     /**
