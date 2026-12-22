@@ -2,6 +2,7 @@ import { ComponentKindENUM } from '../shared/enums/componentKind.enum.js';
 import { FlowEdgeKindENUM } from '../shared/enums/flowEdgeKind.enum.js';
 import { InputTypeENUM } from '../shared/enums/inputType.enum.js';
 import { analyzeJoins } from './joinAnalysis.js';
+import { loopScopes } from './loopBody.js';
 const LOOP = 'core.loop';
 const LOOP_END = 'core.loop-end';
 const FLOW_RETURN = 'core.flow_return';
@@ -24,41 +25,64 @@ export function joinStepOf(id, manifest, componentId) {
  * These are warnings. The rest of the flow works, so publishing is not refused.
  */
 export function findDeadSteps(graph, manifestOf) {
-    const warnings = [];
-    const body = innermostBodies(graph);
-    for (const loopId of new Set([undefined, ...body.values()])) {
-        const nodes = graph.nodes.filter((n) => loopId === undefined || body.get(n.id) === loopId || isNestedIn(body, n.id, loopId));
-        const ids = new Set(nodes.map((n) => n.id));
-        const edges = graph.edges.filter((e) => ids.has(e.source) && ids.has(e.target));
-        const own = nodes.filter((n) => body.get(n.id) === loopId && componentIdOf(n) !== LOOP_END);
-        warnings.push(...deadStepsIn(nodes, edges, own, loopId !== undefined, manifestOf));
-    }
-    return warnings;
-}
-function deadStepsIn(nodes, edges, own, inLoop, manifestOf) {
-    const nodeById = new Map(nodes.map((n) => [n.id, n]));
-    const wired = new Map(nodes.map((n) => [n.id, new Set()]));
-    const joinEdges = edges.map((e) => {
+    const nodeById = new Map(graph.nodes.map((n) => [n.id, n]));
+    const edges = graph.edges.filter((e) => nodeById.has(e.source) && nodeById.has(e.target)).map((e) => {
         const output = e.sourceHandle ?? '';
-        const input = e.targetHandle ?? '';
-        wired.get(e.target).add(input);
         const errorPort = manifestOf(componentIdOf(nodeById.get(e.source)))?.outputs.find((o) => o.type === 'HANDLE' && o.errorPort === true);
-        return { from: e.source, output, to: e.target, input, isError: e.data?.kind === FlowEdgeKindENUM.ERROR || (errorPort !== undefined && errorPort.name === output) };
+        return {
+            from: e.source, output, to: e.target, input: e.targetHandle ?? '',
+            isError: e.data?.kind === FlowEdgeKindENUM.ERROR || (errorPort !== undefined && errorPort.name === output),
+        };
     });
+    const loops = graph.nodes.flatMap((n) => {
+        const endId = n.data?.['endVertexId'];
+        return componentIdOf(n) === LOOP && typeof endId === 'string' && nodeById.has(endId) ? [{ loopId: n.id, endId }] : [];
+    });
+    const scopes = loopScopes(loops, edges);
+    // A step that runs in several scopes is dead when it is dead in all of them.
+    const found = new Map();
+    for (const scope of [undefined, ...loops.map((l) => l.loopId)]) {
+        const inside = scope === undefined ? undefined : scopes.bodyOf(scope);
+        const nodes = inside ? graph.nodes.filter((n) => inside.has(n.id)) : graph.nodes;
+        const own = nodes.filter((n) => scopes.scopesOf(n.id).includes(scope));
+        const ownIds = new Set(own.map((n) => n.id));
+        const ids = new Set(nodes.map((n) => n.id));
+        // A step of a loop further in keeps its edges here: the scope of its Loop does not run it.
+        const into = nodes.flatMap((n) => (ownIds.has(n.id) ? scopes.edgesInto(n.id, scope) : edges.filter((e) => e.to === n.id && ids.has(e.from))));
+        const sources = new Set(into.map((e) => e.from).filter((id) => !ids.has(id)));
+        const judged = own.filter((n) => componentIdOf(n) !== LOOP_END);
+        for (const warning of deadStepsIn(nodes, into, judged, graph.nodes.filter((n) => sources.has(n.id)), manifestOf)) {
+            found.set(warning.nodeId, [...(found.get(warning.nodeId) ?? []), warning]);
+        }
+    }
+    return graph.nodes.flatMap((n) => {
+        const warnings = found.get(n.id) ?? [];
+        return warnings.length === scopes.scopesOf(n.id).length ? warnings.slice(0, 1) : [];
+    });
+}
+function deadStepsIn(nodes, edges, own, 
+/** For a loop body: the Loop and the steps outside whose values come in. They have run before. */
+outside, manifestOf) {
+    const wired = new Map(nodes.map((n) => [n.id, new Set()]));
+    for (const e of edges)
+        wired.get(e.to).add(e.input);
+    const outsideIds = new Set(outside.map((n) => n.id));
+    const fedInside = new Set(edges.filter((e) => !outsideIds.has(e.from)).map((e) => e.to));
     const needed = new Map(nodes.map((node) => {
         const manifest = manifestOf(componentIdOf(node));
         const inputs = wired.get(node.id);
         // A trigger gets its inputs from the event that starts the run.
         if (!manifest || manifest.kind === ComponentKindENUM.TRIGGER)
             return [node.id, []];
-        const startsIteration = inLoop && inputs.size === 0;
+        const startsIteration = outside.length > 0 && !fedInside.has(node.id);
         return [node.id, requiredInputs(node, manifest, inputs).filter((name) => !(startsIteration && ITERATION_INPUTS.has(name)))];
     }));
-    const joins = analyzeJoins(nodes.map((n) => ({
-        ...joinStepOf(n.id, manifestOf(componentIdOf(n)), componentIdOf(n)),
-        // A required input with nothing wired to it makes the step fail, so its error edges do deliver.
-        needs: needed.get(n.id).filter((name) => wired.get(n.id).has(name)),
-    })), joinEdges);
+    const joins = analyzeJoins([...nodes.map((n) => ({
+            ...joinStepOf(n.id, manifestOf(componentIdOf(n)), componentIdOf(n)),
+            // A required input with nothing wired to it makes the step fail, so its error edges do deliver.
+            needs: needed.get(n.id).filter((name) => wired.get(n.id).has(name)),
+            // Without its type: `item` of a Loop delivers inside its body.
+        })), ...outside.map((n) => joinStepOf(n.id, manifestOf(componentIdOf(n)), ''))], edges);
     return own.flatMap((node) => {
         const manifest = manifestOf(componentIdOf(node));
         if (!manifest || manifest.kind === ComponentKindENUM.TRIGGER)
@@ -99,48 +123,4 @@ function requiredInputs(node, manifest, wired) {
 function componentIdOf(node) {
     const id = node.data?.['componentId'];
     return typeof id === 'string' ? id : '';
-}
-/**
- * The loop whose body a step belongs to. The body is everything on a path from the
- * Loop's `item` output to its Loop End, as in the runner's `Graph.subGraphFrom`.
- */
-function innermostBodies(graph) {
-    const bodies = graph.nodes.flatMap((loop) => {
-        const end = loop.data?.['endVertexId'];
-        if (componentIdOf(loop) !== LOOP || typeof end !== 'string')
-            return [];
-        const after = reach(graph.edges.filter((e) => e.source === loop.id && e.sourceHandle === 'item').map((e) => e.target), graph, 'source', 'target', end);
-        const before = reach([end], graph, 'target', 'source');
-        return [{ loopId: loop.id, members: new Set([...after].filter((id) => before.has(id) && id !== end && id !== loop.id)) }];
-    });
-    // Larger bodies first, so that the innermost loop is the one that stays.
-    bodies.sort((a, b) => b.members.size - a.members.size);
-    return new Map(bodies.flatMap(({ loopId, members }) => [...members].map((id) => [id, loopId])));
-}
-function reach(from, graph, near, far, stopAt) {
-    const next = new Map();
-    for (const e of graph.edges) {
-        const list = next.get(e[near]);
-        if (list)
-            list.push(e[far]);
-        else
-            next.set(e[near], [e[far]]);
-    }
-    const seen = new Set(from);
-    // The loop also visits the ids it adds.
-    for (const id of seen)
-        if (id !== stopAt)
-            for (const other of next.get(id) ?? [])
-                seen.add(other);
-    return seen;
-}
-/** Is the step inside a loop that is itself, at any depth, in the body of `loopId`? */
-function isNestedIn(body, id, loopId) {
-    const seen = new Set();
-    for (let loop = body.get(id); loop !== undefined && !seen.has(loop); loop = body.get(loop)) {
-        if (loop === loopId)
-            return true;
-        seen.add(loop);
-    }
-    return false;
 }
