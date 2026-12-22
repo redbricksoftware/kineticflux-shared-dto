@@ -29,7 +29,8 @@ export const COMPATIBLE_JS_TYPES: Record<InputTypeENUM, CompatibleJsType> = {
   [InputTypeENUM.INTEGER]: 'number',
   [InputTypeENUM.BOOLEAN]: 'boolean',
   [InputTypeENUM.MULTISELECT]: 'array',
-  [InputTypeENUM.DATA]: 'object',
+  // Any JSON value: a list, text, a number, a boolean or a {{template}} as well as an object.
+  [InputTypeENUM.DATA]: 'any',
   [InputTypeENUM.TABLE]: 'array',
   [InputTypeENUM.DATA_MAPPER_CONFIG]: 'object',
   [InputTypeENUM.HANDLE]: 'any',
