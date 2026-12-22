@@ -53,10 +53,10 @@ export class PublicModelDTO {
   @ApiProperty({ description: 'Owning LLM id (UUID).', type: String })
   llmId!: string;
 
-  @ApiProperty({ description: 'Model slug.', example: 'claude-sonnet-4-6', type: String })
+  @ApiProperty({ description: 'Model slug.', example: 'claude-sonnet-5-6', type: String })
   slug!: string;
 
-  @ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 4.6', type: String })
+  @ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 5.6', type: String })
   displayName!: string;
 
   @ApiProperty({ description: 'Whether the model is currently active.', type: Boolean })

@@ -11,13 +11,13 @@ export class CreateModelDTO {
   @Length(1, 100)
   llmSlug!: string;
 
-  @ApiProperty({ description: 'Model slug (unique within an LLM).', example: 'claude-sonnet-4-6', type: String, minLength: 1, maxLength: 200 })
+  @ApiProperty({ description: 'Model slug (unique within an LLM).', example: 'claude-sonnet-5-6', type: String, minLength: 1, maxLength: 200 })
   @IsString()
   @Length(1, 200)
   @Matches(/^[a-z0-9._-]+$/)
   slug!: string;
 
-  @ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 4.6', type: String, minLength: 1, maxLength: 200 })
+  @ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 5.6', type: String, minLength: 1, maxLength: 200 })
   @IsString()
   @Length(1, 200)
   displayName!: string;
@@ -63,10 +63,10 @@ export class ModelRowDTO {
   @ApiProperty({ description: 'Owning LLM id.', type: String, format: 'uuid' })
   llmId!: string;
 
-  @ApiProperty({ description: 'Model slug.', example: 'claude-sonnet-4-6', type: String })
+  @ApiProperty({ description: 'Model slug.', example: 'claude-sonnet-5-6', type: String })
   slug!: string;
 
-  @ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 4.6', type: String })
+  @ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 5.6', type: String })
   displayName!: string;
 
   @ApiProperty({ description: 'When false the model is hidden from new pickers.', example: true, type: Boolean })

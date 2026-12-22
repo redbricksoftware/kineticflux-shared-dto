@@ -48,7 +48,7 @@ export class BudgetCheckDTO {
   @IsString()
   llm?: string;
 
-  @ApiPropertyOptional({ description: 'Model slug. Required when estimate is provided.', example: 'claude-sonnet-4-6', type: String })
+  @ApiPropertyOptional({ description: 'Model slug. Required when estimate is provided.', example: 'claude-sonnet-5-6', type: String })
   @IsOptional()
   @IsString()
   model?: string;

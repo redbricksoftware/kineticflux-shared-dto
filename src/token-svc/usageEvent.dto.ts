@@ -35,7 +35,7 @@ export class PostUsageDTO {
   @MaxLength(64)
   llm!: string;
 
-  @ApiProperty({ description: 'Model slug (unique within the LLM).', type: String, example: 'claude-sonnet-4-6' })
+  @ApiProperty({ description: 'Model slug (unique within the LLM).', type: String, example: 'claude-sonnet-5-6' })
   @IsNotEmpty()
   @IsString()
   @MaxLength(64)
@@ -148,7 +148,7 @@ export class UsageEventRowDTO {
   @ApiProperty({ description: 'LLM slug copied for display.', type: String, example: 'anthropic' })
   llm!: string;
 
-  @ApiProperty({ description: 'Model slug copied for display.', type: String, example: 'claude-sonnet-4-6' })
+  @ApiProperty({ description: 'Model slug copied for display.', type: String, example: 'claude-sonnet-5-6' })
   model!: string;
 
   @ApiProperty(tokenOpts) inputTokens!: string;

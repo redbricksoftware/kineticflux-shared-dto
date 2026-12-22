@@ -46,7 +46,7 @@ export class CreditEstimateRequestDTO {
   @MaxLength(128)
   llm!: string;
 
-  @ApiProperty({ description: 'Model slug as it appears in the public catalog.', example: 'claude-sonnet-4-6' })
+  @ApiProperty({ description: 'Model slug as it appears in the public catalog.', example: 'claude-sonnet-5-6' })
   @IsString()
   @MaxLength(256)
   model!: string;
