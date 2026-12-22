@@ -81,8 +81,9 @@ export declare function isSensitiveNestedKey(key: string): boolean;
  * True when `value` — an object or array field value — contains a credential
  * anywhere inside it. A nested leaf is a credential when its KEY names one and
  * it holds a non-empty string (directly or in an array), or when its string VALUE
- * matches `looksLikeSecretLeaf`. In a `{key, value}` or `{name, value}` row, the
- * text of `key`/`name` is the name of `value`.
+ * matches `looksLikeSecretLeaf`. In a `{key, value}`, `{name, value}` or
+ * `{header, value}` row, and in a list of `[name, value]` pairs, the text of the
+ * first is the name of the second. Any text inside a cookies object counts.
  *
  * Numbers and booleans under a sensitive key are deliberately NOT credentials:
  * they are limits and flags (`tokenLimit: 4096`) far more often.

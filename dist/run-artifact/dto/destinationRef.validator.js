@@ -11,7 +11,7 @@ const REF_FIELDS = {
         // nothing that could change the host or path segment.
         bucket: { required: true, check: pattern(/^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$/, 'must be a bucket name') },
         region: { required: true, check: pattern(/^[a-z0-9-]{1,64}$/, 'must be lowercase letters, numbers and hyphens') },
-        endpoint: { required: false, check: (v) => (isPublicUrlLiteral(v) ? null : 'must be a public https URL without credentials') },
+        endpoint: { required: false, check: (v) => (isPublicUrlLiteral(v, ['http', 'https']) ? null : 'must be a public http(s) URL without credentials') },
         // Equality with the validated destination.expirySeconds is checked below.
         expirySeconds: { required: false, check: () => null },
     },
@@ -56,6 +56,10 @@ function describeProblem(value, owner) {
  * Closed-shape check for `CreateRunArtifactDTO.destinationRef`, by the sibling
  * `destinationKind`. It blocks literal private hosts only; whoever dials the
  * endpoint must still resolve and check the address.
+ *
+ * An http endpoint is accepted. Whether plain http may be used is the runner's
+ * decision (KINETICFLUX_ALLOW_INSECURE_ARTIFACT_HTTP), made before the upload
+ * that this record describes.
  */
 export function IsDestinationRef(validationOptions) {
     return (object, propertyName) => registerDecorator({
