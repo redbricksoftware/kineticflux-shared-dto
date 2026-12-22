@@ -184,3 +184,41 @@ describe('containsNestedSecret', () => {
     expect(containsNestedSecret(cyclic, looksLikeSecretLeaf)).toBe(false);
   });
 });
+
+// shared-dto-017-01: credentials whose NAME is the only sign of what they are.
+describe('containsNestedSecret — credential names in rows, arrays and other spellings', () => {
+  const never = () => false;
+
+  it.each([
+    ['a key/value row', [{ key: 'password', value: 'hunter2-prod' }]],
+    ['a name/value row', [{ name: 'Authorization', value: 'Basic dXNlcjpwYXNzd29yZA==' }]],
+    ['a row with several values', [{ key: 'X-Api-Key', value: ['prod-abc-1'] }]],
+    ['an array under a sensitive key', { apiKey: ['prod-abc-1'] }],
+    ['a nested array under a sensitive key', { password: [['', 'hunter2']] }],
+    ['Cookie', { Cookie: 'sid=abc123; csrf=zzz' }],
+    ['Set-Cookie', { 'Set-Cookie': 'sid=abc123' }],
+    ['passwd', { passwd: 'hunter2' }],
+    ['dbPwd', { dbPwd: 'hunter2' }],
+    ['passphrase', { passphrase: 'correct horse' }],
+    ['tokens', { tokens: 'abc' }],
+    ['apiKeys', { apiKeys: ['prod-abc-1'] }],
+    ['api_keys', { api_keys: 'prod-abc-1' }],
+    ['clientSecrets', { clientSecrets: ['s'] }],
+  ])('finds %s', (_label, value) => {
+    expect(containsNestedSecret(value, never)).toBe(true);
+  });
+
+  it.each([
+    ['an ordinary row', [{ key: 'Content-Type', value: 'application/json' }]],
+    ['a row whose value is empty', [{ key: 'password', value: '' }]],
+    ['a row whose name is just "key"', [{ key: 'key', value: 'employeeId' }]],
+    ['a sensitive name without a value', { name: 'password', type: 'string' }],
+    ['data-mapper template tokens', { template: { tokens: [{ kind: 'literal', value: 'Hello ' }, { kind: 'fieldRef', path: '$.name' }] } }],
+    ['a list of column names', { keys: ['id', 'email'], groupKeys: ['region'] }],
+    ['a JSON schema that describes a password field', { properties: { password: { type: 'string' } }, required: ['password'] }],
+    ['a numeric limit', { maxTokens: 4096, tokenLimits: [1, 2] }],
+    ['an empty array', { tokens: [] }],
+  ])('keeps %s', (_label, value) => {
+    expect(containsNestedSecret(value, never)).toBe(false);
+  });
+});

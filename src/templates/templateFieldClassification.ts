@@ -151,11 +151,17 @@ const MAX_SCAN_DEPTH = 64;
  */
 const STRUCTURAL_KEY_NAMES = /^keys?$/i;
 
-/** Key segments that name a credential. Mirrors svc's secret-pattern-detector. */
-const SENSITIVE_KEY_SEGMENTS = new Set(['token', 'secret', 'password', 'authorization', 'bearer', 'credential', 'credentials', 'key']);
+/** Key segments that name a credential, singular or plural. */
+const SENSITIVE_KEY_SEGMENTS = new Set(['token', 'secret', 'password', 'passwd', 'pwd', 'passphrase', 'authorization', 'bearer', 'credential', 'cookie']);
 
-/** Sensitive terms spelled with no internal boundary (`apikey`, `accesstoken`, …). */
-const SENSITIVE_KEY_COMPOUNDS = new Set(['apikey', 'accesstoken', 'apitoken', 'apisecret', 'authtoken', 'clientsecret', 'refreshtoken', 'idtoken']);
+/**
+ * Sensitive terms spelled with no internal boundary (`apikey`, `accesstoken`, …),
+ * singular or plural. Also matched against two adjacent segments, so that `apiKeys`
+ * is sensitive although a bare plural `keys` segment (`groupKeys`) is not.
+ */
+const SENSITIVE_KEY_COMPOUNDS = new Set(['apikey', 'accesskey', 'secretkey', 'privatekey', 'accesstoken', 'apitoken', 'apisecret', 'authtoken', 'clientsecret', 'refreshtoken', 'idtoken']);
+
+const singular = (term: string): string => term.replace(/s$/, '');
 
 /**
  * True when a NESTED property key names a credential. Splits on camelCase,
@@ -172,14 +178,31 @@ export function isSensitiveNestedKey(key: string): boolean {
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
-  return segments.some((seg) => SENSITIVE_KEY_SEGMENTS.has(seg) || SENSITIVE_KEY_COMPOUNDS.has(seg));
+  return segments.some(
+    (seg, i) =>
+      seg === 'key' ||
+      SENSITIVE_KEY_SEGMENTS.has(singular(seg)) ||
+      SENSITIVE_KEY_COMPOUNDS.has(singular(seg)) ||
+      (i > 0 && SENSITIVE_KEY_COMPOUNDS.has(singular(`${segments[i - 1]}${seg}`))),
+  );
+}
+
+/** A non-empty string, or an array (of arrays) with one in it. Past the depth cap it fails closed, like the scan. */
+function holdsText(value: unknown, depth = 0): boolean {
+  if (typeof value === 'string') return value.length > 0;
+  if (!Array.isArray(value)) return false;
+  return depth > MAX_SCAN_DEPTH || value.some((v) => holdsText(v, depth + 1));
 }
 
 /**
  * True when `value` — an object or array field value — contains a credential
  * anywhere inside it. A nested leaf is a credential when its KEY names one and
- * it holds a non-empty string, or when its string VALUE matches
- * `looksLikeSecretLeaf`.
+ * it holds a non-empty string (directly or in an array), or when its string VALUE
+ * matches `looksLikeSecretLeaf`. In a `{key, value}` or `{name, value}` row, the
+ * text of `key`/`name` is the name of `value`.
+ *
+ * Numbers and booleans under a sensitive key are deliberately NOT credentials:
+ * they are limits and flags (`tokenLimit: 4096`) far more often.
  *
  * The top-level manifest field name is deliberately NOT fed to the key gate:
  * `tokenLimit`, `secretName`, and friends are ordinary config, and the manifest
@@ -201,8 +224,10 @@ export function containsNestedSecret(
   if (seen.has(value)) return false;
   seen.add(value);
   if (Array.isArray(value)) return value.some((v) => containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1));
-  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-    if (typeof v === 'string' && v.length > 0 && isSensitiveNestedKey(k)) return true;
+  const row = value as Record<string, unknown>;
+  if ([row.key, row.name].some((label) => typeof label === 'string' && isSensitiveNestedKey(label)) && holdsText(row.value)) return true;
+  for (const [k, v] of Object.entries(row)) {
+    if (isSensitiveNestedKey(k) && holdsText(v)) return true;
     if (containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1)) return true;
   }
   return false;
