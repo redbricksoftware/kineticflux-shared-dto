@@ -11,7 +11,11 @@ import { normalizeNumericHost } from './normalizeHost.js';
  * this only affects name hosts, but it is applied uniformly for safety.
  */
 export function stripTrailingDots(hostname) {
-    return hostname.replace(/\.+$/, '');
+    // A loop, because `/\.+$/` takes quadratic time on a long run of dots elsewhere.
+    let end = hostname.length;
+    while (hostname[end - 1] === '.')
+        end--;
+    return hostname.slice(0, end);
 }
 /**
  * True for the loopback hostname forms that are never a valid literal IP (so
