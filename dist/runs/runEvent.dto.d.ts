@@ -209,6 +209,9 @@ export type RunEvent = ({
     runId: string;
     vertexId: string;
     ts: string;
+    usage?: LlmUsageWireDTO[];
+    droppedUsage?: DroppedLlmUsageWireDTO[];
+    connectorApiCalls?: ConnectorApiCallWireDTO[];
 } & LoopIterationFields) & {
     category: 'terminal';
 }) | (({

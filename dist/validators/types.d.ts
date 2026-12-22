@@ -186,6 +186,12 @@ export type ValidationError = {
     code: 'RESERVED_NODE_ID';
     nodeId: string;
 };
+/** Something the author should know about a flow that can still be saved and published. */
+export type FlowGraphWarning = {
+    code: 'STEP_NEVER_RUNS';
+    nodeId: string;
+    inputNames: string[];
+};
 export interface SecretRefRow {
     secretRefId: string;
     organizationId: string;
