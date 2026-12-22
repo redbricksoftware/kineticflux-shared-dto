@@ -23,6 +23,12 @@ describe('COMPATIBLE_JS_TYPES', () => {
     expect(COMPATIBLE_JS_TYPES[InputTypeENUM.HANDLE]).toBe('any');
   });
 
+  // A DATA literal is any JSON value. 'object' made an upgrade clear saved lists,
+  // text, numbers, booleans and templates.
+  it('maps DATA to any', () => {
+    expect(COMPATIBLE_JS_TYPES[InputTypeENUM.DATA]).toBe('any');
+  });
+
   it('maps the remaining scalar/collection types as expected', () => {
     expect(COMPATIBLE_JS_TYPES[InputTypeENUM.STRING]).toBe('string');
     expect(COMPATIBLE_JS_TYPES[InputTypeENUM.MULTILINE_STRING]).toBe('string');
@@ -33,7 +39,6 @@ describe('COMPATIBLE_JS_TYPES', () => {
     expect(COMPATIBLE_JS_TYPES[InputTypeENUM.INTEGER]).toBe('number');
     expect(COMPATIBLE_JS_TYPES[InputTypeENUM.BOOLEAN]).toBe('boolean');
     expect(COMPATIBLE_JS_TYPES[InputTypeENUM.MULTISELECT]).toBe('array');
-    expect(COMPATIBLE_JS_TYPES[InputTypeENUM.DATA]).toBe('object');
     expect(COMPATIBLE_JS_TYPES[InputTypeENUM.TABLE]).toBe('array');
     expect(COMPATIBLE_JS_TYPES[InputTypeENUM.DATA_MAPPER_CONFIG]).toBe('object');
   });
