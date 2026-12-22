@@ -170,14 +170,7 @@ const singular = (term: string): string => term.replace(/s$/, '');
  */
 export function isSensitiveNestedKey(key: string): boolean {
   if (STRUCTURAL_KEY_NAMES.test(key)) return false;
-  const segments = key
-    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
-    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
-    .replace(/([a-zA-Z])(\d)/g, '$1_$2')
-    .replace(/(\d)([a-zA-Z])/g, '$1_$2')
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
+  const segments = keySegments(key);
   return segments.some(
     (seg, i) =>
       seg === 'key' ||
@@ -187,6 +180,17 @@ export function isSensitiveNestedKey(key: string): boolean {
   );
 }
 
+function keySegments(key: string): string[] {
+  return key
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
+    .replace(/([a-zA-Z])(\d)/g, '$1_$2')
+    .replace(/(\d)([a-zA-Z])/g, '$1_$2')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
 /** A non-empty string, or an array (of arrays) with one in it. Past the depth cap it fails closed, like the scan. */
 function holdsText(value: unknown, depth = 0): boolean {
   if (typeof value === 'string') return value.length > 0;
@@ -194,12 +198,49 @@ function holdsText(value: unknown, depth = 0): boolean {
   return depth > MAX_SCAN_DEPTH || value.some((v) => holdsText(v, depth + 1));
 }
 
+/** Properties that hold the name, and the value, of a `{name, value}` row. */
+const ROW_LABEL_KEYS = /^(key|name|header|header[-_]?name)$/i;
+const ROW_VALUE_KEYS = /^values?$/i;
+
+function isCredentialRow(entries: Array<[string, unknown]>): boolean {
+  return (
+    entries.some(([k, v]) => ROW_LABEL_KEYS.test(k) && typeof v === 'string' && isSensitiveNestedKey(v)) &&
+    entries.some(([k, v]) => ROW_VALUE_KEYS.test(k) && holdsText(v))
+  );
+}
+
+/**
+ * A `[name, value]` pair. Only meaningful for an element of another array, as in
+ * `Object.entries` output: on its own, `['password', 'email']` is a list of names.
+ */
+function isCredentialPair(value: unknown): boolean {
+  return Array.isArray(value) && value.length === 2 && typeof value[0] === 'string' && isSensitiveNestedKey(value[0]) && holdsText(value[1]);
+}
+
+const JSON_SCHEMA_TYPES = new Set(['string', 'number', 'integer', 'boolean', 'object', 'array', 'null']);
+
+/**
+ * True when `key` names cookies and `value` is an object, or a list of them, with
+ * text in it. Cookie names (`sid`) say nothing about the secret they hold, so the
+ * container's name decides. A JSON schema node that describes cookies is not one.
+ */
+function isCookieContainer(key: string, value: unknown): boolean {
+  if (singular(keySegments(key).at(-1) ?? '') !== 'cookie') return false;
+  return (Array.isArray(value) ? value : [value]).some((item) => {
+    if (item === null || typeof item !== 'object' || Array.isArray(item)) return false;
+    const cookie = item as Record<string, unknown>;
+    if (typeof cookie.type === 'string' && JSON_SCHEMA_TYPES.has(cookie.type)) return false;
+    return Object.values(cookie).some((v) => holdsText(v));
+  });
+}
+
 /**
  * True when `value` — an object or array field value — contains a credential
  * anywhere inside it. A nested leaf is a credential when its KEY names one and
  * it holds a non-empty string (directly or in an array), or when its string VALUE
- * matches `looksLikeSecretLeaf`. In a `{key, value}` or `{name, value}` row, the
- * text of `key`/`name` is the name of `value`.
+ * matches `looksLikeSecretLeaf`. In a `{key, value}`, `{name, value}` or
+ * `{header, value}` row, and in a list of `[name, value]` pairs, the text of the
+ * first is the name of the second. Any text inside a cookies object counts.
  *
  * Numbers and booleans under a sensitive key are deliberately NOT credentials:
  * they are limits and flags (`tokenLimit: 4096`) far more often.
@@ -223,11 +264,12 @@ export function containsNestedSecret(
   // A true back-edge is not itself a credential; break the cycle.
   if (seen.has(value)) return false;
   seen.add(value);
-  if (Array.isArray(value)) return value.some((v) => containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1));
-  const row = value as Record<string, unknown>;
-  if ([row.key, row.name].some((label) => typeof label === 'string' && isSensitiveNestedKey(label)) && holdsText(row.value)) return true;
-  for (const [k, v] of Object.entries(row)) {
+  if (Array.isArray(value)) return value.some((v) => isCredentialPair(v) || containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1));
+  const entries = Object.entries(value);
+  if (isCredentialRow(entries)) return true;
+  for (const [k, v] of entries) {
     if (isSensitiveNestedKey(k) && holdsText(v)) return true;
+    if (isCookieContainer(k, v)) return true;
     if (containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1)) return true;
   }
   return false;

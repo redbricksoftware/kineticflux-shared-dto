@@ -192,6 +192,13 @@ describe('containsNestedSecret — credential names in rows, arrays and other sp
   it.each([
     ['a key/value row', [{ key: 'password', value: 'hunter2-prod' }]],
     ['a name/value row', [{ name: 'Authorization', value: 'Basic dXNlcjpwYXNzd29yZA==' }]],
+    ['a header/value row', [{ header: 'Authorization', value: 'Basic dXNlcjpwYXNzd29yZA==' }]],
+    ['a headerName/value row', { headerName: 'X-Api-Key', value: 'prod-abc-1' }],
+    ['a capitalised Key/Value row', [{ Key: 'password', Value: 'hunter2-prod' }]],
+    ['[name, value] pairs', { headers: [['Accept', '*/*'], ['Authorization', 'Basic dXNlcjpwYXNzd29yZA==']] }],
+    ['a [name, values] pair', [['Set-Cookie', ['sid=abc123', 'csrf=zzz']]]],
+    ['a cookies object', { cookies: { sid: 'abc123' } }],
+    ['a cookie jar', { cookies: [{ name: 'sid', value: 'abc123', secure: true }] }],
     ['a row with several values', [{ key: 'X-Api-Key', value: ['prod-abc-1'] }]],
     ['an array under a sensitive key', { apiKey: ['prod-abc-1'] }],
     ['a nested array under a sensitive key', { password: [['', 'hunter2']] }],
@@ -218,6 +225,13 @@ describe('containsNestedSecret — credential names in rows, arrays and other sp
     ['a JSON schema that describes a password field', { properties: { password: { type: 'string' } }, required: ['password'] }],
     ['a numeric limit', { maxTokens: 4096, tokenLimits: [1, 2] }],
     ['an empty array', { tokens: [] }],
+    ['an ordinary header row', [{ header: 'Accept', value: 'application/json' }]],
+    ['a header row without a value', [{ header: 'Authorization', value: '' }]],
+    ['ordinary pairs', [['Accept', '*/*'], ['X-Request-Id', '1']]],
+    ['a pair without a value', [['Authorization', '']]],
+    ['a list of two field names', { required: ['password', 'email'] }],
+    ['a JSON schema that describes a cookies field', { properties: { cookies: { type: 'object' } } }],
+    ['settings about cookies', { cookiePolicy: { mode: 'strict' }, cookies: { enabled: true } }],
   ])('keeps %s', (_label, value) => {
     expect(containsNestedSecret(value, never)).toBe(false);
   });
