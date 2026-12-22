@@ -80,10 +80,10 @@ describe('findDeadSteps', () => {
       ])).toEqual({});
     });
 
-    it('names a handler in the body with no path to Loop End, and an item wired to another input name', () => {
-      expect(dead({ ...LOOP, b: 'logger', h: 'step' }, [
-        items, 'L.item -> b.data', 'b.data -> E.bodyResult', 'b ! h.in',
-      ])).toEqual({ b: ['data'], h: [] });
+    it('is quiet about a side branch, an item wired to any input, and a value from outside the loop', () => {
+      expect(dead({ ...LOOP, p: 'step', b: 'logger', h: 'step', t: 'two' }, [
+        items, 'L.item -> b.data', 'b.data -> E.bodyResult', 'b ! h.in', 'trg.value -> p.in', 'p.value -> t.x', 'b.data -> t.y',
+      ])).toEqual({});
     });
 
     it('judges the body of an inner loop by itself', () => {

@@ -5,6 +5,7 @@ import { FlowEdgeKindENUM } from '../shared/enums/flowEdgeKind.enum.js';
 import { InputTypeENUM } from '../shared/enums/inputType.enum.js';
 import type { FlowGraphWarning } from '../validators/types.js';
 import { analyzeJoins, type JoinEdge, type JoinStep } from './joinAnalysis.js';
+import { loopBodies } from './loopBody.js';
 
 const LOOP = 'core.loop';
 const LOOP_END = 'core.loop-end';
@@ -32,13 +33,19 @@ export function joinStepOf(id: string, manifest: Pick<ComponentManifestDTO, 'out
  */
 export function findDeadSteps(graph: FlowGraph, manifestOf: ManifestLookup): FlowGraphWarning[] {
   const warnings: FlowGraphWarning[] = [];
-  const body = innermostBodies(graph);
-  for (const loopId of new Set([undefined, ...body.values()])) {
-    const nodes = graph.nodes.filter((n) => loopId === undefined || body.get(n.id) === loopId || isNestedIn(body, n.id, loopId));
+  const bodies = [...bodiesOf(graph)];
+  // Larger bodies first, so that the innermost loop is the one that stays.
+  const innermost = new Map(bodies
+    .sort(([, a], [, b]) => b.steps.size - a.steps.size)
+    .flatMap(([loopId, { steps }]) => [...steps].map((id): [string, string] => [id, loopId])));
+  for (const [loopId, body] of [[undefined, undefined] as const, ...bodies]) {
+    const nodes = body === undefined ? graph.nodes : graph.nodes.filter((n) => body.steps.has(n.id));
     const ids = new Set(nodes.map((n) => n.id));
     const edges = graph.edges.filter((e) => ids.has(e.source) && ids.has(e.target));
-    const own = nodes.filter((n) => body.get(n.id) === loopId && componentIdOf(n) !== LOOP_END);
-    warnings.push(...deadStepsIn(nodes, edges, own, loopId !== undefined, manifestOf));
+    const incoming = body?.incoming.map((e) => e.edge) ?? [];
+    const sources = new Set(incoming.map((e) => e.source));
+    const own = nodes.filter((n) => innermost.get(n.id) === loopId && componentIdOf(n) !== LOOP_END);
+    warnings.push(...deadStepsIn(nodes, edges, own, { edges: incoming, nodes: graph.nodes.filter((n) => sources.has(n.id)) }, manifestOf));
   }
   return warnings;
 }
@@ -47,12 +54,14 @@ function deadStepsIn(
   nodes: readonly FlowNode[],
   edges: readonly FlowEdge[],
   own: readonly FlowNode[],
-  inLoop: boolean,
+  /** For a loop body: what brings values into it. Those steps have run before. */
+  outside: { readonly nodes: readonly FlowNode[]; readonly edges: readonly FlowEdge[] },
   manifestOf: ManifestLookup,
 ): FlowGraphWarning[] {
-  const nodeById = new Map(nodes.map((n) => [n.id, n]));
+  const nodeById = new Map([...nodes, ...outside.nodes].map((n) => [n.id, n]));
   const wired = new Map<string, Set<string>>(nodes.map((n) => [n.id, new Set()]));
-  const joinEdges = edges.map((e): JoinEdge => {
+  const fedInside = new Set(edges.map((e) => e.target));
+  const joinEdges = [...edges, ...outside.edges].map((e): JoinEdge => {
     const output = e.sourceHandle ?? '';
     const input = e.targetHandle ?? '';
     wired.get(e.target)!.add(input);
@@ -64,14 +73,15 @@ function deadStepsIn(
     const inputs = wired.get(node.id)!;
     // A trigger gets its inputs from the event that starts the run.
     if (!manifest || manifest.kind === ComponentKindENUM.TRIGGER) return [node.id, []];
-    const startsIteration = inLoop && inputs.size === 0;
+    const startsIteration = outside.edges.length > 0 && !fedInside.has(node.id);
     return [node.id, requiredInputs(node, manifest, inputs).filter((name) => !(startsIteration && ITERATION_INPUTS.has(name)))];
   }));
-  const joins = analyzeJoins(nodes.map((n) => ({
+  const joins = analyzeJoins([...nodes.map((n) => ({
     ...joinStepOf(n.id, manifestOf(componentIdOf(n)), componentIdOf(n)),
     // A required input with nothing wired to it makes the step fail, so its error edges do deliver.
     needs: needed.get(n.id)!.filter((name) => wired.get(n.id)!.has(name)),
-  })), joinEdges);
+  // Without its type: `item` of a Loop delivers inside its body.
+  })), ...outside.nodes.map((n) => joinStepOf(n.id, manifestOf(componentIdOf(n)), ''))], joinEdges);
 
   return own.flatMap((node): FlowGraphWarning[] => {
     const manifest = manifestOf(componentIdOf(node));
@@ -111,42 +121,10 @@ function componentIdOf(node: FlowNode): string {
   return typeof id === 'string' ? id : '';
 }
 
-/**
- * The loop whose body a step belongs to. The body is everything on a path from the
- * Loop's `item` output to its Loop End, as in the runner's `Graph.subGraphFrom`.
- */
-function innermostBodies(graph: FlowGraph): Map<string, string> {
-  const bodies = graph.nodes.flatMap((loop): { loopId: string; members: Set<string> }[] => {
-    const end = loop.data?.['endVertexId'];
-    if (componentIdOf(loop) !== LOOP || typeof end !== 'string') return [];
-    const after = reach(graph.edges.filter((e) => e.source === loop.id && e.sourceHandle === 'item').map((e) => e.target), graph, 'source', 'target', end);
-    const before = reach([end], graph, 'target', 'source');
-    return [{ loopId: loop.id, members: new Set([...after].filter((id) => before.has(id) && id !== end && id !== loop.id)) }];
+function bodiesOf(graph: FlowGraph) {
+  const loops = graph.nodes.flatMap((n) => {
+    const endId = n.data?.['endVertexId'];
+    return componentIdOf(n) === LOOP && typeof endId === 'string' ? [{ loopId: n.id, endId }] : [];
   });
-  // Larger bodies first, so that the innermost loop is the one that stays.
-  bodies.sort((a, b) => b.members.size - a.members.size);
-  return new Map(bodies.flatMap(({ loopId, members }) => [...members].map((id): [string, string] => [id, loopId])));
-}
-
-function reach(from: string[], graph: FlowGraph, near: 'source' | 'target', far: 'source' | 'target', stopAt?: string): Set<string> {
-  const next = new Map<string, string[]>();
-  for (const e of graph.edges) {
-    const list = next.get(e[near]);
-    if (list) list.push(e[far]);
-    else next.set(e[near], [e[far]]);
-  }
-  const seen = new Set(from);
-  // The loop also visits the ids it adds.
-  for (const id of seen) if (id !== stopAt) for (const other of next.get(id) ?? []) seen.add(other);
-  return seen;
-}
-
-/** Is the step inside a loop that is itself, at any depth, in the body of `loopId`? */
-function isNestedIn(body: ReadonlyMap<string, string>, id: string, loopId: string): boolean {
-  const seen = new Set<string>();
-  for (let loop = body.get(id); loop !== undefined && !seen.has(loop); loop = body.get(loop)) {
-    if (loop === loopId) return true;
-    seen.add(loop);
-  }
-  return false;
+  return loopBodies(loops, graph.edges.map((edge) => ({ from: edge.source, output: edge.sourceHandle ?? '', to: edge.target, edge })));
 }
