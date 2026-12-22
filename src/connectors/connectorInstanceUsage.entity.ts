@@ -8,9 +8,10 @@ import { StandardFields } from '../shared/models/standardField.entity.js';
 import { ConnectorInstance } from './connectorInstance.entity.js';
 
 @Index('IX_connector_instance_usages_org_instance', ['organizationId', 'connectorInstanceId'])
-// M5: standalone (flowVersionId) dropped — @Unique(['flowVersionId','vertexId'])
+// M5: standalone (flowVersionId) dropped — @Unique(['flowVersionId','vertexId','connectorInstanceId'])
 // provides a flowVersionId-prefix btree that serves lookups + the CASCADE delete-check.
-@Unique('UQ_connector_instance_usages_version_vertex', ['flowVersionId', 'vertexId'])
+// One step can use several connections: a RAG step has one for the embedding and one for the store.
+@Unique('UQ_connector_instance_usages_version_vertex_instance', ['flowVersionId', 'vertexId', 'connectorInstanceId'])
 @Entity('connector_instance_usages')
 export class ConnectorInstanceUsage {
   @ApiProperty({

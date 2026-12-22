@@ -64,6 +64,7 @@ describe('loopScopes: where a step runs', () => {
     expect([...p.bodyOf('L')].sort()).toEqual(['F', 'M', 'c', 'l', 'm', 's', 't', 'u']);
     expect([...p.bodyOf('M')].sort()).toEqual(['m', 's', 't', 'u']);
     expect(p.sourcesOf('L')).toEqual(['p']);
+    expect([undefined, 'L', 'M'].map(p.loopsAround)).toEqual([[], ['L'], ['M', 'L']]);
   });
 
   it('never makes two loops wait for each other', () => {

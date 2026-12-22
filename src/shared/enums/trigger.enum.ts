@@ -8,6 +8,14 @@ export enum TriggerKindENUM {
   STREAMING = 'STREAMING',
 }
 
+/** Why the product switched a trigger off. It may switch it on again when the reason is gone, which it must not do when a person switched it off. */
+export enum TriggerDisabledReasonENUM {
+  /** Its step is in neither the published version nor the draft. */
+  VERTEX_REMOVED = 'VERTEX_REMOVED',
+  /** The flow is in the bin. */
+  FLOW_DELETED = 'FLOW_DELETED',
+}
+
 export enum SignatureStrategyENUM {
   /**
    * Bearer-token style: the trigger's stored secret is sent verbatim in the
