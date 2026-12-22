@@ -1,6 +1,6 @@
 // shared-dto/src/components/data-mapper/field-mapping.dto.ts
 
-import { Type } from 'class-transformer';
+import { plainToInstance, Transform } from 'class-transformer';
 import { IsArray, IsObject, IsString, Matches, MaxLength, ValidateNested } from 'class-validator';
 import { TransformStepBuiltinDTO, TransformStepJsDTO, type TransformStepDTO } from './transform-step.dto.js';
 
@@ -40,6 +40,18 @@ export const PATH_REGEX =
 export const PATH_REGEX_MESSAGE =
   "must be a valid JSONPath like '$' or '$.foo.bar[0]'; array indices must be ≤ 6 digits; segments '__proto__', 'constructor', 'prototype' are forbidden";
 
+/**
+ * Gives a step the class of its `kind`, so its decorators run. Anything else is
+ * returned as is, for the validators to reject. Not `@Type` with a discriminator:
+ * class-transformer throws a TypeError there when an element is null.
+ */
+function toTransformStep(step: unknown): unknown {
+  const kind = (step as { kind?: unknown } | null | undefined)?.kind;
+  if (kind === 'builtin') return plainToInstance(TransformStepBuiltinDTO, step);
+  if (kind === 'js') return plainToInstance(TransformStepJsDTO, step);
+  return step;
+}
+
 export class FieldMappingDTO {
   /** Stable client-generated id used by the canvas to anchor the line. */
   @IsString()
@@ -66,15 +78,6 @@ export class FieldMappingDTO {
   @IsArray()
   @IsObject({ each: true }) // ValidateNested skips null elements
   @ValidateNested({ each: true })
-  @Type(() => Object, {
-    discriminator: {
-      property: 'kind',
-      subTypes: [
-        { name: 'builtin', value: TransformStepBuiltinDTO },
-        { name: 'js', value: TransformStepJsDTO },
-      ],
-    },
-    keepDiscriminatorProperty: true,
-  })
+  @Transform(({ value }) => (Array.isArray(value) ? value.map(toTransformStep) : value), { toClassOnly: true })
   transforms!: TransformStepDTO[];
 }
