@@ -1,7 +1,8 @@
+import type { RunQueueName } from '../shared/enums/flowRun.enum.js';
 export type WorkerLivenessStateValue = 'online' | 'idle' | 'wedged';
 export type QueueHealthEventTypeValue = 'snapshot' | 'workerOnline' | 'workerOffline' | 'queueDelta' | 'wedgedDelta';
 export declare class QueueDepthDTO {
-    name: 'runs-default' | 'runs-high' | 'runs-low';
+    name: RunQueueName;
     wait: number;
     active: number;
     delayed: number;

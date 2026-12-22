@@ -18,7 +18,7 @@ export class QueueDepthDTO {
     completedLastHourCappedAt500;
 }
 __decorate([
-    ApiProperty(),
+    ApiProperty({ type: String }),
     __metadata("design:type", String)
 ], QueueDepthDTO.prototype, "name", void 0);
 __decorate([
