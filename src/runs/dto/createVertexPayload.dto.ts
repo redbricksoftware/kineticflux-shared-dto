@@ -1,31 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Matches, MaxLength, Min, ValidateIf } from 'class-validator';
 import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
+import { LOOP_ITERATION_PATH_MAX_LENGTH, LOOP_ITERATION_PATH_PATTERN } from '../loopIterationPath.js';
 
-/**
- * Dot-separated, outer→inner loop iteration indices — e.g. `'2.0.7'` means
- * iteration 7 of the innermost loop, inside iteration 0 of its parent, inside
- * iteration 2 of the outermost. A single `'3'` is a non-nested loop's
- * iteration 3.
- *
- * Shared by `CreateVertexPayloadDTO`, `FlowRunVertexResult.loopIterationPath`
- * and the RunEvent loop fields so all three writers validate identically.
- */
-export const LOOP_ITERATION_PATH_PATTERN = /^\d+(\.\d+)*$/;
-
-/**
- * Hard cap on a serialized `loopIterationPath`, in characters.
- *
- * 256 chars is roughly 85 nesting levels — unreachable in practice (the
- * executor would exhaust itself long before), so this is a bound on malformed
- * or hostile input rather than a limit real flows can hit.
- *
- * Exported because svc must apply the SAME cap to run-events read off the Redis
- * stream, which never pass through `CreateVertexPayloadDTO`'s decorators. It
- * previously hand-mirrored the literal 256, which is exactly the kind of
- * duplicated constant that drifts.
- */
-export const LOOP_ITERATION_PATH_MAX_LENGTH = 256;
+export { LOOP_ITERATION_PATH_MAX_LENGTH, LOOP_ITERATION_PATH_PATTERN };
 
 export class CreateVertexPayloadDTO {
   @ApiProperty({ description: 'Author-assigned vertex ID from flow DAG', example: 'slack-post-1' })
@@ -70,7 +48,7 @@ export class CreateVertexPayloadDTO {
   @IsString()
   @MaxLength(LOOP_ITERATION_PATH_MAX_LENGTH)
   @Matches(LOOP_ITERATION_PATH_PATTERN, {
-    message: 'loopIterationPath must be dot-separated non-negative integers, e.g. "2.0.7"',
+    message: 'loopIterationPath must be dot-separated non-negative integers, e.g. "2.0.7", with an optional loop tag in front',
   })
   loopIterationPath?: string | null;
 

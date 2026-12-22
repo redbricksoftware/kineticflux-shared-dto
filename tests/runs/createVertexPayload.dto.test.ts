@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
 import { CreateVertexPayloadDTO, LOOP_ITERATION_PATH_MAX_LENGTH } from '../../src/runs/dto/createVertexPayload.dto.js';
+import { loopIterationsOf } from '../../src/runs/loopIterationPath.js';
 
 async function violations(payload: unknown) {
   const dto = plainToInstance(CreateVertexPayloadDTO, payload);
@@ -81,11 +82,11 @@ describe('CreateVertexPayloadDTO', () => {
       expect(await violations({ ...valid, loopIterationPath: null })).toEqual([]);
     });
 
-    it.each(['0', '3', '2.0.7', '10.4', '0.0.0.0.12'])('accepts %p', async (path) => {
+    it.each(['0', '3', '2.0.7', '10.4', '0.0.0.0.12', 'L0123456789ab.0', 'Lffffffffffff.2.0.7'])('accepts %p', async (path) => {
       expect(await violations({ ...valid, loopIterationPath: path })).toEqual([]);
     });
 
-    it.each(['', '.', '1.', '.1', '1..2', '1.2.', 'a', '1.a', '-1', '1.-2', '1 .2', ' 1.2', '1.2 '])(
+    it.each(['', '.', '1.', '.1', '1..2', '1.2.', 'a', '1.a', '-1', '1.-2', '1 .2', ' 1.2', '1.2 ', 'L0123456789ab', 'L0123456789ab.', 'L0123456789a.0', 'L0123456789AB.0', '0.L0123456789ab', 'L0123456789ab0'])(
       'rejects %p',
       async (path) => {
         const v = await violations({ ...valid, loopIterationPath: path });
@@ -93,6 +94,11 @@ describe('CreateVertexPayloadDTO', () => {
         expect(v[0]?.property).toBe('loopIterationPath');
       },
     );
+
+    it('gives the indices without the tag of the loop', () => {
+      expect(loopIterationsOf('L0123456789ab.2.0')).toBe('2.0');
+      expect(loopIterationsOf('2.0')).toBe('2.0');
+    });
 
     it('rejects a non-string', async () => {
       const v = await violations({ ...valid, loopIterationPath: 12 });
