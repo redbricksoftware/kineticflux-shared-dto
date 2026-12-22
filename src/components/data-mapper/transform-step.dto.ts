@@ -41,8 +41,9 @@ export class TransformStepJsDTO {
   kind!: 'js';
 
   /** Single-expression JavaScript body. Must `return` a value. Bindings: `value`, `$source`. */
-  @ApiProperty({ description: 'JS expression body. Bindings: value, $source. Capped at 4096 chars.', type: String, maxLength: 4096 })
+  @ApiProperty({ description: 'JS expression body. Bindings: value, $source. Capped at 10000 chars.', type: String, maxLength: 10_000 })
   @IsString()
-  @MaxLength(4096)
+  // Same limit as the runner's JS sandbox (JS_TRANSFORM_SOURCE_MAX).
+  @MaxLength(10_000)
   source!: string;
 }

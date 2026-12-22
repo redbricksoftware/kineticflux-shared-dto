@@ -1,7 +1,8 @@
 // shared-dto/src/components/data-mapper/field-mapping.dto.ts
 
-import { IsArray, IsString, Matches, MaxLength } from 'class-validator';
-import type { TransformStepDTO } from './transform-step.dto.js';
+import { Type } from 'class-transformer';
+import { IsArray, IsObject, IsString, Matches, MaxLength, ValidateNested } from 'class-validator';
+import { TransformStepBuiltinDTO, TransformStepJsDTO, type TransformStepDTO } from './transform-step.dto.js';
 
 /**
  * One drag-line mapping: source path → target path with an optional ordered
@@ -16,9 +17,8 @@ import type { TransformStepDTO } from './transform-step.dto.js';
  * pollute Object.prototype in the runner's shared worker process. The runner
  * also rejects them at parse time (defense in depth).
  *
- * Note: TransformStepDTO is a discriminated union of interfaces, so transforms
- * is validated as a plain array here. Per-step shape is validated by the
- * runner against the op's expected args at save and run time.
+ * Each transform step is validated here by its `kind`. The op-specific contents of
+ * `args` are checked only by the runner, at run time.
  *
  * Spec §7
  *
@@ -64,5 +64,17 @@ export class FieldMappingDTO {
 
   /** Run in declared order. [] = direct copy. */
   @IsArray()
+  @IsObject({ each: true }) // ValidateNested skips null elements
+  @ValidateNested({ each: true })
+  @Type(() => Object, {
+    discriminator: {
+      property: 'kind',
+      subTypes: [
+        { name: 'builtin', value: TransformStepBuiltinDTO },
+        { name: 'js', value: TransformStepJsDTO },
+      ],
+    },
+    keepDiscriminatorProperty: true,
+  })
   transforms!: TransformStepDTO[];
 }
