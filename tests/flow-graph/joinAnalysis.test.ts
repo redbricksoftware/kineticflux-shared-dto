@@ -112,10 +112,12 @@ describe('large graphs', () => {
     Array.from({ length: n }, (_, i) => incoming(i)).flat().map(edge),
   ];
   const ms = ([steps, edges]: [JoinStep[], JoinEdge[]]): number => {
-    analyzeJoins(steps, edges);
-    const start = performance.now();
-    analyzeJoins(steps, edges);
-    return performance.now() - start;
+    // The fastest of a few runs: a busy machine only ever adds time.
+    return Math.min(...Array.from({ length: 5 }, () => {
+      const start = performance.now();
+      analyzeJoins(steps, edges);
+      return performance.now() - start;
+    }));
   };
   // Shapes chosen to make a naive search expensive.
   const SHAPES: Record<string, (i: number) => string[]> = {
