@@ -65,7 +65,7 @@ __decorate([
     __metadata("design:type", String)
 ], TierCreditRateDTO.prototype, "provider", void 0);
 __decorate([
-    ApiProperty({ description: 'Provider model slug this rate is priced against.', example: 'claude-opus-4-8' }),
+    ApiProperty({ description: 'Provider model slug this rate is priced against.', example: 'claude-opus-5-6' }),
     IsString(),
     __metadata("design:type", String)
 ], TierCreditRateDTO.prototype, "modelSlug", void 0);

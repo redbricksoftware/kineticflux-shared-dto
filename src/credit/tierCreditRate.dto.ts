@@ -31,7 +31,7 @@ export class TierCreditRateDTO {
   @IsString()
   provider!: string;
 
-  @ApiProperty({ description: 'Provider model slug this rate is priced against.', example: 'claude-opus-4-8' })
+  @ApiProperty({ description: 'Provider model slug this rate is priced against.', example: 'claude-opus-5-6' })
   @IsString()
   modelSlug!: string;
 

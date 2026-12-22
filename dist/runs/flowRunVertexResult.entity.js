@@ -570,8 +570,8 @@ __decorate([
 ], FlowRunVertexResult.prototype, "usageEventId", void 0);
 __decorate([
     ApiPropertyOptional({
-        description: 'LLM model slug used by this vertex, e.g. "claude-sonnet-4-6"; null for non-LLM vertices.',
-        example: 'claude-sonnet-4-6',
+        description: 'LLM model slug used by this vertex, e.g. "claude-sonnet-5-6"; null for non-LLM vertices.',
+        example: 'claude-sonnet-5-6',
         type: String,
         nullable: true,
     }),

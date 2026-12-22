@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { IsEnum, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
 import { AssistProviderENUM } from '../shared/enums/assistProvider.enum.js';
 
 /** Self-service view of a user's personal Assist config. Never includes the key. */
@@ -39,9 +40,12 @@ export class UpdateAssistUserConfigDTO {
   @ApiPropertyOptional({ description: 'The provider API key (write-only; never returned).', type: String, maxLength: 10000 })
   apiKey?: string;
 
+  // A cleared form field arrives as ''. Store it as null, because readers fall
+  // back with `??`, which an empty string would defeat.
+  @Transform(({ value }) => (typeof value === 'string' && value.trim() === '' ? null : value))
   @IsOptional()
-  @IsString()
+  @IsUrl({ require_protocol: true, protocols: ['http', 'https'], require_tld: false })
   @MaxLength(2048)
-  @ApiPropertyOptional({ description: 'Optional provider base URL override (e.g. self-hosted Ollama).', type: String, maxLength: 2048 })
-  baseUrl?: string;
+  @ApiPropertyOptional({ description: 'Optional provider base URL override (e.g. self-hosted Ollama). Null or empty clears it.', type: String, nullable: true, maxLength: 2048 })
+  baseUrl?: string | null;
 }

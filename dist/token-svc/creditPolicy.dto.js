@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsEnum, IsInt, IsNumberString, IsOptional, Max, Min } from 'class-validator';
+import { IsArray, IsEnum, IsInt, IsNumberString, IsOptional, Max, Min, ValidateIf } from 'class-validator';
 import { BillingModeENUM } from '../shared/enums/billingMode.enum.js';
 import { CreditBillingPeriodENUM } from '../shared/enums/creditBillingPeriod.enum.js';
 /**
@@ -82,6 +82,11 @@ __decorate([
     __metadata("design:type", Object)
 ], CreditPolicyDTO.prototype, "weeklyWarningCredits", void 0);
 /**
+ * Optional, but unlike `@IsOptional()` an explicit null is validated (and so
+ * rejected): these fields are NOT NULL in token-svc, where a null is a 500.
+ */
+const OmittableNotNull = () => ValidateIf((_object, value) => value !== undefined);
+/**
  * PATCH body for `CreditPolicyService.upsert` — a partial merge onto the
  * existing (or default) policy row. Field split (Flux D Task 9, svc proxy
  * RBAC): the billing-terms fields are PLATFORM_ADMIN-only; `thresholdPercents`
@@ -112,19 +117,19 @@ export class UpdateCreditPolicyDTO {
 }
 __decorate([
     ApiPropertyOptional({ enum: BillingModeENUM }),
-    IsOptional(),
+    OmittableNotNull(),
     IsEnum(BillingModeENUM),
     __metadata("design:type", String)
 ], UpdateCreditPolicyDTO.prototype, "billingMode", void 0);
 __decorate([
     ApiPropertyOptional({ enum: CreditBillingPeriodENUM }),
-    IsOptional(),
+    OmittableNotNull(),
     IsEnum(CreditBillingPeriodENUM),
     __metadata("design:type", String)
 ], UpdateCreditPolicyDTO.prototype, "billingPeriod", void 0);
 __decorate([
     ApiPropertyOptional({ type: String }),
-    IsOptional(),
+    OmittableNotNull(),
     IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], UpdateCreditPolicyDTO.prototype, "allotmentCredits", void 0);
@@ -136,7 +141,7 @@ __decorate([
 ], UpdateCreditPolicyDTO.prototype, "overageCapCredits", void 0);
 __decorate([
     ApiPropertyOptional({ type: Number }),
-    IsOptional(),
+    OmittableNotNull(),
     IsInt(),
     Min(0),
     Max(100),
@@ -150,7 +155,7 @@ __decorate([
 ], UpdateCreditPolicyDTO.prototype, "negotiatedOverageRateMicroCents", void 0);
 __decorate([
     ApiPropertyOptional({ type: [Number] }),
-    IsOptional(),
+    OmittableNotNull(),
     IsArray(),
     IsInt({ each: true }),
     Min(1, { each: true }),

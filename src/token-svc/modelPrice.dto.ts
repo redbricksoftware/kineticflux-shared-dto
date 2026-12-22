@@ -1,8 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNumberString, IsOptional, IsString, Length, Matches } from 'class-validator';
+import { IsNumberString, IsOptional } from 'class-validator';
 
 const microOpts = { description: 'Integer micro-cents per token (BIGINT-safe string).', type: String, example: '1500' };
 
+/**
+ * Body of token-svc's set-price endpoint. svc forwards it unchanged and both
+ * services reject unknown fields. There is no currency: the catalog is USD-only.
+ */
 export class SetModelPriceDTO {
   @ApiProperty(microOpts)
   @IsNumberString({ no_symbols: true })
@@ -20,12 +24,15 @@ export class SetModelPriceDTO {
   @IsNumberString({ no_symbols: true })
   cacheReadMicroCentsPerToken!: string;
 
-  @ApiPropertyOptional({ description: 'ISO-4217 currency code; defaults to USD.', example: 'USD', type: String })
-  @IsString()
+  @ApiPropertyOptional({ description: 'Integer micro-cents per second of audio (speech-to-text). token-svc stores 0 when omitted, so send the current rate to keep it.', type: String, example: '0' })
   @IsOptional()
-  @Length(3, 3)
-  @Matches(/^[A-Z]{3}$/)
-  currency?: string;
+  @IsNumberString({ no_symbols: true })
+  audioSecondMicroCents?: string;
+
+  @ApiPropertyOptional({ description: 'Integer micro-cents per character (text-to-speech). token-svc stores 0 when omitted, so send the current rate to keep it.', type: String, example: '0' })
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  charMicroCents?: string;
 }
 
 export class ModelPriceRowDTO {
@@ -47,8 +54,14 @@ export class ModelPriceRowDTO {
   @ApiProperty(microOpts)
   cacheReadMicroCentsPerToken!: string;
 
-  @ApiProperty({ description: 'ISO-4217 currency code.', example: 'USD', type: String })
-  currency!: string;
+  @ApiPropertyOptional({ description: 'Integer micro-cents per second of audio (speech-to-text). 0 for token-priced models.', type: String, example: '0' })
+  audioSecondMicroCents?: string;
+
+  @ApiPropertyOptional({ description: 'Integer micro-cents per character (text-to-speech). 0 for token-priced models.', type: String, example: '0' })
+  charMicroCents?: string;
+
+  @ApiPropertyOptional({ description: 'ISO-4217 currency code (catalog is USD-only; wire omits it; consumers default to USD).', type: String })
+  currency?: string;
 
   @ApiProperty({ description: 'Effective-from datetime.', type: String, format: 'date-time' })
   effectiveFrom!: string;

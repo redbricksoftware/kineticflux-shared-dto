@@ -15,6 +15,11 @@ import { StandardFields } from '../shared/models/standardField.entity.js';
 import { AgentStatusENUM } from '../shared/enums/agent-status.enum.js';
 import { uuidv7 } from '../shared/uuid.js';
 
+/** '203.0.113.5' -> '203.0.113.5/32', '2001:db8::1' -> '2001:db8::1/128'; CIDRs are unchanged. */
+function withHostPrefixes(entries: string[] | null): string[] | null {
+  return entries?.map((entry) => (entry.includes('/') ? entry : `${entry}/${entry.includes(':') ? 128 : 32}`)) ?? null;
+}
+
 @Entity('agents')
 // L17: no standalone @Index on organizationId — the composite
 // (organizationId, status) below serves org-only lookups via its leftmost prefix.
@@ -83,8 +88,10 @@ export class Agent {
   runsMaxConcurrent!: number;
 
   // N1: inet[] (was text[]) — validates each entry as a host/CIDR and enables
-  // network containment ops (<<=) for egress allowlist checks.
-  @Column({ type: 'inet', array: true, nullable: true })
+  // network containment ops (<<=) for egress allowlist checks. Postgres prints a
+  // single-host inet without its netmask, so the transformer restores it: every
+  // entry reads back as the CIDR the DTO accepted.
+  @Column({ type: 'inet', array: true, nullable: true, transformer: { to: (value) => value, from: withHostPrefixes } })
   @ApiPropertyOptional({ type: [String] })
   egressIpAllowlist?: string[] | null;
 

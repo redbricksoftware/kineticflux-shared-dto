@@ -117,7 +117,7 @@ export class FlowRunVertexResultDTO {
   @ApiPropertyOptional({ type: String, format: 'uuid', nullable: true, description: 'token-svc usage_events.id; null when the record has not yet been confirmed by token-svc' })
   usageEventId!: string | null;
 
-  @ApiPropertyOptional({ type: String, nullable: true, description: 'LLM model slug at time of call, e.g. "claude-sonnet-4-5"' })
+  @ApiPropertyOptional({ type: String, nullable: true, description: 'LLM model slug at time of call, e.g. "claude-sonnet-5-6"' })
   modelSlug!: string | null;
 
   @ApiPropertyOptional({ type: String, nullable: true, description: 'LLM provider slug at time of call, e.g. "anthropic"' })

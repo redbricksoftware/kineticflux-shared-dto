@@ -19,7 +19,7 @@ export class BillingExportBreakdownRowDTO {
   @IsString()
   llm!: string;
 
-  @ApiProperty({ description: 'Model slug.', type: String, example: 'claude-sonnet-4-6' })
+  @ApiProperty({ description: 'Model slug.', type: String, example: 'claude-sonnet-5-6' })
   @IsString()
   model!: string;
 

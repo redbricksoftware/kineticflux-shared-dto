@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsEnum, IsInt, IsNumberString, IsOptional, Max, Min } from 'class-validator';
+import { IsArray, IsEnum, IsInt, IsNumberString, IsOptional, Max, Min, ValidateIf } from 'class-validator';
 import { BillingModeENUM } from '../shared/enums/billingMode.enum.js';
 import { CreditBillingPeriodENUM } from '../shared/enums/creditBillingPeriod.enum.js';
 
@@ -28,6 +28,12 @@ export class CreditPolicyDTO {
 }
 
 /**
+ * Optional, but unlike `@IsOptional()` an explicit null is validated (and so
+ * rejected): these fields are NOT NULL in token-svc, where a null is a 500.
+ */
+const OmittableNotNull = () => ValidateIf((_object: object, value: unknown) => value !== undefined);
+
+/**
  * PATCH body for `CreditPolicyService.upsert` — a partial merge onto the
  * existing (or default) policy row. Field split (Flux D Task 9, svc proxy
  * RBAC): the billing-terms fields are PLATFORM_ADMIN-only; `thresholdPercents`
@@ -37,14 +43,14 @@ export class CreditPolicyDTO {
  */
 export class UpdateCreditPolicyDTO {
   // PLATFORM_ADMIN-only fields (enforced by the svc proxy layer — Task 9):
-  @ApiPropertyOptional({ enum: BillingModeENUM }) @IsOptional() @IsEnum(BillingModeENUM) billingMode?: BillingModeENUM;
-  @ApiPropertyOptional({ enum: CreditBillingPeriodENUM }) @IsOptional() @IsEnum(CreditBillingPeriodENUM) billingPeriod?: CreditBillingPeriodENUM;
-  @ApiPropertyOptional({ type: String }) @IsOptional() @IsNumberString({ no_symbols: true }) allotmentCredits?: string;
+  @ApiPropertyOptional({ enum: BillingModeENUM }) @OmittableNotNull() @IsEnum(BillingModeENUM) billingMode?: BillingModeENUM;
+  @ApiPropertyOptional({ enum: CreditBillingPeriodENUM }) @OmittableNotNull() @IsEnum(CreditBillingPeriodENUM) billingPeriod?: CreditBillingPeriodENUM;
+  @ApiPropertyOptional({ type: String }) @OmittableNotNull() @IsNumberString({ no_symbols: true }) allotmentCredits?: string;
   @ApiPropertyOptional({ type: String, nullable: true }) @IsOptional() @IsNumberString({ no_symbols: true }) overageCapCredits?: string | null;
-  @ApiPropertyOptional({ type: Number }) @IsOptional() @IsInt() @Min(0) @Max(100) rolloverPercent?: number;
+  @ApiPropertyOptional({ type: Number }) @OmittableNotNull() @IsInt() @Min(0) @Max(100) rolloverPercent?: number;
   @ApiPropertyOptional({ type: String, nullable: true }) @IsOptional() @IsNumberString({ no_symbols: true }) negotiatedOverageRateMicroCents?: string | null;
   // ORG_BUDGET_MANAGE fields:
-  @ApiPropertyOptional({ type: [Number] }) @IsOptional() @IsArray() @IsInt({ each: true }) @Min(1, { each: true }) @Max(99, { each: true }) thresholdPercents?: number[];
+  @ApiPropertyOptional({ type: [Number] }) @OmittableNotNull() @IsArray() @IsInt({ each: true }) @Min(1, { each: true }) @Max(99, { each: true }) thresholdPercents?: number[];
   // FLUX-UX-1 C1 velocity caps. Deliberately NOT billing terms: they are the
   // org-facing replacement for the retiring cents cutoffs, so the svc proxy's
   // PLATFORM_ONLY_CREDIT_POLICY_FIELDS split must keep them on the

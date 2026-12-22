@@ -101,33 +101,208 @@ const MAX_SCAN_DEPTH = 64;
  * `secretKey`, and `Authorization` are all still sensitive.
  */
 const STRUCTURAL_KEY_NAMES = /^keys?$/i;
-/** Key segments that name a credential. Mirrors svc's secret-pattern-detector. */
-const SENSITIVE_KEY_SEGMENTS = new Set(['token', 'secret', 'password', 'authorization', 'bearer', 'credential', 'credentials', 'key']);
-/** Sensitive terms spelled with no internal boundary (`apikey`, `accesstoken`, …). */
-const SENSITIVE_KEY_COMPOUNDS = new Set(['apikey', 'accesstoken', 'apitoken', 'apisecret', 'authtoken', 'clientsecret', 'refreshtoken', 'idtoken']);
+/** Name segments that name a credential, singular or plural. `key`, `token` and `cookie` have their own rules. */
+const SENSITIVE_KEY_SEGMENTS = new Set(['secret', 'password', 'passwd', 'pwd', 'passphrase', 'authorization', 'bearer', 'credential']);
+/**
+ * Sensitive terms spelled with no internal boundary (`apikey`, `accesstoken`, …),
+ * singular or plural. Also matched against two adjacent segments, so that `apiKeys`
+ * is sensitive although a bare plural `keys` segment (`groupKeys`) is not.
+ */
+const SENSITIVE_KEY_COMPOUNDS = new Set(['apikey', 'accesskey', 'secretkey', 'privatekey', 'accesstoken', 'apitoken', 'apisecret', 'authtoken', 'clientsecret', 'refreshtoken', 'idtoken']);
+// The lists below name ordinary configuration, mostly as spelled in the runner's
+// component manifests. A `…Key` or `…Token` that is on none of them is treated as
+// a credential: a match loses the author one field, a miss leaks a secret.
+/** `issueKey`, `sort_key`, `Idempotency-Key`: the key of a thing, not one that opens it. */
+const IDENTIFIER_KEY_QUALIFIERS = new Set(('idempotency dedup dedupe deduplication issue ticket epic sprint board space folder object bucket file item record row field column property attribute ' +
+    'entity resource document event message definition flag feature contact subscriber external parent child left right join lookup group sort order ordering ' +
+    'partition range primary foreign unique composite natural business evaluated cache tier translation').split(' '));
+/** Identifiers in some vendors and credentials in others (PagerDuty's `routing_key`): the value decides, in {@link isMadeOfWords}. */
+const AMBIGUOUS_KEY_QUALIFIERS = new Set(['routing', 'project', 'environment']);
+const WORD_SEPARATORS = /[\s._/:*#-]+/;
+/** `eu`, `PROJ`, `preProduction`, `region2`, `2024`. */
+const WORD = /^(?:[a-z]{1,16}|[A-Z]{1,10}|[A-Z]?[a-z]{2,16}(?:[A-Z][a-z]{2,16}){0,3})?\d{0,4}$/;
+/** `nextPageToken`: a paging cursor. */
+const CURSOR_TOKEN_QUALIFIERS = new Set(['page', 'next', 'continuation', 'sync']);
+/** `maxTokens`, `cacheReadTokens`: an amount of text. */
+const TOTAL_TOKEN_QUALIFIERS = new Set(['max', 'min', 'num', 'total']);
+const COUNTED_TOKENS_QUALIFIERS = new Set(['input', 'output', 'prompt', 'completion', 'reasoning', 'cached', 'read', 'creation', 'embed', 'embedding', 'estimated', 'used', 'stop']);
+/** Last segments that make the name describe a credential's settings instead of holding it. */
+const DESCRIPTIVE_SUFFIXES = new Set(['type', 'cap', 'limit', 'budget', 'count', 'usage', 'used', 'length', 'ttl', 'expiry', 'policy', 'strategy', 'field', 'column', 'format', 'path', 'fingerprint', 'expression', 'phrases']);
+const URL_SUFFIXES = new Set(['url', 'uri', 'endpoint']);
+// The scan runs synchronously over text the author of a flow controls, up to the
+// size limit of a flow. Every pattern and loop below must take linear time, and
+// what a name says is worked out once per name, not once per value.
+const singular = (term) => term.replace(/s$/, '');
+function keySegments(key) {
+    return key
+        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+        .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+        .replace(/([a-zA-Z])(\d)/g, '$1_$2')
+        .replace(/(\d)([a-zA-Z])/g, '$1_$2')
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean);
+}
+function segmentKind(segments, i, countsTokens) {
+    const seg = segments[i];
+    const prev = segments[i - 1] ?? '';
+    if (SENSITIVE_KEY_SEGMENTS.has(singular(seg)) || SENSITIVE_KEY_COMPOUNDS.has(singular(seg)) || SENSITIVE_KEY_COMPOUNDS.has(singular(prev + seg)))
+        return 'credential';
+    if (seg === 'key') {
+        if (IDENTIFIER_KEY_QUALIFIERS.has(prev))
+            return 'ordinary';
+        return AMBIGUOUS_KEY_QUALIFIERS.has(prev) ? 'ambiguousKey' : 'credential';
+    }
+    if (singular(seg) === 'token') {
+        if (CURSOR_TOKEN_QUALIFIERS.has(prev) || countsTokens)
+            return 'ordinary';
+        if (seg === 'token')
+            return 'credential';
+        return COUNTED_TOKENS_QUALIFIERS.has(prev) ? 'ordinary' : 'bareTokens';
+    }
+    return singular(seg) === 'cookie' ? 'cookie' : 'ordinary';
+}
+function nameKind(name) {
+    if (STRUCTURAL_KEY_NAMES.test(name))
+        return 'ordinary';
+    const segments = keySegments(name);
+    const last = segments.at(-1) ?? '';
+    const countsTokens = segments.some((s) => TOTAL_TOKEN_QUALIFIERS.has(s));
+    const kinds = segments.map((_, i) => segmentKind(segments, i, countsTokens));
+    const strongest = ['credential', 'cookie', 'bareTokens', 'ambiguousKey'].find((k) => kinds.includes(k)) ?? 'ordinary';
+    if (strongest === 'ordinary' || DESCRIPTIVE_SUFFIXES.has(last) || DESCRIPTIVE_SUFFIXES.has(singular(last)))
+        return 'ordinary';
+    return URL_SUFFIXES.has(last) ? 'credentialUrl' : strongest;
+}
 /**
  * True when a NESTED property key names a credential. Splits on camelCase,
  * underscore/hyphen, and letter↔digit boundaries, then compares each segment
  * exactly — so `monkey`, `keywords`, and `apikeyboard` never match.
  */
 export function isSensitiveNestedKey(key) {
-    if (STRUCTURAL_KEY_NAMES.test(key))
+    return nameKind(key) === 'credential';
+}
+const VARIABLE = /\{\{([^{}]+)\}\}/g;
+/**
+ * The expressions in `text` when it is nothing but `{{variables}}`, optionally after
+ * an auth scheme (`Bearer {{secrets.api}}`). Null when there is any literal text,
+ * which includes a quoted one inside the braces, as in `{{x | default('abc')}}`.
+ */
+function variablesOnly(text) {
+    const expressions = [...text.matchAll(VARIABLE)].map((m) => m[1].trim());
+    if (expressions.length === 0 || expressions.some((e) => e === '' || /['"`]/.test(e.replace(/''|""/g, ''))))
+        return null;
+    return /^(?:basic|bearer|token)?[\s:]*$/i.test(text.replace(VARIABLE, '').trim()) ? expressions : null;
+}
+/**
+ * False when `text` may be a generated key. Such a key can be short, have no digit
+ * or contain punctuation (Flagsmith's `ser.…`), so what is recognised is ordinary
+ * text: words, with a short number at most (`orders.*.eu1`, `my-project-2`), and
+ * variables without a quoted literal.
+ */
+function isMadeOfWords(text) {
+    return text
+        .replace(/\{\{[^{}'"`]+\}\}/g, '')
+        .split(WORD_SEPARATORS)
+        .every((word) => WORD.test(word));
+}
+/** A count (`4096`), or a label that says so (`Tokens used`). */
+function isTokenCountOrLabel(text) {
+    return /^\d+$/.test(text) || (/^[a-z]+(?: [a-z]+)+$/i.test(text) && /\btokens?\b/i.test(text));
+}
+/** Cookies that hold a preference, and values that carry no information. */
+const PREFERENCE_COOKIES = new Set(['consent', 'cookieconsent', 'gdpr', 'theme', 'lang', 'language', 'locale', 'currency', 'timezone', 'tz', 'country', 'region']);
+const PREFERENCE_VALUE = /^[\w /.:+-]{1,32}$/;
+const TRIVIAL_COOKIE_VALUE = /^(?:|yes|no|true|false|on|off|[01]|accepted|declined)$/i;
+const COOKIE_ATTRIBUTES = new Set(['name', 'path', 'domain', 'expires', 'maxage', 'samesite', 'secure', 'httponly', 'priority']);
+/** Whether one of `values`, stored in the cookie `name`, may identify someone. */
+function isCredentialCookie(name, values) {
+    const normalized = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (COOKIE_ATTRIBUTES.has(normalized))
         return false;
-    const segments = key
-        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
-        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
-        .replace(/([a-zA-Z])(\d)/g, '$1_$2')
-        .replace(/(\d)([a-zA-Z])/g, '$1_$2')
-        .toLowerCase()
-        .split(/[^a-z0-9]+/)
-        .filter(Boolean);
-    return segments.some((seg) => SENSITIVE_KEY_SEGMENTS.has(seg) || SENSITIVE_KEY_COMPOUNDS.has(seg));
+    const isPreference = PREFERENCE_COOKIES.has(normalized);
+    return values.some((value) => typeof value === 'string' && !TRIVIAL_COOKIE_VALUE.test(value) && !variablesOnly(value) && !(isPreference && PREFERENCE_VALUE.test(value)));
+}
+/** A `Cookie` or `Set-Cookie` header value. Text without a `name=` is a value of unknown origin. */
+function isCredentialCookieHeader(text) {
+    return text.split(';').some((part) => {
+        const [name, ...value] = part.trim().split('=');
+        return value.length > 0 ? isCredentialCookie(name, [value.join('=')]) : isCredentialCookie('', [name]) && !COOKIE_ATTRIBUTES.has(name.toLowerCase());
+    });
+}
+/** True when `text`, stored under a name of this kind, is a credential as far as the name can tell. */
+function isCredentialText(kind, text) {
+    if (kind === 'ordinary' || text.length === 0 || variablesOnly(text))
+        return false;
+    switch (kind) {
+        case 'ambiguousKey':
+            return !isMadeOfWords(text);
+        case 'bareTokens':
+            return !isTokenCountOrLabel(text.trim());
+        case 'credentialUrl':
+            // User info or a query string can carry a credential; the rest is an address.
+            return /[@?]/.test(text);
+        case 'cookie':
+            return isCredentialCookieHeader(text);
+        case 'credential':
+            return true;
+    }
+}
+/** Applies {@link isCredentialText} to a string or an array (of arrays) of them. Past the depth cap it fails closed, like the scan. */
+function holdsCredentialText(kind, value, depth = 0) {
+    if (typeof value === 'string')
+        return isCredentialText(kind, value);
+    if (!Array.isArray(value))
+        return false;
+    return depth > MAX_SCAN_DEPTH || value.some((v) => holdsCredentialText(kind, v, depth + 1));
+}
+/** Properties that hold the name, and the value, of a `{name, value}` row. */
+const ROW_LABEL_KEYS = /^(key|name|header|header[-_]?name)$/i;
+const ROW_VALUE_KEYS = /^values?$/i;
+function isCredentialRow(entries) {
+    const kinds = new Set(entries.flatMap(([k, v]) => (ROW_LABEL_KEYS.test(k) && typeof v === 'string' ? [nameKind(v)] : [])));
+    return entries.some(([k, v]) => ROW_VALUE_KEYS.test(k) && [...kinds].some((kind) => holdsCredentialText(kind, v)));
+}
+/**
+ * A `[name, value]` pair. Only meaningful for an element of another array, as in
+ * `Object.entries` output: on its own, `['password', 'email']` is a list of names.
+ */
+function isCredentialPair(value) {
+    return Array.isArray(value) && value.length === 2 && typeof value[0] === 'string' && holdsCredentialText(nameKind(value[0]), value[1]);
+}
+const JSON_SCHEMA_TYPES = new Set(['string', 'number', 'integer', 'boolean', 'object', 'array', 'null']);
+/**
+ * True when `key` names cookies and `value` is an object, or a list of them, with a
+ * cookie in it that may identify someone. Cookie names (`sid`) say nothing about
+ * the secret they hold, so every cookie counts except known preferences. A JSON
+ * schema node that describes cookies is not a container.
+ */
+function isCookieContainer(key, value) {
+    if (singular(keySegments(key).at(-1) ?? '') !== 'cookie')
+        return false;
+    return (Array.isArray(value) ? value : [value]).some((item) => {
+        if (item === null || typeof item !== 'object' || Array.isArray(item))
+            return false;
+        const cookies = item;
+        if (typeof cookies.type === 'string' && JSON_SCHEMA_TYPES.has(cookies.type))
+            return false;
+        if (typeof cookies.name === 'string' && typeof cookies.value === 'string')
+            return isCredentialCookie(cookies.name, [cookies.value]);
+        return Object.entries(cookies).some(([name, v]) => isCredentialCookie(name, Array.isArray(v) ? v : [v]));
+    });
 }
 /**
  * True when `value` — an object or array field value — contains a credential
  * anywhere inside it. A nested leaf is a credential when its KEY names one and
- * it holds a non-empty string, or when its string VALUE matches
- * `looksLikeSecretLeaf`.
+ * it holds literal text (directly or in an array), or when its string VALUE
+ * matches `looksLikeSecretLeaf`. In a `{key, value}`, `{name, value}` or
+ * `{header, value}` row, and in a list of `[name, value]` pairs, the text of the
+ * first is the name of the second. In a cookies object every cookie counts, except
+ * known preferences.
+ *
+ * Numbers and booleans under a sensitive key are deliberately NOT credentials:
+ * they are limits and flags (`tokenLimit: 4096`) far more often. Neither is text
+ * that is only a `{{variable}}`: it names a value and does not contain it.
  *
  * The top-level manifest field name is deliberately NOT fed to the key gate:
  * `tokenLimit`, `secretName`, and friends are ordinary config, and the manifest
@@ -139,8 +314,12 @@ export function isSensitiveNestedKey(key) {
 export function containsNestedSecret(value, looksLikeSecretLeaf, seen = new WeakSet(), depth = 0) {
     if (depth > MAX_SCAN_DEPTH)
         return true;
-    if (typeof value === 'string')
-        return looksLikeSecretLeaf(value);
+    if (typeof value === 'string') {
+        // `Bearer {{secrets.api}}` and a dotted path look like a bearer token and a JWT.
+        // A credential pasted between the braces is still one, and has no path steps.
+        const variables = variablesOnly(value);
+        return variables ? variables.some((v) => (v.includes('.') ? v.startsWith('eyJ') : looksLikeSecretLeaf(v))) : looksLikeSecretLeaf(value);
+    }
     if (value === null || typeof value !== 'object')
         return false;
     // A true back-edge is not itself a credential; break the cycle.
@@ -148,9 +327,14 @@ export function containsNestedSecret(value, looksLikeSecretLeaf, seen = new Weak
         return false;
     seen.add(value);
     if (Array.isArray(value))
-        return value.some((v) => containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1));
-    for (const [k, v] of Object.entries(value)) {
-        if (typeof v === 'string' && v.length > 0 && isSensitiveNestedKey(k))
+        return value.some((v) => isCredentialPair(v) || containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1));
+    const entries = Object.entries(value);
+    if (isCredentialRow(entries))
+        return true;
+    for (const [k, v] of entries) {
+        if (holdsCredentialText(nameKind(k), v))
+            return true;
+        if (isCookieContainer(k, v))
             return true;
         if (containsNestedSecret(v, looksLikeSecretLeaf, seen, depth + 1))
             return true;

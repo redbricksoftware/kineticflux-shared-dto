@@ -30,6 +30,12 @@ export class PublicModelPriceDTO {
   @ApiProperty({ description: 'Integer micro-cents per token.', example: '0', type: String })
   cacheReadMicroCentsPerToken!: string;
 
+  @ApiPropertyOptional({ description: 'Integer micro-cents per second of audio (speech-to-text). 0 for token-priced models.', type: String, example: '0' })
+  audioSecondMicroCents?: string;
+
+  @ApiPropertyOptional({ description: 'Integer micro-cents per character (text-to-speech). 0 for token-priced models.', type: String, example: '0' })
+  charMicroCents?: string;
+
   @ApiPropertyOptional({ description: 'ISO-4217 currency code (catalog is USD-only; wire omits it; consumers default to USD).', type: String })
   currency?: string;
 
@@ -47,10 +53,10 @@ export class PublicModelDTO {
   @ApiProperty({ description: 'Owning LLM id (UUID).', type: String })
   llmId!: string;
 
-  @ApiProperty({ description: 'Model slug.', example: 'claude-sonnet-4-6', type: String })
+  @ApiProperty({ description: 'Model slug.', example: 'claude-sonnet-5-6', type: String })
   slug!: string;
 
-  @ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 4.6', type: String })
+  @ApiProperty({ description: 'Display name.', example: 'Claude Sonnet 5.6', type: String })
   displayName!: string;
 
   @ApiProperty({ description: 'Whether the model is currently active.', type: Boolean })

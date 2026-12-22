@@ -1,4 +1,4 @@
-import type { TransformStepDTO } from './transform-step.dto.js';
+import { type TransformStepDTO } from './transform-step.dto.js';
 /**
  * One drag-line mapping: source path → target path with an optional ordered
  * chain of transforms. Phase 1 only uses scope === '$' (root). Phase 2's
@@ -12,9 +12,8 @@ import type { TransformStepDTO } from './transform-step.dto.js';
  * pollute Object.prototype in the runner's shared worker process. The runner
  * also rejects them at parse time (defense in depth).
  *
- * Note: TransformStepDTO is a discriminated union of interfaces, so transforms
- * is validated as a plain array here. Per-step shape is validated by the
- * runner against the op's expected args at save and run time.
+ * Each transform step is validated here by its `kind`. The op-specific contents of
+ * `args` are checked only by the runner, at run time.
  *
  * Spec §7
  *

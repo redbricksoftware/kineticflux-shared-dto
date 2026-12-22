@@ -12,5 +12,5 @@ export declare class UpdateAssistUserConfigDTO {
     provider?: AssistProviderENUM;
     modelId?: string;
     apiKey?: string;
-    baseUrl?: string;
+    baseUrl?: string | null;
 }

@@ -36,7 +36,7 @@ export interface LlmUsageWireDTO {
   cacheReadTokens?: number;
   /** Provider slug, e.g. 'anthropic' — pass-through to token-svc `llm` field. */
   provider: string;
-  /** Model slug, e.g. 'claude-sonnet-4-6' — pass-through to token-svc `model` field. */
+  /** Model slug, e.g. 'claude-sonnet-5-6' — pass-through to token-svc `model` field. */
   model: string;
   /**
    * Audio duration in seconds — populated by speech-to-text records. STT bills

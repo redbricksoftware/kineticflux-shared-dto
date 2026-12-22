@@ -15,12 +15,11 @@ describe('UpdateModelDTO (N18)', () => {
     expect(validateSync(dto)).toHaveLength(0);
   });
 
-  it('llmId is not a validated field (identity excluded from validators)', () => {
-    // OmitType drops validators for llmId — a non-UUID llmId should not produce a UUID error.
-    const dto = plainToInstance(UpdateModelDTO, { llmId: 'not-a-uuid', displayName: 'x' });
-    const errors = validateSync(dto, { whitelist: true });
-    const llmIdErrors = errors.filter((e) => e.property === 'llmId');
-    expect(llmIdErrors).toHaveLength(0);
+  it('patches displayName only: identity and capability fields are not part of it', () => {
+    for (const field of [{ llmSlug: 'anthropic' }, { slug: 'x' }, { supportsVision: true }]) {
+      const errors = validateSync(plainToInstance(UpdateModelDTO, field), { whitelist: true, forbidNonWhitelisted: true });
+      expect(errors.map((e) => e.property)).toEqual(Object.keys(field));
+    }
   });
 
   it('slug is not a validated field (identity excluded from validators)', () => {

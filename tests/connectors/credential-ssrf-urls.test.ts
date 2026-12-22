@@ -88,15 +88,15 @@ describe('DatabricksPatCredentialsDTO.host — SSRF guard', () => {
   it('rejects a private-IP host', async () => {
     const inst = plainToInstance(DatabricksPatCredentialsDTO, {
       ...base,
-      host: 'https://192.168.1.5/',
+      host: '192.168.1.5',
     });
     expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });
 
-  it('rejects IMDS URL', async () => {
+  it('rejects the IMDS address', async () => {
     const inst = plainToInstance(DatabricksPatCredentialsDTO, {
       ...base,
-      host: 'https://169.254.169.254/',
+      host: '169.254.169.254',
     });
     expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });
@@ -104,24 +104,42 @@ describe('DatabricksPatCredentialsDTO.host — SSRF guard', () => {
   it('rejects loopback URL', async () => {
     const inst = plainToInstance(DatabricksPatCredentialsDTO, {
       ...base,
-      host: 'https://127.0.0.1/',
+      host: '127.0.0.1',
     });
     expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });
 
-  it('accepts a valid Databricks workspace URL', async () => {
-    const inst = plainToInstance(DatabricksPatCredentialsDTO, {
-      ...base,
-      host: 'https://adb-1234567890123456.7.azuredatabricks.net',
-    });
-    expect(await fieldErrors(inst)).toBe(0);
+  // shared-dto-004-01: the form, svc's SSRF guard and the runner all take a BARE
+  // hostname and add the scheme themselves.
+  it.each(['adb-1234567890123456.7.azuredatabricks.net', 'dbc-a1b2345c-d6e7.cloud.databricks.com', 'acme.gcp.databricks.com', 'ADB-1.7.AzureDatabricks.net'])('accepts the bare workspace hostname %s', async (host) => {
+    expect(await fieldErrors(plainToInstance(DatabricksPatCredentialsDTO, { ...base, host }))).toBe(0);
   });
 
-  it('rejects a host exceeding 512 chars', async () => {
+  it.each([
+    'https://adb-1234567890123456.7.azuredatabricks.net',
+    'adb-1.7.azuredatabricks.net/',
+    'adb-1.7.azuredatabricks.net:443',
+    'user@adb-1.7.azuredatabricks.net',
+    'adb-1.7.azuredatabricks.net?x=1',
+    ' adb-1.7.azuredatabricks.net',
+    'adb-1.7.azuredatabricks.net\n',
+    'localhost',
+    'foo.localhost',
+    'intranet',
+    '2130706433',
+    '0x7f.0.0.1',
+    '[::1]',
+    '::1',
+    '',
+  ])('rejects %j, which no consumer can turn into a public host', async (host) => {
+    expect(await fieldErrors(plainToInstance(DatabricksPatCredentialsDTO, { ...base, host }))).toBeGreaterThan(0);
+  });
+
+  it('rejects a host exceeding the DNS length limits', async () => {
     const longLabel = 'a'.repeat(510);
     const inst = plainToInstance(DatabricksPatCredentialsDTO, {
       ...base,
-      host: `https://${longLabel}.azuredatabricks.net`,
+      host: `${longLabel}.azuredatabricks.net`,
     });
     expect(await fieldErrors(inst)).toBeGreaterThan(0);
   });

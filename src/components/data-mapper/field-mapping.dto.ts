@@ -1,7 +1,8 @@
 // shared-dto/src/components/data-mapper/field-mapping.dto.ts
 
-import { IsArray, IsString, Matches, MaxLength } from 'class-validator';
-import type { TransformStepDTO } from './transform-step.dto.js';
+import { plainToInstance, Transform } from 'class-transformer';
+import { IsArray, IsObject, IsString, Matches, MaxLength, ValidateNested } from 'class-validator';
+import { TransformStepBuiltinDTO, TransformStepJsDTO, type TransformStepDTO } from './transform-step.dto.js';
 
 /**
  * One drag-line mapping: source path → target path with an optional ordered
@@ -16,9 +17,8 @@ import type { TransformStepDTO } from './transform-step.dto.js';
  * pollute Object.prototype in the runner's shared worker process. The runner
  * also rejects them at parse time (defense in depth).
  *
- * Note: TransformStepDTO is a discriminated union of interfaces, so transforms
- * is validated as a plain array here. Per-step shape is validated by the
- * runner against the op's expected args at save and run time.
+ * Each transform step is validated here by its `kind`. The op-specific contents of
+ * `args` are checked only by the runner, at run time.
  *
  * Spec §7
  *
@@ -39,6 +39,18 @@ export const PATH_REGEX =
   /^\$(\.(?!__proto__\b|constructor\b|prototype\b)[A-Za-z_$][A-Za-z0-9_$]*|\[\d{1,6}\])*$/;
 export const PATH_REGEX_MESSAGE =
   "must be a valid JSONPath like '$' or '$.foo.bar[0]'; array indices must be ≤ 6 digits; segments '__proto__', 'constructor', 'prototype' are forbidden";
+
+/**
+ * Gives a step the class of its `kind`, so its decorators run. Anything else is
+ * returned as is, for the validators to reject. Not `@Type` with a discriminator:
+ * class-transformer throws a TypeError there when an element is null.
+ */
+function toTransformStep(step: unknown): unknown {
+  const kind = (step as { kind?: unknown } | null | undefined)?.kind;
+  if (kind === 'builtin') return plainToInstance(TransformStepBuiltinDTO, step);
+  if (kind === 'js') return plainToInstance(TransformStepJsDTO, step);
+  return step;
+}
 
 export class FieldMappingDTO {
   /** Stable client-generated id used by the canvas to anchor the line. */
@@ -64,5 +76,8 @@ export class FieldMappingDTO {
 
   /** Run in declared order. [] = direct copy. */
   @IsArray()
+  @IsObject({ each: true }) // ValidateNested skips null elements
+  @ValidateNested({ each: true })
+  @Transform(({ value }) => (Array.isArray(value) ? value.map(toTransformStep) : value), { toClassOnly: true })
   transforms!: TransformStepDTO[];
 }

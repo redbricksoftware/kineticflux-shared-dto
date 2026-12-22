@@ -84,7 +84,7 @@ export class AssistMessageDTO {
 
   @ApiPropertyOptional({
     description: 'Provider model id used for this turn.',
-    example: 'claude-opus-4-7',
+    example: 'claude-opus-5-6',
     type: String,
     nullable: true,
   })

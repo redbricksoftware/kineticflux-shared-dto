@@ -56,6 +56,7 @@ export * from './marketo-oauth2-credentials.dto.js';
 export * from './ringcentral-oauth2-credentials.dto.js';
 export * from './pinterest-oauth2-credentials.dto.js';
 export * from './sfmc-oauth2-credentials.dto.js';
+export * from './sfmcSubdomain.js';
 export * from './paylocity-oauth2-credentials.dto.js';
 export * from './cvent-oauth2-credentials.dto.js';
 export * from './coupa-oauth2-credentials.dto.js';

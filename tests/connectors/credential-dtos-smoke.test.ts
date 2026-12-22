@@ -443,7 +443,7 @@ const CASES: readonly CredentialCase[] = [
     label: 'DatabricksPatCredentialsDTO',
     cls: DatabricksPatCredentialsDTO,
     valid: {
-      host: 'https://adb-1234567890123456.7.azuredatabricks.net',
+      host: 'adb-1234567890123456.7.azuredatabricks.net',
       token: 'dapi' + 'a1b2c3d4e5f6'.repeat(3),
       httpPath: '/sql/1.0/warehouses/abc123def456',
     },

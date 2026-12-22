@@ -23,7 +23,7 @@ export class CreditRateCardItemDTO {
   @IsString()
   provider!: string;
 
-  @ApiProperty({ description: 'Provider model slug this rate card row is priced against.', example: 'claude-opus-4-8' })
+  @ApiProperty({ description: 'Provider model slug this rate card row is priced against.', example: 'claude-opus-5-6' })
   @IsString()
   modelSlug!: string;
 

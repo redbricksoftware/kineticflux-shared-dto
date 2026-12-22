@@ -8,7 +8,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { IsEnum, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
 import { AssistProviderENUM } from '../shared/enums/assistProvider.enum.js';
 /** Self-service view of a user's personal Assist config. Never includes the key. */
 export class AssistUserConfigViewDTO {
@@ -43,6 +44,8 @@ export class UpdateAssistUserConfigDTO {
     provider;
     modelId;
     apiKey;
+    // A cleared form field arrives as ''. Store it as null, because readers fall
+    // back with `??`, which an empty string would defeat.
     baseUrl;
 }
 __decorate([
@@ -66,9 +69,10 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateAssistUserConfigDTO.prototype, "apiKey", void 0);
 __decorate([
+    Transform(({ value }) => (typeof value === 'string' && value.trim() === '' ? null : value)),
     IsOptional(),
-    IsString(),
+    IsUrl({ require_protocol: true, protocols: ['http', 'https'], require_tld: false }),
     MaxLength(2048),
-    ApiPropertyOptional({ description: 'Optional provider base URL override (e.g. self-hosted Ollama).', type: String, maxLength: 2048 }),
-    __metadata("design:type", String)
+    ApiPropertyOptional({ description: 'Optional provider base URL override (e.g. self-hosted Ollama). Null or empty clears it.', type: String, nullable: true, maxLength: 2048 }),
+    __metadata("design:type", Object)
 ], UpdateAssistUserConfigDTO.prototype, "baseUrl", void 0);

@@ -1,5 +1,32 @@
 import { registerDecorator } from 'class-validator';
 import { isLiteralHostBlocked } from '../network/hostnameGuard.js';
+/** The check behind `@IsPublicUrl`, for validators that inspect nested values themselves. */
+export function isPublicUrlLiteral(v, protocols = ['https']) {
+    if (typeof v !== 'string' || v.length === 0)
+        return false;
+    let u;
+    try {
+        u = new URL(v);
+    }
+    catch {
+        return false;
+    }
+    // Scheme must be in the allowed list (URL.protocol includes the colon).
+    if (!protocols.some((p) => `${p}:` === u.protocol))
+        return false;
+    // No embedded credentials.
+    if (u.username || u.password)
+        return false;
+    // Reject the loopback hostname ('localhost' et al.) and any literal
+    // IP in the blocklist — including numeric-encoded forms (decimal/
+    // hex/octal/dotted-mixed) that `new URL()` does not canonicalize.
+    // Strip IPv6 brackets that URL leaves on .hostname for [::1].
+    let hostname = u.hostname.toLowerCase();
+    if (hostname.startsWith('[') && hostname.endsWith(']')) {
+        hostname = hostname.slice(1, -1);
+    }
+    return !isLiteralHostBlocked(hostname);
+}
 /**
  * DTO-layer defense: rejects non-http(s) schemes, embedded credentials, the
  * 'localhost' hostname family, and literal private/loopback IP hosts
@@ -27,33 +54,7 @@ export function IsPublicUrl(opts) {
         options: validationOpts,
         validator: {
             validate(v) {
-                if (typeof v !== 'string' || v.length === 0)
-                    return false;
-                let u;
-                try {
-                    u = new URL(v);
-                }
-                catch {
-                    return false;
-                }
-                // Scheme must be in the allowed list (URL.protocol includes the colon).
-                const allowedWithColon = protocols.map((p) => `${p}:`);
-                if (!allowedWithColon.includes(u.protocol))
-                    return false;
-                // No embedded credentials.
-                if (u.username || u.password)
-                    return false;
-                // Reject the loopback hostname ('localhost' et al.) and any literal
-                // IP in the blocklist — including numeric-encoded forms (decimal/
-                // hex/octal/dotted-mixed) that `new URL()` does not canonicalize.
-                // Strip IPv6 brackets that URL leaves on .hostname for [::1].
-                let hostname = u.hostname.toLowerCase();
-                if (hostname.startsWith('[') && hostname.endsWith(']')) {
-                    hostname = hostname.slice(1, -1);
-                }
-                if (isLiteralHostBlocked(hostname))
-                    return false;
-                return true;
+                return isPublicUrlLiteral(v, protocols);
             },
             defaultMessage() {
                 return `${propertyName}: must be a public ${protocols.join('/')} URL without embedded credentials or private IP addresses`;

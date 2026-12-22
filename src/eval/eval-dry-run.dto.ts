@@ -7,7 +7,7 @@ export class EvalDryRunRequestDTO {
   @IsEnum(EvalProviderENUM)
   provider!: EvalProviderENUM;
 
-  @ApiProperty({ minLength: 1, maxLength: 200, description: 'Provider-specific model id (e.g. claude-opus-4-7, gpt-5o, gemini-2-pro, llama3.1:70b)' })
+  @ApiProperty({ minLength: 1, maxLength: 200, description: 'Provider-specific model id (e.g. claude-opus-5-6, gpt-6.2-sol, llama3.1:70b)' })
   @IsString()
   @MinLength(1)
   @MaxLength(200)
