@@ -27,6 +27,12 @@ export interface JoinStep {
   readonly exclusiveOutputs?: readonly string[];
   /** Outputs that never deliver in this graph (Loop's `item`, outside the loop body). */
   readonly deadOutputs?: readonly string[];
+  /**
+   * Inputs without which the step cannot complete, fed by edges. `canRunWith` takes
+   * it that such a step is skipped when one gets no value. `successJoins` does not
+   * depend on them: the engine starts a step by its edges alone.
+   */
+  readonly needs?: readonly string[];
 }
 
 export interface JoinEdge {
@@ -208,11 +214,11 @@ export function analyzeJoins(steps: readonly JoinStep[], edges: readonly JoinEdg
   const incoming = new Map<string, JoinEdge[]>(steps.map((s) => [s.id, []]));
   for (const e of edges) if (byId.has(e.from)) incoming.get(e.to)?.push(e);
 
-  const nodeOf = new Map<string, number>();
   const errorOnly = new Set<string>();
+  const order = topologicalOrder(steps, edges, incoming);
 
   /** What it takes for `edge` to deliver: one option, or none when it never does. */
-  const deliver = (edge: JoinEdge): Option[] => {
+  const deliver = (edge: JoinEdge, nodeOf: ReadonlyMap<string, number>): Option[] => {
     const node = nodeOf.get(edge.from)!;
     if (edge.isError) return [[{ node, outcome: FAILED }]];
     const { exclusiveOutputs = [], deadOutputs = [] } = byId.get(edge.from)!;
@@ -221,48 +227,67 @@ export function analyzeJoins(steps: readonly JoinStep[], edges: readonly JoinEdg
     return [[{ node, outcome: output < 0 ? SUCCEEDED : FIRST_OUTPUT + output }]];
   };
   /** All edges deliver, as the demands of one option; `undefined` when one never can. */
-  const all = (list: readonly JoinEdge[]): Option | undefined => {
-    const options = list.map(deliver);
+  const all = (list: readonly JoinEdge[], nodeOf: ReadonlyMap<string, number>): Option | undefined => {
+    const options = list.map((e) => deliver(e, nodeOf));
     return options.every((o) => o.length > 0) ? options.flatMap((o) => o[0]!) : undefined;
   };
   const met = (options: Option[]): Demand => ({ node: search.add(options), outcome: SUCCEEDED });
+  const supplied = (id: string, input: string, nodeOf: ReadonlyMap<string, number>): Demand =>
+    met(incoming.get(id)!.filter((e) => e.input === input).flatMap((e) => deliver(e, nodeOf)));
 
-  for (const { id } of topologicalOrder(steps, edges, incoming)) {
+  /** The ways in which a step can start. `decide` sorts it into `successJoins` or `errorOnly` first. */
+  const waysToStart = (id: string, nodeOf: ReadonlyMap<string, number>, decide: boolean): Option[] => {
     const into = incoming.get(id)!;
     const errors = into.filter((e) => e.isError || errorOnly.has(e.from));
     const data = into.filter((e) => !errors.includes(e));
-    const allData = all(data);
-    if (errors.length === 0) {
-      nodeOf.set(id, search.add(allData ? [allData] : []));
-      continue;
+    const allData = all(data, nodeOf);
+    if (errors.length === 0) return allData ? [allData] : [];
+
+    const anyError = met(errors.flatMap((e) => deliver(e, nodeOf)));
+    if (decide) {
+      const runsOnSuccess = data.length > 0 && allData !== undefined
+        && search.canMeet(allData) === true
+        && search.canMeet([...allData, anyError]) === false;
+      (runsOnSuccess ? successJoins : errorOnly).add(id);
     }
-    const anyError = met(errors.flatMap(deliver));
-    const runsOnSuccess = data.length > 0 && allData !== undefined
-      && search.canMeet(allData) === true
-      && search.canMeet([...allData, anyError]) === false;
-    (runsOnSuccess ? successJoins : errorOnly).add(id);
+    const onSuccess = successJoins.has(id) && allData ? [allData] : [];
 
     // An error edge that stands in for no data edge adds no other way to start.
     const standsIn = data.some((d) => errors.some((e) => e.input === d.input));
-    if (runsOnSuccess && !standsIn) {
-      nodeOf.set(id, search.add([allData]));
-      continue;
-    }
+    if (successJoins.has(id) && !standsIn) return onSuccess;
+
     // Rule 2: per input, its data edges deliver or an error edge stands in.
     const inputs = [...new Set(data.map((e) => e.input))].map((input) => {
-      const own = all(data.filter((e) => e.input === input));
-      return met([...(own ? [own] : []), ...errors.filter((e) => e.input === input).flatMap(deliver)]);
+      const own = all(data.filter((e) => e.input === input), nodeOf);
+      return met([...(own ? [own] : []), ...errors.filter((e) => e.input === input).flatMap((e) => deliver(e, nodeOf))]);
     });
-    nodeOf.set(id, search.add([...(runsOnSuccess ? [allData] : []), [anyError, ...inputs]]));
+    return [...onSuccess, [anyError, ...inputs]];
+  };
+
+  const starts = new Map<string, number>();
+  for (const { id } of order) starts.set(id, search.add(waysToStart(id, starts, true)));
+
+  // The same once more for `canRunWith`, now that a step also needs its inputs.
+  let startsWithNeeds = starts;
+  let completes = starts;
+  if (steps.some((s) => s.needs?.length)) {
+    startsWithNeeds = new Map();
+    completes = new Map();
+    for (const { id, needs = [] } of order) {
+      const start = search.add(waysToStart(id, completes, false));
+      startsWithNeeds.set(id, start);
+      completes.set(id, needs.length === 0 ? start : search.add([
+        [{ node: start, outcome: SUCCEEDED }, ...needs.map((input) => supplied(id, input, completes))],
+      ]));
+    }
   }
 
   return {
     successJoins,
     canRunWith(stepId, inputs) {
-      const node = nodeOf.get(stepId);
+      const node = startsWithNeeds.get(stepId);
       if (node === undefined) return true;
-      const supplied = inputs.map((input) => met(incoming.get(stepId)!.filter((e) => e.input === input).flatMap(deliver)));
-      return search.canMeet([{ node, outcome: SUCCEEDED }, ...supplied]) !== false;
+      return search.canMeet([{ node, outcome: SUCCEEDED }, ...inputs.map((input) => supplied(stepId, input, completes))]) !== false;
     },
   };
 }

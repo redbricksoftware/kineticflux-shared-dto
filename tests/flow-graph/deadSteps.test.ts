@@ -57,6 +57,10 @@ describe('findDeadSteps', () => {
       [start, 'a ! r.error'], { r: ['result'] }],
     ['a step after one that never runs', { ...T, c: 'if', t: 'two', u: 'step' },
       [start, 'a.value -> c.data', 'c.then -> t.x', 'c.else -> t.y', 't.value -> u.in'], { t: [], u: [] }],
+    ['the steps after one whose required input never arrives', { ...T, t: 'two', u: 'step', alert: 'step' },
+      [start, 'a.value -> t.x', 'a ! t.y', 't.value -> u.in', 't ! alert.in'], { t: ['y'], u: [], alert: [] }],
+    ['a step that needs two steps whose required inputs never arrive together', { ...T, l: 'logger', m: 'logger', t: 'two' },
+      [start, 'a.value -> l.data', 'a ! m.data', 'l.data -> t.x', 'm.data -> t.y'], { t: ['y'] }],
   ])('names %s', (_name, nodes, edges, expected) => {
     expect(dead(nodes, edges)).toEqual(expected);
   });

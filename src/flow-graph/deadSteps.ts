@@ -59,19 +59,28 @@ function deadStepsIn(
     const errorPort = manifestOf(componentIdOf(nodeById.get(e.source)!))?.outputs.find((o) => o.type === 'HANDLE' && o.errorPort === true);
     return { from: e.source, output, to: e.target, input, isError: e.data?.kind === FlowEdgeKindENUM.ERROR || (errorPort !== undefined && errorPort.name === output) };
   });
-  const joins = analyzeJoins(nodes.map((n) => joinStepOf(n.id, manifestOf(componentIdOf(n)), componentIdOf(n))), joinEdges);
-
-  return own.flatMap((node): FlowGraphWarning[] => {
+  const needed = new Map(nodes.map((node): [string, string[]] => {
     const manifest = manifestOf(componentIdOf(node));
     const inputs = wired.get(node.id)!;
     // A trigger gets its inputs from the event that starts the run.
-    if (!manifest || manifest.kind === ComponentKindENUM.TRIGGER) return [];
+    if (!manifest || manifest.kind === ComponentKindENUM.TRIGGER) return [node.id, []];
     const startsIteration = inLoop && inputs.size === 0;
-    const needed = requiredInputs(node, manifest, inputs).filter((name) => !(startsIteration && ITERATION_INPUTS.has(name)));
-    if (joins.canRunWith(node.id, needed)) return [];
+    return [node.id, requiredInputs(node, manifest, inputs).filter((name) => !(startsIteration && ITERATION_INPUTS.has(name)))];
+  }));
+  const joins = analyzeJoins(nodes.map((n) => ({
+    ...joinStepOf(n.id, manifestOf(componentIdOf(n)), componentIdOf(n)),
+    // A required input with nothing wired to it makes the step fail, so its error edges do deliver.
+    needs: needed.get(n.id)!.filter((name) => wired.get(n.id)!.has(name)),
+  })), joinEdges);
+
+  return own.flatMap((node): FlowGraphWarning[] => {
+    const manifest = manifestOf(componentIdOf(node));
+    if (!manifest || manifest.kind === ComponentKindENUM.TRIGGER) return [];
+    const inputs = needed.get(node.id)!;
+    if (joins.canRunWith(node.id, inputs)) return [];
     if (!joins.canRunWith(node.id, [])) return [{ code: 'STEP_NEVER_RUNS', nodeId: node.id, inputNames: [] }];
-    const never = needed.filter((name) => !joins.canRunWith(node.id, [name]));
-    return [{ code: 'STEP_NEVER_RUNS', nodeId: node.id, inputNames: never.length > 0 ? never : needed }];
+    const never = inputs.filter((name) => !joins.canRunWith(node.id, [name]));
+    return [{ code: 'STEP_NEVER_RUNS', nodeId: node.id, inputNames: never.length > 0 ? never : inputs }];
   });
 }
 
