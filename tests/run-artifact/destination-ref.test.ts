@@ -32,7 +32,13 @@ describe('CreateRunArtifactDTO.destinationRef', () => {
     expect(refErrors({ ...S3_REF, expirySeconds: 3600 }, {}, { expirySeconds: 3600 })).toEqual([]);
   });
 
-  it.each(['http://internal-host:9200', 'http://minio.example.com', 'https://169.254.169.254', 'https://10.0.0.5', 'https://localhost:9000', 'https://user:pw@minio.example.com', 'internal', '', 7, null])('rejects endpoint %j', (endpoint) => {
+  // The runner uploads to an http endpoint when KINETICFLUX_ALLOW_INSECURE_ARTIFACT_HTTP=1,
+  // and still refuses private hosts then. Refusing the record would only lose the artifact.
+  it('accepts an http endpoint', () => {
+    expect(refErrors({ ...S3_REF, endpoint: 'http://minio.example.com:9000' })).toEqual([]);
+  });
+
+  it.each(['http://169.254.169.254', 'http://10.0.0.5:9000', 'http://localhost:9000', 'http://2130706433', 'http://user:pw@minio.example.com', 'ftp://minio.example.com', 'https://169.254.169.254', 'https://10.0.0.5', 'https://localhost:9000', 'https://user:pw@minio.example.com', 'internal', '', 7, null])('rejects endpoint %j', (endpoint) => {
     expect(refErrors({ ...S3_REF, endpoint })).toEqual([expect.stringMatching(/endpoint/)]);
   });
 
