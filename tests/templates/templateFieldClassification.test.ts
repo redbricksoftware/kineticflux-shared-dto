@@ -405,9 +405,11 @@ describe('hostile input takes linear time', () => {
   const NAMES = ['note', 'password', 'tokens', 'projectKey', 'tokenUrl', 'Cookie', 'cookies'];
 
   const elapsed = (run: () => unknown): number => {
-    const start = performance.now();
+    // The time this process computes, not the clock: other programs must not fail the test.
+    const start = process.cpuUsage();
     run();
-    return performance.now() - start;
+    const used = process.cpuUsage(start);
+    return (used.user + used.system) / 1_000;
   };
 
   it.each(TEXTS)('as a value: %s', (_label, text) => {
