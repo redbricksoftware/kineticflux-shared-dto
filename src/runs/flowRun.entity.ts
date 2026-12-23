@@ -332,6 +332,10 @@ export class FlowRun {
   @Column({ type: 'bigint', nullable: false, default: 0 })
   totalCostMicros!: string;
 
+  @ApiProperty({ description: 'How many model calls of this run have a price that is not known. When it is not 0, totalCostMicros is only the known part of the cost.', example: 0, type: Number })
+  @Column({ type: 'integer', nullable: false, default: 0 })
+  unpricedCallCount!: number;
+
   @ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields })
   @Column(() => StandardFields, { prefix: false })
   standardFields!: StandardFields;

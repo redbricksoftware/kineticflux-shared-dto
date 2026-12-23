@@ -480,6 +480,11 @@ export class FlowRunVertexResult {
   @Column({ type: 'bigint', nullable: false, default: 0 })
   costMicros!: string;
 
+  /** Counted like the tokens, once for each applied event. */
+  @ApiProperty({ description: 'How many model calls of this vertex have a price that is not known. When it is not 0, costMicros is only the known part of the cost.', example: 0, type: Number })
+  @Column({ type: 'integer', nullable: false, default: 0 })
+  unpricedCallCount!: number;
+
   /** token-svc usage_events.id. NULL when the token-svc record failed and retry cron has not yet succeeded. */
   // Served on FlowRunVertexResultResponseDTO (the vertex-results read endpoint).
   @Column({ type: 'uuid', nullable: true })
