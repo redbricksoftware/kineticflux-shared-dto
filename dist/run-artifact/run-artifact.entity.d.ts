@@ -38,5 +38,11 @@ export declare class RunArtifact {
     createdAt: Date;
     expiresAt: Date | null;
     metadataJson: Record<string, unknown> | null;
+    /**
+     * How often the retention sweep of svc failed to delete the object, and when it may
+     * try again (null: at any time). Internal to the sweep, so never loaded by default.
+     */
+    sweepAttempts?: number;
+    sweepRetryAt?: Date | null;
     standardFields: StandardFields;
 }

@@ -49,6 +49,12 @@ let RunArtifact = class RunArtifact {
     createdAt;
     expiresAt;
     metadataJson;
+    /**
+     * How often the retention sweep of svc failed to delete the object, and when it may
+     * try again (null: at any time). Internal to the sweep, so never loaded by default.
+     */
+    sweepAttempts;
+    sweepRetryAt;
     standardFields;
 };
 __decorate([
@@ -212,6 +218,14 @@ __decorate([
     Column({ type: 'jsonb', nullable: true }),
     __metadata("design:type", Object)
 ], RunArtifact.prototype, "metadataJson", void 0);
+__decorate([
+    Column({ type: 'int', nullable: false, default: 0, select: false }),
+    __metadata("design:type", Number)
+], RunArtifact.prototype, "sweepAttempts", void 0);
+__decorate([
+    Column({ type: 'timestamptz', nullable: true, select: false }),
+    __metadata("design:type", Object)
+], RunArtifact.prototype, "sweepRetryAt", void 0);
 __decorate([
     ApiProperty({
         description: 'Standard audit fields (createdDate, updatedDate, modifiedByUser).',
