@@ -10,3 +10,4 @@ export * from './templateRating.entity.js';
 export * from './templateReport.entity.js';
 export * from './templateScanVerdict.js';
 export * from './templateTestRun.dto.js';
+export * from './writtenCredential.js';
