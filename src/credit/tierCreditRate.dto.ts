@@ -92,7 +92,7 @@ export class TierCreditRateDTO {
   @IsString()
   createdAt!: string;
 
-  @ApiPropertyOptional({ description: 'One more with every change. Send it as `expectedRevision` to publish only what was read; absent from an older token-svc.', example: 1, type: Number })
+  @ApiPropertyOptional({ description: 'One more with every change. Send it as `expectedRevision` to publish, or to edit, only what was read; absent from an older token-svc.', example: 1, type: Number })
   @IsOptional()
   @IsInt()
   revision?: number;

@@ -116,6 +116,9 @@ export class BillingExportRunRowDTO {
   @ApiProperty({ description: 'Total event count.', type: Number })
   eventCount!: number;
 
+  @ApiPropertyOptional({ description: 'Events to pay whose cost is not in the total, because their model has no price (BIGINT-safe string); absent from an older token-svc.', type: String })
+  unknownCostEventCount?: string;
+
   @ApiPropertyOptional({ description: 'Late usage of earlier months, which is in the total.', type: () => [BillingExportLateUsageDTO] })
   lateUsage?: BillingExportLateUsageDTO[];
 
