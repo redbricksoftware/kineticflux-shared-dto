@@ -10,6 +10,7 @@ export * from './orgVaultStatus.enum.js';
 export * from './permission.enum.js';
 export * from './role.enum.js';
 export * from './secretKind.enum.js';
+export * from './secretMadeFor.enum.js';
 export * from './secretRefMigrationState.enum.js';
 export * from './templateAttribution.enum.js';
 export * from './templateReport.enum.js';

@@ -1,6 +1,7 @@
 import { Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { SecretKindENUM } from '../shared/enums/secretKind.enum.js';
+import { SecretMadeForENUM } from '../shared/enums/secretMadeFor.enum.js';
 import { SecretRefMigrationStateENUM } from '../shared/enums/secretRefMigrationState.enum.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 export declare class SecretRef {
@@ -9,6 +10,7 @@ export declare class SecretRef {
     organization: Relation<Organization>;
     name: string;
     kind: SecretKindENUM;
+    madeFor?: SecretMadeForENUM | null;
     vaultPath: string;
     isActive: boolean;
     standardFields: StandardFields;

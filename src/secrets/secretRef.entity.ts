@@ -12,6 +12,7 @@ import {
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { SecretKindENUM } from '../shared/enums/secretKind.enum.js';
+import { SecretMadeForENUM } from '../shared/enums/secretMadeFor.enum.js';
 import { SecretRefMigrationStateENUM } from '../shared/enums/secretRefMigrationState.enum.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 
@@ -82,6 +83,15 @@ export class SecretRef {
   })
   @Column({ type: 'enum', enum: SecretKindENUM, enumName: 'secret_kind_enum', nullable: false })
   kind!: SecretKindENUM;
+
+  // What svc made this secret for; null when a person made it. Decides what may
+  // read it: a flow or another connection must not get what svc made for
+  // something else. Set when the row is created and never changed. The API says
+  // `bindable` instead.
+  @Exclude()
+  @ApiHideProperty()
+  @Column({ type: 'enum', enum: SecretMadeForENUM, enumName: 'secret_made_for_enum', nullable: true })
+  madeFor?: SecretMadeForENUM | null;
 
   // Vault-routing internals — never serialized in responses.
   @Exclude()
