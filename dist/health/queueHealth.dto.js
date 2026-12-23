@@ -121,11 +121,30 @@ __decorate([
     ApiProperty(),
     __metadata("design:type", String)
 ], RecentFailureRowDTO.prototype, "failedAt", void 0);
+/** Which parts of a snapshot could not be read. Such a part is empty or zero, which says nothing about the queues. */
+export class QueueHealthUnavailableDTO {
+    queues;
+    workers;
+    recentFailures;
+}
+__decorate([
+    ApiProperty(),
+    __metadata("design:type", Boolean)
+], QueueHealthUnavailableDTO.prototype, "queues", void 0);
+__decorate([
+    ApiProperty({ description: 'Also `wedgedCount`, which is counted from the workers.' }),
+    __metadata("design:type", Boolean)
+], QueueHealthUnavailableDTO.prototype, "workers", void 0);
+__decorate([
+    ApiProperty(),
+    __metadata("design:type", Boolean)
+], QueueHealthUnavailableDTO.prototype, "recentFailures", void 0);
 export class QueueHealthSnapshotDTO {
     queues;
     workers;
     wedgedCount;
     recentFailures;
+    unavailable;
     generatedAt;
 }
 __decorate([
@@ -144,6 +163,10 @@ __decorate([
     ApiProperty({ type: [RecentFailureRowDTO] }),
     __metadata("design:type", Array)
 ], QueueHealthSnapshotDTO.prototype, "recentFailures", void 0);
+__decorate([
+    ApiProperty({ type: QueueHealthUnavailableDTO }),
+    __metadata("design:type", QueueHealthUnavailableDTO)
+], QueueHealthSnapshotDTO.prototype, "unavailable", void 0);
 __decorate([
     ApiProperty(),
     __metadata("design:type", String)

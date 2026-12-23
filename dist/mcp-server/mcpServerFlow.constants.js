@@ -18,5 +18,7 @@ export const MCP_LIST_RUNS_TOOL = 'kf_list_runs';
  *   inputs cannot be turned into a JSON Schema (e.g. a field `type` that fell
  *   out of the flow I/O vocabulary, or an ENUM field with no `enumValues`).
  *   Advertising such a flow would mean advertising an untruthful schema.
+ * - `FLOW_DISABLED`     — the flow is switched off, so every run of it is refused. It comes back when
+ *   the flow is switched on again.
  */
-export const MCP_FLOW_INELIGIBILITY_REASONS = ['NOT_PUBLISHED', 'NOT_CALLABLE', 'SCHEMA_UNDERIVABLE'];
+export const MCP_FLOW_INELIGIBILITY_REASONS = ['NOT_PUBLISHED', 'NOT_CALLABLE', 'SCHEMA_UNDERIVABLE', 'FLOW_DISABLED'];

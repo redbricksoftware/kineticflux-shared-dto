@@ -43,6 +43,12 @@ export interface AssistConfirmationBlock {
   callId: string;
   toolName: string;
   summary: { title: string; detail: string };
+  /**
+   * The version of the flow that a yes is for: the draft for a publish, the live version for a
+   * production run. svc refuses the yes when there is another one by then. Absent for other tools
+   * and in older messages, null if there was no version.
+   */
+  flowVersionId?: string | null;
 }
 
 /**
