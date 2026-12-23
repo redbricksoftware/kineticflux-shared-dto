@@ -1,5 +1,5 @@
 import { parseTemplate } from '../../src/template-expressions/parser.js';
-import type { RefSegment, LiteralSegment, FilterCall } from '../../src/template-expressions/grammar.js';
+import { formatPathSteps, type RefSegment, type LiteralSegment, type FilterCall } from '../../src/template-expressions/grammar.js';
 
 function lit(text: string, offset: number): LiteralSegment {
   return { kind: 'literal', text, offset };
@@ -479,5 +479,22 @@ describe('parseTemplate — reserved now ref', () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.segments[0]).toMatchObject({ kind: 'ref', nodeId: 'nowhere' });
+  });
+});
+
+describe('names that are no identifiers (shared-dto-017-02)', () => {
+  it.each(['content-type', 'first name', 'a.b', '1st', 'größe', '', "it's", 'back\\slash', 'a"b', 'x}}y', 'plain', '$id'])('%j', (name) => {
+    const path = [{ kind: 'prop', name }, { kind: 'index', index: 0 }, { kind: 'prop', name }] as const;
+    const text = formatPathSteps(path);
+    const r = parseTemplate(`a {{node${text.startsWith('[') ? '' : '.'}${text} | default('x')}} b`);
+    expect(r).toMatchObject({ ok: true, segments: [{ kind: 'literal' }, { kind: 'ref', nodeId: 'node', path, filters: [{ name: 'default', arg: 'x' }] }, { kind: 'literal', text: ' b' }] });
+  });
+
+  it('reads double quotes too', () => {
+    expect(parseTemplate('{{node.headers["content-type"]}}')).toMatchObject({ ok: true, segments: [{ path: [{ name: 'headers' }, { name: 'content-type' }] }] });
+  });
+
+  it.each(['{{n["__proto__"]}}', "{{n['constructor'].x}}", '{{n["a]}}', '{{n["a"}}', '{{now["a"]}}'])('refuses %s', (text) => {
+    expect(parseTemplate(text).ok).toBe(false);
   });
 });

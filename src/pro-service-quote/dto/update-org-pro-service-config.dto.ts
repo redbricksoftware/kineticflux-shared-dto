@@ -19,19 +19,23 @@ export const RATE_REGEX = /^\d+(\.\d{1,2})?$/;
 export class UpdateOrgProServiceConfigDTO {
   @ApiProperty({
     required: false,
-    description: 'Hourly rate low bound. Non-negative decimal with up to 2 fractional digits (e.g. "99.99").',
+    description: 'Hourly rate low bound. Non-negative decimal with up to 2 fractional digits (e.g. "99.99"). null clears it: the default applies.',
+    nullable: true,
+    type: String,
     example: '99.99',
   })
   @IsOptional() @Matches(RATE_REGEX, { message: 'rateLowPerHour must be a non-negative decimal with up to 2 decimal places' })
-  rateLowPerHour?: string;
+  rateLowPerHour?: string | null;
 
   @ApiProperty({
     required: false,
-    description: 'Hourly rate high bound. Non-negative decimal with up to 2 fractional digits (e.g. "150.50").',
+    description: 'Hourly rate high bound. Non-negative decimal with up to 2 fractional digits (e.g. "150.50"). null clears it: the default applies.',
+    nullable: true,
+    type: String,
     example: '150.50',
   })
   @IsOptional() @Matches(RATE_REGEX, { message: 'rateHighPerHour must be a non-negative decimal with up to 2 decimal places' })
-  rateHighPerHour?: string;
+  rateHighPerHour?: string | null;
 }
 
 export interface OrgProServiceConfigRead {

@@ -21,6 +21,10 @@ import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum.js
 // Discriminated sub-DTOs
 // ---------------------------------------------------------------------------
 
+/** How long the file of an artifact can be kept: a second to 30 days. For the runner and the save check too. (shared-dto-011-02) */
+export const MIN_ARTIFACT_EXPIRY_SECONDS = 1;
+export const MAX_ARTIFACT_EXPIRY_SECONDS = 2_592_000;
+
 export class S3DestinationDTO {
   @ApiProperty({
     description: 'Discriminator. Must be "S3".',
@@ -58,14 +62,14 @@ export class S3DestinationDTO {
       'Also used as the signed-URL TTL when the row is fresh.',
     example: 86400,
     type: Number,
-    minimum: 1,
-    maximum: 2592000,
+    minimum: MIN_ARTIFACT_EXPIRY_SECONDS,
+    maximum: MAX_ARTIFACT_EXPIRY_SECONDS,
     nullable: true,
   })
   @IsOptional()
   @IsInt()
-  @Min(1)
-  @Max(2592000)
+  @Min(MIN_ARTIFACT_EXPIRY_SECONDS)
+  @Max(MAX_ARTIFACT_EXPIRY_SECONDS)
   expirySeconds?: number;
 }
 
@@ -283,8 +287,8 @@ export function validateDestinationShape(
       if (typeof expirySeconds !== 'number' || !Number.isInteger(expirySeconds)) {
         return 'destination.expirySeconds must be an integer for S3 destinations';
       }
-      if (expirySeconds < 1 || expirySeconds > 2592000) {
-        return 'destination.expirySeconds must be between 1 and 2592000 for S3 destinations';
+      if (expirySeconds < MIN_ARTIFACT_EXPIRY_SECONDS || expirySeconds > MAX_ARTIFACT_EXPIRY_SECONDS) {
+        return `destination.expirySeconds must be between ${MIN_ARTIFACT_EXPIRY_SECONDS} and ${MAX_ARTIFACT_EXPIRY_SECONDS} for S3 destinations`;
       }
     }
     return true;
