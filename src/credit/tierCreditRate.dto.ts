@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsBoolean, IsEnum, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsBoolean, IsEnum, IsInt, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
 import { MarginReadoutDTO } from './marginReadout.dto.js';
 
@@ -91,6 +91,11 @@ export class TierCreditRateDTO {
   @ApiProperty({ description: 'ISO-8601 creation timestamp.', type: String, format: 'date-time' })
   @IsString()
   createdAt!: string;
+
+  @ApiPropertyOptional({ description: 'One more with every change. Send it as `expectedRevision` to publish only what was read; absent from an older token-svc.', example: 1, type: Number })
+  @IsOptional()
+  @IsInt()
+  revision?: number;
 }
 
 /**
