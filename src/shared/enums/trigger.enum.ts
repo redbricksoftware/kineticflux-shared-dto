@@ -99,4 +99,9 @@ export enum WebhookDeliveryResultENUM {
    * window. ruling #15.
    */
   CHALLENGE = 'CHALLENGE',
+  /**
+   * A verified event of a type that the trigger does not accept: its author selected others.
+   * Answered with HTTP 200, and no run is started. Neither accepted nor rejected.
+   */
+  EVENT_NOT_SELECTED = 'EVENT_NOT_SELECTED',
 }
