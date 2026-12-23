@@ -12,8 +12,8 @@ describe('credit policy + notification enums', () => {
   it('CreditBillingPeriodENUM is MONTHLY/QUARTERLY/ANNUALLY', () => {
     expect(Object.values(CreditBillingPeriodENUM)).toEqual(['MONTHLY', 'QUARTERLY', 'ANNUALLY']);
   });
-  it('CreditOverageStatusENUM is PENDING/INVOICED', () => {
-    expect(Object.values(CreditOverageStatusENUM)).toEqual(['PENDING', 'INVOICED']);
+  it('CreditOverageStatusENUM has the states of the column in token-svc', () => {
+    expect(Object.values(CreditOverageStatusENUM)).toEqual(['PENDING', 'INVOICED', 'DELETED_AT_STRIPE']);
   });
   it('NotificationTypeENUM seeds the billing producers', () => {
     expect(Object.values(NotificationTypeENUM)).toEqual(['CREDIT_THRESHOLD', 'CREDIT_CUTOFF', 'CREDIT_OVERAGE', 'TIER_RATE_CHANGE']);
