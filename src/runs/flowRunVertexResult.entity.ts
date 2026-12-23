@@ -102,6 +102,7 @@ const durationMsTransformer: ValueTransformer = {
 @Index(['flowRunId', 'eventSeq'])
 @Index(['organizationId', 'createdAt'])
 @Index(['componentId', 'status', 'createdAt'])
+@Index('idx_frvr_usage_event_id_null', ['createdAt', 'flowRunVertexResultId'], { where: '"usageEventId" IS NULL AND ("inputTokens" + "outputTokens") > 0' })
 // Neither (flowRunId, vertexId, iterationIndex) nor (flowRunId, vertexId,
 // loopIterationPath) has a unique constraint — both are plain, non-unique btree
 // indexes for lookup performance only. The table is PARTITION BY RANGE
