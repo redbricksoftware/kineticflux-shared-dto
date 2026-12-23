@@ -30,11 +30,18 @@ export declare class RecentFailureRowDTO {
     errorClass: string | null;
     failedAt: string;
 }
+/** Which parts of a snapshot could not be read. Such a part is empty or zero, which says nothing about the queues. */
+export declare class QueueHealthUnavailableDTO {
+    queues: boolean;
+    workers: boolean;
+    recentFailures: boolean;
+}
 export declare class QueueHealthSnapshotDTO {
     queues: QueueDepthDTO[];
     workers: WorkerRowDTO[];
     wedgedCount: number;
     recentFailures: RecentFailureRowDTO[];
+    unavailable: QueueHealthUnavailableDTO;
     generatedAt: string;
 }
 export declare class QueueHealthEventDTO {
