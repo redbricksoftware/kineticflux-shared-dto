@@ -18,29 +18,29 @@ export class UpdateOrgWebhooksDTO {
   // supplied outbound URL in this package (12+ credential DTOs, Ollama, LDAP)
   // uses @IsPublicUrl to reject private/loopback/IMDS hosts at rest — plain
   // @IsUrl let an org admin point these at internal infrastructure.
-  @ApiPropertyOptional({ description: 'Alert webhook URL (HTTPS, public host only).', example: 'https://hooks.example.com/alerts', type: String })
+  @ApiPropertyOptional({ description: 'Alert webhook URL (HTTPS, public host only). Null removes it.', example: 'https://hooks.example.com/alerts', type: String, nullable: true })
   @IsPublicUrl({ protocols: ['https'] })
   @IsOptional()
-  alertWebhookUrl?: string;
+  alertWebhookUrl?: string | null;
 
-  @ApiPropertyOptional({ description: 'HMAC-SHA256 secret for alert webhook (32–256 chars).', type: String, minLength: 32, maxLength: 256 })
+  @ApiPropertyOptional({ description: 'HMAC-SHA256 secret for alert webhook (32–256 chars). Null removes it.', type: String, nullable: true, minLength: 32, maxLength: 256 })
   @IsString()
   @IsOptional()
   @MinLength(32)
   @MaxLength(256)
-  alertWebhookSecret?: string;
+  alertWebhookSecret?: string | null;
 
-  @ApiPropertyOptional({ description: 'Billing-export webhook URL (HTTPS, public host only).', example: 'https://hooks.example.com/billing', type: String })
+  @ApiPropertyOptional({ description: 'Billing-export webhook URL (HTTPS, public host only). Null removes it.', example: 'https://hooks.example.com/billing', type: String, nullable: true })
   @IsPublicUrl({ protocols: ['https'] })
   @IsOptional()
-  billingWebhookUrl?: string;
+  billingWebhookUrl?: string | null;
 
-  @ApiPropertyOptional({ description: 'HMAC-SHA256 secret for billing webhook (32–256 chars).', type: String, minLength: 32, maxLength: 256 })
+  @ApiPropertyOptional({ description: 'HMAC-SHA256 secret for billing webhook (32–256 chars). Null removes it.', type: String, nullable: true, minLength: 32, maxLength: 256 })
   @IsString()
   @IsOptional()
   @MinLength(32)
   @MaxLength(256)
-  billingWebhookSecret?: string;
+  billingWebhookSecret?: string | null;
 
   @ApiPropertyOptional({ description: 'Recipients for cap alerts and billing-export emails.', type: [String], example: ['ops@acme.com'] })
   @IsArray()

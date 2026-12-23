@@ -7,8 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty } from '@nestjs/swagger';
-import { IsNumber, IsNumberString, IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsInt, IsNumber, IsNumberString, IsOptional, IsString, Min } from 'class-validator';
 /**
  * A single realized-margin reconciliation row: revenue (credits actually
  * charged, valued at the peg) vs. actual provider cost, for one grouping key
@@ -21,6 +21,7 @@ export class CreditReconciliationRowDTO {
     costCents;
     revenueMicroCents;
     realizedMarginBps;
+    unknownCostEventCount;
 }
 __decorate([
     ApiProperty({ description: 'Grouping key value (tier key, org id, or period label, depending on ?groupBy).', example: 'DEEP' }),
@@ -47,3 +48,10 @@ __decorate([
     IsNumber(),
     __metadata("design:type", Number)
 ], CreditReconciliationRowDTO.prototype, "realizedMarginBps", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Events of this group with an unknown cost, which costCents and the margin leave out.', example: 0 }),
+    IsOptional(),
+    IsInt(),
+    Min(0),
+    __metadata("design:type", Number)
+], CreditReconciliationRowDTO.prototype, "unknownCostEventCount", void 0);

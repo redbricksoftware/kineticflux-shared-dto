@@ -21,6 +21,7 @@ export class DailyUsageRollupDTO {
     totalCostCents;
     /** LLM (`usage_events`) row count. Flow-compute rows are counted separately. */
     eventCount;
+    unknownCostEventCount;
     totalCreditsMicro;
     llmCreditsMicro;
     flowComputeCreditsMicro;
@@ -41,6 +42,12 @@ __decorate([
     IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], DailyUsageRollupDTO.prototype, "eventCount", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Events whose cost is unknown because their model has no price; the cost here leaves them out. BIGINT-safe stringified.' }),
+    IsOptional(),
+    IsNumberString({ no_symbols: true }),
+    __metadata("design:type", String)
+], DailyUsageRollupDTO.prototype, "unknownCostEventCount", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'llmCreditsMicro + flowComputeCreditsMicro, BIGINT-safe stringified micro-credits' }),
     IsOptional(),

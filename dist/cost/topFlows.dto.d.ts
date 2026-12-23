@@ -9,6 +9,7 @@ export declare class TopFlowItemDTO {
      * charged both meters, so it stays a run count rather than an event count.
      */
     runCount: string;
+    unknownCostEventCount?: string;
     totalCreditsMicro?: string;
     llmCreditsMicro?: string;
     flowComputeCreditsMicro?: string;

@@ -9,6 +9,7 @@ export declare class DailyUsageRollupDTO {
     totalCostCents: string;
     /** LLM (`usage_events`) row count. Flow-compute rows are counted separately. */
     eventCount: string;
+    unknownCostEventCount?: string;
     totalCreditsMicro?: string;
     llmCreditsMicro?: string;
     flowComputeCreditsMicro?: string;

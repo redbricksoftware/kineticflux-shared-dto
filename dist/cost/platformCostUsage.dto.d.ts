@@ -8,6 +8,8 @@ export declare class CrossOrgCostRowDTO {
     spend7dCents: string;
     eventCount24h: string;
     eventCount7d: string;
+    unknownCostEventCount24h?: string;
+    unknownCostEventCount7d?: string;
     lastEventAt: string | null;
 }
 /** token-svc envelope. */
@@ -34,6 +36,8 @@ export declare class PlatformCostUsageOrgRowDTO {
     spend24hCents: string;
     spend7dCents: string;
     eventCount7d: string;
+    unknownCostEventCount24h?: string;
+    unknownCostEventCount7d?: string;
     computeMs24h: string;
     computeMs7d: string;
     lastEventAt: string | null;

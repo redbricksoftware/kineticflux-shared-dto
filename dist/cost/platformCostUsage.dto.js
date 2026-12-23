@@ -21,6 +21,8 @@ export class CrossOrgCostRowDTO {
     spend7dCents;
     eventCount24h;
     eventCount7d;
+    unknownCostEventCount24h;
+    unknownCostEventCount7d;
     lastEventAt;
 }
 __decorate([
@@ -48,6 +50,18 @@ __decorate([
     IsString(),
     __metadata("design:type", String)
 ], CrossOrgCostRowDTO.prototype, "eventCount7d", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Events of the last 24 hours with an unknown cost, which the spend leaves out. pg-bigint as string.' }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", String)
+], CrossOrgCostRowDTO.prototype, "unknownCostEventCount24h", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Events of the last 7 days with an unknown cost, which the spend leaves out. pg-bigint as string.' }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", String)
+], CrossOrgCostRowDTO.prototype, "unknownCostEventCount7d", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'ISO timestamp of the latest event in window; null when the org has no events in window.', type: String, nullable: true }),
     IsOptional(),
@@ -111,6 +125,8 @@ export class PlatformCostUsageOrgRowDTO {
     spend24hCents;
     spend7dCents;
     eventCount7d;
+    unknownCostEventCount24h;
+    unknownCostEventCount7d;
     computeMs24h;
     computeMs7d;
     lastEventAt;
@@ -141,6 +157,18 @@ __decorate([
     IsString(),
     __metadata("design:type", String)
 ], PlatformCostUsageOrgRowDTO.prototype, "eventCount7d", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Events of the last 24 hours with an unknown cost, which the spend leaves out. pg-bigint as string.' }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", String)
+], PlatformCostUsageOrgRowDTO.prototype, "unknownCostEventCount24h", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Events of the last 7 days with an unknown cost, which the spend leaves out. pg-bigint as string.' }),
+    IsOptional(),
+    IsString(),
+    __metadata("design:type", String)
+], PlatformCostUsageOrgRowDTO.prototype, "unknownCostEventCount7d", void 0);
 __decorate([
     ApiProperty({ description: 'pg-bigint as string.' }),
     IsString(),

@@ -21,8 +21,8 @@ export declare class UsageBalancesDTO {
 }
 export declare class UsageEventResponseDTO {
     id: string;
-    costCents: string;
-    costUsd: string;
+    costCents: string | null;
+    costUsd: string | null;
     balances: UsageBalancesDTO;
 }
 export declare class UsageEventRowDTO {
@@ -31,15 +31,15 @@ export declare class UsageEventRowDTO {
     occurredAt: string;
     name: string;
     description: string | null;
-    modelId: string;
-    modelPriceId: string;
+    modelId: string | null;
+    modelPriceId: string | null;
     llm: string;
     model: string;
     inputTokens: string;
     outputTokens: string;
     cacheWriteTokens: string;
     cacheReadTokens: string;
-    costCents: string;
+    costCents: string | null;
     currency: string;
     idempotencyKey: string | null;
     metadata: Record<string, unknown> | null;

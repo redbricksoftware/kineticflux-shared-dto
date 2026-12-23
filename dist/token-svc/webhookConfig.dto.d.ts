@@ -1,8 +1,8 @@
 export declare class UpdateOrgWebhooksDTO {
-    alertWebhookUrl?: string;
-    alertWebhookSecret?: string;
-    billingWebhookUrl?: string;
-    billingWebhookSecret?: string;
+    alertWebhookUrl?: string | null;
+    alertWebhookSecret?: string | null;
+    billingWebhookUrl?: string | null;
+    billingWebhookSecret?: string | null;
     emailRecipients?: string[];
     billingExportDayOfMonth?: number;
 }

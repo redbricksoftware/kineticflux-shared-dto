@@ -10,4 +10,5 @@ export declare class CreditReconciliationRowDTO {
     costCents: string;
     revenueMicroCents: string;
     realizedMarginBps: number;
+    unknownCostEventCount?: number;
 }

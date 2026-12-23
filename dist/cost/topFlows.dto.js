@@ -21,6 +21,7 @@ export class TopFlowItemDTO {
      * charged both meters, so it stays a run count rather than an event count.
      */
     runCount;
+    unknownCostEventCount;
     totalCreditsMicro;
     llmCreditsMicro;
     flowComputeCreditsMicro;
@@ -46,6 +47,12 @@ __decorate([
     IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], TopFlowItemDTO.prototype, "runCount", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Events whose cost is unknown because their model has no price; the cost here leaves them out. BIGINT-safe stringified.' }),
+    IsOptional(),
+    IsNumberString({ no_symbols: true }),
+    __metadata("design:type", String)
+], TopFlowItemDTO.prototype, "unknownCostEventCount", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'llmCreditsMicro + flowComputeCreditsMicro, BIGINT-safe stringified micro-credits' }),
     IsOptional(),

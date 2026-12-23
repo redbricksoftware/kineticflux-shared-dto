@@ -67,6 +67,57 @@ __decorate([
     IsNumberString({ no_symbols: true }),
     __metadata("design:type", String)
 ], BillingExportBreakdownRowDTO.prototype, "costCents", void 0);
+/** Usage that is in no total: charged in credits, on the org's own key, or waived. For information. */
+export class BillingExportNotBilledDTO {
+    kind;
+    costCents;
+    eventCount;
+    unknownCostEventCount;
+}
+__decorate([
+    ApiProperty({ description: 'credits: it was charged in credits. own_key: the vendor bills it to the org. waived: it is free.', enum: ['credits', 'own_key', 'waived'] }),
+    __metadata("design:type", String)
+], BillingExportNotBilledDTO.prototype, "kind", void 0);
+__decorate([
+    ApiProperty(moneyOpts),
+    __metadata("design:type", String)
+], BillingExportNotBilledDTO.prototype, "costCents", void 0);
+__decorate([
+    ApiProperty({ description: 'Event count (BIGINT-safe string).', type: String }),
+    __metadata("design:type", String)
+], BillingExportNotBilledDTO.prototype, "eventCount", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Those with an unknown cost, if any (BIGINT-safe string).', type: String }),
+    __metadata("design:type", String)
+], BillingExportNotBilledDTO.prototype, "unknownCostEventCount", void 0);
+/** Usage of an earlier month that was recorded after the export of that month. */
+export class BillingExportLateUsageDTO {
+    month;
+    totalCents;
+    eventCount;
+    breakdownByModel;
+    notBilled;
+}
+__decorate([
+    ApiProperty({ description: 'The month it belongs to, YYYY-MM.', type: String, example: '2026-04' }),
+    __metadata("design:type", String)
+], BillingExportLateUsageDTO.prototype, "month", void 0);
+__decorate([
+    ApiProperty(moneyOpts),
+    __metadata("design:type", String)
+], BillingExportLateUsageDTO.prototype, "totalCents", void 0);
+__decorate([
+    ApiProperty({ description: 'Event count (BIGINT-safe string).', type: String }),
+    __metadata("design:type", String)
+], BillingExportLateUsageDTO.prototype, "eventCount", void 0);
+__decorate([
+    ApiProperty({ description: 'Cost breakdown by model.', type: () => [BillingExportBreakdownRowDTO] }),
+    __metadata("design:type", Array)
+], BillingExportLateUsageDTO.prototype, "breakdownByModel", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Only if there is any.', type: () => [BillingExportNotBilledDTO] }),
+    __metadata("design:type", Array)
+], BillingExportLateUsageDTO.prototype, "notBilled", void 0);
 export class BillingExportPeriodDTO {
     start;
     end;
@@ -127,6 +178,9 @@ export class BillingExportRunRowDTO {
     totalCostCents;
     currency;
     eventCount;
+    unknownCostEventCount;
+    lateUsage;
+    notBilled;
     status;
     attempts;
     lastError;
@@ -162,6 +216,18 @@ __decorate([
     ApiProperty({ description: 'Total event count.', type: Number }),
     __metadata("design:type", Number)
 ], BillingExportRunRowDTO.prototype, "eventCount", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Events to pay whose cost is not in the total, because their model has no price (BIGINT-safe string); absent from an older token-svc.', type: String }),
+    __metadata("design:type", String)
+], BillingExportRunRowDTO.prototype, "unknownCostEventCount", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Late usage of earlier months, which is in the total.', type: () => [BillingExportLateUsageDTO] }),
+    __metadata("design:type", Array)
+], BillingExportRunRowDTO.prototype, "lateUsage", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Usage that is not in the total; null for an older export, whose total has it.', type: () => [BillingExportNotBilledDTO], nullable: true }),
+    __metadata("design:type", Object)
+], BillingExportRunRowDTO.prototype, "notBilled", void 0);
 __decorate([
     ApiProperty({ description: 'Delivery status.', enum: TokenBillingExportStatusENUM, enumName: 'TokenBillingExportStatusENUM' }),
     __metadata("design:type", String)

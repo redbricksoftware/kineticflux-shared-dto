@@ -7,6 +7,7 @@ export declare class UsageBreakdownItemDTO {
     totalCostCents: string;
     /** LLM (`usage_events`) row count. Flow-compute rows are counted separately. */
     eventCount: string;
+    unknownCostEventCount?: string;
     totalCreditsMicro?: string;
     llmCreditsMicro?: string;
     /** Always '0' on a VENDOR or MODEL breakdown — see `UsageBreakdownResponseDTO.sources`. */

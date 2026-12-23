@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsBoolean, IsEnum, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsBoolean, IsEnum, IsInt, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { TierKeyENUM } from '../shared/enums/tierKey.enum.js';
 import { MarginReadoutDTO } from './marginReadout.dto.js';
 /**
@@ -38,6 +38,7 @@ export class TierCreditRateDTO {
     publishedAt;
     publishedBy;
     createdAt;
+    revision;
 }
 __decorate([
     ApiProperty({ description: 'Tier rate row id.', type: String, format: 'uuid' }),
@@ -139,6 +140,12 @@ __decorate([
     IsString(),
     __metadata("design:type", String)
 ], TierCreditRateDTO.prototype, "createdAt", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'One more with every change. Send it as `expectedRevision` to publish, or to edit, only what was read; absent from an older token-svc.', example: 1, type: Number }),
+    IsOptional(),
+    IsInt(),
+    __metadata("design:type", Number)
+], TierCreditRateDTO.prototype, "revision", void 0);
 /**
  * Response of POST /admin/credit/tier-rates/:id/publish — the freshly-published
  * rate row plus the margin readout snapshotted at publish (see

@@ -24,32 +24,32 @@ export class UpdateOrgWebhooksDTO {
     billingExportDayOfMonth;
 }
 __decorate([
-    ApiPropertyOptional({ description: 'Alert webhook URL (HTTPS, public host only).', example: 'https://hooks.example.com/alerts', type: String }),
+    ApiPropertyOptional({ description: 'Alert webhook URL (HTTPS, public host only). Null removes it.', example: 'https://hooks.example.com/alerts', type: String, nullable: true }),
     IsPublicUrl({ protocols: ['https'] }),
     IsOptional(),
-    __metadata("design:type", String)
+    __metadata("design:type", Object)
 ], UpdateOrgWebhooksDTO.prototype, "alertWebhookUrl", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'HMAC-SHA256 secret for alert webhook (32–256 chars).', type: String, minLength: 32, maxLength: 256 }),
+    ApiPropertyOptional({ description: 'HMAC-SHA256 secret for alert webhook (32–256 chars). Null removes it.', type: String, nullable: true, minLength: 32, maxLength: 256 }),
     IsString(),
     IsOptional(),
     MinLength(32),
     MaxLength(256),
-    __metadata("design:type", String)
+    __metadata("design:type", Object)
 ], UpdateOrgWebhooksDTO.prototype, "alertWebhookSecret", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Billing-export webhook URL (HTTPS, public host only).', example: 'https://hooks.example.com/billing', type: String }),
+    ApiPropertyOptional({ description: 'Billing-export webhook URL (HTTPS, public host only). Null removes it.', example: 'https://hooks.example.com/billing', type: String, nullable: true }),
     IsPublicUrl({ protocols: ['https'] }),
     IsOptional(),
-    __metadata("design:type", String)
+    __metadata("design:type", Object)
 ], UpdateOrgWebhooksDTO.prototype, "billingWebhookUrl", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'HMAC-SHA256 secret for billing webhook (32–256 chars).', type: String, minLength: 32, maxLength: 256 }),
+    ApiPropertyOptional({ description: 'HMAC-SHA256 secret for billing webhook (32–256 chars). Null removes it.', type: String, nullable: true, minLength: 32, maxLength: 256 }),
     IsString(),
     IsOptional(),
     MinLength(32),
     MaxLength(256),
-    __metadata("design:type", String)
+    __metadata("design:type", Object)
 ], UpdateOrgWebhooksDTO.prototype, "billingWebhookSecret", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'Recipients for cap alerts and billing-export emails.', type: [String], example: ['ops@acme.com'] }),

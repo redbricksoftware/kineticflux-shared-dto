@@ -10,7 +10,6 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsDateString, IsNotEmpty, IsNumberString, IsObject, IsOptional, IsString, MaxLength, } from 'class-validator';
 const tokenOpts = { description: 'Integer token count (BIGINT-safe string).', type: String, example: '1000' };
-const moneyOpts = { description: 'Integer cents (BIGINT-safe string).', type: String, example: '12345' };
 export class PostUsageDTO {
     name;
     description;
@@ -154,12 +153,12 @@ __decorate([
     __metadata("design:type", String)
 ], UsageEventResponseDTO.prototype, "id", void 0);
 __decorate([
-    ApiProperty({ description: 'Computed cost in integer cents.', type: String, example: '12345' }),
-    __metadata("design:type", String)
+    ApiProperty({ description: 'Computed cost in integer cents; null when the model has no price.', type: String, nullable: true, example: '12345' }),
+    __metadata("design:type", Object)
 ], UsageEventResponseDTO.prototype, "costCents", void 0);
 __decorate([
-    ApiProperty({ description: 'Computed cost as a display string in USD.', type: String, example: '123.45' }),
-    __metadata("design:type", String)
+    ApiProperty({ description: 'Computed cost as a display string in USD; null when the model has no price.', type: String, nullable: true, example: '123.45' }),
+    __metadata("design:type", Object)
 ], UsageEventResponseDTO.prototype, "costUsd", void 0);
 __decorate([
     ApiProperty({ description: 'Refreshed balances after this event.', type: () => UsageBalancesDTO }),
@@ -206,12 +205,12 @@ __decorate([
     __metadata("design:type", Object)
 ], UsageEventRowDTO.prototype, "description", void 0);
 __decorate([
-    ApiProperty({ description: 'Resolved model id.', type: String, format: 'uuid' }),
-    __metadata("design:type", String)
+    ApiProperty({ description: 'Resolved model id; null when the model is not in the catalog.', type: String, format: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
 ], UsageEventRowDTO.prototype, "modelId", void 0);
 __decorate([
-    ApiProperty({ description: 'Frozen price-row id used to compute cost.', type: String, format: 'uuid' }),
-    __metadata("design:type", String)
+    ApiProperty({ description: 'Frozen price-row id used to compute cost; null when the model has no price.', type: String, format: 'uuid', nullable: true }),
+    __metadata("design:type", Object)
 ], UsageEventRowDTO.prototype, "modelPriceId", void 0);
 __decorate([
     ApiProperty({ description: 'LLM slug copied for display.', type: String, example: 'anthropic' }),
@@ -238,8 +237,8 @@ __decorate([
     __metadata("design:type", String)
 ], UsageEventRowDTO.prototype, "cacheReadTokens", void 0);
 __decorate([
-    ApiProperty(moneyOpts),
-    __metadata("design:type", String)
+    ApiProperty({ description: 'Integer cents (BIGINT-safe string); null when the model has no price. Never 0 for that.', type: String, nullable: true }),
+    __metadata("design:type", Object)
 ], UsageEventRowDTO.prototype, "costCents", void 0);
 __decorate([
     ApiProperty({ description: 'ISO-4217 currency code.', example: 'USD', type: String }),

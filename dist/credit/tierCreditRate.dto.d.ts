@@ -26,6 +26,7 @@ export declare class TierCreditRateDTO {
     publishedAt: string | null;
     publishedBy: string | null;
     createdAt: string;
+    revision?: number;
 }
 /**
  * Response of POST /admin/credit/tier-rates/:id/publish — the freshly-published
