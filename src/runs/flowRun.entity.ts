@@ -286,9 +286,22 @@ export class FlowRun {
    * itself is idempotent on flowRunId, so a crash between the POST and this
    * stamp self-heals (the sweep's replay is a no-op that re-stamps).
    */
-  @ApiPropertyOptional({ description: 'When flow-compute flux credits were charged for this run; null until charged (never-started runs stay null forever).', type: String, format: 'date-time', nullable: true })
+  @ApiPropertyOptional({ description: 'When the compute of this run was settled: charged, or found to be free because the platform lost every attempt. Null until then (never-started runs stay null forever).', type: String, format: 'date-time', nullable: true })
   @Column({ type: 'timestamptz', nullable: true })
   computeChargedAt!: Date | null;
+
+  /**
+   * Each attempt in order, `ms` once it has ended. Written only by the trigger
+   * `flow_runs_compute_attempts` of svc, never by an application. `lost`: the platform
+   * lost the attempt. Not loaded by default; null for runs from before it was recorded.
+   */
+  @ApiPropertyOptional({ description: 'How long each attempt has computed. `lost` attempts (the platform lost its worker) are not charged. Populated ONLY by the run-detail read path.', type: 'array', items: { type: 'object', additionalProperties: true }, nullable: true })
+  @Column({ type: 'jsonb', nullable: true, select: false })
+  computeAttempts?: Array<{ attempt: number; ms?: number; lost?: boolean }> | null;
+
+  // WEB-ARCH-003: NOT a persisted column, same pattern as flowVersionNumber above.
+  @ApiPropertyOptional({ description: 'The compute in milliseconds that this run is charged for: of the first three attempts the longest, and every further one in full, without those that the platform lost. Null when the attempts were not recorded; the charge is then finishedAt - startedAt. NOT persisted — populated ONLY by the run-detail read path.', type: Number, nullable: true })
+  billableComputeMs?: number | null;
 
   @ApiProperty({ description: 'When the run was enqueued', example: '2026-05-09T12:00:00.000Z', type: String, format: 'date-time' })
   @CreateDateColumn({ type: 'timestamptz', name: 'enqueuedAt' })
