@@ -1,4 +1,5 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude } from 'class-transformer';
 import { IsEnum, IsInt, IsObject, IsOptional, IsUUID, Max, Min } from 'class-validator';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 import {
@@ -205,6 +206,14 @@ export class FlowRun {
   @Column({ type: 'jsonb', nullable: false, default: () => `'{}'` })
   inputs!: object;
 
+  /**
+   * Where the inputs are, when svc put them in the bucket for a run on an agent; `inputs` then
+   * holds a note about that. Only svc writes it. A `$ref` in `inputs` says nothing: it can be from
+   * the caller. Never loaded by default, so no answer of the API holds it.
+   */
+  @Column({ type: 'text', nullable: true, select: false })
+  offloadedInputsKey?: string | null;
+
   // H5 perf: heavy jsonb columns are `select: false` so list/grid/bulk reads
   // never drag these off TOAST. A flowSnapshot alone can be hundreds of KB, so
   // a 50-row page would otherwise ship megabytes of graph JSON nobody renders.
@@ -301,7 +310,8 @@ export class FlowRun {
    * can't forge a valid nonce, and a freshly-enqueued legitimate job
    * always carries a fresh nonce.
    */
-  @ApiProperty({ description: 'Per-enqueue opaque nonce; verified by the worker.', example: '3f1a4e2b-8c91-49b7-9c1f-9a2b3c4d5e6f', type: String, nullable: true, format: 'uuid' })
+  @ApiHideProperty()
+  @Exclude({ toPlainOnly: true })
   @Column({ type: 'text', nullable: true })
   enqueueNonce!: string | null;
 

@@ -9,6 +9,7 @@
  * so TypeORM's schema diff can't see a false "rename" either.
  */
 import 'reflect-metadata';
+import { instanceToPlain } from 'class-transformer';
 import { getMetadataArgsStorage } from 'typeorm';
 import { FlowRun } from '../../src/runs/flowRun.entity.js';
 
@@ -53,5 +54,14 @@ describe('FlowRun entity — flowVersionNumber (WEB-ARCH-003)', () => {
   it('keeps unwrittenNonce to the runner: nullable, and never loaded by default', () => {
     const col = getMetadataArgsStorage().columns.find((c) => c.target === FlowRun && c.propertyName === 'unwrittenNonce');
     expect(col?.options).toMatchObject({ type: 'text', nullable: true, select: false });
+  });
+});
+
+describe('FlowRun entity: what only svc and the runner may see (svc-1021-02)', () => {
+  it('leaves the nonce out of an answer, and never loads the place of the inputs by default', () => {
+    const run = Object.assign(new FlowRun(), { flowRunId: 'r', enqueueNonce: 'n' });
+    expect(instanceToPlain(run)).toEqual({ flowRunId: 'r' });
+    const key = getMetadataArgsStorage().columns.find((c) => c.target === FlowRun && c.propertyName === 'offloadedInputsKey');
+    expect(key?.options).toMatchObject({ nullable: true, select: false });
   });
 });
