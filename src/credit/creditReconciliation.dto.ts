@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsNumber, IsNumberString, IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsInt, IsNumber, IsNumberString, IsOptional, IsString, Min } from 'class-validator';
 
 /**
  * A single realized-margin reconciliation row: revenue (credits actually
@@ -27,4 +27,10 @@ export class CreditReconciliationRowDTO {
   @ApiProperty({ description: 'Realized margin for this group, in basis points.', example: 14200 })
   @IsNumber()
   realizedMarginBps!: number;
+
+  @ApiPropertyOptional({ description: 'Events of this group with an unknown cost, which costCents and the margin leave out.', example: 0 })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  unknownCostEventCount?: number;
 }
