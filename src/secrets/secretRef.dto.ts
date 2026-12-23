@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, Length } from 'class-validator';
+import { IsBoolean, IsEnum, IsOptional, IsString, Length } from 'class-validator';
 import { SecretKindENUM } from '../shared/enums/secretKind.enum.js';
 
 // N17: request DTOs for the SecretRef surface. Co-located here (a *.dto.ts file)
@@ -39,6 +39,11 @@ export class CreateSecretRefDTO {
   @IsString()
   @Length(1, 65536)
   value!: string;
+
+  @ApiPropertyOptional({ description: 'Whether flows that run on an on-prem agent may use this secret. False when it is left out on create.', example: false, type: Boolean })
+  @IsOptional()
+  @IsBoolean()
+  allowedOnAgents?: boolean;
 }
 
 export class UpdateSecretRefDTO {
@@ -53,4 +58,9 @@ export class UpdateSecretRefDTO {
   @IsOptional()
   @Length(1, 100)
   name?: string;
+
+  @ApiPropertyOptional({ description: 'Whether flows that run on an on-prem agent may use this secret. False when it is left out on create.', example: false, type: Boolean })
+  @IsOptional()
+  @IsBoolean()
+  allowedOnAgents?: boolean;
 }

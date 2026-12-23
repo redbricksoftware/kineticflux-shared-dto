@@ -7,3 +7,6 @@ export * from './dto/agent-register-response.dto.js';
 export * from './dto/run-snapshot.dto.js';
 export * from './dto/run-terminal.dto.js';
 export * from './dto/agent-claim-start.dto.js';
+export * from './dto/agent-secrets.dto.js';
+export * from './agentSecrets.js';
+export * from './agentSecretDelivery.entity.js';
