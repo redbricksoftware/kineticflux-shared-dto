@@ -717,6 +717,11 @@ describe('Credential DTO smoke sweep (DTO-TEST-008)', () => {
   }
 });
 
+it.each([['kineticflux', 0], ['my_app-2', 0], ['', 0], ['a'.repeat(127), 0], ['a'.repeat(128), 1], ['kinetic flux', 1], ['a/b', 1]])('SugarCRM: the platform "%s" has %i errors', async (platform, errors) => {
+  const credentials = plainToInstance(SugarcrmOAuth2CredentialsDTO, { instanceUrl: 'https://acme.sugarondemand.com', username: 'admin', password: 'p', platform });
+  expect(await errorCount(credentials, undefined)).toBe(errors);
+});
+
 // ── Coverage completeness ─────────────────────────────────────────────────────
 
 describe('Credential DTO smoke sweep — barrel coverage completeness', () => {
