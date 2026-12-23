@@ -11,12 +11,21 @@ export type ContentBlockErrorReason =
   | 'tool-error'
   | 'unknown';
 
-export type ContentBlock =
+/**
+ * Marks what was too large for the live view of a run: only a part of it was sent. The whole
+ * block is in the trace of the steps after the run; nothing keeps the whole log line.
+ */
+export interface ShortenedForViewers {
+  originalBytes: number;
+}
+
+export type ContentBlock = { shortened?: ShortenedForViewers } & (
   | { type: 'text-delta';   text: string }
   | { type: 'tool-use';     toolCallId: string; toolName: string; toolInput: unknown }
   | { type: 'tool-result';  toolCallId: string; output?: unknown; isError?: boolean; durationMs?: number }
   | { type: 'error';        message: string; reason: ContentBlockErrorReason }
-  | { type: 'custom';       rendererHint: string; payload: Record<string, unknown> };
+  | { type: 'custom';       rendererHint: string; payload: Record<string, unknown> }
+);
 
 export type VertexContentBlockEvent = {
   type: 'vertex-content-block';
@@ -208,6 +217,6 @@ export type RunEvent =
   | ({ type: 'run-finished';           runId: string; ts: string;
                                       status: 'SUCCEEDED' | 'FAILED' | 'TIMED_OUT' | 'CANCELLED' } & { category: 'terminal' })
   // TODO(wire-ts-type): ts is number (epoch ms) here vs string on terminal variants — see kineticflux-meta docs/imported/shared-dto/run-model-notes.md#ts-wire-type
-  | ({ type: 'log'; runId: string; vertexId: string; level: 'debug' | 'info' | 'warn' | 'error'; message: string; meta?: Record<string, unknown>; ts: number } & { category: 'content' })
+  | ({ type: 'log'; runId: string; vertexId: string; level: 'debug' | 'info' | 'warn' | 'error'; message: string; meta?: Record<string, unknown>; shortened?: ShortenedForViewers; ts: number } & { category: 'content' })
   | ({ type: 'log_truncated'; runId: string; vertexId: string; dropped: number; ts: number } & { category: 'content' })
   | VertexContentBlockEvent;
