@@ -4,7 +4,7 @@
  */
 export enum AgentSecretsRefusalENUM {
   /** The organization has not turned the delivery on. */
-  SWITCHED_OFF = 'SWITCHED_OFF',
+  AGENT_SECRETS_OFF = 'AGENT_SECRETS_OFF',
   /** The agent has no key, or is too old to use one. */
   AGENT_NOT_ENROLLED = 'AGENT_NOT_ENROLLED',
   /** Not signed with the key of this agent. */
