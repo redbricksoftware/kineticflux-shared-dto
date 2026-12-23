@@ -14,7 +14,6 @@ describe('compileScheduleSpec', () => {
   it('monthly with dayOfMonth omitted -> defaults to day 1', () => { expect(compileScheduleSpec({ frequency: 'monthly', atTime: '06:00' }).cron).toBe('0 6 1 * *'); });
   it('DEFAULT spec compiles to DEFAULT cron', () => { expect(compileScheduleSpec(DEFAULT_SCHEDULE_TRIGGER_CONFIG.spec!).cron).toBe(DEFAULT_SCHEDULE_TRIGGER_CONFIG.cron); });
   it('every 30 seconds -> "*/30 * * * * *" (6-field cron)', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 30 }).cron).toBe('*/30 * * * * *'); });
-  it('seconds clamps an interval >= 60 down to 59', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 120 }).cron).toBe('*/59 * * * * *'); });
   it('seconds with no interval -> every 1 second "*/1 * * * * *"', () => { expect(compileScheduleSpec({ frequency: 'seconds' }).cron).toBe('*/1 * * * * *'); });
   it('seconds floors a fractional interval', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 15.7 }).cron).toBe('*/15 * * * * *'); });
   it('seconds with interval 0 -> every 1 second "*/1 * * * * *"', () => { expect(compileScheduleSpec({ frequency: 'seconds', interval: 0 }).cron).toBe('*/1 * * * * *'); });
@@ -26,8 +25,9 @@ describe('compileScheduleSpec', () => {
 
   // DTO-BUG-006: minutes/hourly steps beyond the cron field range degenerate
   // to a different (wrong) cadence instead of being rejected.
-  it('minutes interval within range compiles normally', () => { expect(compileScheduleSpec({ frequency: 'minutes', interval: 59 }).cron).toBe('*/59 * * * *'); });
-  it('minutes interval of 90 throws instead of silently degenerating to hourly', () => { expect(() => compileScheduleSpec({ frequency: 'minutes', interval: 90 })).toThrow(/exceeds the minutes field range/); });
-  it('hourly interval within range compiles normally', () => { expect(compileScheduleSpec({ frequency: 'hourly', interval: 23, atTime: '00:15' }).cron).toBe('15 */23 * * *'); });
-  it('hourly interval of 30 throws instead of silently degenerating to daily', () => { expect(() => compileScheduleSpec({ frequency: 'hourly', interval: 30 })).toThrow(/exceeds the hourly field range/); });
+  it('intervals that divide the field compile', () => { expect(compileScheduleSpec({ frequency: 'minutes', interval: 30 }).cron).toBe('*/30 * * * *'); expect(compileScheduleSpec({ frequency: 'hourly', interval: 12, atTime: '00:15' }).cron).toBe('15 */12 * * *'); });
+  // A step that does not divide its field gives uneven gaps: every 45 minutes was :00, :45, :00.
+  it.each<[ScheduleSpec['frequency'], number]>([['seconds', 45], ['seconds', 60], ['seconds', 120], ['minutes', 45], ['minutes', 59], ['minutes', 60], ['minutes', 90], ['hourly', 5], ['hourly', 23], ['hourly', 24], ['hourly', 30]])('%s, every %i: refused, as it would not be even (shared-dto-019-01)', (frequency, interval) => {
+    expect(() => compileScheduleSpec({ frequency, interval })).toThrow(/evenly\. Use one of 1, 2, 3, 4/);
+  });
 });

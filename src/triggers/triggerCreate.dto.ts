@@ -322,10 +322,6 @@ export class UpdateTriggerDTO {
   @IsBoolean()
   @IsOptional()
   rotatePollingSecret?: boolean;
-
-  @ApiPropertyOptional({ description: 'Schedule config patch (kind === SCHEDULE).', type: ScheduleTriggerConfigDTO })
-  @IsOptional() @IsObject() @ValidateNested() @Type(() => ScheduleTriggerConfigDTO)
-  scheduleConfig?: ScheduleTriggerConfigDTO;
 }
 
 /**
