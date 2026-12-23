@@ -81,6 +81,15 @@ export class Agent {
   @ApiPropertyOptional()
   publicKeyEnrolledAt?: Date | null;
 
+  /**
+   * Whether the key that comes with the registration counts: the registration token was
+   * made by somebody who manages secrets. (svc-998-01)
+   */
+  @Column({ type: 'boolean', default: false })
+  @Exclude({ toPlainOnly: true })
+  @ApiHideProperty()
+  registrationBringsKey?: boolean;
+
   /** Hash of the one-time code with which an agent that is registered already enrols its key. */
   @Column({ type: 'text', nullable: true })
   @Exclude({ toPlainOnly: true })

@@ -1,7 +1,7 @@
 /**
  * An entry of `maskedOutputs`, beside `outputs` in `FlowRun.result`: the saved
- * output of this step is not what the next steps got, because a secret or a live
- * object was taken out. It is good to look at, not to go on with.
+ * output of this step is not what the next steps got, because a saved secret
+ * was taken out. It is good to look at, not to go on with.
  */
 export interface MaskedOutput {
   vertexId: string;
