@@ -11,7 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { Equals, IsArray, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateIf, ValidateNested, } from 'class-validator';
-import { PATH_REGEX, PATH_REGEX_MESSAGE } from './field-mapping.dto.js';
+import { SCOPE_REGEX, SCOPE_REGEX_MESSAGE } from './field-mapping.dto.js';
 // ---------------------------------------------------------------------------
 // Template token types
 // ---------------------------------------------------------------------------
@@ -128,7 +128,7 @@ export class DynamicFieldDTO {
     /** Stable client-generated identifier. */
     id;
     name;
-    /** JSONPath scope under which this field is evaluated. '$' = root. */
+    /** JSONPath scope under which this field is evaluated. '$' = root, '$.items[]' = each element of an array. */
     scope;
     outputType;
     kind;
@@ -151,7 +151,7 @@ __decorate([
     ApiProperty({ maxLength: 256 }),
     IsString(),
     MaxLength(256),
-    Matches(PATH_REGEX, { message: `scope ${PATH_REGEX_MESSAGE}` }),
+    Matches(SCOPE_REGEX, { message: `scope ${SCOPE_REGEX_MESSAGE}` }),
     __metadata("design:type", String)
 ], DynamicFieldDTO.prototype, "scope", void 0);
 __decorate([

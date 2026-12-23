@@ -41,6 +41,6 @@ export declare class DataMapperConfigDTO {
     errorMode: 'fail' | 'emitEmpty' | 'fallback';
     /** Used when errorMode === 'fallback'. Max 64 KiB serialized JSON. */
     fallbackPayload?: unknown;
-    /** When 'byHash', the runtime caches output keyed by hash(input + config). Phase 1 implements. */
-    cacheMode: 'always' | 'byHash';
+    /** @deprecated Never had an effect. Accepted because saved flows hold it. (runner-008-13) */
+    cacheMode?: 'always' | 'byHash';
 }

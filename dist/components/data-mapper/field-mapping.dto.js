@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { plainToInstance, Transform } from 'class-transformer';
-import { IsArray, IsObject, IsString, Matches, MaxLength, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsObject, IsString, Matches, MaxLength, ValidateNested } from 'class-validator';
 import { TransformStepBuiltinDTO, TransformStepJsDTO } from './transform-step.dto.js';
 /**
  * One drag-line mapping: source path → target path with an optional ordered
@@ -41,8 +41,15 @@ import { TransformStepBuiltinDTO, TransformStepJsDTO } from './transform-step.dt
  */
 // Reject paths whose dotted key segments are __proto__ / constructor / prototype.
 // Bracketed indices ([0]..[999999]) are bounded to ≤6 digits (RUN-SEC-017).
-export const PATH_REGEX = /^\$(\.(?!__proto__\b|constructor\b|prototype\b)[A-Za-z_$][A-Za-z0-9_$]*|\[\d{1,6}\])*$/;
+const PATH_SEGMENT = String.raw `(?:\.(?!__proto__\b|constructor\b|prototype\b)[A-Za-z_$][A-Za-z0-9_$]*|\[\d{1,6}\])`;
+export const PATH_REGEX = new RegExp(String.raw `^\$${PATH_SEGMENT}*$`);
 export const PATH_REGEX_MESSAGE = "must be a valid JSONPath like '$' or '$.foo.bar[0]'; array indices must be ≤ 6 digits; segments '__proto__', 'constructor', 'prototype' are forbidden";
+/** A path, or one of an array with "[]" at its end: each of its elements. (runner-009-07) */
+export const SCOPE_REGEX = new RegExp(String.raw `^\$(?:${PATH_SEGMENT}+(?:\[\])?)?$`);
+export const SCOPE_REGEX_MESSAGE = "must be '$', or the path of an array like '$.items[]'; array indices must be ≤ 6 digits; segments '__proto__', 'constructor', 'prototype' are forbidden";
+/** Many more than a person draws. They keep one config from holding up the worker. (runner-009-02) */
+export const MAX_MAPPINGS = 1000;
+export const MAX_TRANSFORMS_PER_MAPPING = 50;
 /**
  * Gives a step the class of its `kind`, so its decorators run. Anything else is
  * returned as is, for the validators to reject. Not `@Type` with a discriminator:
@@ -59,7 +66,7 @@ function toTransformStep(step) {
 export class FieldMappingDTO {
     /** Stable client-generated id used by the canvas to anchor the line. */
     id;
-    /** JSONPath relative to which sourcePath/targetPath are resolved. Phase 1: '$'. */
+    /** JSONPath relative to which sourcePath/targetPath are resolved: '$', or '$.items[]' for each element of an array. */
     scope;
     sourcePath;
     // MaxLength(256) mirrors the sibling DynamicFieldDTO.scope bound (also
@@ -75,7 +82,7 @@ __decorate([
 ], FieldMappingDTO.prototype, "id", void 0);
 __decorate([
     IsString(),
-    Matches(PATH_REGEX, { message: `scope ${PATH_REGEX_MESSAGE}` }),
+    Matches(SCOPE_REGEX, { message: `scope ${SCOPE_REGEX_MESSAGE}` }),
     __metadata("design:type", String)
 ], FieldMappingDTO.prototype, "scope", void 0);
 __decorate([
@@ -91,6 +98,7 @@ __decorate([
 ], FieldMappingDTO.prototype, "targetPath", void 0);
 __decorate([
     IsArray(),
+    ArrayMaxSize(MAX_TRANSFORMS_PER_MAPPING, { message: `a mapping can have at most ${MAX_TRANSFORMS_PER_MAPPING} transforms` }),
     IsObject({ each: true }) // ValidateNested skips null elements
     ,
     ValidateNested({ each: true }),

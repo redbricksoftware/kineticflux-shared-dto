@@ -24,7 +24,7 @@ export declare class DynamicFieldDTO {
     /** Stable client-generated identifier. */
     id: string;
     name: string;
-    /** JSONPath scope under which this field is evaluated. '$' = root. */
+    /** JSONPath scope under which this field is evaluated. '$' = root, '$.items[]' = each element of an array. */
     scope: string;
     outputType: 'string' | 'number' | 'boolean';
     kind: 'template' | 'js' | 'llm';

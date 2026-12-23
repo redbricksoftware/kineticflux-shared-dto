@@ -10,11 +10,12 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsIn, IsNotEmpty, IsObject, IsOptional, ValidateIf, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsIn, IsNotEmpty, IsObject, IsOptional, ValidateIf, ValidateNested } from 'class-validator';
 import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
 import { AiConfigDTO } from './ai-config.dto.js';
 import { DynamicFieldDTO } from './dynamic-field.dto.js';
-import { FieldMappingDTO } from './field-mapping.dto.js';
+import { FieldMappingDTO, MAX_MAPPINGS } from './field-mapping.dto.js';
+const MAX_DYNAMIC_FIELDS = 200;
 /**
  * The vertex-saved config object for a Data Mapper instance.
  * Persisted on `node.data.config` of the saved flow graph.
@@ -54,7 +55,7 @@ export class DataMapperConfigDTO {
     errorMode;
     /** Used when errorMode === 'fallback'. Max 64 KiB serialized JSON. */
     fallbackPayload;
-    /** When 'byHash', the runtime caches output keyed by hash(input + config). Phase 1 implements. */
+    /** @deprecated Never had an effect. Accepted because saved flows hold it. (runner-008-13) */
     cacheMode;
 }
 __decorate([
@@ -71,12 +72,14 @@ __decorate([
 ], DataMapperConfigDTO.prototype, "target", void 0);
 __decorate([
     IsArray(),
+    ArrayMaxSize(MAX_MAPPINGS, { message: `a data mapper can have at most ${MAX_MAPPINGS} mappings` }),
     ValidateNested({ each: true }),
     Type(() => FieldMappingDTO),
     __metadata("design:type", Array)
 ], DataMapperConfigDTO.prototype, "mappings", void 0);
 __decorate([
     IsArray(),
+    ArrayMaxSize(MAX_DYNAMIC_FIELDS, { message: `a data mapper can have at most ${MAX_DYNAMIC_FIELDS} dynamic fields` }),
     ValidateNested({ each: true }),
     Type(() => DynamicFieldDTO),
     __metadata("design:type", Array)
@@ -103,6 +106,7 @@ __decorate([
     __metadata("design:type", Object)
 ], DataMapperConfigDTO.prototype, "fallbackPayload", void 0);
 __decorate([
+    IsOptional(),
     IsIn(['always', 'byHash']),
     __metadata("design:type", String)
 ], DataMapperConfigDTO.prototype, "cacheMode", void 0);
