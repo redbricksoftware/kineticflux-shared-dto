@@ -43,6 +43,13 @@ export class RecentFailureRowDTO {
   @ApiProperty() failedAt!: string;
 }
 
+/** Which parts of a snapshot could not be read. Such a part is empty or zero, which says nothing about the queues. */
+export class QueueHealthUnavailableDTO {
+  @ApiProperty() queues!: boolean;
+  @ApiProperty({ description: 'Also `wedgedCount`, which is counted from the workers.' }) workers!: boolean;
+  @ApiProperty() recentFailures!: boolean;
+}
+
 export class QueueHealthSnapshotDTO {
   @ApiProperty({ type: [QueueDepthDTO] })
   queues!: QueueDepthDTO[];
@@ -54,6 +61,9 @@ export class QueueHealthSnapshotDTO {
 
   @ApiProperty({ type: [RecentFailureRowDTO] })
   recentFailures!: RecentFailureRowDTO[];
+
+  @ApiProperty({ type: QueueHealthUnavailableDTO })
+  unavailable!: QueueHealthUnavailableDTO;
 
   @ApiProperty() generatedAt!: string;
 }
