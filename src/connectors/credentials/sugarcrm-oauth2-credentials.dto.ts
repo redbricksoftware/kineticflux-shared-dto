@@ -1,4 +1,4 @@
-import { IsOptional, IsString, Length } from 'class-validator';
+import { IsOptional, IsString, Length, Matches } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 
@@ -11,7 +11,7 @@ import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
  *
  * Token endpoint (JSON POST body):
  *   `POST {instanceUrl}/rest/v11/oauth2/token`
- *   Body: `{ grant_type: 'password', client_id, client_secret, username, password, platform: 'base' }`
+ *   Body: `{ grant_type: 'password', client_id, client_secret, username, password, platform }`
  *   → `{ access_token, refresh_token, expires_in }`
  *
  * SSRF guard: `instanceUrl` is a user-supplied base URL (SugarCloud or
@@ -22,7 +22,7 @@ import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
  *
  * Vault stores: `{ password, clientSecret? }` (password is always secret;
  * clientSecret is optional and secret when provided).
- * Instance metadata stores: `{ instanceUrl, username, clientId }`.
+ * Instance metadata stores: `{ instanceUrl, username, clientId, platform? }`.
  *
  * NOTE: `accessToken` is intentionally absent from this DTO. Tokens are minted JIT
  * on every flow run — they are never persisted in Vault.
@@ -81,4 +81,17 @@ export class SugarcrmOAuth2CredentialsDTO {
   @IsString()
   @Length(0, 512) // min 0 is intentional: the built-in "sugar" public OAuth client has no secret
   clientSecret?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'Platform name that the logins of KineticFlux have in Sugar. A login with the default "base" ends the ' +
+      'session of the same user in the web page of Sugar. Sugar refuses a name that is not registered under ' +
+      'Administration > Configure API Platforms.',
+    example: 'kineticflux',
+    default: 'base',
+  })
+  @IsOptional()
+  @IsString()
+  @Matches(/^[A-Za-z0-9_-]{0,127}$/, { message: 'platform may hold letters, digits, hyphens and underscores, 127 at most' })
+  platform?: string;
 }
