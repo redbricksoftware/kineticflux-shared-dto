@@ -13,6 +13,7 @@ import { Check, Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { SecretKindENUM } from '../shared/enums/secretKind.enum.js';
+import { SecretMadeForENUM } from '../shared/enums/secretMadeFor.enum.js';
 import { SecretRefMigrationStateENUM } from '../shared/enums/secretRefMigrationState.enum.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
 // Partial unique index: an organization can have only ONE *active* SecretRef
@@ -26,6 +27,11 @@ let SecretRef = class SecretRef {
     organization;
     name;
     kind;
+    // What svc made this secret for; null when a person made it. Decides what may
+    // read it: a flow or another connection must not get what svc made for
+    // something else. Set when the row is created and never changed. The API says
+    // `bindable` instead.
+    madeFor;
     // Vault-routing internals — never serialized in responses.
     vaultPath;
     isActive;
@@ -91,6 +97,12 @@ __decorate([
     Column({ type: 'enum', enum: SecretKindENUM, enumName: 'secret_kind_enum', nullable: false }),
     __metadata("design:type", String)
 ], SecretRef.prototype, "kind", void 0);
+__decorate([
+    Exclude(),
+    ApiHideProperty(),
+    Column({ type: 'enum', enum: SecretMadeForENUM, enumName: 'secret_made_for_enum', nullable: true }),
+    __metadata("design:type", Object)
+], SecretRef.prototype, "madeFor", void 0);
 __decorate([
     Exclude(),
     ApiHideProperty(),
