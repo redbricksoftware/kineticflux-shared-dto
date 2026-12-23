@@ -25,6 +25,8 @@ import { Trigger } from './trigger.entity.js';
  * `captureBody: true`, so by default no PII passes through this table.
  */
 @Index('IX_webhook_deliveries_trigger_received', ['triggerId', 'receivedAt'])
+// The deliveries that the author of a flow sees, newest first. (svc-999-01)
+@Index('IX_webhook_deliveries_trigger_verified', ['triggerId', 'receivedAt', 'webhookDeliveryId'], { where: 'verified' })
 @Index('IX_webhook_deliveries_received', ['receivedAt'])
 // M6: org-scoped deliverability dashboards filter org + order by time; this
 // composite serves that and the org-only prefix, replacing the former standalone
@@ -212,4 +214,17 @@ export class WebhookDelivery {
     default: WebhookDirectionENUM.INBOUND,
   })
   direction!: WebhookDirectionENUM;
+
+  /**
+   * Whether the sender proved who it is, or its event started a run. Anybody can cause a
+   * row without it, so those are only counted for the author of the flow. (svc-999-01)
+   */
+  @ApiProperty({ description: 'Whether the request came from the vendor for certain.', type: Boolean, example: true })
+  @Column({ type: 'boolean', nullable: false, default: false })
+  verified!: boolean;
+
+  /** What the event is, in the words of the vendor: one short line. Null when unknown. */
+  @ApiPropertyOptional({ description: 'Type of the event.', type: String, example: 'orders/create', nullable: true })
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  eventType!: string | null;
 }
