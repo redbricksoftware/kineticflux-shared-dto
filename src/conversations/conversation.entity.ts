@@ -15,9 +15,11 @@ import { Flow } from '../runs/flow.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { ChannelKindENUM } from '../shared/enums/conversation.enum.js';
 
+/** Goes with its flow and its organization. A flow in the bin keeps its conversations. */
 @Entity('conversations')
 @Unique('uq_conversation_org_flow_session', ['organizationId', 'flowId', 'sessionId'])
 @Index(['organizationId', 'sessionId'])
+@Index('ix_conversations_flow', ['flowId'])
 export class Conversation {
   @ApiProperty({ type: String, format: 'uuid' })
   @PrimaryUuidV7Column()
@@ -27,7 +29,7 @@ export class Conversation {
   @Column({ type: 'uuid', nullable: false })
   organizationId!: string;
 
-  @ManyToOne(() => Organization, { nullable: false })
+  @ManyToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
   organization!: Relation<Organization>;
 
@@ -35,7 +37,7 @@ export class Conversation {
   @Column({ type: 'uuid', nullable: false })
   flowId!: string;
 
-  @ManyToOne(() => Flow, { nullable: false })
+  @ManyToOne(() => Flow, { nullable: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'flowId', referencedColumnName: 'flowId' })
   flow!: Relation<Flow>;
 
