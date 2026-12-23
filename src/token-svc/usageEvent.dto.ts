@@ -10,7 +10,6 @@ import {
 } from 'class-validator';
 
 const tokenOpts = { description: 'Integer token count (BIGINT-safe string).', type: String, example: '1000' };
-const moneyOpts = { description: 'Integer cents (BIGINT-safe string).', type: String, example: '12345' };
 
 export class PostUsageDTO {
   @ApiProperty({ description: 'Caller-supplied event label (e.g. agent name).', type: String, maxLength: 200, example: 'agent-run' })
@@ -113,11 +112,11 @@ export class UsageEventResponseDTO {
   @ApiProperty({ description: 'Event id.', type: String, format: 'uuid' })
   id!: string;
 
-  @ApiProperty({ description: 'Computed cost in integer cents.', type: String, example: '12345' })
-  costCents!: string;
+  @ApiProperty({ description: 'Computed cost in integer cents; null when the model has no price.', type: String, nullable: true, example: '12345' })
+  costCents!: string | null;
 
-  @ApiProperty({ description: 'Computed cost as a display string in USD.', type: String, example: '123.45' })
-  costUsd!: string;
+  @ApiProperty({ description: 'Computed cost as a display string in USD; null when the model has no price.', type: String, nullable: true, example: '123.45' })
+  costUsd!: string | null;
 
   @ApiProperty({ description: 'Refreshed balances after this event.', type: () => UsageBalancesDTO })
   balances!: UsageBalancesDTO;
@@ -139,11 +138,11 @@ export class UsageEventRowDTO {
   @ApiPropertyOptional({ description: 'Free-text description.', type: String, nullable: true })
   description!: string | null;
 
-  @ApiProperty({ description: 'Resolved model id.', type: String, format: 'uuid' })
-  modelId!: string;
+  @ApiProperty({ description: 'Resolved model id; null when the model is not in the catalog.', type: String, format: 'uuid', nullable: true })
+  modelId!: string | null;
 
-  @ApiProperty({ description: 'Frozen price-row id used to compute cost.', type: String, format: 'uuid' })
-  modelPriceId!: string;
+  @ApiProperty({ description: 'Frozen price-row id used to compute cost; null when the model has no price.', type: String, format: 'uuid', nullable: true })
+  modelPriceId!: string | null;
 
   @ApiProperty({ description: 'LLM slug copied for display.', type: String, example: 'anthropic' })
   llm!: string;
@@ -156,7 +155,8 @@ export class UsageEventRowDTO {
   @ApiProperty(tokenOpts) cacheWriteTokens!: string;
   @ApiProperty(tokenOpts) cacheReadTokens!: string;
 
-  @ApiProperty(moneyOpts) costCents!: string;
+  @ApiProperty({ description: 'Integer cents (BIGINT-safe string); null when the model has no price. Never 0 for that.', type: String, nullable: true })
+  costCents!: string | null;
 
   @ApiProperty({ description: 'ISO-4217 currency code.', example: 'USD', type: String })
   currency!: string;

@@ -31,6 +31,37 @@ export class BillingExportBreakdownRowDTO {
   @ApiProperty(moneyOpts) @IsNumberString({ no_symbols: true }) costCents!: string;
 }
 
+/** Usage that is in no total: on the org's own key, or waived. For information. */
+export class BillingExportNotBilledDTO {
+  @ApiProperty({ description: 'own_key: the vendor bills it to the org. waived: it is free.', enum: ['own_key', 'waived'] })
+  kind!: 'own_key' | 'waived';
+
+  @ApiProperty(moneyOpts) costCents!: string;
+
+  @ApiProperty({ description: 'Event count (BIGINT-safe string).', type: String })
+  eventCount!: string;
+
+  @ApiPropertyOptional({ description: 'Those with an unknown cost, if any (BIGINT-safe string).', type: String })
+  unknownCostEventCount?: string;
+}
+
+/** Usage of an earlier month that was recorded after the export of that month. */
+export class BillingExportLateUsageDTO {
+  @ApiProperty({ description: 'The month it belongs to, YYYY-MM.', type: String, example: '2026-04' })
+  month!: string;
+
+  @ApiProperty(moneyOpts) totalCents!: string;
+
+  @ApiProperty({ description: 'Event count (BIGINT-safe string).', type: String })
+  eventCount!: string;
+
+  @ApiProperty({ description: 'Cost breakdown by model.', type: () => [BillingExportBreakdownRowDTO] })
+  breakdownByModel!: BillingExportBreakdownRowDTO[];
+
+  @ApiPropertyOptional({ description: 'Only if there is any.', type: () => [BillingExportNotBilledDTO] })
+  notBilled?: BillingExportNotBilledDTO[];
+}
+
 export class BillingExportPeriodDTO {
   @ApiProperty({ description: 'Period start (inclusive UTC).', type: String, format: 'date-time' })
   start!: string;
@@ -84,6 +115,12 @@ export class BillingExportRunRowDTO {
 
   @ApiProperty({ description: 'Total event count.', type: Number })
   eventCount!: number;
+
+  @ApiPropertyOptional({ description: 'Late usage of earlier months, which is in the total.', type: () => [BillingExportLateUsageDTO] })
+  lateUsage?: BillingExportLateUsageDTO[];
+
+  @ApiPropertyOptional({ description: 'Usage that is not in the total; null for an older export, whose total has it.', type: () => [BillingExportNotBilledDTO], nullable: true })
+  notBilled?: BillingExportNotBilledDTO[] | null;
 
   @ApiProperty({ description: 'Delivery status.', enum: TokenBillingExportStatusENUM, enumName: 'TokenBillingExportStatusENUM' })
   status!: TokenBillingExportStatusENUM;

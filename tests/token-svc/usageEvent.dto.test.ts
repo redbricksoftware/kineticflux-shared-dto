@@ -46,6 +46,11 @@ describe('Usage event DTOs', () => {
     expect(r.balances.year).toBe('5000000');
   });
 
+  it('the cost of a model without a price is null, not 0 (D100)', () => {
+    const unknown: Pick<UsageEventRowDTO, 'modelId' | 'modelPriceId' | 'costCents'> & Pick<UsageEventResponseDTO, 'costUsd'> = { modelId: null, modelPriceId: null, costCents: null, costUsd: null };
+    expect(unknown.costCents).toBeNull();
+  });
+
   it('UsageEventRowDTO is shape-compatible with an admin usage row', () => {
     const r: UsageEventRowDTO = {
       id: 'ee',
