@@ -27,6 +27,11 @@ describe('CreditReconciliationRowDTO', () => {
     }
   });
 
+  it('has the number of events whose cost is unknown, which an older token-svc leaves out (D100)', async () => {
+    expect(await validate(plainToInstance(CreditReconciliationRowDTO, { ...row, unknownCostEventCount: 2 }))).toHaveLength(0);
+    expect(await validate(plainToInstance(CreditReconciliationRowDTO, { ...row, unknownCostEventCount: -1 }))).toHaveLength(1);
+  });
+
   it('rejects a non-numeric-string creditsMicro', async () => {
     const dto = plainToInstance(CreditReconciliationRowDTO, { ...row, creditsMicro: 'abc' });
     const errors = await validate(dto);

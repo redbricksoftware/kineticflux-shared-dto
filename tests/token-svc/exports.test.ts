@@ -46,5 +46,7 @@ describe('shared-dto token-svc surface', () => {
     expect(mod.BillingExportPayloadDTO).toBeDefined();
     expect(mod.BillingExportPeriodDTO).toBeDefined();
     expect(mod.BillingExportBreakdownRowDTO).toBeDefined();
+    expect(mod.BillingExportLateUsageDTO).toBeDefined();
+    expect(mod.BillingExportNotBilledDTO).toBeDefined();
   });
 });

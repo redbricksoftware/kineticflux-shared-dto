@@ -13,6 +13,8 @@ export class CrossOrgCostRowDTO {
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() spend7dCents!: string;
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() eventCount24h!: string;
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() eventCount7d!: string;
+  @ApiPropertyOptional({ description: 'Events of the last 24 hours with an unknown cost, which the spend leaves out. pg-bigint as string.' }) @IsOptional() @IsString() unknownCostEventCount24h?: string;
+  @ApiPropertyOptional({ description: 'Events of the last 7 days with an unknown cost, which the spend leaves out. pg-bigint as string.' }) @IsOptional() @IsString() unknownCostEventCount7d?: string;
   @ApiPropertyOptional({ description: 'ISO timestamp of the latest event in window; null when the org has no events in window.', type: String, nullable: true })
   @IsOptional()
   @IsString()
@@ -60,6 +62,8 @@ export class PlatformCostUsageOrgRowDTO {
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() spend24hCents!: string;
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() spend7dCents!: string;
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() eventCount7d!: string;
+  @ApiPropertyOptional({ description: 'Events of the last 24 hours with an unknown cost, which the spend leaves out. pg-bigint as string.' }) @IsOptional() @IsString() unknownCostEventCount24h?: string;
+  @ApiPropertyOptional({ description: 'Events of the last 7 days with an unknown cost, which the spend leaves out. pg-bigint as string.' }) @IsOptional() @IsString() unknownCostEventCount7d?: string;
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() computeMs24h!: string;
   @ApiProperty({ description: 'pg-bigint as string.' }) @IsString() computeMs7d!: string;
   @ApiProperty({ nullable: true })

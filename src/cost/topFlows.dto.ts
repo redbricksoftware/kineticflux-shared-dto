@@ -26,6 +26,11 @@ export class TopFlowItemDTO {
   @IsNumberString({ no_symbols: true })
   runCount!: string;
 
+  @ApiPropertyOptional({ description: 'Events whose cost is unknown because their model has no price; the cost here leaves them out. BIGINT-safe stringified.' })
+  @IsOptional()
+  @IsNumberString({ no_symbols: true })
+  unknownCostEventCount?: string;
+
   @ApiPropertyOptional({ description: 'llmCreditsMicro + flowComputeCreditsMicro, BIGINT-safe stringified micro-credits' })
   @IsOptional()
   @IsNumberString({ no_symbols: true })
