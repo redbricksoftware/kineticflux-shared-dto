@@ -47,6 +47,7 @@ export declare class FlowRunVertexResultDTO {
     cacheCreationTokens: string;
     cacheReadTokens: string;
     costMicros: string;
+    unpricedCallCount?: number;
     usageEventId: string | null;
     modelSlug: string | null;
     providerSlug: string | null;

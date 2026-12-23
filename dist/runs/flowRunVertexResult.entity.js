@@ -161,6 +161,8 @@ let FlowRunVertexResult = class FlowRunVertexResult {
     cacheReadTokens;
     /** Authoritative for display. Computed locally from PricingCacheService — 1e-6 USD precision. */
     costMicros;
+    /** Counted like the tokens, once for each applied event. */
+    unpricedCallCount;
     /** token-svc usage_events.id. NULL when the token-svc record failed and retry cron has not yet succeeded. */
     // Served on FlowRunVertexResultResponseDTO (the vertex-results read endpoint).
     usageEventId;
@@ -565,6 +567,11 @@ __decorate([
     __metadata("design:type", String)
 ], FlowRunVertexResult.prototype, "costMicros", void 0);
 __decorate([
+    ApiProperty({ description: 'How many model calls of this vertex have a price that is not known. When it is not 0, costMicros is only the known part of the cost.', example: 0, type: Number }),
+    Column({ type: 'integer', nullable: false, default: 0 }),
+    __metadata("design:type", Number)
+], FlowRunVertexResult.prototype, "unpricedCallCount", void 0);
+__decorate([
     Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRunVertexResult.prototype, "usageEventId", void 0);
@@ -680,7 +687,8 @@ FlowRunVertexResult = __decorate([
     ,
     Index(['flowRunId', 'eventSeq']),
     Index(['organizationId', 'createdAt']),
-    Index(['componentId', 'status', 'createdAt'])
+    Index(['componentId', 'status', 'createdAt']),
+    Index('idx_frvr_usage_event_id_null', ['createdAt', 'flowRunVertexResultId'], { where: '"usageEventId" IS NULL AND ("inputTokens" + "outputTokens") > 0' })
     // Neither (flowRunId, vertexId, iterationIndex) nor (flowRunId, vertexId,
     // loopIterationPath) has a unique constraint — both are plain, non-unique btree
     // indexes for lookup performance only. The table is PARTITION BY RANGE

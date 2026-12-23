@@ -7,7 +7,7 @@
  *
  * Token endpoint (JSON POST body):
  *   `POST {instanceUrl}/rest/v11/oauth2/token`
- *   Body: `{ grant_type: 'password', client_id, client_secret, username, password, platform: 'base' }`
+ *   Body: `{ grant_type: 'password', client_id, client_secret, username, password, platform }`
  *   → `{ access_token, refresh_token, expires_in }`
  *
  * SSRF guard: `instanceUrl` is a user-supplied base URL (SugarCloud or
@@ -18,7 +18,7 @@
  *
  * Vault stores: `{ password, clientSecret? }` (password is always secret;
  * clientSecret is optional and secret when provided).
- * Instance metadata stores: `{ instanceUrl, username, clientId }`.
+ * Instance metadata stores: `{ instanceUrl, username, clientId, platform? }`.
  *
  * NOTE: `accessToken` is intentionally absent from this DTO. Tokens are minted JIT
  * on every flow run — they are never persisted in Vault.
@@ -34,4 +34,5 @@ export declare class SugarcrmOAuth2CredentialsDTO {
     password: string;
     clientId?: string;
     clientSecret?: string;
+    platform?: string;
 }

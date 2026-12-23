@@ -1,7 +1,16 @@
 import type { ConnectorApiCallWireDTO } from './connectorApiCallWire.dto.js';
 export type RunEventCategory = 'terminal' | 'content';
 export type ContentBlockErrorReason = 'cancelled' | 'parsing-error' | 'tool-error' | 'unknown';
+/**
+ * Marks what was too large for the live view of a run: only a part of it was sent. The whole
+ * block is in the trace of the steps after the run; nothing keeps the whole log line.
+ */
+export interface ShortenedForViewers {
+    originalBytes: number;
+}
 export type ContentBlock = {
+    shortened?: ShortenedForViewers;
+} & ({
     type: 'text-delta';
     text: string;
 } | {
@@ -23,7 +32,7 @@ export type ContentBlock = {
     type: 'custom';
     rendererHint: string;
     payload: Record<string, unknown>;
-};
+});
 export type VertexContentBlockEvent = {
     type: 'vertex-content-block';
     category: 'content';
@@ -258,6 +267,7 @@ export type RunEvent = ({
     level: 'debug' | 'info' | 'warn' | 'error';
     message: string;
     meta?: Record<string, unknown>;
+    shortened?: ShortenedForViewers;
     ts: number;
 } & {
     category: 'content';
