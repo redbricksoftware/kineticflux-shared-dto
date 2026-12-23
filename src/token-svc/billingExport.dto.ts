@@ -31,10 +31,10 @@ export class BillingExportBreakdownRowDTO {
   @ApiProperty(moneyOpts) @IsNumberString({ no_symbols: true }) costCents!: string;
 }
 
-/** Usage that is in no total: on the org's own key, or waived. For information. */
+/** Usage that is in no total: charged in credits, on the org's own key, or waived. For information. */
 export class BillingExportNotBilledDTO {
-  @ApiProperty({ description: 'own_key: the vendor bills it to the org. waived: it is free.', enum: ['own_key', 'waived'] })
-  kind!: 'own_key' | 'waived';
+  @ApiProperty({ description: 'credits: it was charged in credits. own_key: the vendor bills it to the org. waived: it is free.', enum: ['credits', 'own_key', 'waived'] })
+  kind!: 'credits' | 'own_key' | 'waived';
 
   @ApiProperty(moneyOpts) costCents!: string;
 
