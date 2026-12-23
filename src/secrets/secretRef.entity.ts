@@ -115,7 +115,7 @@ export class SecretRef {
     default: false,
   })
   @Column({ type: 'boolean', default: false })
-  allowedOnAgents!: boolean;
+  allowedOnAgents?: boolean;
 
   @Column(() => StandardFields, { prefix: false })
   standardFields!: StandardFields;

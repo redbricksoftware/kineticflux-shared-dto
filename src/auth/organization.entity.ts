@@ -122,7 +122,7 @@ export class Organization {
     default: false,
   })
   @Column({ type: 'boolean', nullable: false, default: false })
-  agentSecretsEnabled!: boolean;
+  agentSecretsEnabled?: boolean;
 
   /**
    * Email addresses notified when any flow in this org fails.
