@@ -114,6 +114,9 @@ export class FlowRunVertexResultDTO {
   @ApiProperty({ type: String, example: '0', description: 'Total cost in micros-USD (bigint serialized as string; 1e-6 USD precision)' })
   costMicros!: string;
 
+  @ApiPropertyOptional({ type: Number, example: 0, description: 'How many model calls of this vertex have a price that is not known. When it is not 0, costMicros is only the known part of the cost. Absent from an older svc.' })
+  unpricedCallCount?: number;
+
   @ApiPropertyOptional({ type: String, format: 'uuid', nullable: true, description: 'token-svc usage_events.id; null when the record has not yet been confirmed by token-svc' })
   usageEventId!: string | null;
 
