@@ -9,7 +9,7 @@ import { AgentEnrolRequestDto, AgentProofDto } from '../../src/agents/dto/agent-
 import { Organization } from '../../src/auth/organization.entity.js';
 import { SecretAccessLog } from '../../src/secrets/secretAccessLog.entity.js';
 import { SecretAccessActorTypeENUM } from '../../src/secrets/secretAccessLog.enum.js';
-import { CreateSecretRefDTO, UpdateSecretRefDTO } from '../../src/secrets/secretRef.dto.js';
+import { CreateSecretRefDTO } from '../../src/secrets/secretRef.dto.js';
 import { SecretRef } from '../../src/secrets/secretRef.entity.js';
 
 const request = { agentId: 'agent-1', flowRunId: 'run-1', attempt: 2, nonce: 'n'.repeat(22), replyKey: 'k'.repeat(43) };
@@ -78,12 +78,10 @@ describe('columns', () => {
   });
 });
 
-describe('allowedOnAgents in the requests', () => {
-  it('may be left out', () => {
-    expect(validateSync(plainToInstance(UpdateSecretRefDTO, {}))).toEqual([]);
-  });
-  it.each([CreateSecretRefDTO, UpdateSecretRefDTO])('must be true or false', (Dto) => {
-    const errors = validateSync(plainToInstance(Dto as new () => object, { name: 'n', kind: 'API_KEY', value: 'v', allowedOnAgents: 'yes' }));
-    expect(errors.map((e) => e.property)).toEqual(['allowedOnAgents']);
+describe('allowedOnAgents of a new secret', () => {
+  it('must be true or false', () => {
+    const errorsOf = (extra: object) => validateSync(plainToInstance(CreateSecretRefDTO, { name: 'n', kind: 'API_KEY', value: 'v', ...extra })).map((e) => e.property);
+    expect(errorsOf({ allowedOnAgents: 'yes' })).toEqual(['allowedOnAgents']);
+    expect(errorsOf({})).toEqual([]);
   });
 });

@@ -58,9 +58,4 @@ export class UpdateSecretRefDTO {
   @IsOptional()
   @Length(1, 100)
   name?: string;
-
-  @ApiPropertyOptional({ description: 'Whether flows that run on an on-prem agent may use this secret. False when it is left out on create.', example: false, type: Boolean })
-  @IsOptional()
-  @IsBoolean()
-  allowedOnAgents?: boolean;
 }
