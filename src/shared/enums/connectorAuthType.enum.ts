@@ -1016,4 +1016,23 @@ export enum ConnectorAuthTypeENUM {
    * `{ authType: 'MONDAY_OAUTH2', creds: { accessToken } }`.
    */
   MONDAY_OAUTH2 = 'MONDAY_OAUTH2',
+  /**
+   * DocuSign OAuth2 authorization-code credential (e-signature), beside the
+   * pasted access token of the `API_KEY` arm, which ends after 8 hours.
+   *
+   * Auth endpoints (FIXED hosts, by the environment of our app at DocuSign):
+   *   `https://account.docusign.com/oauth/...` or, for developer accounts,
+   *   `https://account-d.docusign.com/oauth/...`
+   * The address of the API is the account's own, from `GET /oauth/userinfo`.
+   *
+   * svc renews the access token at resolve time and stores the refresh token
+   * that DocuSign gives with it. The runner never receives a refresh token.
+   *
+   * Vault stores: `{ accessToken, refreshToken, accessTokenExpiresAt }`.
+   * Instance metadata stores: `{ environment, accountId, baseUrl, userId, accountName }`.
+   *
+   * Resolved envelope, the same fields as the `API_KEY` arm:
+   * `{ authType: 'DOCUSIGN_OAUTH2', creds: { accessToken, accountId, baseUrl } }`.
+   */
+  DOCUSIGN_OAUTH2 = 'DOCUSIGN_OAUTH2',
 }
