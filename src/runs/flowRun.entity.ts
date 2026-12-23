@@ -292,15 +292,18 @@ export class FlowRun {
 
   /**
    * Each attempt in order, `ms` once it has ended. Written only by the trigger
-   * `flow_runs_compute_attempts` of svc, never by an application. `lost`: the platform
-   * lost the attempt. Not loaded by default; null for runs from before it was recorded.
+   * `flow_runs_compute_attempts` of svc, never by an application. `kept`: how much of `ms`
+   * went into steps whose output the next attempt went on with. `wrote`: it had begun to
+   * write to the outside. `lost`: the platform lost it, `seen` (epoch ms) is its last sign
+   * of life. `free`: it is not charged for that.
+   * Not loaded by default; null for runs from before it was recorded.
    */
-  @ApiPropertyOptional({ description: 'How long each attempt has computed. `lost` attempts (the platform lost its worker) are not charged. Populated ONLY by the run-detail read path.', type: 'array', items: { type: 'object', additionalProperties: true }, nullable: true })
+  @ApiPropertyOptional({ description: 'How long each attempt has computed (`ms`), and how much of it went into steps whose output the next attempt went on with (`kept`). An attempt with `free` (the platform lost its worker) is not charged. Populated ONLY by the run-detail read path.', type: 'array', items: { type: 'object', additionalProperties: true }, nullable: true })
   @Column({ type: 'jsonb', nullable: true, select: false })
-  computeAttempts?: Array<{ attempt: number; ms?: number; lost?: boolean }> | null;
+  computeAttempts?: Array<{ attempt: number; ms?: number; kept?: number; wrote?: boolean; lost?: boolean; seen?: number; free?: boolean }> | null;
 
   // WEB-ARCH-003: NOT a persisted column, same pattern as flowVersionNumber above.
-  @ApiPropertyOptional({ description: 'The compute in milliseconds that this run is charged for: of the first three attempts the longest, and every further one in full, without those that the platform lost. Null when the attempts were not recorded; the charge is then finishedAt - startedAt. NOT persisted — populated ONLY by the run-detail read path.', type: Number, nullable: true })
+  @ApiPropertyOptional({ description: 'The compute in milliseconds that this run is charged for: of the first three attempts all work that was kept and the longest of the rest, which was repeated, and every further attempt in full, without the free ones. Null when the attempts were not recorded; the charge is then finishedAt - startedAt. NOT persisted — populated ONLY by the run-detail read path.', type: Number, nullable: true })
   billableComputeMs?: number | null;
 
   @ApiProperty({ description: 'When the run was enqueued', example: '2026-05-09T12:00:00.000Z', type: String, format: 'date-time' })
