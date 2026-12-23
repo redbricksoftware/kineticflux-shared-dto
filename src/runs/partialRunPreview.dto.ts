@@ -34,4 +34,11 @@ export class PartialRunPreviewResponseDTO {
     example: '2026-05-09T12:00:00.000Z',
   })
   lastRunAt?: string;
+
+  @ApiPropertyOptional({
+    type: [String],
+    description: 'Steps whose saved output has a secret taken out, although a step that would run needs it. Not empty: a run that reuses outputs is refused with PARTIAL_RUN_NEEDS_MASKED_OUTPUT.',
+    example: [],
+  })
+  needsMaskedOutputs?: string[];
 }

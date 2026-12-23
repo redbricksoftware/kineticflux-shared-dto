@@ -70,6 +70,35 @@ export class Agent {
   @ApiHideProperty()
   sessionTokenHash?: string | null;
 
+  // The public half of the agent's own key (Ed25519, base64url). Without one the
+  // agent gets no saved secrets. The API shows its fingerprint instead.
+  @Column({ type: 'text', nullable: true })
+  @Exclude({ toPlainOnly: true })
+  @ApiHideProperty()
+  publicKey?: string | null;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  @ApiPropertyOptional()
+  publicKeyEnrolledAt?: Date | null;
+
+  /**
+   * Whether the key that comes with the registration counts: the registration token was
+   * made by somebody who manages secrets. (svc-998-01)
+   */
+  @Column({ type: 'boolean', default: false })
+  @Exclude({ toPlainOnly: true })
+  @ApiHideProperty()
+  registrationBringsKey?: boolean;
+
+  /** Hash of the one-time code with which an agent that is registered already enrols its key. */
+  @Column({ type: 'text', nullable: true })
+  @Exclude({ toPlainOnly: true })
+  @ApiHideProperty()
+  enrolmentCodeHash?: string | null;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  enrolmentCodeExpiresAt?: Date | null;
+
   @Column({ type: 'timestamptz', nullable: true })
   @ApiPropertyOptional()
   lastConnectedAt?: Date | null;

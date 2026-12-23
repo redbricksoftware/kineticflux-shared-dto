@@ -12,6 +12,9 @@ export class AgentResponseDto {
   @ApiPropertyOptional() lastDisconnectedAt?: Date | null;
   @ApiProperty() runsMaxConcurrent!: number;
   @ApiPropertyOptional({ type: [String] }) egressIpAllowlist?: string[] | null;
+  @ApiPropertyOptional({ description: 'Fingerprint of the key of the agent. Null: it has none, so it gets no saved secrets.', type: String, nullable: true })
+  keyFingerprint?: string | null;
+  @ApiPropertyOptional({ type: Date, nullable: true }) keyEnrolledAt?: Date | null;
   @ApiProperty() createdDate!: Date;
   @ApiProperty() updatedDate!: Date;
 }

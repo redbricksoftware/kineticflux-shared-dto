@@ -108,6 +108,15 @@ export class SecretRef {
   @Column({ type: 'boolean', default: true })
   isActive!: boolean;
 
+  @ApiProperty({
+    description: 'Whether a flow that runs on an on-prem agent may use this secret: its value then leaves the cloud.',
+    example: false,
+    type: Boolean,
+    default: false,
+  })
+  @Column({ type: 'boolean', default: false })
+  allowedOnAgents?: boolean;
+
   @Column(() => StandardFields, { prefix: false })
   standardFields!: StandardFields;
 

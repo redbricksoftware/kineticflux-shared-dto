@@ -21,6 +21,8 @@ import {
 @Entity('secret_access_logs')
 @Index(['organizationId', 'createdAt'])
 @Index(['secretRefId', 'createdAt'])
+// What one agent has received.
+@Index('IDX_secret_access_logs_actor_of_run', ['actorId'], { where: '"flowRunId" IS NOT NULL' })
 export class SecretAccessLog {
   @ApiProperty({
     description: 'Access log entry primary key (UUID v7).',
@@ -81,12 +83,23 @@ export class SecretAccessLog {
 
   @ApiProperty({
     description:
-      'Free-form actor identifier. For USER it is the user id; for WORKER/SYSTEM it is a process or job identifier.',
+      'Free-form actor identifier. For USER it is the user id; for WORKER/SYSTEM it is a process or job identifier; for AGENT the agent id.',
     example: 'aa11bb22-cc33-dd44-ee55-ff6677889900',
     type: String,
   })
   @Column({ type: 'text', nullable: false })
   actorId!: string;
+
+  // Loose reference: the log outlives the runs.
+  @ApiPropertyOptional({
+    description: 'The run that the value was read for. Set for on-prem agents.',
+    example: '018f1a2b-3c4d-7e5f-8b9c-0d1e2f3a4b5c',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
+  @Column({ type: 'uuid', nullable: true })
+  flowRunId?: string | null;
 
   @ApiProperty({
     description: 'Action performed against the secret store.',

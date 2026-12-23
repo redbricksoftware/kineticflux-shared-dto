@@ -114,6 +114,16 @@ export class Organization {
   @Column({ type: 'boolean', nullable: false, default: false })
   assistDisallowUserByoKey!: boolean;
 
+  /** Whether saved secrets are sent to this organization's on-prem agents. Each secret must be allowed on agents too. */
+  @ApiProperty({
+    description: 'When true, flows that run on an on-prem agent can use the saved secrets that are allowed on agents.',
+    example: false,
+    type: Boolean,
+    default: false,
+  })
+  @Column({ type: 'boolean', nullable: false, default: false })
+  agentSecretsEnabled?: boolean;
+
   /**
    * Email addresses notified when any flow in this org fails.
    *
