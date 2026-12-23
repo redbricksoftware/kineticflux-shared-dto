@@ -10,6 +10,7 @@ export declare class SecretAccessLog {
     secretRef?: Relation<SecretRef>;
     actorType: SecretAccessActorTypeENUM;
     actorId: string;
+    flowRunId?: string | null;
     action: SecretAccessActionENUM;
     source: SecretAccessSourceENUM;
     ipAddress?: string;

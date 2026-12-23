@@ -51,4 +51,11 @@ export declare class WebhookDelivery {
     /** Capped to 500 chars by the service before insert. */
     errorMessage: string | null;
     direction: WebhookDirectionENUM;
+    /**
+     * Whether the sender proved who it is, or its event started a run. Anybody can cause a
+     * row without it, so those are only counted for the author of the flow. (svc-999-01)
+     */
+    verified: boolean;
+    /** What the event is, in the words of the vendor: one short line. Null when unknown. */
+    eventType: string | null;
 }

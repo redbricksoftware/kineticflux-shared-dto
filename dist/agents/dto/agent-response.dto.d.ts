@@ -10,6 +10,8 @@ export declare class AgentResponseDto {
     lastDisconnectedAt?: Date | null;
     runsMaxConcurrent: number;
     egressIpAllowlist?: string[] | null;
+    keyFingerprint?: string | null;
+    keyEnrolledAt?: Date | null;
     createdDate: Date;
     updatedDate: Date;
 }

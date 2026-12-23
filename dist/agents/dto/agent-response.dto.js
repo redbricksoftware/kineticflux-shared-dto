@@ -20,6 +20,8 @@ export class AgentResponseDto {
     lastDisconnectedAt;
     runsMaxConcurrent;
     egressIpAllowlist;
+    keyFingerprint;
+    keyEnrolledAt;
     createdDate;
     updatedDate;
 }
@@ -63,6 +65,14 @@ __decorate([
     ApiPropertyOptional({ type: [String] }),
     __metadata("design:type", Object)
 ], AgentResponseDto.prototype, "egressIpAllowlist", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Fingerprint of the key of the agent. Null: it has none, so it gets no saved secrets.', type: String, nullable: true }),
+    __metadata("design:type", Object)
+], AgentResponseDto.prototype, "keyFingerprint", void 0);
+__decorate([
+    ApiPropertyOptional({ type: Date, nullable: true }),
+    __metadata("design:type", Object)
+], AgentResponseDto.prototype, "keyEnrolledAt", void 0);
 __decorate([
     ApiProperty(),
     __metadata("design:type", Date)

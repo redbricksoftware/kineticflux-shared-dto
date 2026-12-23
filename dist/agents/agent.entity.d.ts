@@ -13,6 +13,16 @@ export declare class Agent {
     registrationTokenHash?: string | null;
     registrationTokenExpiresAt?: Date | null;
     sessionTokenHash?: string | null;
+    publicKey?: string | null;
+    publicKeyEnrolledAt?: Date | null;
+    /**
+     * Whether the key that comes with the registration counts: the registration token was
+     * made by somebody who manages secrets. (svc-998-01)
+     */
+    registrationBringsKey?: boolean;
+    /** Hash of the one-time code with which an agent that is registered already enrols its key. */
+    enrolmentCodeHash?: string | null;
+    enrolmentCodeExpiresAt?: Date | null;
     lastConnectedAt?: Date | null;
     lastConnectedFromIp?: string | null;
     lastDisconnectedAt?: Date | null;

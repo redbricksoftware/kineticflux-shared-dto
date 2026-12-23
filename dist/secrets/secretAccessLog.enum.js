@@ -11,6 +11,8 @@ export var SecretAccessActorTypeENUM;
     SecretAccessActorTypeENUM["USER"] = "USER";
     SecretAccessActorTypeENUM["WORKER"] = "WORKER";
     SecretAccessActorTypeENUM["SYSTEM"] = "SYSTEM";
+    /** An on-prem agent, which got the value itself. */
+    SecretAccessActorTypeENUM["AGENT"] = "AGENT";
 })(SecretAccessActorTypeENUM || (SecretAccessActorTypeENUM = {}));
 export var SecretAccessActionENUM;
 (function (SecretAccessActionENUM) {

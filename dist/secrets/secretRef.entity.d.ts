@@ -13,6 +13,7 @@ export declare class SecretRef {
     madeFor?: SecretMadeForENUM | null;
     vaultPath: string;
     isActive: boolean;
+    allowedOnAgents?: boolean;
     standardFields: StandardFields;
     wrappedDek?: string;
     kekVersion?: number;

@@ -12,6 +12,8 @@ export type { RunEvent, RunErrorSummary, RunEventType, VertexOutputSummary, Loop
 export type { DroppedLlmUsageRecordDTO, DroppedLlmUsageAggregateRowDTO } from './droppedLlmUsage.dto.js';
 export type { RunEventCategory, VertexContentBlockEvent, ContentBlock, ContentBlockErrorReason, } from './runEvent.dto.js';
 export type { VertexLogEvent } from './vertexLogEvent.dto.js';
+export { MASKED_SEED } from './maskedOutputs.js';
+export type { MaskedOutput } from './maskedOutputs.js';
 export { computeVertexConfigHash } from './computeVertexConfigHash.js';
 export { PartialRunPreviewRequestDTO, PartialRunPreviewResponseDTO } from './partialRunPreview.dto.js';
 export { RerunOptionsDTO, RunChainEntryDTO } from './rerunOptions.dto.js';

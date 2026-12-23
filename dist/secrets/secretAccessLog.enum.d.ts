@@ -9,7 +9,9 @@
 export declare enum SecretAccessActorTypeENUM {
     USER = "USER",
     WORKER = "WORKER",
-    SYSTEM = "SYSTEM"
+    SYSTEM = "SYSTEM",
+    /** An on-prem agent, which got the value itself. */
+    AGENT = "AGENT"
 }
 export declare enum SecretAccessActionENUM {
     READ = "READ",

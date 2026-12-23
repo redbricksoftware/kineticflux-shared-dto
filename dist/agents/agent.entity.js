@@ -34,6 +34,18 @@ let Agent = class Agent {
     registrationTokenHash;
     registrationTokenExpiresAt;
     sessionTokenHash;
+    // The public half of the agent's own key (Ed25519, base64url). Without one the
+    // agent gets no saved secrets. The API shows its fingerprint instead.
+    publicKey;
+    publicKeyEnrolledAt;
+    /**
+     * Whether the key that comes with the registration counts: the registration token was
+     * made by somebody who manages secrets. (svc-998-01)
+     */
+    registrationBringsKey;
+    /** Hash of the one-time code with which an agent that is registered already enrols its key. */
+    enrolmentCodeHash;
+    enrolmentCodeExpiresAt;
     lastConnectedAt;
     // N1: inet (was text) — compact + validated; matches secret_access_logs.ipAddress.
     lastConnectedFromIp;
@@ -117,6 +129,33 @@ __decorate([
     ApiHideProperty(),
     __metadata("design:type", Object)
 ], Agent.prototype, "sessionTokenHash", void 0);
+__decorate([
+    Column({ type: 'text', nullable: true }),
+    Exclude({ toPlainOnly: true }),
+    ApiHideProperty(),
+    __metadata("design:type", Object)
+], Agent.prototype, "publicKey", void 0);
+__decorate([
+    Column({ type: 'timestamptz', nullable: true }),
+    ApiPropertyOptional(),
+    __metadata("design:type", Object)
+], Agent.prototype, "publicKeyEnrolledAt", void 0);
+__decorate([
+    Column({ type: 'boolean', default: false }),
+    Exclude({ toPlainOnly: true }),
+    ApiHideProperty(),
+    __metadata("design:type", Boolean)
+], Agent.prototype, "registrationBringsKey", void 0);
+__decorate([
+    Column({ type: 'text', nullable: true }),
+    Exclude({ toPlainOnly: true }),
+    ApiHideProperty(),
+    __metadata("design:type", Object)
+], Agent.prototype, "enrolmentCodeHash", void 0);
+__decorate([
+    Column({ type: 'timestamptz', nullable: true }),
+    __metadata("design:type", Object)
+], Agent.prototype, "enrolmentCodeExpiresAt", void 0);
 __decorate([
     Column({ type: 'timestamptz', nullable: true }),
     ApiPropertyOptional(),

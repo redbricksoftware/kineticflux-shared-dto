@@ -6,6 +6,7 @@ export { FlowRunVertexResult } from './flowRunVertexResult.entity.js';
 export { FlowRunVertexResultDTO } from './flowRunVertexResult.dto.js';
 export { LatestVertexOutputDTO } from './latestVertexOutput.dto.js';
 export { RUN_EVENT_TYPES } from './runEvent.dto.js';
+export { MASKED_SEED } from './maskedOutputs.js';
 export { computeVertexConfigHash } from './computeVertexConfigHash.js';
 export { PartialRunPreviewRequestDTO, PartialRunPreviewResponseDTO } from './partialRunPreview.dto.js';
 export { RerunOptionsDTO, RunChainEntryDTO } from './rerunOptions.dto.js';

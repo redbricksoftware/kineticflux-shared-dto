@@ -7,11 +7,12 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 export class AgentRegisterResponseDto {
     agentId;
     sessionToken;
     sseUrl;
+    keyFingerprint;
 }
 __decorate([
     ApiProperty(),
@@ -25,3 +26,7 @@ __decorate([
     ApiProperty(),
     __metadata("design:type", String)
 ], AgentRegisterResponseDto.prototype, "sseUrl", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Fingerprint of the key that the agent sent along, if it did.', type: String }),
+    __metadata("design:type", String)
+], AgentRegisterResponseDto.prototype, "keyFingerprint", void 0);

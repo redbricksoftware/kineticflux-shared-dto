@@ -35,6 +35,7 @@ let SecretRef = class SecretRef {
     // Vault-routing internals — never serialized in responses.
     vaultPath;
     isActive;
+    allowedOnAgents;
     standardFields;
     // Vault-routing internals — never serialized in responses.
     wrappedDek;
@@ -119,6 +120,16 @@ __decorate([
     Column({ type: 'boolean', default: true }),
     __metadata("design:type", Boolean)
 ], SecretRef.prototype, "isActive", void 0);
+__decorate([
+    ApiProperty({
+        description: 'Whether a flow that runs on an on-prem agent may use this secret: its value then leaves the cloud.',
+        example: false,
+        type: Boolean,
+        default: false,
+    }),
+    Column({ type: 'boolean', default: false }),
+    __metadata("design:type", Boolean)
+], SecretRef.prototype, "allowedOnAgents", void 0);
 __decorate([
     Column(() => StandardFields, { prefix: false }),
     __metadata("design:type", StandardFields)

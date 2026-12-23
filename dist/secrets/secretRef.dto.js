@@ -8,7 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsString, Length } from 'class-validator';
+import { IsBoolean, IsEnum, IsOptional, IsString, Length } from 'class-validator';
 import { SecretKindENUM } from '../shared/enums/secretKind.enum.js';
 // N17: request DTOs for the SecretRef surface. Co-located here (a *.dto.ts file)
 // rather than inside secretRef.entity.ts so the entity module stays
@@ -18,6 +18,7 @@ export class CreateSecretRefDTO {
     name;
     kind;
     value;
+    allowedOnAgents;
 }
 __decorate([
     ApiProperty({
@@ -53,6 +54,12 @@ __decorate([
     Length(1, 65536),
     __metadata("design:type", String)
 ], CreateSecretRefDTO.prototype, "value", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Whether flows that run on an on-prem agent may use this secret. False when it is left out on create.', example: false, type: Boolean }),
+    IsOptional(),
+    IsBoolean(),
+    __metadata("design:type", Boolean)
+], CreateSecretRefDTO.prototype, "allowedOnAgents", void 0);
 export class UpdateSecretRefDTO {
     name;
 }

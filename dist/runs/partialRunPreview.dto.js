@@ -26,6 +26,7 @@ export class PartialRunPreviewResponseDTO {
     reusable;
     mustReExecute;
     lastRunAt;
+    needsMaskedOutputs;
 }
 __decorate([
     ApiProperty({
@@ -52,3 +53,11 @@ __decorate([
     }),
     __metadata("design:type", String)
 ], PartialRunPreviewResponseDTO.prototype, "lastRunAt", void 0);
+__decorate([
+    ApiPropertyOptional({
+        type: [String],
+        description: 'Steps whose saved output has a secret taken out, although a step that would run needs it. Not empty: a run that reuses outputs is refused with PARTIAL_RUN_NEEDS_MASKED_OUTPUT.',
+        example: [],
+    }),
+    __metadata("design:type", Array)
+], PartialRunPreviewResponseDTO.prototype, "needsMaskedOutputs", void 0);

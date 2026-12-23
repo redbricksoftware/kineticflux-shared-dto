@@ -44,6 +44,8 @@ let Organization = class Organization {
      * Default false = today's behaviour, so the column needs no backfill.
      */
     assistDisallowUserByoKey;
+    /** Whether saved secrets are sent to this organization's on-prem agents. Each secret must be allowed on agents too. */
+    agentSecretsEnabled;
     /**
      * Email addresses notified when any flow in this org fails.
      *
@@ -154,6 +156,16 @@ __decorate([
     Column({ type: 'boolean', nullable: false, default: false }),
     __metadata("design:type", Boolean)
 ], Organization.prototype, "assistDisallowUserByoKey", void 0);
+__decorate([
+    ApiProperty({
+        description: 'When true, flows that run on an on-prem agent can use the saved secrets that are allowed on agents.',
+        example: false,
+        type: Boolean,
+        default: false,
+    }),
+    Column({ type: 'boolean', nullable: false, default: false }),
+    __metadata("design:type", Boolean)
+], Organization.prototype, "agentSecretsEnabled", void 0);
 __decorate([
     ApiProperty({
         description: 'Emails notified when any flow in this org fails. Appended-to (not replaced by) a flow-level contact.',

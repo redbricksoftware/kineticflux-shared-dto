@@ -32,6 +32,8 @@ export declare class Organization {
      * Default false = today's behaviour, so the column needs no backfill.
      */
     assistDisallowUserByoKey: boolean;
+    /** Whether saved secrets are sent to this organization's on-prem agents. Each secret must be allowed on agents too. */
+    agentSecretsEnabled?: boolean;
     /**
      * Email addresses notified when any flow in this org fails.
      *

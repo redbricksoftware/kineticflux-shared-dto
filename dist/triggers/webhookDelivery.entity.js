@@ -62,6 +62,13 @@ let WebhookDelivery = class WebhookDelivery {
     /** Capped to 500 chars by the service before insert. */
     errorMessage;
     direction;
+    /**
+     * Whether the sender proved who it is, or its event started a run. Anybody can cause a
+     * row without it, so those are only counted for the author of the flow. (svc-999-01)
+     */
+    verified;
+    /** What the event is, in the words of the vendor: one short line. Null when unknown. */
+    eventType;
 };
 __decorate([
     ApiProperty({
@@ -245,8 +252,21 @@ __decorate([
     }),
     __metadata("design:type", String)
 ], WebhookDelivery.prototype, "direction", void 0);
+__decorate([
+    ApiProperty({ description: 'Whether the request came from the vendor for certain.', type: Boolean, example: true }),
+    Column({ type: 'boolean', nullable: false, default: false }),
+    __metadata("design:type", Boolean)
+], WebhookDelivery.prototype, "verified", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'Type of the event.', type: String, example: 'orders/create', nullable: true }),
+    Column({ type: 'varchar', length: 100, nullable: true }),
+    __metadata("design:type", Object)
+], WebhookDelivery.prototype, "eventType", void 0);
 WebhookDelivery = __decorate([
-    Index('IX_webhook_deliveries_trigger_received', ['triggerId', 'receivedAt']),
+    Index('IX_webhook_deliveries_trigger_received', ['triggerId', 'receivedAt'])
+    // The deliveries that the author of a flow sees, newest first. (svc-999-01)
+    ,
+    Index('IX_webhook_deliveries_trigger_verified', ['triggerId', 'receivedAt', 'webhookDeliveryId'], { where: 'verified' }),
     Index('IX_webhook_deliveries_received', ['receivedAt'])
     // M6: org-scoped deliverability dashboards filter org + order by time; this
     // composite serves that and the org-only prefix, replacing the former standalone
