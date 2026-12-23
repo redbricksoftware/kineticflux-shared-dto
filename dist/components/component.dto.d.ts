@@ -270,6 +270,24 @@ export interface DataOutputDTO {
     secret?: boolean;
 }
 export type OutputDefinitionDTO = HandleOutputDTO | DataOutputDTO;
+/**
+ * When a run of a step changes nothing outside the run (svc-016-05): `true` is always, the others depend
+ * on an input. An input that nobody knows before the run never counts as reading.
+ *  - `oneOf`: the input has one of these values. `default` is what an input that is not set stands for.
+ *  - `sql`: the input is a statement that only reads.
+ *  - `actionsOf`: the input lists actions (`componentName`) of the vendor that the input `actionsOf` names, and all of them only read.
+ */
+export type ReadsOnlyDTO = true | {
+    input: string;
+    oneOf: ReadonlyArray<string>;
+    default?: string;
+} | {
+    input: string;
+    sql: true;
+} | {
+    input: string;
+    actionsOf: string;
+};
 export interface ComponentManifestDTO {
     /** `${vendor}.${name}` — flow-JSON-stable. Renaming requires migration. */
     componentId: string;
@@ -324,6 +342,9 @@ export interface ComponentManifestDTO {
      *  agent tool. Manifest emits `mutating: c.mutating ?? true` (fail-safe: an
      *  unmarked action is treated as a write). Spec: 2026-06-06-connector-toolset-bridge-design.md §6 */
     mutating?: boolean;
+    /** When the step only reads. Absent: it may change something. Unlike `mutating`, which is true for most
+     *  components that only read, it comes from what the component declares for repeats, so it can be relied on. */
+    readsOnly?: ReadsOnlyDTO;
     /** False when this action component must NOT be auto-exposed as an agent tool
      *  (streaming components, tool/connection emitters, auth-handle producers).
      *  Computed at manifest build time from shape + an explicit `static toolEligible`

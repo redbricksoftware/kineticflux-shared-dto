@@ -58,4 +58,6 @@ export declare class WebhookDelivery {
     verified: boolean;
     /** What the event is, in the words of the vendor: one short line. Null when unknown. */
     eventType: string | null;
+    /** The id that the vendor gives the event, the same each time it is sent. Only of an accepted event. (svc-1007-01) */
+    vendorEventId: string | null;
 }
