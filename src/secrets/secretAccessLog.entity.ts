@@ -21,6 +21,8 @@ import {
 @Entity('secret_access_logs')
 @Index(['organizationId', 'createdAt'])
 @Index(['secretRefId', 'createdAt'])
+// What one agent has received.
+@Index('IDX_secret_access_logs_actor_of_run', ['actorId'], { where: '"flowRunId" IS NOT NULL' })
 export class SecretAccessLog {
   @ApiProperty({
     description: 'Access log entry primary key (UUID v7).',

@@ -6,7 +6,7 @@ import { Column, Entity, Index, PrimaryColumn } from 'typeorm';
  * secrets were sent is in `secret_access_logs`.
  */
 @Entity('agent_secret_deliveries')
-@Index(['agentId', 'createdAt'])
+@Index('IDX_agent_secret_deliveries_agent_created', ['agentId', 'createdAt'])
 export class AgentSecretDelivery {
   @PrimaryColumn({ type: 'uuid' })
   flowRunId!: string;
