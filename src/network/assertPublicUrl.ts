@@ -102,15 +102,17 @@ async function validateAndResolve(rawUrl: string, field: string, options: Public
     results = await Promise.race([
       lookup(hostname, { all: true }),
       new Promise<never>((_resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error('DNS lookup timed out')), timeoutMs);
+        const timer = setTimeout(() => reject(Object.assign(new Error('DNS lookup timed out'), { code: 'ETIMEOUT' })), timeoutMs);
         timer.unref?.();
       }),
     ]);
-  } catch {
+  } catch (err) {
     // Fail closed: an unresolvable host (ENOTFOUND, etc.) OR a timed-out lookup
     // is rejected in the same generic shape as every other rejection, to avoid
-    // leaking whether an internal hostname exists in DNS.
-    throw new Error(`${field}: host not allowed`);
+    // leaking whether an internal hostname exists in DNS. The cause has only the
+    // code, for a caller that can try again when DNS did not answer.
+    // eslint-disable-next-line preserve-caught-error -- the error itself names the host
+    throw new Error(`${field}: host not allowed`, { cause: { code: (err as NodeJS.ErrnoException).code } });
   }
   for (const { address } of results) {
     if (isBlockedIp(address)) {

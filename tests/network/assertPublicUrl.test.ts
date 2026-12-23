@@ -176,6 +176,20 @@ describe('assertPublicUrlAsync', () => {
       .rejects.toThrow(/serverUrl: host not allowed/);
   });
 
+
+  it('says why in the cause, for a caller that can try again, and names no host there (svc-1007-03)', async () => {
+    for (const code of ['EAI_AGAIN', 'ENOTFOUND']) {
+      lookupMock.mockRejectedValue(Object.assign(new Error(`getaddrinfo ${code} db.internal.example.com`), { code, hostname: 'db.internal.example.com' }));
+      await expect(assertPublicUrlAsync('https://db.internal.example.com/', 'url')).rejects.toMatchObject({ message: 'url: host not allowed', cause: { code } });
+      await assertPublicUrlAsync('https://db.internal.example.com/', 'url').catch((e: Error) => expect(e.cause).toEqual({ code }));
+    }
+    lookupMock.mockImplementation(() => new Promise(() => undefined));
+    await expect(assertPublicUrlAsync('https://example.com/', 'url', { dnsTimeoutMs: 5 })).rejects.toMatchObject({ cause: { code: 'ETIMEOUT' } });
+    lookupMock.mockResolvedValue([{ address: '10.0.0.1', family: 4 }]);
+    await assertPublicUrlAsync('https://example.com/', 'url').catch((e: Error) => expect(e.cause).toBeUndefined());
+    expect.assertions(6);
+  });
+
   // DTO-PERF-002: a degraded/blackholed resolver must not hang this SSRF gate
   // for the OS's full multi-nameserver-attempt timeout.
   describe('DNS lookup timeout', () => {

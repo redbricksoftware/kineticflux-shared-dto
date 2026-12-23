@@ -27,6 +27,8 @@ import { Trigger } from './trigger.entity.js';
 @Index('IX_webhook_deliveries_trigger_received', ['triggerId', 'receivedAt'])
 // The deliveries that the author of a flow sees, newest first. (svc-999-01)
 @Index('IX_webhook_deliveries_trigger_verified', ['triggerId', 'receivedAt', 'webhookDeliveryId'], { where: 'verified' })
+// One accepted row per event of a vendor, also when it is sent again days later. (svc-1007-01)
+@Index('UQ_webhook_deliveries_trigger_vendorEvent_accepted', ['triggerId', 'vendorEventId'], { unique: true, where: `result = 'ACCEPTED' AND "triggerId" IS NOT NULL AND "vendorEventId" IS NOT NULL` })
 @Index('IX_webhook_deliveries_received', ['receivedAt'])
 // M6: org-scoped deliverability dashboards filter org + order by time; this
 // composite serves that and the org-only prefix, replacing the former standalone
@@ -227,4 +229,9 @@ export class WebhookDelivery {
   @ApiPropertyOptional({ description: 'Type of the event.', type: String, example: 'orders/create', nullable: true })
   @Column({ type: 'varchar', length: 100, nullable: true })
   eventType!: string | null;
+
+  /** The id that the vendor gives the event, the same each time it is sent. Only of an accepted event. (svc-1007-01) */
+  @ApiPropertyOptional({ description: 'Id of the event at the vendor.', type: String, example: 'evt_1PZ', nullable: true })
+  @Column({ type: 'varchar', length: 128, nullable: true })
+  vendorEventId!: string | null;
 }
