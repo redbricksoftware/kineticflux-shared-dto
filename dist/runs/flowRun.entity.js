@@ -105,6 +105,17 @@ let FlowRun = class FlowRun {
      * stamp self-heals (the sweep's replay is a no-op that re-stamps).
      */
     computeChargedAt;
+    /**
+     * Each attempt in order, `ms` once it has ended. Written only by the trigger
+     * `flow_runs_compute_attempts` of svc, never by an application. `kept`: how much of `ms`
+     * went into steps whose output the next attempt went on with. `wrote`: it had begun to
+     * write to the outside. `lost`: the platform lost it, `seen` (epoch ms) is its last sign
+     * of life. `free`: it is not charged for that.
+     * Not loaded by default; null for runs from before it was recorded.
+     */
+    computeAttempts;
+    // WEB-ARCH-003: NOT a persisted column, same pattern as flowVersionNumber above.
+    billableComputeMs;
     enqueuedAt;
     /**
      * SECURITY (audit runner-M2): per-run opaque nonce included in the BullMQ
@@ -126,6 +137,7 @@ let FlowRun = class FlowRun {
     executionTargetAgentId;
     retryAvailableAt;
     totalCostMicros;
+    unpricedCallCount;
     standardFields;
 };
 __decorate([
@@ -374,10 +386,19 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRun.prototype, "heartbeatAt", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'When flow-compute flux credits were charged for this run; null until charged (never-started runs stay null forever).', type: String, format: 'date-time', nullable: true }),
+    ApiPropertyOptional({ description: 'When the compute of this run was settled: charged, or found to be free because the platform lost every attempt. Null until then (never-started runs stay null forever).', type: String, format: 'date-time', nullable: true }),
     Column({ type: 'timestamptz', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "computeChargedAt", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'How long each attempt has computed (`ms`), and how much of it went into steps whose output the next attempt went on with (`kept`). An attempt with `free` (the platform lost its worker) is not charged. Populated ONLY by the run-detail read path.', type: 'array', items: { type: 'object', additionalProperties: true }, nullable: true }),
+    Column({ type: 'jsonb', nullable: true, select: false }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "computeAttempts", void 0);
+__decorate([
+    ApiPropertyOptional({ description: 'The compute in milliseconds that this run is charged for: of the first three attempts all work that was kept and the longest of the rest, which was repeated, and every further attempt in full, without the free ones. Null when the attempts were not recorded; the charge is then finishedAt - startedAt. NOT persisted — populated ONLY by the run-detail read path.', type: Number, nullable: true }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "billableComputeMs", void 0);
 __decorate([
     ApiProperty({ description: 'When the run was enqueued', example: '2026-05-09T12:00:00.000Z', type: String, format: 'date-time' }),
     CreateDateColumn({ type: 'timestamptz', name: 'enqueuedAt' }),
@@ -413,6 +434,11 @@ __decorate([
     Column({ type: 'bigint', nullable: false, default: 0 }),
     __metadata("design:type", String)
 ], FlowRun.prototype, "totalCostMicros", void 0);
+__decorate([
+    ApiProperty({ description: 'How many model calls of this run have a price that is not known. When it is not 0, totalCostMicros is only the known part of the cost.', example: 0, type: Number }),
+    Column({ type: 'integer', nullable: false, default: 0 }),
+    __metadata("design:type", Number)
+], FlowRun.prototype, "unpricedCallCount", void 0);
 __decorate([
     ApiProperty({ description: 'Standard audit fields (createdDate, updatedDate, createdBy, updatedBy)', type: () => StandardFields }),
     Column(() => StandardFields, { prefix: false }),

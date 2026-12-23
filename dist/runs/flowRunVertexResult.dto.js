@@ -57,6 +57,7 @@ export class FlowRunVertexResultDTO {
     cacheCreationTokens;
     cacheReadTokens;
     costMicros;
+    unpricedCallCount;
     usageEventId;
     modelSlug;
     providerSlug;
@@ -178,6 +179,10 @@ __decorate([
     ApiProperty({ type: String, example: '0', description: 'Total cost in micros-USD (bigint serialized as string; 1e-6 USD precision)' }),
     __metadata("design:type", String)
 ], FlowRunVertexResultDTO.prototype, "costMicros", void 0);
+__decorate([
+    ApiPropertyOptional({ type: Number, example: 0, description: 'How many model calls of this vertex have a price that is not known. When it is not 0, costMicros is only the known part of the cost. Absent from an older svc.' }),
+    __metadata("design:type", Number)
+], FlowRunVertexResultDTO.prototype, "unpricedCallCount", void 0);
 __decorate([
     ApiPropertyOptional({ type: String, format: 'uuid', nullable: true, description: 'token-svc usage_events.id; null when the record has not yet been confirmed by token-svc' }),
     __metadata("design:type", Object)

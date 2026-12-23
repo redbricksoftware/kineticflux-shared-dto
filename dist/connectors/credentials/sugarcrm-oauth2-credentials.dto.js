@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsOptional, IsString, Length } from 'class-validator';
+import { IsOptional, IsString, Length, Matches } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
 /**
@@ -19,7 +19,7 @@ import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
  *
  * Token endpoint (JSON POST body):
  *   `POST {instanceUrl}/rest/v11/oauth2/token`
- *   Body: `{ grant_type: 'password', client_id, client_secret, username, password, platform: 'base' }`
+ *   Body: `{ grant_type: 'password', client_id, client_secret, username, password, platform }`
  *   → `{ access_token, refresh_token, expires_in }`
  *
  * SSRF guard: `instanceUrl` is a user-supplied base URL (SugarCloud or
@@ -30,7 +30,7 @@ import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
  *
  * Vault stores: `{ password, clientSecret? }` (password is always secret;
  * clientSecret is optional and secret when provided).
- * Instance metadata stores: `{ instanceUrl, username, clientId }`.
+ * Instance metadata stores: `{ instanceUrl, username, clientId, platform? }`.
  *
  * NOTE: `accessToken` is intentionally absent from this DTO. Tokens are minted JIT
  * on every flow run — they are never persisted in Vault.
@@ -46,6 +46,7 @@ export class SugarcrmOAuth2CredentialsDTO {
     password;
     clientId;
     clientSecret;
+    platform;
 }
 __decorate([
     ApiProperty({
@@ -99,3 +100,16 @@ __decorate([
     ,
     __metadata("design:type", String)
 ], SugarcrmOAuth2CredentialsDTO.prototype, "clientSecret", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Platform name that the logins of KineticFlux have in Sugar. A login with the default "base" ends the ' +
+            'session of the same user in the web page of Sugar. Sugar refuses a name that is not registered under ' +
+            'Administration > Configure API Platforms.',
+        example: 'kineticflux',
+        default: 'base',
+    }),
+    IsOptional(),
+    IsString(),
+    Matches(/^[A-Za-z0-9_-]{0,127}$/, { message: 'platform may hold letters, digits, hyphens and underscores, 127 at most' }),
+    __metadata("design:type", String)
+], SugarcrmOAuth2CredentialsDTO.prototype, "platform", void 0);

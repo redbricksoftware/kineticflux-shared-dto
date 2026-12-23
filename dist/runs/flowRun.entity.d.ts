@@ -61,6 +61,24 @@ export declare class FlowRun {
      * stamp self-heals (the sweep's replay is a no-op that re-stamps).
      */
     computeChargedAt: Date | null;
+    /**
+     * Each attempt in order, `ms` once it has ended. Written only by the trigger
+     * `flow_runs_compute_attempts` of svc, never by an application. `kept`: how much of `ms`
+     * went into steps whose output the next attempt went on with. `wrote`: it had begun to
+     * write to the outside. `lost`: the platform lost it, `seen` (epoch ms) is its last sign
+     * of life. `free`: it is not charged for that.
+     * Not loaded by default; null for runs from before it was recorded.
+     */
+    computeAttempts?: Array<{
+        attempt: number;
+        ms?: number;
+        kept?: number;
+        wrote?: boolean;
+        lost?: boolean;
+        seen?: number;
+        free?: boolean;
+    }> | null;
+    billableComputeMs?: number | null;
     enqueuedAt: Date;
     /**
      * SECURITY (audit runner-M2): per-run opaque nonce included in the BullMQ
@@ -82,6 +100,7 @@ export declare class FlowRun {
     executionTargetAgentId?: string | null;
     retryAvailableAt?: Date | null;
     totalCostMicros: string;
+    unpricedCallCount: number;
     standardFields: StandardFields;
 }
 export declare class CreateFlowRunDTO {

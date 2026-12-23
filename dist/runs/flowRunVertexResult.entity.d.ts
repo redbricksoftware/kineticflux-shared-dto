@@ -97,6 +97,8 @@ export declare class FlowRunVertexResult {
     cacheReadTokens: string;
     /** Authoritative for display. Computed locally from PricingCacheService — 1e-6 USD precision. */
     costMicros: string;
+    /** Counted like the tokens, once for each applied event. */
+    unpricedCallCount: number;
     /** token-svc usage_events.id. NULL when the token-svc record failed and retry cron has not yet succeeded. */
     usageEventId: string | null;
     modelSlug: string | null;
