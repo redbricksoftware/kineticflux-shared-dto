@@ -201,3 +201,31 @@ describe('DynamicFieldDTO scope path validation (M6)', () => {
     expect(JSON.stringify(scopeErrs)).toMatch(/forbidden|scope/i);
   });
 });
+
+describe('scope of a nested array (runner-009-07)', () => {
+  const errorsOf = (scope: string) => [
+    validateSync(asDto({ scope })),
+    validateSync(plainToInstance(DynamicFieldDTO, {
+      id: 'f1', name: 'n', scope, outputType: 'string', kind: 'js', js: { source: '1' },
+    })),
+  ];
+
+  it.each(['$', '$.items', '$.items[]', '$.order.lines[0].parts[]'])('accepts %s', (scope) => {
+    expect(errorsOf(scope)).toEqual([[], []]);
+  });
+
+  it.each(['$[]', '$.a[].b', '$.a[][]', '$.__proto__[]', '$.a[1234567][]', 'a[]'])('rejects %s', (scope) => {
+    for (const errors of errorsOf(scope)) expect(JSON.stringify(errors)).toContain("like '$.items[]'");
+  });
+
+  it('a source or target path cannot have the "[]"', () => {
+    expect(validateSync(asDto({ sourcePath: '$.items[]' }))).toHaveLength(1);
+    expect(validateSync(asDto({ targetPath: '$.items[]' }))).toHaveLength(1);
+  });
+});
+
+it('takes 50 transforms, and says so for more (runner-009-02)', () => {
+  const transforms = (n: number) => Array.from({ length: n }, () => ({ kind: 'builtin', op: 'TRIM', args: {} }));
+  expect(validateSync(asDto({ transforms: transforms(50) }))).toEqual([]);
+  expect(JSON.stringify(validateSync(asDto({ transforms: transforms(51) })))).toContain('at most 50 transforms');
+});

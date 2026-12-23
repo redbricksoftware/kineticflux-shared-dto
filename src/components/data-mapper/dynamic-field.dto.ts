@@ -17,7 +17,7 @@ import {
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
-import { PATH_REGEX, PATH_REGEX_MESSAGE } from './field-mapping.dto.js';
+import { SCOPE_REGEX, SCOPE_REGEX_MESSAGE } from './field-mapping.dto.js';
 
 // ---------------------------------------------------------------------------
 // Template token types
@@ -129,11 +129,11 @@ export class DynamicFieldDTO {
   @MaxLength(128)
   name!: string;
 
-  /** JSONPath scope under which this field is evaluated. '$' = root. */
+  /** JSONPath scope under which this field is evaluated. '$' = root, '$.items[]' = each element of an array. */
   @ApiProperty({ maxLength: 256 })
   @IsString()
   @MaxLength(256)
-  @Matches(PATH_REGEX, { message: `scope ${PATH_REGEX_MESSAGE}` })
+  @Matches(SCOPE_REGEX, { message: `scope ${SCOPE_REGEX_MESSAGE}` })
   scope!: string;
 
   @ApiProperty({ enum: ['string', 'number', 'boolean'] })

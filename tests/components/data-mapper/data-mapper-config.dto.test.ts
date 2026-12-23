@@ -104,3 +104,19 @@ describe('DataMapperConfigDTO fallbackPayload @MaxJsonSize (N16)', () => {
     expect(errs.filter((e) => e.property === 'fallbackPayload')).toHaveLength(0);
   });
 });
+
+describe('DataMapperConfigDTO limits (runner-009-02)', () => {
+  const mapping = { id: 'm', scope: '$', sourcePath: '$.a', targetPath: '$.b', transforms: [] };
+  const field = { id: 'f', name: 'n', scope: '$', outputType: 'string', kind: 'js', js: { source: '1' } };
+  it.each([
+    ['mappings', mapping, 1000, 'at most 1000 mappings'],
+    ['dynamicFields', field, 200, 'at most 200 dynamic fields'],
+  ])('%s', (key, entry, max, message) => {
+    expect(validateSync(asDto({ [key]: Array(max).fill(entry) }))).toEqual([]);
+    expect(JSON.stringify(validateSync(asDto({ [key]: Array(max + 1).fill(entry) })))).toContain(message);
+  });
+});
+
+it.each([undefined, 'always', 'byHash'])('takes a config whose cacheMode is %s (runner-008-13)', (cacheMode) => {
+  expect(validateSync(asDto({ cacheMode }))).toEqual([]);
+});

@@ -2,12 +2,14 @@
 
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsIn, IsNotEmpty, IsObject, IsOptional, ValidateIf, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsIn, IsNotEmpty, IsObject, IsOptional, ValidateIf, ValidateNested } from 'class-validator';
 import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
 import { AiConfigDTO } from './ai-config.dto.js';
 import { DynamicFieldDTO } from './dynamic-field.dto.js';
-import { FieldMappingDTO } from './field-mapping.dto.js';
+import { FieldMappingDTO, MAX_MAPPINGS } from './field-mapping.dto.js';
 import type { SchemaConfigDTO } from './schema-config.dto.js';
+
+const MAX_DYNAMIC_FIELDS = 200;
 
 /**
  * The vertex-saved config object for a Data Mapper instance.
@@ -41,6 +43,7 @@ export class DataMapperConfigDTO {
 
   /** Manual-mode mappings. Empty in Phase 1 if user has authored nothing. */
   @IsArray()
+  @ArrayMaxSize(MAX_MAPPINGS, { message: `a data mapper can have at most ${MAX_MAPPINGS} mappings` })
   @ValidateNested({ each: true })
   @Type(() => FieldMappingDTO)
   mappings!: FieldMappingDTO[];
@@ -50,6 +53,7 @@ export class DataMapperConfigDTO {
    * is still valid (no min-length constraint).
    */
   @IsArray()
+  @ArrayMaxSize(MAX_DYNAMIC_FIELDS, { message: `a data mapper can have at most ${MAX_DYNAMIC_FIELDS} dynamic fields` })
   @ValidateNested({ each: true })
   @Type(() => DynamicFieldDTO)
   dynamicFields!: DynamicFieldDTO[];
@@ -75,7 +79,8 @@ export class DataMapperConfigDTO {
   @MaxJsonSize(64 * 1024)
   fallbackPayload?: unknown;
 
-  /** When 'byHash', the runtime caches output keyed by hash(input + config). Phase 1 implements. */
+  /** @deprecated Never had an effect. Accepted because saved flows hold it. (runner-008-13) */
+  @IsOptional()
   @IsIn(['always', 'byHash'])
-  cacheMode!: 'always' | 'byHash';
+  cacheMode?: 'always' | 'byHash';
 }
