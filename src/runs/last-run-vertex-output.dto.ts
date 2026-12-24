@@ -1,4 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { OutputNotKeptDTO } from './latestVertexOutput.dto.js';
 
 /**
  * @deprecated since 0.x — slated for removal once svc and web migrate off it.
@@ -24,4 +25,11 @@ export class LastRunVertexOutputDTO {
 
   @ApiProperty({ nullable: true, description: 'ISO timestamp of run completion, or null.' })
   runEndedAt!: string | null;
+
+  @ApiPropertyOptional({
+    type: () => OutputNotKeptDTO,
+    nullable: true,
+    description: 'Parts of the output that were too large to keep. They are missing in the output, though the step gave them. Absent or null: it is complete.',
+  })
+  notKept?: OutputNotKeptDTO | null;
 }

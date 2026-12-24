@@ -1,4 +1,13 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+/** What of an output is not in an answer, because it was too large for the run history. */
+export class OutputNotKeptDTO {
+  @ApiProperty({ type: Boolean, description: 'Nothing of the output was kept, not even the names of its fields.' })
+  everything!: boolean;
+
+  @ApiProperty({ type: [String], description: 'The fields that the step gave and that are missing here.' })
+  fields!: string[];
+}
 
 /**
  * Wire DTO for
@@ -38,4 +47,11 @@ export class LatestVertexOutputDTO {
     description: 'finishedAt of the run that produced this output. Null when no run yet.',
   })
   capturedAt!: string | null;
+
+  @ApiPropertyOptional({
+    type: () => OutputNotKeptDTO,
+    nullable: true,
+    description: 'Parts of the output that were too large to keep. They are missing in the output, though the step gave them. Absent or null: it is complete.',
+  })
+  notKept?: OutputNotKeptDTO | null;
 }
