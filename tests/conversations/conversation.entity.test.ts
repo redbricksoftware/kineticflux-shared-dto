@@ -19,6 +19,13 @@ describe('conversation entities', () => {
       organization: 'CASCADE',
     });
   });
+  it('ConversationMessage goes with its conversation, and claims no other foreign key', () => {
+    const relations = getMetadataArgsStorage().relations.filter((r) => r.target === ConversationMessage);
+    expect(Object.fromEntries(relations.map((r) => [r.propertyName, [r.options.onDelete, r.options.createForeignKeyConstraints ?? true]]))).toEqual({
+      conversation: ['CASCADE', true],
+      organization: [undefined, false],
+    });
+  });
   it('ConversationMessage carries seq + role columns', () => {
     const cols = getMetadataArgsStorage().columns
       .filter((c) => c.target === ConversationMessage)

@@ -24,7 +24,8 @@ export class ConversationMessage {
   @Column({ type: 'uuid', nullable: false })
   organizationId!: string;
 
-  @ManyToOne(() => Organization, { nullable: false })
+  // The one of its conversation. The database has a foreign key only there.
+  @ManyToOne(() => Organization, { nullable: false, createForeignKeyConstraints: false })
   @JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' })
   organization!: Relation<Organization>;
 
