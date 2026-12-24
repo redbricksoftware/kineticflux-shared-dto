@@ -27,7 +27,6 @@ export * from './rateLimits/index.js';
 export * from './run-artifact/index.js';
 export * from './file-handle/index.js';
 export * from './runners/index.js';
-export * from './eval/index.js';
 export * from './pro-service-quote/index.js';
 export * from './platform/index.js';
 export * from './dependency-graph/index.js';

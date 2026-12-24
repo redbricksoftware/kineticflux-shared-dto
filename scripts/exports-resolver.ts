@@ -25,9 +25,6 @@ export const CONSUMER_DIRS = [
   'token-svc/src',
   'token-svc/test',
   'token-svc-ui/src',
-  'eval-svc/src',
-  'eval-svc/test',
-  'eval-svc-ui/src',
   'sse-gateway/src',
   'sse-gateway/test',
 ];

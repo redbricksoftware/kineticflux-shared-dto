@@ -1,7 +1,7 @@
 {
   "name": "@kineticflux/shared-dto",
   "version": "0.0.332",
-  "description": "Shared TypeScript DTOs, TypeORM entities, and enums for the kineticflux iPaaS (runner, svc, web, token-svc, eval-svc).",
+  "description": "Shared TypeScript DTOs, TypeORM entities, and enums for the kineticflux iPaaS (runner, svc, web, token-svc).",
   "main": "dist/index.js",
   "exports": {
     ".": {
@@ -97,10 +97,6 @@
       "types": "./dist/secrets/secretAccessLog.enum.d.ts",
       "default": "./dist/secrets/secretAccessLog.enum.js"
     },
-    "./enums/evalErrorCode.enum": {
-      "types": "./dist/eval/evalErrorCode.enum.d.ts",
-      "default": "./dist/eval/evalErrorCode.enum.js"
-    },
     "./enums/*": {
       "types": "./dist/shared/enums/*.d.ts",
       "default": "./dist/shared/enums/*.js"
@@ -108,10 +104,6 @@
     "./errors/*": {
       "types": "./dist/shared/errors/*.d.ts",
       "default": "./dist/shared/errors/*.js"
-    },
-    "./eval/*": {
-      "types": "./dist/eval/*.d.ts",
-      "default": "./dist/eval/*.js"
     },
     "./file-handle/*": {
       "types": "./dist/file-handle/*.d.ts",
