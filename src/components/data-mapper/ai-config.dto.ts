@@ -2,6 +2,7 @@
 
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsNumber, IsOptional, IsString, Max, MaxLength, Min, ValidationArguments, ValidatorConstraint, ValidatorConstraintInterface, Validate } from 'class-validator';
+import { PATH_REGEX, PATH_REGEX_MESSAGE } from './field-mapping.dto.js';
 
 /**
  * shared-dto-03-F1: The previous dual-@ValidateIf pattern was broken — class-validator
@@ -14,11 +15,11 @@ import { IsNumber, IsOptional, IsString, Max, MaxLength, Min, ValidationArgument
 export class IsBindingsConstraint implements ValidatorConstraintInterface {
   validate(value: unknown, _args: ValidationArguments): boolean {
     if (value === 'wholePayload') return true;
-    if (Array.isArray(value) && value.every((v) => typeof v === 'string')) return true;
+    if (Array.isArray(value) && value.every((v) => typeof v === 'string' && PATH_REGEX.test(v))) return true;
     return false;
   }
   defaultMessage(_args: ValidationArguments): string {
-    return "bindings must be the literal 'wholePayload' or an array of field-path strings";
+    return `bindings must be the literal 'wholePayload' or an array of field paths, each of which ${PATH_REGEX_MESSAGE}`;
   }
 }
 
@@ -39,10 +40,12 @@ export class AiConfigDTO {
   @Validate(IsBindingsConstraint)
   bindings!: 'wholePayload' | string[];
 
-  @ApiProperty({ maxLength: 128, description: 'Model identifier passed to the LLM connector.' })
+  /** @deprecated Has no effect: the model is that of the connected step. Accepted because saved flows hold it. (shared-dto-003-06) */
+  @ApiPropertyOptional({ maxLength: 128, deprecated: true })
+  @IsOptional()
   @IsString()
   @MaxLength(128)
-  model!: string;
+  model?: string;
 
   @ApiPropertyOptional({ minimum: 0, maximum: 1, description: 'Sampling temperature (0 = deterministic, 1 = max creativity).' })
   @IsOptional()

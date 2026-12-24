@@ -19,7 +19,7 @@ describe('AiConfigDTO — bindings validation (shared-dto-03-F1)', () => {
   });
 
   it('accepts a non-empty string array of field paths', () => {
-    const errors = validate({ ...BASE, bindings: ['field.a', 'field.b'] });
+    const errors = validate({ ...BASE, bindings: ['$.field.a', "$['field-b']"] });
     expect(errors).toHaveLength(0);
   });
 
@@ -44,7 +44,7 @@ describe('AiConfigDTO — bindings validation (shared-dto-03-F1)', () => {
   });
 
   it('rejects an array containing non-strings', () => {
-    const errors = validate({ ...BASE, bindings: ['field.a', 99] });
+    const errors = validate({ ...BASE, bindings: ['$.field.a', 99] });
     expect(errors.length).toBeGreaterThan(0);
     const bindingsError = errors.find((e) => e.property === 'bindings');
     expect(bindingsError).toBeDefined();

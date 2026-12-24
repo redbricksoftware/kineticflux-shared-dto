@@ -12,6 +12,13 @@ describe('conversation entities', () => {
     const uniques = getMetadataArgsStorage().uniques.filter((u) => u.target === Conversation);
     expect(uniques.length).toBeGreaterThanOrEqual(1);
   });
+  it('Conversation goes with its flow and its organization, as the foreign keys in svc say', () => {
+    const relations = getMetadataArgsStorage().relations.filter((r) => r.target === Conversation);
+    expect(Object.fromEntries(relations.map((r) => [r.propertyName, r.options.onDelete]))).toEqual({
+      flow: 'CASCADE',
+      organization: 'CASCADE',
+    });
+  });
   it('ConversationMessage carries seq + role columns', () => {
     const cols = getMetadataArgsStorage().columns
       .filter((c) => c.target === ConversationMessage)

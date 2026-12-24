@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-import { CreateTriggerDTO, ScheduleTriggerConfigDTO } from '../../src/triggers/triggerCreate.dto.js';
+import { CreateTriggerDTO, ScheduleTriggerConfigDTO, UpdateTriggerDTO } from '../../src/triggers/triggerCreate.dto.js';
 import { TriggerKindENUM } from '../../src/shared/enums/trigger.enum.js';
 
 function validate(payload: Record<string, unknown>) {
@@ -143,4 +143,9 @@ describe('ScheduleTriggerConfigDTO — cron validation (shared-dto-13-F1)', () =
     const errors = validateScheduleConfig({ mode: 'structured' });
     expect(errors.filter((e) => e.property === 'cron')).toHaveLength(0);
   });
+});
+
+it('a PATCH has no schedule: the step of the flow has it, so one is refused and not passed over (shared-dto-019-02)', () => {
+  const errors = validateSync(plainToInstance(UpdateTriggerDTO, { name: 'n', scheduleConfig: { mode: 'cron', cron: '0 6 * * *', timezone: 'UTC' } }), { whitelist: true, forbidNonWhitelisted: true });
+  expect(errors.map(({ property }) => property)).toEqual(['scheduleConfig']);
 });

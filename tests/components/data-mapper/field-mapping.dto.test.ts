@@ -1,5 +1,6 @@
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
+import { formatDataPath, parseDataPath } from '../../../src/components/data-mapper/dataPath.js';
 
 import { FieldMappingDTO } from '../../../src/components/data-mapper/field-mapping.dto.js';
 import { DynamicFieldDTO } from '../../../src/components/data-mapper/dynamic-field.dto.js';
@@ -65,9 +66,21 @@ describe('FieldMappingDTO path validation', () => {
     '$.foo[abc]',
     '$.1starts-with-digit',
     '$.foo-bar',
+    '$["foo-bar"]',
+    "$['foo-bar'",
+    "$['it's']",
+    "$['a\\nb']",
+    "$['a{b']",
+    "$['constructor']",
+    "$.a['__proto__'].b",
   ])('rejects malformed path %s', (targetPath) => {
     const errs = validateSync(asDto({ sourcePath: '$.x', targetPath }));
     expect(errs.length).toBeGreaterThan(0);
+  });
+
+  it.each(["$['first-name']", "$.a['content type'][0]['1st']", "$['it\\'s']", "$['']", '$.constructor$', "$['constructor-x']"])('accepts %s (shared-dto-003-03)', (path) => {
+    expect(validateSync(asDto({ sourcePath: path, targetPath: path }))).toEqual([]);
+    expect(formatDataPath(parseDataPath(path))).toBe(path);
   });
 
   it('accepts a fully-formed mapping with empty transforms', () => {

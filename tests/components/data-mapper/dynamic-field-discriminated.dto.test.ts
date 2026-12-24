@@ -190,3 +190,16 @@ describe('DynamicFieldTemplateConfigDTO.tokens — discriminated-union validatio
     expect(errs).toHaveLength(0);
   });
 });
+
+describe('what a template or a prompt refers to (shared-dto-003-02)', () => {
+  const template = (path: string) => validateSync(asDynamicField({ template: { tokens: [{ kind: 'fieldRef', path }] } }));
+  const llm = (path: string) => validateSync(asDynamicField({ kind: 'llm', template: undefined, llm: { prompt: `{{${path}}}`, bindings: [path] } }));
+
+  it.each(['$', '$.a[0].b', "$['first-name']", '$dynamic.total'])('%s can be read', (path) => {
+    expect([...template(path), ...llm(path)]).toEqual([]);
+  });
+
+  it.each(['$.items[*].sku', 'name', '$.first-name', '$dynamic', '$dynamic.', '$.a.__proto__'])('%s cannot', (path) => {
+    expect([template(path).length, llm(path).length]).toEqual([1, 1]);
+  });
+});

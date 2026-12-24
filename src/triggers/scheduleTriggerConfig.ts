@@ -44,6 +44,18 @@ function parseTime(atTime: string | undefined): { hour: number; minute: number }
   return { hour, minute };
 }
 
+/**
+ * The step of a cron field with `size` slots. A step begins anew each time the field does, so one that does
+ * not divide the field is no even interval: every 45 minutes would be :00, :45, :00. (shared-dto-019-01)
+ */
+function evenStep(interval: number, size: number, unit: string): string {
+  if (size % interval !== 0 || interval === size) {
+    const even = Array.from({ length: size - 1 }, (_, i) => i + 1).filter((n) => size % n === 0);
+    throw new Error(`A schedule cannot run every ${interval} ${unit} evenly. Use one of ${even.join(', ')}, or a cron expression.`);
+  }
+  return `*/${interval}`;
+}
+
 export function compileScheduleSpec(spec: ScheduleSpec): { cron: string } {
   // DTO-BUG-021: floor FIRST, then clamp to a >= 1 minimum. The old
   // `spec.interval > 0 ? Math.floor(spec.interval) : 1` let a fractional value
@@ -52,30 +64,14 @@ export function compileScheduleSpec(spec: ScheduleSpec): { cron: string } {
   const floored = Math.floor(spec.interval ?? 0);
   const interval = floored >= 1 ? floored : 1;
   switch (spec.frequency) {
-    case 'seconds': {
-      // Sub-minute cadence → 6-field cron. Clamp to 1..59 (a `*/60` seconds field
-      // is degenerate). Even spacing is NOT enforced here — an uneven interval
-      // whose real min-gap dips below the org floor is rejected uniformly by
-      // svc's validateScheduleFloor.
-      const n = Math.min(interval, 59);
-      return { cron: `*/${n} * * * * *` };
-    }
+    case 'seconds':
+      // Sub-minute cadence → 6-field cron.
+      return { cron: `${evenStep(interval, 60, 'seconds')} * * * * *` };
     case 'minutes':
-      // The minutes cron field only has 60 slots (0-59); a step beyond that
-      // (e.g. */90) is not rejected by any cron engine — it silently wraps to
-      // "minute 0 only", i.e. hourly, not "every 90 minutes". Reject rather
-      // than silently changing the requested cadence.
-      if (interval > 59) {
-        throw new Error(`interval ${interval} exceeds the minutes field range (max 59)`);
-      }
-      return { cron: `*/${interval} * * * *` };
+      return { cron: `${evenStep(interval, 60, 'minutes')} * * * *` };
     case 'hourly': {
       const { minute } = parseTime(spec.atTime ?? '00:00');
-      // Same class of bug as 'minutes': the hours field only has 24 slots.
-      if (interval > 23) {
-        throw new Error(`interval ${interval} exceeds the hourly field range (max 23)`);
-      }
-      return { cron: `${minute} */${interval} * * *` };
+      return { cron: `${minute} ${evenStep(interval, 24, 'hours')} * * *` };
     }
     case 'daily': {
       const { hour, minute } = parseTime(spec.atTime);

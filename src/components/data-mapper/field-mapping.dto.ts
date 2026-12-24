@@ -2,6 +2,7 @@
 
 import { plainToInstance, Transform } from 'class-transformer';
 import { ArrayMaxSize, IsArray, IsObject, IsString, Matches, MaxLength, ValidateNested } from 'class-validator';
+import { DATA_PATH_SEGMENT } from './dataPath.js';
 import { TransformStepBuiltinDTO, TransformStepJsDTO, type TransformStepDTO } from './transform-step.dto.js';
 
 /**
@@ -12,6 +13,7 @@ import { TransformStepBuiltinDTO, TransformStepJsDTO, type TransformStepDTO } fr
  * targetPath / sourcePath / scope grammar (Phase 1):
  *   $                       (root only)
  *   $.<key>(.<key>|[<n>])*  (dotted keys + bracketed indices)
+ *   ['<any key>']           (a key that is no identifier, see dataPath.ts)
  *
  * Forbidden key segments: __proto__, constructor, prototype — these can
  * pollute Object.prototype in the runner's shared worker process. The runner
@@ -33,16 +35,17 @@ import { TransformStepBuiltinDTO, TransformStepJsDTO, type TransformStepDTO } fr
  * ever rejected here that the runner would still accept.
  */
 
-// Reject paths whose dotted key segments are __proto__ / constructor / prototype.
-// Bracketed indices ([0]..[999999]) are bounded to ≤6 digits (RUN-SEC-017).
-const PATH_SEGMENT = String.raw`(?:\.(?!__proto__\b|constructor\b|prototype\b)[A-Za-z_$][A-Za-z0-9_$]*|\[\d{1,6}\])`;
-export const PATH_REGEX = new RegExp(String.raw`^\$${PATH_SEGMENT}*$`);
+export const PATH_REGEX = new RegExp(String.raw`^\$${DATA_PATH_SEGMENT}*$`);
 export const PATH_REGEX_MESSAGE =
-  "must be a valid JSONPath like '$' or '$.foo.bar[0]'; array indices must be ≤ 6 digits; segments '__proto__', 'constructor', 'prototype' are forbidden";
+  `must be a valid JSONPath like '$', '$.foo.bar[0]' or "$['first-name']"; array indices must be ≤ 6 digits; segments '__proto__', 'constructor', 'prototype' are forbidden`;
 /** A path, or one of an array with "[]" at its end: each of its elements. (runner-009-07) */
-export const SCOPE_REGEX = new RegExp(String.raw`^\$(?:${PATH_SEGMENT}+(?:\[\])?)?$`);
+export const SCOPE_REGEX = new RegExp(String.raw`^\$(?:${DATA_PATH_SEGMENT}+(?:\[\])?)?$`);
 export const SCOPE_REGEX_MESSAGE =
   "must be '$', or the path of an array like '$.items[]'; array indices must be ≤ 6 digits; segments '__proto__', 'constructor', 'prototype' are forbidden";
+
+/** What a template or a prompt can refer to: a path of the record, or `$dynamic.<name>`. (shared-dto-003-02) */
+export const FIELD_REF_REGEX = new RegExp(String.raw`^(?:\$${DATA_PATH_SEGMENT}*|\$dynamic\.[^.{}]+)$`);
+export const FIELD_REF_REGEX_MESSAGE = `${PATH_REGEX_MESSAGE}; or '$dynamic.<name>' for a dynamic field`;
 
 /** Many more than a person draws. They keep one config from holding up the worker. (runner-009-02) */
 export const MAX_MAPPINGS = 1000;

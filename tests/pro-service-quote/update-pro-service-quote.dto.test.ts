@@ -128,3 +128,10 @@ describe('UpdateProServiceQuoteSettingsDTO — webhookUrl @MaxLength(500) (N16)'
     expect(errors.filter((e) => e.property === 'webhookUrl')).toHaveLength(0);
   });
 });
+
+it('null clears a setting, and is no error (shared-dto-011-03)', () => {
+  const nothing: UpdateProServiceQuoteSettingsDTO = { defaultRateLowPerHour: null, defaultRateHighPerHour: null, webhookUrl: null, webhookSecret: null };
+  expect(validateSync(plainToInstance(UpdateProServiceQuoteSettingsDTO, nothing))).toEqual([]);
+  const rates: UpdateOrgProServiceConfigDTO = { rateLowPerHour: null, rateHighPerHour: null };
+  expect(validateSync(plainToInstance(UpdateOrgProServiceConfigDTO, rates))).toEqual([]);
+});
