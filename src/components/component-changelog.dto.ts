@@ -14,6 +14,12 @@ export interface ComponentChangelogEntry {
    * False for additive or doc-only bumps.
    */
   breaking: boolean;
+  /**
+   * What happens to a saved step (D122). `auto`: it is moved without asking. `decide`: it is
+   * moved, but a person may be asked. `text`: nothing is moved, and `details` says what to do by
+   * hand. Absent on a breaking entry: `text`.
+   */
+  upgrade?: 'auto' | 'decide' | 'text';
   /** One-line user-facing summary rendered in the modal list row. ≤120 chars. */
   summary: string;
   /** Optional markdown for the per-entry "details" pane. ≤2000 chars. */
