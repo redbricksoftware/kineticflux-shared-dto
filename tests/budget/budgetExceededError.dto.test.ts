@@ -1,5 +1,5 @@
 import type { BudgetExceededErrorDTO } from '../../src/budget/budgetExceededError.dto.js';
-import { TokenBudgetBlockerENUM } from '../../src/shared/enums/tokenBudgetBlocker.enum.js';
+import { TokenBudgetBlockerENUM } from '@redbricksoftware/token-svc-sdk/types';
 
 describe('BudgetExceededErrorDTO', () => {
   it('round-trips a fully-populated error body', () => {

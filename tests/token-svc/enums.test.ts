@@ -3,7 +3,7 @@ import {
   TokenAlertThresholdENUM,
   TokenBillingExportStatusENUM,
   TokenBudgetBlockerENUM,
-} from '../../src/shared/enums/index.js';
+} from '@redbricksoftware/token-svc-sdk/types';
 
 describe('token-svc enums', () => {
   it('TokenApiKeyScopeENUM has ORG/ADMIN', () => {

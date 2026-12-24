@@ -1,9 +1,9 @@
-import { BillingModeENUM } from '../../src/shared/enums/billingMode.enum.js';
-import { CreditBillingPeriodENUM } from '../../src/shared/enums/creditBillingPeriod.enum.js';
-import { CreditOverageStatusENUM } from '../../src/shared/enums/creditOverageStatus.enum.js';
+import { BillingModeENUM } from '@redbricksoftware/token-svc-sdk/types';
+import { CreditBillingPeriodENUM } from '@redbricksoftware/token-svc-sdk/types';
+import { CreditOverageStatusENUM } from '@redbricksoftware/token-svc-sdk/types';
 import { NotificationTypeENUM } from '../../src/shared/enums/notificationType.enum.js';
-import { TokenBudgetBlockerENUM } from '../../src/shared/enums/tokenBudgetBlocker.enum.js';
-import { CreditGrantSourceENUM } from '../../src/shared/enums/creditGrantSource.enum.js';
+import { TokenBudgetBlockerENUM } from '@redbricksoftware/token-svc-sdk/types';
+import { CreditGrantSourceENUM } from '@redbricksoftware/token-svc-sdk/types';
 
 describe('credit policy + notification enums', () => {
   it('BillingModeENUM is PREPAID/POSTPAID', () => {

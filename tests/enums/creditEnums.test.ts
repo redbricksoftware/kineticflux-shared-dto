@@ -1,6 +1,6 @@
 import { TierKeyENUM } from '../../src/shared/enums/tierKey.enum.js';
 import { ProviderSourceENUM } from '../../src/shared/enums/providerSource.enum.js';
-import { CreditGrantSourceENUM } from '../../src/shared/enums/creditGrantSource.enum.js';
+import { CreditGrantSourceENUM } from '@redbricksoftware/token-svc-sdk/types';
 import { CreditWaiverReasonENUM } from '../../src/shared/enums/creditWaiverReason.enum.js';
 
 describe('credit enums', () => {

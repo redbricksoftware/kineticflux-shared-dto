@@ -1,6 +1,8 @@
-import type { BudgetRemainingDTO } from '../token-svc/budgetCheck.dto.js';
-import type { CreditCapWindowENUM } from '../shared/enums/creditCapWindow.enum.js';
-import type { TokenBudgetBlockerENUM } from '../shared/enums/tokenBudgetBlocker.enum.js';
+import type {
+  BudgetRemainingDTO,
+  CreditCapWindowENUM,
+  TokenBudgetBlockerENUM,
+} from '@redbricksoftware/token-svc-sdk/types';
 
 /**
  * Wire body returned with HTTP 422 when a run is blocked by the org's budget cap.

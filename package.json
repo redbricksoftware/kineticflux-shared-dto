@@ -255,6 +255,7 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
+    "@redbricksoftware/token-svc-sdk": "github:redbricksoftware/token-svc-sdk",
     "ipaddr.js": "^2.4.0",
     "uuid": "^14.0.0",
     "zod": "^4.4.3"
