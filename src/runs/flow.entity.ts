@@ -16,6 +16,7 @@ import {
 } from 'class-validator';
 import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_JSON_BYTES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
+import { IsPublicUrl } from '../validators/isPublicUrl.validator.js';
 import {
   MAX_VERTEX_SAMPLES,
   MAX_VERTEX_SAMPLE_BYTES,
@@ -462,6 +463,29 @@ export class CreateFlowDTO {
   @IsEmail()
   @MaxLength(255)
   flowFailureContact?: string;
+
+  @ApiPropertyOptional({
+    description: 'Address that is told of the end of every run (POST, HTTPS, public host only). Null: nobody is told.',
+    example: 'https://example.com/webhook',
+    type: String,
+    nullable: true,
+    maxLength: 2048,
+  })
+  @IsOptional()
+  @IsPublicUrl({ protocols: ['https'] })
+  @MaxLength(2048)
+  webhookUrl?: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Secret of the organization with which these messages are signed (header `X-KF-Signature`, HMAC-SHA256 of the body). Null: they are not signed.',
+    example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
+  @IsOptional()
+  @IsUUID()
+  webhookSecretRefId?: string | null;
 }
 
 export class UpdateFlowDTO {
@@ -535,6 +559,30 @@ export class UpdateFlowDTO {
   @IsEmail()
   @MaxLength(255)
   flowFailureContact?: string | null;
+
+  // Both three-state: absent = leave alone, null = clear.
+  @ApiPropertyOptional({
+    description: 'Address that is told of the end of every run (POST, HTTPS, public host only). Null: nobody is told.',
+    example: 'https://example.com/webhook',
+    type: String,
+    nullable: true,
+    maxLength: 2048,
+  })
+  @IsOptional()
+  @IsPublicUrl({ protocols: ['https'] })
+  @MaxLength(2048)
+  webhookUrl?: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Secret of the organization with which these messages are signed (header `X-KF-Signature`, HMAC-SHA256 of the body). Null: they are not signed.',
+    example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10',
+    type: String,
+    format: 'uuid',
+    nullable: true,
+  })
+  @IsOptional()
+  @IsUUID()
+  webhookSecretRefId?: string | null;
 
   /**
    * Optimistic-concurrency token (W9.4 / WEB-BUG-004). The `draftVersionId` —
