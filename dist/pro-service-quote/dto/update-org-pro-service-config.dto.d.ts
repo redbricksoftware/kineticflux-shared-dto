@@ -13,8 +13,8 @@
  */
 export declare const RATE_REGEX: RegExp;
 export declare class UpdateOrgProServiceConfigDTO {
-    rateLowPerHour?: string;
-    rateHighPerHour?: string;
+    rateLowPerHour?: string | null;
+    rateHighPerHour?: string | null;
 }
 export interface OrgProServiceConfigRead {
     organizationId: string;

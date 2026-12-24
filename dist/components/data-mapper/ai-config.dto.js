@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsNumber, IsOptional, IsString, Max, MaxLength, Min, ValidatorConstraint, Validate } from 'class-validator';
+import { PATH_REGEX, PATH_REGEX_MESSAGE } from './field-mapping.dto.js';
 /**
  * shared-dto-03-F1: The previous dual-@ValidateIf pattern was broken — class-validator
  * AND-combines every @ValidateIf on a property, so `bindings !== 'wholePayload'` AND
@@ -21,12 +22,12 @@ let IsBindingsConstraint = class IsBindingsConstraint {
     validate(value, _args) {
         if (value === 'wholePayload')
             return true;
-        if (Array.isArray(value) && value.every((v) => typeof v === 'string'))
+        if (Array.isArray(value) && value.every((v) => typeof v === 'string' && PATH_REGEX.test(v)))
             return true;
         return false;
     }
     defaultMessage(_args) {
-        return "bindings must be the literal 'wholePayload' or an array of field-path strings";
+        return `bindings must be the literal 'wholePayload' or an array of field paths, each of which ${PATH_REGEX_MESSAGE}`;
     }
 };
 IsBindingsConstraint = __decorate([
@@ -40,6 +41,7 @@ export class AiConfigDTO {
      * an array of field-path strings to extract before sending.
      */
     bindings;
+    /** @deprecated Has no effect: the model is that of the connected step. Accepted because saved flows hold it. (shared-dto-003-06) */
     model;
     temperature;
 }
@@ -58,7 +60,8 @@ __decorate([
     __metadata("design:type", Object)
 ], AiConfigDTO.prototype, "bindings", void 0);
 __decorate([
-    ApiProperty({ maxLength: 128, description: 'Model identifier passed to the LLM connector.' }),
+    ApiPropertyOptional({ maxLength: 128, deprecated: true }),
+    IsOptional(),
     IsString(),
     MaxLength(128),
     __metadata("design:type", String)

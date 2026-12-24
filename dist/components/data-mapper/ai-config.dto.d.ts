@@ -17,6 +17,7 @@ export declare class AiConfigDTO {
      * an array of field-path strings to extract before sending.
      */
     bindings: 'wholePayload' | string[];
-    model: string;
+    /** @deprecated Has no effect: the model is that of the connected step. Accepted because saved flows hold it. (shared-dto-003-06) */
+    model?: string;
     temperature?: number;
 }

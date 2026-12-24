@@ -14,6 +14,11 @@ function isWS(ch) {
 function parseError(message, offset) {
     return { code: 'TEMPLATE_PARSE_ERROR', message, offset };
 }
+// DTO-SEC-001: the denylist of the data mapper's paths too — these names can
+// pollute Object.prototype in the runner's shared worker process if a downstream
+// evaluator does a naive obj[name] walk over the parsed path.
+const isForbidden = (name) => name === '__proto__' || name === 'constructor' || name === 'prototype';
+const forbiddenName = (name, offset) => parseError(`Property name "${name}" is not allowed (prototype-pollution guard)`, offset);
 class Scanner {
     src;
     pos = 0;
@@ -138,24 +143,32 @@ function parseRefBody(scanner) {
             if (propName === null) {
                 return parseError('Expected property name after "."', scanner.position);
             }
-            // DTO-SEC-001: mirror the field-mapping.dto.ts PATH_REGEX denylist —
-            // these segment names can pollute Object.prototype in the runner's
-            // shared worker process if a downstream evaluator does a naive
-            // obj[name] walk over the parsed path.
-            if (propName === '__proto__' || propName === 'constructor' || propName === 'prototype') {
-                return parseError(`Property name "${propName}" is not allowed (prototype-pollution guard)`, scanner.position);
-            }
+            if (isForbidden(propName))
+                return forbiddenName(propName, scanner.position);
             path.push({ kind: 'prop', name: propName });
         }
         else if (ch === '[') {
             scanner.advance();
             const sign = scanner.peek();
+            // A name that is no identifier: node["content-type"]. (shared-dto-017-02)
+            if (sign === "'" || sign === '"') {
+                const name = scanner.readStringLiteral();
+                if (typeof name !== 'string')
+                    return name;
+                if (isForbidden(name))
+                    return forbiddenName(name, scanner.position);
+                if (scanner.peek() !== ']')
+                    return parseError('Expected "]" after a quoted property name', scanner.position);
+                scanner.advance();
+                path.push({ kind: 'prop', name });
+                continue;
+            }
             if (sign === '-') {
                 return parseError('Negative bracket index is not allowed', scanner.position);
             }
             const idxResult = scanner.readNonNegativeInt();
             if (idxResult === null) {
-                return parseError('Expected non-negative integer inside "["', scanner.position);
+                return parseError('Expected a non-negative integer or a quoted property name inside "["', scanner.position);
             }
             if (idxResult === 'OVERFLOW') {
                 return parseError('Bracket index is too large (overflows safe integer range)', scanner.position);

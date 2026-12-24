@@ -2,6 +2,7 @@ export * from './builtin-op.enum.js';
 export * from './schema-tree.dto.js';
 export * from './schema-config.dto.js';
 export * from './transform-step.dto.js';
+export * from './dataPath.js';
 export * from './field-mapping.dto.js';
 export * from './dynamic-field.dto.js';
 export * from './ai-config.dto.js';

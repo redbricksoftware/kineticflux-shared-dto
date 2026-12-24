@@ -1,5 +1,8 @@
 import { ValidationOptions } from 'class-validator';
 import { DestinationKindENUM } from '../../shared/enums/destination-kind.enum.js';
+/** How long the file of an artifact can be kept: a second to 30 days. For the runner and the save check too. (shared-dto-011-02) */
+export declare const MIN_ARTIFACT_EXPIRY_SECONDS = 1;
+export declare const MAX_ARTIFACT_EXPIRY_SECONDS = 2592000;
 export declare class S3DestinationDTO {
     kind: 'S3';
     connectorInstanceId: string;

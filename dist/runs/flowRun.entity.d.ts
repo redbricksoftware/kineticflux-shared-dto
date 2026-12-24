@@ -38,6 +38,12 @@ export declare class FlowRun {
     conversationId: string | null;
     principalId: string | null;
     inputs: object;
+    /**
+     * Where the inputs are, when svc put them in the bucket for a run on an agent; `inputs` then
+     * holds a note about that. Only svc writes it. A `$ref` in `inputs` says nothing: it can be from
+     * the caller. Never loaded by default, so no answer of the API holds it.
+     */
+    offloadedInputsKey?: string | null;
     flowSnapshot: FlowGraph;
     result: object | null;
     vertexConfigHashes: Record<string, string> | null;

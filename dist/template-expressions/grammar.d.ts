@@ -19,6 +19,13 @@ export type PathStep = {
     readonly kind: 'index';
     readonly index: number;
 };
+/**
+ * The text of a path, as parseTemplate reads it after the node: `body['content-type'][0]`.
+ * Behind a node it needs a dot unless it begins with a bracket. (shared-dto-017-02)
+ */
+export declare function formatPathSteps(steps: readonly PathStep[]): string;
+/** `.name`, `['any other name']` or `[0]`. */
+export declare function formatPathStep(step: PathStep): string;
 export type FilterCall = {
     readonly name: 'default';
     readonly arg: string;

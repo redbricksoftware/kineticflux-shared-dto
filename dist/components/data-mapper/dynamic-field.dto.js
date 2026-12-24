@@ -11,7 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { Equals, IsArray, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateIf, ValidateNested, } from 'class-validator';
-import { SCOPE_REGEX, SCOPE_REGEX_MESSAGE } from './field-mapping.dto.js';
+import { FIELD_REF_REGEX, FIELD_REF_REGEX_MESSAGE, SCOPE_REGEX, SCOPE_REGEX_MESSAGE } from './field-mapping.dto.js';
 // ---------------------------------------------------------------------------
 // Template token types
 // ---------------------------------------------------------------------------
@@ -43,6 +43,7 @@ __decorate([
     ApiProperty({ maxLength: 512 }),
     IsString(),
     MaxLength(512),
+    Matches(FIELD_REF_REGEX, { message: `path ${FIELD_REF_REGEX_MESSAGE}` }),
     __metadata("design:type", String)
 ], TemplateTokenFieldRefDTO.prototype, "path", void 0);
 // ---------------------------------------------------------------------------
@@ -51,6 +52,7 @@ __decorate([
 export class LlmFieldConfigDTO {
     prompt;
     bindings;
+    /** @deprecated Has no effect: the model is that of the connected step. Accepted because saved flows hold it. (shared-dto-003-06) */
     model;
     temperature;
 }
@@ -64,10 +66,12 @@ __decorate([
     ApiProperty({ type: [String] }),
     IsArray(),
     IsString({ each: true }),
+    Matches(FIELD_REF_REGEX, { each: true, message: `each binding ${FIELD_REF_REGEX_MESSAGE}` }),
     __metadata("design:type", Array)
 ], LlmFieldConfigDTO.prototype, "bindings", void 0);
 __decorate([
-    ApiProperty({ maxLength: 128 }),
+    ApiPropertyOptional({ maxLength: 128, deprecated: true }),
+    IsOptional(),
     IsString(),
     MaxLength(128),
     __metadata("design:type", String)

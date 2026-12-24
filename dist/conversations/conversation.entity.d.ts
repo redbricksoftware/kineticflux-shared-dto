@@ -2,6 +2,7 @@ import { Relation } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
 import { Flow } from '../runs/flow.entity.js';
 import { ChannelKindENUM } from '../shared/enums/conversation.enum.js';
+/** Goes with its flow and its organization. A flow in the bin keeps its conversations. */
 export declare class Conversation {
     conversationId: string;
     organizationId: string;

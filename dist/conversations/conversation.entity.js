@@ -13,6 +13,7 @@ import { Organization } from '../auth/organization.entity.js';
 import { Flow } from '../runs/flow.entity.js';
 import { PrimaryUuidV7Column } from '../shared/decorators/index.js';
 import { ChannelKindENUM } from '../shared/enums/conversation.enum.js';
+/** Goes with its flow and its organization. A flow in the bin keeps its conversations. */
 let Conversation = class Conversation {
     conversationId;
     organizationId;
@@ -39,7 +40,7 @@ __decorate([
     __metadata("design:type", String)
 ], Conversation.prototype, "organizationId", void 0);
 __decorate([
-    ManyToOne(() => Organization, { nullable: false }),
+    ManyToOne(() => Organization, { nullable: false, onDelete: 'CASCADE' }),
     JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' }),
     __metadata("design:type", Object)
 ], Conversation.prototype, "organization", void 0);
@@ -49,7 +50,7 @@ __decorate([
     __metadata("design:type", String)
 ], Conversation.prototype, "flowId", void 0);
 __decorate([
-    ManyToOne(() => Flow, { nullable: false }),
+    ManyToOne(() => Flow, { nullable: false, onDelete: 'CASCADE' }),
     JoinColumn({ name: 'flowId', referencedColumnName: 'flowId' }),
     __metadata("design:type", Object)
 ], Conversation.prototype, "flow", void 0);
@@ -96,6 +97,7 @@ __decorate([
 Conversation = __decorate([
     Entity('conversations'),
     Unique('uq_conversation_org_flow_session', ['organizationId', 'flowId', 'sessionId']),
-    Index(['organizationId', 'sessionId'])
+    Index(['organizationId', 'sessionId']),
+    Index('ix_conversations_flow', ['flowId'])
 ], Conversation);
 export { Conversation };

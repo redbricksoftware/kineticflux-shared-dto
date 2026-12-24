@@ -73,7 +73,7 @@ __decorate([
 ], UpdateOrganizationDTO.prototype, "slug", void 0);
 __decorate([
     ApiPropertyOptional({
-        description: 'Whether the organization is active. Inactive orgs are read-only.',
+        description: 'Whether the organization is active. An inactive one starts no runs; its members can still sign in, and runs in progress finish.',
         example: true,
         type: Boolean,
     }),

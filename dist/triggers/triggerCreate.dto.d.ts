@@ -46,7 +46,6 @@ export declare class UpdateTriggerDTO {
     config?: WebhookTriggerConfigDTO;
     rotateSecret?: boolean;
     rotatePollingSecret?: boolean;
-    scheduleConfig?: ScheduleTriggerConfigDTO;
 }
 /**
  * Response shape for `POST /organizations/:orgId/flows/:flowId/triggers` and

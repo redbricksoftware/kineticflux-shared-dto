@@ -7,7 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Exclude } from 'class-transformer';
 import { IsEnum, IsInt, IsObject, IsOptional, IsUUID, Max, Min } from 'class-validator';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
 import { BeforeInsert, Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
@@ -73,6 +74,12 @@ let FlowRun = class FlowRun {
     conversationId;
     principalId;
     inputs;
+    /**
+     * Where the inputs are, when svc put them in the bucket for a run on an agent; `inputs` then
+     * holds a note about that. Only svc writes it. A `$ref` in `inputs` says nothing: it can be from
+     * the caller. Never loaded by default, so no answer of the API holds it.
+     */
+    offloadedInputsKey;
     // H5 perf: heavy jsonb columns are `select: false` so list/grid/bulk reads
     // never drag these off TOAST. A flowSnapshot alone can be hundreds of KB, so
     // a 50-row page would otherwise ship megabytes of graph JSON nobody renders.
@@ -306,6 +313,10 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRun.prototype, "inputs", void 0);
 __decorate([
+    Column({ type: 'text', nullable: true, select: false }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "offloadedInputsKey", void 0);
+__decorate([
     ApiProperty({
         description: 'Snapshot of the flow graph at enqueue time so the run is immutable to subsequent edits',
         type: 'object',
@@ -405,7 +416,8 @@ __decorate([
     __metadata("design:type", Date)
 ], FlowRun.prototype, "enqueuedAt", void 0);
 __decorate([
-    ApiProperty({ description: 'Per-enqueue opaque nonce; verified by the worker.', example: '3f1a4e2b-8c91-49b7-9c1f-9a2b3c4d5e6f', type: String, nullable: true, format: 'uuid' }),
+    ApiHideProperty(),
+    Exclude({ toPlainOnly: true }),
     Column({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "enqueueNonce", void 0);

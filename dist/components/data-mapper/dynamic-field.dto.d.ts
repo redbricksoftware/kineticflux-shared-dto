@@ -11,7 +11,8 @@ export type TemplateTokenDTO = TemplateTokenLiteralDTO | TemplateTokenFieldRefDT
 export declare class LlmFieldConfigDTO {
     prompt: string;
     bindings: string[];
-    model: string;
+    /** @deprecated Has no effect: the model is that of the connected step. Accepted because saved flows hold it. (shared-dto-003-06) */
+    model?: string;
     temperature?: number;
 }
 export declare class DynamicFieldTemplateConfigDTO {

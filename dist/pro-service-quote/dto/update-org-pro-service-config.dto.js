@@ -30,20 +30,24 @@ export class UpdateOrgProServiceConfigDTO {
 __decorate([
     ApiProperty({
         required: false,
-        description: 'Hourly rate low bound. Non-negative decimal with up to 2 fractional digits (e.g. "99.99").',
+        description: 'Hourly rate low bound. Non-negative decimal with up to 2 fractional digits (e.g. "99.99"). null clears it: the default applies.',
+        nullable: true,
+        type: String,
         example: '99.99',
     }),
     IsOptional(),
     Matches(RATE_REGEX, { message: 'rateLowPerHour must be a non-negative decimal with up to 2 decimal places' }),
-    __metadata("design:type", String)
+    __metadata("design:type", Object)
 ], UpdateOrgProServiceConfigDTO.prototype, "rateLowPerHour", void 0);
 __decorate([
     ApiProperty({
         required: false,
-        description: 'Hourly rate high bound. Non-negative decimal with up to 2 fractional digits (e.g. "150.50").',
+        description: 'Hourly rate high bound. Non-negative decimal with up to 2 fractional digits (e.g. "150.50"). null clears it: the default applies.',
+        nullable: true,
+        type: String,
         example: '150.50',
     }),
     IsOptional(),
     Matches(RATE_REGEX, { message: 'rateHighPerHour must be a non-negative decimal with up to 2 decimal places' }),
-    __metadata("design:type", String)
+    __metadata("design:type", Object)
 ], UpdateOrgProServiceConfigDTO.prototype, "rateHighPerHour", void 0);

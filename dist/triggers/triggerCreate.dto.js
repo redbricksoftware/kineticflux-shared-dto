@@ -361,7 +361,6 @@ export class UpdateTriggerDTO {
     config;
     rotateSecret;
     rotatePollingSecret;
-    scheduleConfig;
 }
 __decorate([
     ApiPropertyOptional({
@@ -415,14 +414,6 @@ __decorate([
     IsOptional(),
     __metadata("design:type", Boolean)
 ], UpdateTriggerDTO.prototype, "rotatePollingSecret", void 0);
-__decorate([
-    ApiPropertyOptional({ description: 'Schedule config patch (kind === SCHEDULE).', type: ScheduleTriggerConfigDTO }),
-    IsOptional(),
-    IsObject(),
-    ValidateNested(),
-    Type(() => ScheduleTriggerConfigDTO),
-    __metadata("design:type", ScheduleTriggerConfigDTO)
-], UpdateTriggerDTO.prototype, "scheduleConfig", void 0);
 /**
  * Response shape for `POST /organizations/:orgId/flows/:flowId/triggers` and
  * for `PATCH ... { rotateSecret: true }`. The `signingSecret` field is the
