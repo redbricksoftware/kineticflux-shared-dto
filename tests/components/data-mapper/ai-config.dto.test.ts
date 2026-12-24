@@ -50,6 +50,12 @@ describe('AiConfigDTO — bindings validation (shared-dto-03-F1)', () => {
     expect(bindingsError).toBeDefined();
   });
 
+  it.each(['$.__proto__.isAdmin', '$.a[', "$['a"])('rejects an array with a text that is no path: %s (shared-dto-003-02)', (path) => {
+    const errors = validate({ ...BASE, bindings: ['$.field.a', path] });
+    expect(errors.map((e) => e.property)).toEqual(['bindings']);
+    expect(Object.values(errors[0]?.constraints ?? {}).join()).toMatch(/array of field paths/);
+  });
+
   it('rejects an arbitrary string (not wholePayload)', () => {
     const errors = validate({ ...BASE, bindings: 'WHOLE_PAYLOAD_TYPO' });
     expect(errors.length).toBeGreaterThan(0);
