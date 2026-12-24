@@ -102,6 +102,8 @@ export declare class CreateFlowDTO {
     data?: FlowGraph;
     basedOnTemplateId?: string;
     flowFailureContact?: string;
+    webhookUrl?: string | null;
+    webhookSecretRefId?: string | null;
 }
 export declare class UpdateFlowDTO {
     name?: string;
@@ -113,6 +115,8 @@ export declare class UpdateFlowDTO {
     autoDiagnoseEnabled?: boolean;
     autoDiagnoseCooldownHours?: number;
     flowFailureContact?: string | null;
+    webhookUrl?: string | null;
+    webhookSecretRefId?: string | null;
     /**
      * Optimistic-concurrency token (W9.4 / WEB-BUG-004). The `draftVersionId` —
      * or `publishedVersionId` when the flow has no draft, the same precedence the

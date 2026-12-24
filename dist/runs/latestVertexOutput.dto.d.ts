@@ -1,3 +1,8 @@
+/** What of an output is not in an answer, because it was too large for the run history. */
+export declare class OutputNotKeptDTO {
+    everything: boolean;
+    fields: string[];
+}
 /**
  * Wire DTO for
  * `GET /organizations/:orgId/flows/:flowId/vertices/:vertexId/latest-output`.
@@ -15,4 +20,5 @@ export declare class LatestVertexOutputDTO {
     flowRunId: string | null;
     output: Record<string, unknown> | null;
     capturedAt: string | null;
+    notKept?: OutputNotKeptDTO | null;
 }

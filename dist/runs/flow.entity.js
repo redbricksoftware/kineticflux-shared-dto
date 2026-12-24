@@ -11,6 +11,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsEmail, IsIn, IsObject, IsOptional, IsString, IsUUID, MaxLength, Validate, ValidateIf, ValidatorConstraint, } from 'class-validator';
 import { GRAPH_PAYLOAD_MAX_EDGES, GRAPH_PAYLOAD_MAX_JSON_BYTES, GRAPH_PAYLOAD_MAX_NODES } from '../templates/graphPayload.dto.js';
 import { MaxJsonSize } from '../shared/validators/maxJsonSize.validator.js';
+import { IsPublicUrl } from '../validators/isPublicUrl.validator.js';
 import { MAX_VERTEX_SAMPLES, MAX_VERTEX_SAMPLE_BYTES, VERTEX_SAMPLE_OUTPUTS_KEY, VertexSampleSourceENUM, } from '../components/component-sample.dto.js';
 import { Column, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
@@ -436,6 +437,8 @@ export class CreateFlowDTO {
     data;
     basedOnTemplateId;
     flowFailureContact;
+    webhookUrl;
+    webhookSecretRefId;
 }
 __decorate([
     ApiProperty({ description: 'Human-readable flow name', example: 'New Lead Onboarding', type: String }),
@@ -498,6 +501,31 @@ __decorate([
     MaxLength(255),
     __metadata("design:type", String)
 ], CreateFlowDTO.prototype, "flowFailureContact", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Address that is told of the end of every run (POST, HTTPS, public host only). Null: nobody is told.',
+        example: 'https://example.com/webhook',
+        type: String,
+        nullable: true,
+        maxLength: 2048,
+    }),
+    IsOptional(),
+    IsPublicUrl({ protocols: ['https'] }),
+    MaxLength(2048),
+    __metadata("design:type", Object)
+], CreateFlowDTO.prototype, "webhookUrl", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Secret of the organization with which these messages are signed (header `X-KF-Signature`, HMAC-SHA256 of the body). Null: they are not signed.',
+        example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
+    IsOptional(),
+    IsUUID(),
+    __metadata("design:type", Object)
+], CreateFlowDTO.prototype, "webhookSecretRefId", void 0);
 export class UpdateFlowDTO {
     name;
     // Three-state field: absent = leave alone, null = clear, string = set.
@@ -510,6 +538,9 @@ export class UpdateFlowDTO {
     autoDiagnoseCooldownHours;
     // Three-state field: absent = leave alone, null = clear, string = set.
     flowFailureContact;
+    // Both three-state: absent = leave alone, null = clear.
+    webhookUrl;
+    webhookSecretRefId;
     /**
      * Optimistic-concurrency token (W9.4 / WEB-BUG-004). The `draftVersionId` —
      * or `publishedVersionId` when the flow has no draft, the same precedence the
@@ -606,6 +637,31 @@ __decorate([
     MaxLength(255),
     __metadata("design:type", Object)
 ], UpdateFlowDTO.prototype, "flowFailureContact", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Address that is told of the end of every run (POST, HTTPS, public host only). Null: nobody is told.',
+        example: 'https://example.com/webhook',
+        type: String,
+        nullable: true,
+        maxLength: 2048,
+    }),
+    IsOptional(),
+    IsPublicUrl({ protocols: ['https'] }),
+    MaxLength(2048),
+    __metadata("design:type", Object)
+], UpdateFlowDTO.prototype, "webhookUrl", void 0);
+__decorate([
+    ApiPropertyOptional({
+        description: 'Secret of the organization with which these messages are signed (header `X-KF-Signature`, HMAC-SHA256 of the body). Null: they are not signed.',
+        example: '6f2c7e1a-7b1d-4e1d-9f2e-2a8b1c4d6e10',
+        type: String,
+        format: 'uuid',
+        nullable: true,
+    }),
+    IsOptional(),
+    IsUUID(),
+    __metadata("design:type", Object)
+], UpdateFlowDTO.prototype, "webhookSecretRefId", void 0);
 __decorate([
     ApiPropertyOptional({
         description: 'Optimistic-concurrency token: the draftVersionId (or publishedVersionId fallback) the client last observed. Checked only when `data` is also present; a mismatch returns 409 FLOW_VERSION_STALE. Omit to skip the concurrency check.',

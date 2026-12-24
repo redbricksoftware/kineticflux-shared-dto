@@ -7,7 +7,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { OutputNotKeptDTO } from './latestVertexOutput.dto.js';
 /**
  * @deprecated since 0.x — slated for removal once svc and web migrate off it.
  *
@@ -27,6 +28,7 @@ export class LastRunVertexOutputDTO {
     outputJson;
     runId;
     runEndedAt;
+    notKept;
 }
 __decorate([
     ApiProperty({ description: 'Outputs object from the most-recent successful run, or null.', type: Object, nullable: true }),
@@ -40,3 +42,11 @@ __decorate([
     ApiProperty({ nullable: true, description: 'ISO timestamp of run completion, or null.' }),
     __metadata("design:type", Object)
 ], LastRunVertexOutputDTO.prototype, "runEndedAt", void 0);
+__decorate([
+    ApiPropertyOptional({
+        type: () => OutputNotKeptDTO,
+        nullable: true,
+        description: 'Parts of the output that were too large to keep. They are missing in the output, though the step gave them. Absent or null: it is complete.',
+    }),
+    __metadata("design:type", Object)
+], LastRunVertexOutputDTO.prototype, "notKept", void 0);

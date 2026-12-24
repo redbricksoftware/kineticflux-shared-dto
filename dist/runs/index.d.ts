@@ -6,7 +6,7 @@ export { CreateFlowRunDTO, FlowRun } from './flowRun.entity.js';
 export { FlowRunVertexResult } from './flowRunVertexResult.entity.js';
 export type { VertexErrorPayload, VertexIOSummary, VertexSkipReason, } from './flowRunVertexResult.entity.js';
 export { FlowRunVertexResultDTO } from './flowRunVertexResult.dto.js';
-export { LatestVertexOutputDTO } from './latestVertexOutput.dto.js';
+export { LatestVertexOutputDTO, OutputNotKeptDTO } from './latestVertexOutput.dto.js';
 export { RUN_EVENT_TYPES } from './runEvent.dto.js';
 export type { RunEvent, RunErrorSummary, RunEventType, VertexOutputSummary, LoopIterationFields, LlmUsageWireDTO, DroppedLlmUsageWireDTO } from './runEvent.dto.js';
 export type { DroppedLlmUsageRecordDTO, DroppedLlmUsageAggregateRowDTO } from './droppedLlmUsage.dto.js';

@@ -1,3 +1,4 @@
+import { OutputNotKeptDTO } from './latestVertexOutput.dto.js';
 /**
  * @deprecated since 0.x — slated for removal once svc and web migrate off it.
  *
@@ -17,4 +18,5 @@ export declare class LastRunVertexOutputDTO {
     outputJson: unknown | null;
     runId: string | null;
     runEndedAt: string | null;
+    notKept?: OutputNotKeptDTO | null;
 }

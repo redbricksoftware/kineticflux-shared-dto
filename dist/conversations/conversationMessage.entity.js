@@ -16,6 +16,7 @@ import { ConversationRoleENUM, PrincipalTypeENUM } from '../shared/enums/convers
 let ConversationMessage = class ConversationMessage {
     conversationMessageId;
     organizationId;
+    // The one of its conversation. The database has a foreign key only there.
     organization;
     conversationId;
     conversation;
@@ -40,7 +41,7 @@ __decorate([
     __metadata("design:type", String)
 ], ConversationMessage.prototype, "organizationId", void 0);
 __decorate([
-    ManyToOne(() => Organization, { nullable: false }),
+    ManyToOne(() => Organization, { nullable: false, createForeignKeyConstraints: false }),
     JoinColumn({ name: 'organizationId', referencedColumnName: 'organizationId' }),
     __metadata("design:type", Object)
 ], ConversationMessage.prototype, "organization", void 0);

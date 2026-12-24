@@ -4,7 +4,7 @@ export { CreatePartialRunDTO } from './createPartialRun.dto.js';
 export { CreateFlowRunDTO, FlowRun } from './flowRun.entity.js';
 export { FlowRunVertexResult } from './flowRunVertexResult.entity.js';
 export { FlowRunVertexResultDTO } from './flowRunVertexResult.dto.js';
-export { LatestVertexOutputDTO } from './latestVertexOutput.dto.js';
+export { LatestVertexOutputDTO, OutputNotKeptDTO } from './latestVertexOutput.dto.js';
 export { RUN_EVENT_TYPES } from './runEvent.dto.js';
 export { MASKED_SEED } from './maskedOutputs.js';
 export { computeVertexConfigHash } from './computeVertexConfigHash.js';

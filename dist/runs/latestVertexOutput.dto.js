@@ -7,7 +7,20 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+/** What of an output is not in an answer, because it was too large for the run history. */
+export class OutputNotKeptDTO {
+    everything;
+    fields;
+}
+__decorate([
+    ApiProperty({ type: Boolean, description: 'Nothing of the output was kept, not even the names of its fields.' }),
+    __metadata("design:type", Boolean)
+], OutputNotKeptDTO.prototype, "everything", void 0);
+__decorate([
+    ApiProperty({ type: [String], description: 'The fields that the step gave and that are missing here.' }),
+    __metadata("design:type", Array)
+], OutputNotKeptDTO.prototype, "fields", void 0);
 /**
  * Wire DTO for
  * `GET /organizations/:orgId/flows/:flowId/vertices/:vertexId/latest-output`.
@@ -25,6 +38,7 @@ export class LatestVertexOutputDTO {
     flowRunId;
     output;
     capturedAt;
+    notKept;
 }
 __decorate([
     ApiPropertyOptional({
@@ -53,3 +67,11 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], LatestVertexOutputDTO.prototype, "capturedAt", void 0);
+__decorate([
+    ApiPropertyOptional({
+        type: () => OutputNotKeptDTO,
+        nullable: true,
+        description: 'Parts of the output that were too large to keep. They are missing in the output, though the step gave them. Absent or null: it is complete.',
+    }),
+    __metadata("design:type", Object)
+], LatestVertexOutputDTO.prototype, "notKept", void 0);
