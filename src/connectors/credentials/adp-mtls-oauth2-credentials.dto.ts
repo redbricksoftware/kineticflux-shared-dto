@@ -1,6 +1,8 @@
-import { IsOptional, IsString, Length, Matches } from 'class-validator';
-import { IsPublicUrl } from '../../validators/isPublicUrl.validator.js';
+import { IsIn, IsOptional, IsString, Length, Matches } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+/** Their hosts are in runner/src/connectors/adp/adp-regions.ts and svc/src/connectors/internal/adpRegions.ts. */
+const ADP_REGIONS = ['na', 'eu'] as const;
 
 const PEM_CERT_PATTERN =
   /^-----BEGIN CERTIFICATE-----[\s\S]+-----END CERTIFICATE-----\s*$/;
@@ -9,9 +11,7 @@ const PEM_KEY_PATTERN =
 
 /**
  * Credentials for an ADP ConnectorInstance (authType=MTLS_OAUTH2).
- * Stored encrypted in ConnectorInstance.credsJson by the existing svc
- * machinery; resolved at runtime by ctx.connectorInstanceResolver into
- * { authType: 'MTLS_OAUTH2', creds: { clientId, clientSecret, certificatePem, privateKeyPem, tokenUrl } }.
+ * Only svc uses them (AdpProxyService); they never reach the runner.
  *
  * Spec: docs/superpowers/specs/2026-05-16-connectors-settings-redesign.md §5 Phase 3
  */
@@ -47,12 +47,19 @@ export class AdpMTLSOAuth2CredentialsDTO {
   privateKeyPem!: string;
 
   @ApiPropertyOptional({
-    description:
-      'OAuth2 token endpoint URL. Defaults to https://accounts.adp.com/auth/oauth/v2/token.',
-    example: 'https://accounts.adp.com/auth/oauth/v2/token',
+    description: 'Passphrase of the private key. Only for an encrypted key.',
   })
   @IsOptional()
   @IsString()
-  @IsPublicUrl({ protocols: ['https'] })
-  tokenUrl?: string;
+  @Length(0, 1024)
+  privateKeyPassphrase?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'Where ADP hosts the organization: na (North America, the default) or eu (outside of it). It sets the hosts for both the token and the data.',
+    enum: ADP_REGIONS,
+  })
+  @IsOptional()
+  @IsIn(ADP_REGIONS)
+  region?: (typeof ADP_REGIONS)[number];
 }

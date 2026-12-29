@@ -411,51 +411,23 @@ describe('GenericHttpOAuth2ClientCredentialsCredentialsDTO.tokenUrl — SSRF gua
   });
 });
 
-// ── AdpMTLSOAuth2CredentialsDTO.tokenUrl ──────────────────────────────────────
+// ── AdpMTLSOAuth2CredentialsDTO.region ────────────────────────────────────────
 
-describe('AdpMTLSOAuth2CredentialsDTO.tokenUrl — SSRF guard', () => {
+describe('AdpMTLSOAuth2CredentialsDTO.region — a fixed choice instead of a URL', () => {
   const base = {
     clientId: 'adp-client-id',
     clientSecret: 'adp-client-secret',
     certificatePem: '-----BEGIN CERTIFICATE-----\n' + 'M'.repeat(120) + '\n-----END CERTIFICATE-----',
     privateKeyPem: '-----BEGIN PRIVATE KEY-----\n' + 'M'.repeat(120) + '\n-----END PRIVATE KEY-----',
   };
+  const errorsWith = (more: object): Promise<number> => fieldErrors(plainToInstance(AdpMTLSOAuth2CredentialsDTO, { ...base, ...more }));
 
-  it('rejects a private-IP token URL', async () => {
-    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, {
-      ...base,
-      tokenUrl: 'https://10.0.0.1/auth/oauth/v2/token',
-    });
-    expect(await fieldErrors(inst)).toBeGreaterThan(0);
+  it.each(['https://10.0.0.1/auth/oauth/v2/token', 'accounts.adp.com', 'us', ''])('rejects %j', async (region) => {
+    expect(await errorsWith({ region })).toBeGreaterThan(0);
   });
 
-  it('rejects IMDS URL', async () => {
-    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, {
-      ...base,
-      tokenUrl: 'https://169.254.169.254/',
-    });
-    expect(await fieldErrors(inst)).toBeGreaterThan(0);
-  });
-
-  it('rejects loopback URL', async () => {
-    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, {
-      ...base,
-      tokenUrl: 'https://127.0.0.1/',
-    });
-    expect(await fieldErrors(inst)).toBeGreaterThan(0);
-  });
-
-  it('accepts the default ADP token URL', async () => {
-    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, {
-      ...base,
-      tokenUrl: 'https://accounts.adp.com/auth/oauth/v2/token',
-    });
-    expect(await fieldErrors(inst)).toBe(0);
-  });
-
-  it('accepts an instance with tokenUrl omitted (optional field)', async () => {
-    const inst = plainToInstance(AdpMTLSOAuth2CredentialsDTO, { ...base });
-    expect(await fieldErrors(inst)).toBe(0);
+  it.each([{}, { region: 'na' }, { region: 'eu', privateKeyPassphrase: 'p' }])('accepts %j', async (more) => {
+    expect(await errorsWith(more)).toBe(0);
   });
 });
 
