@@ -1,6 +1,6 @@
 import type { FlowNodeData } from '../runs/flow.entity.js';
 /** xyflow `node.type` discriminator for component-era vertices. */
-export declare const COMPONENT_NODE_TYPE: "component";
+export declare const COMPONENT_NODE_TYPE: 'component';
 /**
  * Keys on `node.data` that belong to the step and not to an input of its component. Updating the
  * component must keep them, and the check for unknown inputs must skip them. A name that the live

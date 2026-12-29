@@ -1,5 +1,5 @@
 export declare const MCP_SERVER_SLUG_REGEX: RegExp;
-export declare const MCP_SERVER_RESERVED_SLUGS: readonly ["internal", "admin", "api"];
+export declare const MCP_SERVER_RESERVED_SLUGS: readonly ['internal', 'admin', 'api'];
 /**
  * Cap for `McpServer.description` and `McpServerFlow.toolDescription`.
  *

@@ -7,6 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+var Alert_1;
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, } from 'typeorm';
 import { Organization } from '../auth/organization.entity.js';
@@ -36,7 +37,7 @@ import { StandardFields } from '../shared/models/standardField.entity.js';
 // enum values, so if AlertKindENUM.RUN_RECOVERED / AUTH_RECOVERED are ever
 // renamed, this CHECK string AND a migration to recreate the constraint must be
 // updated manually or the constraint silently drifts.
-let Alert = class Alert {
+let Alert = Alert_1 = class Alert {
     alertId;
     organizationId;
     organization;
@@ -202,8 +203,8 @@ __decorate([
     __metadata("design:type", Object)
 ], Alert.prototype, "relatedAlertId", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Original incident this alert recovers (relation); only set on RUN_RECOVERED/AUTH_RECOVERED.', type: () => Alert, nullable: true }),
-    ManyToOne(() => Alert, { nullable: true, onDelete: 'SET NULL' }),
+    ApiPropertyOptional({ description: 'Original incident this alert recovers (relation); only set on RUN_RECOVERED/AUTH_RECOVERED.', type: () => Alert_1, nullable: true }),
+    ManyToOne(() => Alert_1, { nullable: true, onDelete: 'SET NULL' }),
     JoinColumn({ name: 'relatedAlertId', referencedColumnName: 'alertId' }),
     __metadata("design:type", Object)
 ], Alert.prototype, "relatedAlert", void 0);
@@ -222,7 +223,7 @@ __decorate([
     Column(() => StandardFields, { prefix: false }),
     __metadata("design:type", StandardFields)
 ], Alert.prototype, "standardFields", void 0);
-Alert = __decorate([
+Alert = Alert_1 = __decorate([
     Check(
     // Only recovery kinds carry the back-pointer; forward incidents don't link.
     `"relatedAlertId" IS NULL OR "kind" IN ('RUN_RECOVERED','AUTH_RECOVERED')`),

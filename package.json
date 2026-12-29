@@ -243,6 +243,7 @@
     "@nestjs/swagger": "^12.2.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.9.1",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "eslint": "^10.17.0",
@@ -252,7 +253,7 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.23.18",
     "typeorm": "^1.1.4",
-    "typescript": "^6.0.3"
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "dependencies": {
     "@redbricksoftware/token-svc-sdk": "github:redbricksoftware/token-svc-sdk",

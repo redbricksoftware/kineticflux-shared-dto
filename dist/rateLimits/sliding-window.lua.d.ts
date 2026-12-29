@@ -35,7 +35,13 @@
  *
  * Read-only variant (no ZADD): omit steps 2 and 4; used by `RateLimiter.read()`.
  */
-export declare const SLIDING_WINDOW_LUA_SCRIPT: "\nredis.call('ZREMRANGEBYSCORE', KEYS[1], 0, tonumber(ARGV[1]) - tonumber(ARGV[2]))\nredis.call('ZADD', KEYS[1], ARGV[1], ARGV[3])\nlocal count = redis.call('ZCARD', KEYS[1])\nredis.call('EXPIRE', KEYS[1], ARGV[4])\nreturn count\n";
+export declare const SLIDING_WINDOW_LUA_SCRIPT: `
+redis.call('ZREMRANGEBYSCORE', KEYS[1], 0, tonumber(ARGV[1]) - tonumber(ARGV[2]))
+redis.call('ZADD', KEYS[1], ARGV[1], ARGV[3])
+local count = redis.call('ZCARD', KEYS[1])
+redis.call('EXPIRE', KEYS[1], ARGV[4])
+return count
+`;
 /**
  * Read-only variant — counts without recording a call.
  * Used by `RateLimiter.read()` in both the worker and svc adapters.
@@ -46,4 +52,8 @@ export declare const SLIDING_WINDOW_LUA_SCRIPT: "\nredis.call('ZREMRANGEBYSCORE'
  *
  * Returns: integer — ZCARD after pruning stale members.
  */
-export declare const SLIDING_WINDOW_READ_LUA_SCRIPT: "\nredis.call('ZREMRANGEBYSCORE', KEYS[1], 0, tonumber(ARGV[1]) - tonumber(ARGV[2]))\nlocal count = redis.call('ZCARD', KEYS[1])\nreturn count\n";
+export declare const SLIDING_WINDOW_READ_LUA_SCRIPT: `
+redis.call('ZREMRANGEBYSCORE', KEYS[1], 0, tonumber(ARGV[1]) - tonumber(ARGV[2]))
+local count = redis.call('ZCARD', KEYS[1])
+return count
+`;

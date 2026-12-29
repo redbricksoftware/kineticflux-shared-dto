@@ -21,5 +21,5 @@ export type DatePreset = {
 };
 export declare const DATE_PRESETS: Readonly<Record<string, DatePreset>>;
 /** Stable menu order for the web preset dropdown. */
-export declare const DATE_PRESET_KEYS: readonly ["iso", "date", "datestamp", "datetime", "timestamp", "time", "unix", "unixms"];
+export declare const DATE_PRESET_KEYS: readonly ['iso', 'date', 'datestamp', 'datetime', 'timestamp', 'time', 'unix', 'unixms'];
 export type DatePresetKey = (typeof DATE_PRESET_KEYS)[number];

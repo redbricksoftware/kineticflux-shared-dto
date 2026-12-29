@@ -1,4 +1,4 @@
-export declare const SCHEDULE_FREQUENCY_VALUES: readonly ["seconds", "minutes", "hourly", "daily", "weekly", "monthly"];
+export declare const SCHEDULE_FREQUENCY_VALUES: readonly ['seconds', 'minutes', 'hourly', 'daily', 'weekly', 'monthly'];
 export type ScheduleFrequency = (typeof SCHEDULE_FREQUENCY_VALUES)[number];
 export type Weekday = 'MON' | 'TUE' | 'WED' | 'THU' | 'FRI' | 'SAT' | 'SUN';
 export type OverlapPolicy = 'SKIP' | 'ALLOW';

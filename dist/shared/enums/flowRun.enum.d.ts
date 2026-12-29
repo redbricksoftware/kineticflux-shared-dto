@@ -29,9 +29,9 @@ export declare enum RunPriorityTierENUM {
  * worker serves one of them, and the reaper watches all: nobody may spell a name itself.
  */
 export declare const RUN_QUEUE_BY_TIER: {
-    readonly DEFAULT: "runs-default";
-    readonly HIGH: "runs-high";
-    readonly LOW: "runs-low";
+    readonly [RunPriorityTierENUM.DEFAULT]: 'runs-default';
+    readonly [RunPriorityTierENUM.HIGH]: 'runs-high';
+    readonly [RunPriorityTierENUM.LOW]: 'runs-low';
 };
 export type RunQueueName = (typeof RUN_QUEUE_BY_TIER)[RunPriorityTierENUM];
 export declare const RUN_QUEUE_NAMES: readonly RunQueueName[];

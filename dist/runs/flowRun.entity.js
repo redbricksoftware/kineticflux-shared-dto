@@ -7,6 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+var FlowRun_1;
 import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
 import { IsEnum, IsInt, IsObject, IsOptional, IsUUID, Max, Min } from 'class-validator';
@@ -22,7 +23,7 @@ import { Flow } from './flow.entity.js';
 import { Trigger } from '../triggers/trigger.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
 import { RerunOptionsDTO } from './rerunOptions.dto.js';
-let FlowRun = class FlowRun {
+let FlowRun = FlowRun_1 = class FlowRun {
     flowRunId;
     ensureFlowRunId() {
         if (!this.flowRunId) {
@@ -186,7 +187,7 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRun.prototype, "parentFlowRunId", void 0);
 __decorate([
-    ApiPropertyOptional({ description: 'Original FlowRun (relation); null when not a rerun', type: () => FlowRun, nullable: true })
+    ApiPropertyOptional({ description: 'Original FlowRun (relation); null when not a rerun', type: () => FlowRun_1, nullable: true })
     // flowrunverte-1-1: navigation-only self-reference, NOT a managed physical FK.
     // `createForeignKeyConstraints: false` because this table (`flow_runs`) is
     // PARTITION BY RANGE("enqueuedAt") with a COMPOSITE PK ("flowRunId",
@@ -196,7 +197,7 @@ __decorate([
     // matches `FlowRunVertexResult.flowRun`, the sibling reference into this same
     // partitioned table.
     ,
-    ManyToOne(() => FlowRun, { nullable: true, createForeignKeyConstraints: false }),
+    ManyToOne(() => FlowRun_1, { nullable: true, createForeignKeyConstraints: false }),
     JoinColumn({ name: 'parentFlowRunId', referencedColumnName: 'flowRunId' }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "parentFlowRun", void 0);
@@ -456,7 +457,7 @@ __decorate([
     Column(() => StandardFields, { prefix: false }),
     __metadata("design:type", StandardFields)
 ], FlowRun.prototype, "standardFields", void 0);
-FlowRun = __decorate([
+FlowRun = FlowRun_1 = __decorate([
     Check(`("kind" = 'FULL' AND "targetVertexId" IS NULL) OR ("kind" = 'PARTIAL' AND "targetVertexId" IS NOT NULL)`),
     Index(['organizationId', 'status']),
     Index(['status', 'heartbeatAt']),

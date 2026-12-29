@@ -117,7 +117,7 @@ export interface DroppedLlmUsageWireDTO {
     /** ISO-8601 timestamp the record was dropped. */
     occurredAt: string;
 }
-export declare const RUN_EVENT_TYPES: readonly ["run-started", "vertex-started", "vertex-retrying", "vertex-built", "vertex-failed", "vertex-failed-handled", "vertex-cancelled", "vertex-skipped", "loop-iteration-started", "loop-iteration-finished", "run-finished", "log", "log_truncated", "vertex-content-block"];
+export declare const RUN_EVENT_TYPES: readonly ['run-started', 'vertex-started', 'vertex-retrying', 'vertex-built', 'vertex-failed', 'vertex-failed-handled', 'vertex-cancelled', 'vertex-skipped', 'loop-iteration-started', 'loop-iteration-finished', 'run-finished', 'log', 'log_truncated', 'vertex-content-block'];
 export type RunEventType = typeof RUN_EVENT_TYPES[number];
 export interface RunErrorSummary {
     errorType: string;

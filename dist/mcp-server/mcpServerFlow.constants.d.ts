@@ -21,5 +21,5 @@ export declare const MCP_LIST_RUNS_TOOL = "kf_list_runs";
  * - `FLOW_DISABLED`     — the flow is switched off, so every run of it is refused. It comes back when
  *   the flow is switched on again.
  */
-export declare const MCP_FLOW_INELIGIBILITY_REASONS: readonly ["NOT_PUBLISHED", "NOT_CALLABLE", "SCHEMA_UNDERIVABLE", "FLOW_DISABLED"];
+export declare const MCP_FLOW_INELIGIBILITY_REASONS: readonly ['NOT_PUBLISHED', 'NOT_CALLABLE', 'SCHEMA_UNDERIVABLE', 'FLOW_DISABLED'];
 export type McpFlowIneligibilityReason = (typeof MCP_FLOW_INELIGIBILITY_REASONS)[number];
