@@ -242,7 +242,7 @@
     "@nestjs/common": "^12.8.0",
     "@nestjs/swagger": "^12.2.0",
     "@types/jest": "^30.0.0",
-    "@types/node": "^25.9.1",
+    "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.1.2",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
