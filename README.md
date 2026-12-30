@@ -45,6 +45,10 @@ This package itself builds and tests against the frameworks via `devDependencies
 - `npm run validate:exports` — confirms every consumer import specifier resolves (run after changing `exports`)
 - `npm run check:dist` — fails if committed `dist/` drifts from a fresh build
 
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Please report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 [MIT](./LICENSE)
