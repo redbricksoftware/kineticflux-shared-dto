@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty } from '@nestjs/swagger';
 import { IsBoolean, IsInt, Min } from 'class-validator';
-/** A model's declared capabilities (from the token-svc catalog). */
+/** A model's declared capabilities (from the catalog of the token service). */
 export class ModelCapabilityDTO {
     maxContextTokens;
     supportsToolCalling;

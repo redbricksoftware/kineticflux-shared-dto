@@ -20,7 +20,13 @@ export class TierPublicViewDTO {
     tierKey;
     version;
     /**
-     * Server-computed EXISTENTIAL aggregate across the tier-version's published candidates:
+     * Whether a step of this organization can run on it now: at least one candidate is of a provider that the
+     * organization allows and that this installation has a key for. A flow with one that is not usable cannot
+     * be published, and no run of it starts.
+     */
+    usable;
+    /**
+     * Server-computed EXISTENTIAL aggregate across the candidates that are usable, or across all when none is:
      * each supportsX flag is true iff at least one candidate supports X, and maxContextTokens
      * is the max across candidates. Matches the publish-gate and runtime resolveTier semantics.
      * Provider identity is still deliberately excluded.
@@ -36,6 +42,10 @@ __decorate([
     ApiProperty(),
     __metadata("design:type", String)
 ], TierPublicViewDTO.prototype, "version", void 0);
+__decorate([
+    ApiProperty({ type: Boolean, description: 'Whether a step of this organization can run on this tier-version now.' }),
+    __metadata("design:type", Boolean)
+], TierPublicViewDTO.prototype, "usable", void 0);
 __decorate([
     ApiProperty({ type: ModelCapabilityDTO }),
     __metadata("design:type", ModelCapabilityDTO)

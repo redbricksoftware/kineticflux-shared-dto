@@ -9,21 +9,21 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsObject, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
-/** One model mapping in a tier-version's ordered candidate list. `provider` === the token-svc Llm.slug. */
+/** One model mapping in a tier-version's ordered candidate list. `provider` is the slug of the vendor in the catalog of the token service. */
 export class TierCandidateDTO {
     provider;
     modelSlug;
     config;
 }
 __decorate([
-    ApiProperty({ description: 'token-svc Llm.slug, e.g. "anthropic" / "openai" / "aws-bedrock".' }),
+    ApiProperty({ description: 'Slug of the vendor in the catalog of the token service: "anthropic" / "openai" / "aws-bedrock".' }),
     IsString(),
     MinLength(1),
     MaxLength(64),
     __metadata("design:type", String)
 ], TierCandidateDTO.prototype, "provider", void 0);
 __decorate([
-    ApiProperty({ description: 'token-svc Model.slug.' }),
+    ApiProperty({ description: 'Slug of the model in that catalog.' }),
     IsString(),
     MinLength(1),
     MaxLength(128),
