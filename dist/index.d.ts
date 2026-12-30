@@ -22,7 +22,6 @@ export * from './secrets/index.js';
 export * from './templates/index.js';
 export * from './triggers/index.js';
 export * from './validators/index.js';
-export * from './token-svc/index.js';
 export * from './rateLimits/index.js';
 export * from './run-artifact/index.js';
 export * from './file-handle/index.js';

@@ -72,11 +72,6 @@ describe('translateSpecifier', () => {
       .toBe('@kineticflux/shared-dto/enums/index');
   });
 
-  it('rewrites bare-directory token-svc to /index', () => {
-    expect(translateSpecifier('@kineticflux/shared-dto/dist/token-svc'))
-      .toBe('@kineticflux/shared-dto/token-svc/index');
-  });
-
   it('drops trailing .js extension', () => {
     expect(translateSpecifier('@kineticflux/shared-dto/dist/runs/runEvent.dto.js'))
       .toBe('@kineticflux/shared-dto/runs/runEvent.dto');

@@ -3,8 +3,8 @@ import { Organization } from '../auth/organization.entity.js';
 import { User } from '../auth/user.entity.js';
 import { NotificationTypeENUM } from '../shared/enums/notificationType.enum.js';
 /**
- * In-app notification row. Fed by the token-svc → svc billing-event bridge
- * (`BillingEventDTO`) plus direct svc-side producers (Flux D Phase 4).
+ * In-app notification row. Fed by the webhooks of token-svc
+ * plus direct svc-side producers (Flux D Phase 4).
  * Append-only, like `SecretAccessLog`: no update/delete audit trail — the
  * only mutation a row ever receives is `readAt` transitioning from null to a
  * timestamp when the recipient reads it.

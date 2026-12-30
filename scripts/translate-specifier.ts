@@ -13,7 +13,6 @@ const BARE_DIRECTORY_INDEXES = new Set([
   '/enums',
   '/errors',
   '/utils',
-  '/token-svc',
   '/rateLimits',
 ]);
 

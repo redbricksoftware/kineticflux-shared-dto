@@ -8,6 +8,5 @@ describe('notification barrel (src/notification/index.ts)', () => {
     expect(NotificationIndex.NotificationListDTO).toBeDefined();
     expect(NotificationIndex.NotificationPreferencesDTO).toBeDefined();
     expect(NotificationIndex.UpdateNotificationPreferencesDTO).toBeDefined();
-    expect(NotificationIndex.BillingEventDTO).toBeDefined();
   });
 });

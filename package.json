@@ -201,10 +201,6 @@
       "types": "./dist/tiers/*.d.ts",
       "default": "./dist/tiers/*.js"
     },
-    "./token-svc/*": {
-      "types": "./dist/token-svc/*.d.ts",
-      "default": "./dist/token-svc/*.js"
-    },
     "./triggers/*": {
       "types": "./dist/triggers/*.d.ts",
       "default": "./dist/triggers/*.js"
