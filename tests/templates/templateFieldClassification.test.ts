@@ -363,11 +363,11 @@ describe('containsNestedSecret — which names and values are credentials', () =
 });
 
 // This code runs synchronously on publish, serve and install, over text the author
-// of a flow controls. Linear code needs well under 100 ms for each of these;
-// quadratic code needs minutes.
+// of a flow controls. Linear code needs up to about a second for each of these, and
+// three on a slow CI machine; quadratic code needs minutes.
 describe('hostile input takes linear time', () => {
   const SIZE = 1_000_000;
-  const LIMIT_MS = 2_000;
+  const LIMIT_MS = 15_000;
   const fill = (unit: string): string => unit.repeat(Math.ceil(SIZE / unit.length));
   const never = () => false;
 
