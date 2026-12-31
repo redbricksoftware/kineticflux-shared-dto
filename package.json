@@ -33,6 +33,14 @@
       "types": "./dist/budget/*.d.ts",
       "default": "./dist/budget/*.js"
     },
+    "./challenges": {
+      "types": "./dist/challenges/index.d.ts",
+      "default": "./dist/challenges/index.js"
+    },
+    "./challenges/*": {
+      "types": "./dist/challenges/*.d.ts",
+      "default": "./dist/challenges/*.js"
+    },
     "./component-ai-metadata/*": {
       "types": "./dist/component-ai-metadata/*.d.ts",
       "default": "./dist/component-ai-metadata/*.js"
@@ -61,6 +69,14 @@
       "types": "./dist/credit/*.d.ts",
       "default": "./dist/credit/*.js"
     },
+    "./crypto": {
+      "types": "./dist/crypto/index.d.ts",
+      "default": "./dist/crypto/index.js"
+    },
+    "./crypto/*": {
+      "types": "./dist/crypto/*.d.ts",
+      "default": "./dist/crypto/*.js"
+    },
     "./dashboard/*": {
       "types": "./dist/dashboard/*.d.ts",
       "default": "./dist/dashboard/*.js"
@@ -68,6 +84,14 @@
     "./dependency-graph/*": {
       "types": "./dist/dependency-graph/*.d.ts",
       "default": "./dist/dependency-graph/*.js"
+    },
+    "./engine-helpers": {
+      "types": "./dist/engine-helpers/index.d.ts",
+      "default": "./dist/engine-helpers/index.js"
+    },
+    "./engine-helpers/*": {
+      "types": "./dist/engine-helpers/*.d.ts",
+      "default": "./dist/engine-helpers/*.js"
     },
     "./env": {
       "types": "./dist/env/isProductionLike.d.ts",
@@ -173,6 +197,22 @@
       "types": "./dist/run-events/*.d.ts",
       "default": "./dist/run-events/*.js"
     },
+    "./runner-contracts/health-keys": {
+      "types": "./dist/runner-contracts/healthKeys.d.ts",
+      "default": "./dist/runner-contracts/healthKeys.js"
+    },
+    "./runner-contracts/trigger-types": {
+      "types": "./dist/runner-contracts/triggerTypes.d.ts",
+      "default": "./dist/runner-contracts/triggerTypes.js"
+    },
+    "./runner-contracts/datadog-sites": {
+      "types": "./dist/runner-contracts/datadogSites.d.ts",
+      "default": "./dist/runner-contracts/datadogSites.js"
+    },
+    "./runner-contracts/*": {
+      "types": "./dist/runner-contracts/*.d.ts",
+      "default": "./dist/runner-contracts/*.js"
+    },
     "./runners/*": {
       "types": "./dist/runners/*.d.ts",
       "default": "./dist/runners/*.js"
@@ -204,6 +244,14 @@
     "./triggers/*": {
       "types": "./dist/triggers/*.d.ts",
       "default": "./dist/triggers/*.js"
+    },
+    "./upgrade": {
+      "types": "./dist/upgrade/index.d.ts",
+      "default": "./dist/upgrade/index.js"
+    },
+    "./upgrade/*": {
+      "types": "./dist/upgrade/*.d.ts",
+      "default": "./dist/upgrade/*.js"
     },
     "./utils/*": {
       "types": "./dist/shared/utils/*.d.ts",
