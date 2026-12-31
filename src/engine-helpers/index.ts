@@ -24,6 +24,7 @@ export {
   savedOutputsToMakeAgain,
   type SavedOutputComponent,
 } from './savedOutputs.js';
+export { AUDIT_MAX_BYTES } from '../runs/auditPayloadLimit.js';
 export {
   redactContentBlockSecrets,
   redactSecrets,

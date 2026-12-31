@@ -1,3 +1,4 @@
+import { AUDIT_MAX_BYTES } from '../auditPayloadLimit.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Matches, MaxLength, Min, ValidateIf } from 'class-validator';
 import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
@@ -55,12 +56,12 @@ export class CreateVertexPayloadDTO {
   @ApiPropertyOptional({ description: 'Resolved inputs passed to component.build(), post-Layer-3 redaction', type: Object })
   @IsOptional()
   @IsObject()
-  @MaxJsonSize(512 * 1024)
+  @MaxJsonSize(AUDIT_MAX_BYTES)
   inputPayload?: Record<string, unknown> | null;
 
   @ApiPropertyOptional({ description: 'Outputs returned by component.build(), post-stripHandleOutputs', type: Object })
   @IsOptional()
   @IsObject()
-  @MaxJsonSize(512 * 1024)
+  @MaxJsonSize(AUDIT_MAX_BYTES)
   outputPayload?: Record<string, unknown> | null;
 }

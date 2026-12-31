@@ -7,6 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+import { AUDIT_MAX_BYTES } from '../auditPayloadLimit.js';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsInt, IsNotEmpty, IsObject, IsOptional, IsString, Matches, MaxLength, Min, ValidateIf } from 'class-validator';
 import { MaxJsonSize } from '../../shared/validators/maxJsonSize.validator.js';
@@ -71,13 +72,13 @@ __decorate([
     ApiPropertyOptional({ description: 'Resolved inputs passed to component.build(), post-Layer-3 redaction', type: Object }),
     IsOptional(),
     IsObject(),
-    MaxJsonSize(512 * 1024),
+    MaxJsonSize(AUDIT_MAX_BYTES),
     __metadata("design:type", Object)
 ], CreateVertexPayloadDTO.prototype, "inputPayload", void 0);
 __decorate([
     ApiPropertyOptional({ description: 'Outputs returned by component.build(), post-stripHandleOutputs', type: Object }),
     IsOptional(),
     IsObject(),
-    MaxJsonSize(512 * 1024),
+    MaxJsonSize(AUDIT_MAX_BYTES),
     __metadata("design:type", Object)
 ], CreateVertexPayloadDTO.prototype, "outputPayload", void 0);

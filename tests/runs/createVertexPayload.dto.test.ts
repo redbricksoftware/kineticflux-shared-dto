@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
 import { CreateVertexPayloadDTO, LOOP_ITERATION_PATH_MAX_LENGTH } from '../../src/runs/dto/createVertexPayload.dto.js';
+import { AUDIT_MAX_BYTES } from '../../src/runs/auditPayloadLimit.js';
 import { loopIterationsOf } from '../../src/runs/loopIterationPath.js';
 
 async function violations(payload: unknown) {
@@ -20,6 +21,12 @@ const valid = {
 describe('CreateVertexPayloadDTO', () => {
   it('accepts a fully-populated valid payload', async () => {
     expect(await violations(valid)).toEqual([]);
+  });
+
+  it.each(['inputPayload', 'outputPayload'])('takes as much in %s as the runner sends, and no more', async (part) => {
+    const ofSize = (bytes: number) => ({ text: 'x'.repeat(bytes - '{"text":""}'.length) });
+    expect(await violations({ ...valid, [part]: ofSize(AUDIT_MAX_BYTES) })).toEqual([]);
+    expect(await violations({ ...valid, [part]: ofSize(AUDIT_MAX_BYTES + 1) })).toMatchObject([{ property: part }]);
   });
 
   it('accepts a minimal payload (omitting optional fields)', async () => {

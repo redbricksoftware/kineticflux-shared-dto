@@ -1,5 +1,6 @@
 export * from './platform-settings/index.js';
 export { CreateVertexPayloadDTO, LOOP_ITERATION_PATH_MAX_LENGTH, LOOP_ITERATION_PATH_PATTERN } from './runs/dto/createVertexPayload.dto.js';
+export { AUDIT_MAX_BYTES } from './runs/auditPayloadLimit.js';
 export { loopIterationsOf } from './runs/loopIterationPath.js';
 export * from './shared/index.js';
 export * from './alerts/index.js';
