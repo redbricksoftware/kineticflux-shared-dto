@@ -2,7 +2,7 @@ export { CreateFlowDTO, Flow, FlowRowDTO, FlowVersionConflictDTO, UpdateFlowDTO 
 export { FlowVersion, FlowVersionRowDTO, FlowVersionDetailDTO } from './flowVersion.entity.js';
 export type { FlowEdge, FlowGraph, FlowNode, FlowNodeData } from './flow.entity.js';
 export { CreatePartialRunDTO } from './createPartialRun.dto.js';
-export { CreateFlowRunDTO, FlowRun } from './flowRun.entity.js';
+export { CreateFlowRunDTO, FlowRun, type RequiredStep } from './flowRun.entity.js';
 export { FlowRunVertexResult } from './flowRunVertexResult.entity.js';
 export type {
   VertexErrorPayload,

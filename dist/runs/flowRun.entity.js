@@ -61,6 +61,8 @@ let FlowRun = FlowRun_1 = class FlowRun {
     // AUTODIAG task 1: NOT a persisted column — same WEB-ARCH-003 pattern as
     // chainCount above. Populated ONLY by the list read path.
     hasDiagnosis;
+    // WEB-ARCH-003: NOT a persisted column, same pattern as flowVersionNumber above.
+    waitingForSteps;
     triggerId;
     trigger;
     status;
@@ -91,6 +93,18 @@ let FlowRun = FlowRun_1 = class FlowRun {
     // `inputs` and `error` stay selected — both are small and shown in lists.
     // Mirrors flowRunVertexResult.inputPayload/outputPayload.
     flowSnapshot;
+    /**
+     * The graph as a run of the cloud executes it, prepared by svc: the steps of this run (for a target those that lead to it),
+     * each moved to the live version of its component, and what the upgrade says about each step that was of another version.
+     * `flowSnapshot` stays as the author saved it, and the hashes are of that one (D122). Null means that there is no step to
+     * report: the run executes `flowSnapshot`. It does not mean "nothing was moved", for a step that could not be moved is
+     * reported, too, and stops the run. Always null for a run on an agent, which moves the steps itself.
+     */
+    preparedGraph;
+    /** `runner_v1.step_sets`: which steps, as componentId@version, a worker has to know to take this run. Null for a run on an agent. */
+    stepSetId;
+    /** Somebody has asked for the end of this run while it was running. It gets no further attempt. */
+    cancelRequestedAt;
     result;
     vertexConfigHashes;
     seedOutputs;
@@ -126,11 +140,9 @@ let FlowRun = FlowRun_1 = class FlowRun {
     billableComputeMs;
     enqueuedAt;
     /**
-     * SECURITY (audit runner-M2): per-run opaque nonce included in the BullMQ
-     * job payload. The runner verifies the payload nonce against this column
-     * before processing. A Redis-level attacker who replays a job payload
-     * can't forge a valid nonce, and a freshly-enqueued legitimate job
-     * always carries a fresh nonce.
+     * Whose run this is: a claim writes a new one (`runner_v1.claim_next_run`), and only who knows it can read the run or
+     * write to it. Whoever puts the run back changes it, so a worker that comes back late finds that the run is no longer its
+     * own. It is never given out by the API.
      */
     enqueueNonce;
     /**
@@ -241,6 +253,15 @@ __decorate([
     __metadata("design:type", Boolean)
 ], FlowRun.prototype, "hasDiagnosis", void 0);
 __decorate([
+    ApiPropertyOptional({
+        description: 'Why a waiting run does not start: the steps that no worker which is running now can execute in this version. It starts ' +
+            'when such a worker is there. NOT persisted — populated ONLY by the run-detail read path, and only while there is such a step.',
+        type: 'array',
+        items: { type: 'object', properties: { nodeId: { type: 'string' }, componentId: { type: 'string' }, version: { type: 'number' } } },
+    }),
+    __metadata("design:type", Array)
+], FlowRun.prototype, "waitingForSteps", void 0);
+__decorate([
     ApiPropertyOptional({ description: 'Trigger that initiated this run; null for manual / API / scheduled runs that did not pass through a Trigger row.', example: null, type: String, format: 'uuid', nullable: true }),
     Column({ type: 'uuid', nullable: true }),
     __metadata("design:type", Object)
@@ -327,6 +348,18 @@ __decorate([
     Column({ type: 'jsonb', nullable: false, select: false }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "flowSnapshot", void 0);
+__decorate([
+    Column({ type: 'jsonb', nullable: true, select: false }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "preparedGraph", void 0);
+__decorate([
+    Column({ type: 'uuid', nullable: true, select: false }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "stepSetId", void 0);
+__decorate([
+    Column({ type: 'timestamptz', nullable: true, select: false }),
+    __metadata("design:type", Object)
+], FlowRun.prototype, "cancelRequestedAt", void 0);
 __decorate([
     ApiProperty({ description: 'Final result envelope from the engine; null until the run terminates', example: null, type: 'object', additionalProperties: true, nullable: true }),
     Column({ type: 'jsonb', nullable: true, select: false }),
@@ -427,7 +460,7 @@ __decorate([
     __metadata("design:type", Object)
 ], FlowRun.prototype, "unwrittenNonce", void 0);
 __decorate([
-    ApiProperty({ description: 'Number of times the stuck-queued sweeper has attempted to rescue this run', example: 0, type: Number }),
+    ApiProperty({ description: 'No longer counted: a waiting run cannot lose its place any more. Always 0 for new runs.', example: 0, type: Number }),
     Column({ type: 'smallint', nullable: false, default: 0 }),
     __metadata("design:type", Number)
 ], FlowRun.prototype, "rescueAttempt", void 0);
@@ -439,7 +472,7 @@ __decorate([
 ], FlowRun.prototype, "executionTargetAgentId", void 0);
 __decorate([
     Column({ type: 'timestamptz', nullable: true }),
-    ApiPropertyOptional({ description: 'On-prem retry timing. NULL = immediately dispatchable.' }),
+    ApiPropertyOptional({ description: 'When the next attempt of this run may start. NULL = at once.' }),
     __metadata("design:type", Object)
 ], FlowRun.prototype, "retryAvailableAt", void 0);
 __decorate([

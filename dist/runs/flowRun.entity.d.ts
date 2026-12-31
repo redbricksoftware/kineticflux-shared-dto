@@ -3,11 +3,18 @@ import { Organization } from '../auth/organization.entity.js';
 import { User } from '../auth/user.entity.js';
 import { FlowRunKindENUM, RunPriorityTierENUM, RunStatusENUM, RunTriggerENUM } from '../shared/enums/flowRun.enum.js';
 import { StandardFields } from '../shared/models/standardField.entity.js';
+import type { StepUpgrade } from '../upgrade/types.js';
 import type { FlowGraph } from './flow.entity.js';
 import { Flow } from './flow.entity.js';
 import { Trigger } from '../triggers/trigger.entity.js';
 import { FlowVersion } from './flowVersion.entity.js';
 import { RerunOptionsDTO } from './rerunOptions.dto.js';
+/** A step of a run, or a tool in it, with the version in which a worker has to know it. */
+export interface RequiredStep {
+    nodeId: string;
+    componentId: string;
+    version: number;
+}
 export declare class FlowRun {
     flowRunId: string;
     ensureFlowRunId(): void;
@@ -24,6 +31,7 @@ export declare class FlowRun {
     rerunOptions?: RerunOptionsDTO;
     chainCount?: number;
     hasDiagnosis?: boolean;
+    waitingForSteps?: RequiredStep[];
     triggerId: string | null;
     trigger: Relation<Trigger> | null;
     status: RunStatusENUM;
@@ -45,6 +53,21 @@ export declare class FlowRun {
      */
     offloadedInputsKey?: string | null;
     flowSnapshot: FlowGraph;
+    /**
+     * The graph as a run of the cloud executes it, prepared by svc: the steps of this run (for a target those that lead to it),
+     * each moved to the live version of its component, and what the upgrade says about each step that was of another version.
+     * `flowSnapshot` stays as the author saved it, and the hashes are of that one (D122). Null means that there is no step to
+     * report: the run executes `flowSnapshot`. It does not mean "nothing was moved", for a step that could not be moved is
+     * reported, too, and stops the run. Always null for a run on an agent, which moves the steps itself.
+     */
+    preparedGraph?: {
+        graph: FlowGraph;
+        steps: StepUpgrade[];
+    } | null;
+    /** `runner_v1.step_sets`: which steps, as componentId@version, a worker has to know to take this run. Null for a run on an agent. */
+    stepSetId?: string | null;
+    /** Somebody has asked for the end of this run while it was running. It gets no further attempt. */
+    cancelRequestedAt?: Date | null;
     result: object | null;
     vertexConfigHashes: Record<string, string> | null;
     seedOutputs: Record<string, unknown> | null;
@@ -87,11 +110,9 @@ export declare class FlowRun {
     billableComputeMs?: number | null;
     enqueuedAt: Date;
     /**
-     * SECURITY (audit runner-M2): per-run opaque nonce included in the BullMQ
-     * job payload. The runner verifies the payload nonce against this column
-     * before processing. A Redis-level attacker who replays a job payload
-     * can't forge a valid nonce, and a freshly-enqueued legitimate job
-     * always carries a fresh nonce.
+     * Whose run this is: a claim writes a new one (`runner_v1.claim_next_run`), and only who knows it can read the run or
+     * write to it. Whoever puts the run back changes it, so a worker that comes back late finds that the run is no longer its
+     * own. It is never given out by the API.
      */
     enqueueNonce: string | null;
     /**

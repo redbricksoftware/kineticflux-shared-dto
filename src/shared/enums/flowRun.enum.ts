@@ -28,8 +28,8 @@ export enum RunPriorityTierENUM {
 }
 
 /**
- * The BullMQ queue of each priority tier. svc adds a run to the queue of its tier, a
- * worker serves one of them, and the reaper watches all: nobody may spell a name itself.
+ * The name under which metrics and the health page show the waiting runs of each priority tier. There is no queue of this
+ * name: the runs wait in the database, and a worker claims them there (`runner_v1.claim_next_run`).
  */
 export const RUN_QUEUE_BY_TIER = {
   [RunPriorityTierENUM.DEFAULT]: 'runs-default',

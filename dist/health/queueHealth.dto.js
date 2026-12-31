@@ -75,7 +75,7 @@ __decorate([
     __metadata("design:type", String)
 ], WorkerRowDTO.prototype, "workerId", void 0);
 __decorate([
-    ApiProperty({ nullable: true }),
+    ApiProperty({ nullable: true, description: 'The names of the tiers that the worker serves, separated by commas.' }),
     __metadata("design:type", Object)
 ], WorkerRowDTO.prototype, "queue", void 0);
 __decorate([

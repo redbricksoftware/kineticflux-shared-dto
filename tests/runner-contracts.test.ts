@@ -1,8 +1,6 @@
 import {
   REAPER_HEALTH_KEY_PREFIX,
   REAPER_HEALTH_SCAN_PATTERN,
-  WORKER_HEALTH_KEY_PREFIX,
-  WORKER_HEALTH_SCAN_PATTERN,
 } from '../src/runner-contracts/healthKeys.js';
 import { TRIGGER_POLL_QUEUE } from '../src/runner-contracts/triggerTypes.js';
 import {
@@ -14,10 +12,8 @@ import { ConnectorError } from '../src/shared/errors/connector-error.js';
 import { ConnectorErrorCodeENUM } from '../src/shared/enums/connectorErrorCode.enum.js';
 
 describe('runner-contracts', () => {
-  it('exports health key prefixes and scan patterns', () => {
-    expect(WORKER_HEALTH_KEY_PREFIX).toBe(process.env.WORKER_HEALTH_KEY_PREFIX ?? 'kf:health:worker');
+  it('exports the health key prefix and scan pattern of the reaper', () => {
     expect(REAPER_HEALTH_KEY_PREFIX).toBe(process.env.REAPER_HEALTH_KEY_PREFIX ?? 'kf:health:reaper');
-    expect(WORKER_HEALTH_SCAN_PATTERN).toBe(`${WORKER_HEALTH_KEY_PREFIX}:*`);
     expect(REAPER_HEALTH_SCAN_PATTERN).toBe(`${REAPER_HEALTH_KEY_PREFIX}:*`);
   });
 

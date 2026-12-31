@@ -27,7 +27,7 @@ export class WorkerCurrentJobDTO {
 
 export class WorkerRowDTO {
   @ApiProperty() workerId!: string;
-  @ApiProperty({ nullable: true }) queue!: string | null;
+  @ApiProperty({ nullable: true, description: 'The names of the tiers that the worker serves, separated by commas.' }) queue!: string | null;
   @ApiProperty() version!: string;
   @ApiProperty() startedAt!: string;
   @ApiProperty() state!: WorkerLivenessStateValue;

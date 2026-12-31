@@ -64,4 +64,13 @@ describe('FlowRun entity: what only svc and the runner may see (svc-1021-02)', (
     const key = getMetadataArgsStorage().columns.find((c) => c.target === FlowRun && c.propertyName === 'offloadedInputsKey');
     expect(key?.options).toMatchObject({ nullable: true, select: false });
   });
+
+  it.each(['preparedGraph', 'stepSetId', 'cancelRequestedAt'])('never loads %s by default', (name) => {
+    const col = getMetadataArgsStorage().columns.find((c) => c.target === FlowRun && c.propertyName === name);
+    expect(col?.options).toMatchObject({ nullable: true, select: false });
+  });
+
+  it('does not store why a run waits', () => {
+    expect(getMetadataArgsStorage().columns.find((c) => c.target === FlowRun && c.propertyName === 'waitingForSteps')).toBeUndefined();
+  });
 });
